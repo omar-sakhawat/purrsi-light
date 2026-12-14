@@ -186,7 +186,7 @@ class PrebuiltAar(
         /** The AAR whose [name] is [name]; what the configuration cache keeps of a [PrebuiltAar]. */
         fun named(name: String): PrebuiltAar = ALL.single { it.name == name }
 
-        private const val RELEASES = "https://github.com/kyra-labs/purrsi-android/releases"
+        private const val RELEASES = "https://github.com/kyra-labs/pingogram-android/releases"
         private const val SHORT_COMMIT_LENGTH = 10
         private const val PATCHES_SEPARATOR = '-'
         private val SHA256 = Regex("[0-9a-fA-F]{64}")

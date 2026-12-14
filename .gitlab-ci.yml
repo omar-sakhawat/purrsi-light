@@ -51,7 +51,7 @@ assemble-debug:
   extends: .build-base
   timeout: 3h
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
+    - if: $CI_PIPELINE_SOURCE =~ /^(push|web|api|schedule|merge_request_event)$/
   script:
     - ./gradlew $GRADLE_ARGS :app:assembleFossDebug
   artifacts:
@@ -67,7 +67,7 @@ translation-coverage:
   extends: .build-base
   timeout: 1h
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
+    - if: $CI_PIPELINE_SOURCE =~ /^(push|web|api|schedule|merge_request_event)$/
   script:
     - ./gradlew $GRADLE_ARGS translationCoverage | tee coverage.txt
   artifacts:

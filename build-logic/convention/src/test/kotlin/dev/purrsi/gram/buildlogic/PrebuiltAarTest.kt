@@ -70,7 +70,7 @@ class PrebuiltAarTest {
             assertTrue(
                 listOf(
                     tdlib.sha256CatalogKey,
-                    "https://github.com/kyra-labs/purrsi-android/releases/tag/tdlib-a94b83d67a",
+                    "https://github.com/kyra-labs/pingogram-android/releases/tag/tdlib-a94b83d67a",
                     "SHA256SUMS.txt",
                     tdlib.overrideProperty,
                     "docs/TDLIB.md",
@@ -98,7 +98,7 @@ class PrebuiltAarTest {
     fun `the download URL is the AAR asset of the release for the commit`() {
         assertEquals(
             URI(
-                "https://github.com/kyra-labs/purrsi-android/releases/download/tdlib-a94b83d67a/tdlib-a94b83d67a.aar",
+                "https://github.com/kyra-labs/pingogram-android/releases/download/tdlib-a94b83d67a/tdlib-a94b83d67a.aar",
             ),
             tdlib.downloadUrl(commit),
         )
@@ -111,7 +111,7 @@ class PrebuiltAarTest {
 
         assertEquals(
             URI(
-                "https://github.com/kyra-labs/purrsi-android/releases/download/ntgcalls-e8ab467185/" +
+                "https://github.com/kyra-labs/pingogram-android/releases/download/ntgcalls-e8ab467185/" +
                     "ntgcalls-e8ab467185.aar",
             ),
             ntgcalls.downloadUrl(engineCommit),
@@ -123,7 +123,7 @@ class PrebuiltAarTest {
     fun `a patched build comes from the release of the commit and its patches`() {
         assertEquals(
             URI(
-                "https://github.com/kyra-labs/purrsi-android/releases/download/ntgcalls-e8ab467185-purrsi1/" +
+                "https://github.com/kyra-labs/pingogram-android/releases/download/ntgcalls-e8ab467185-purrsi1/" +
                     "ntgcalls-e8ab467185-purrsi1.aar",
             ),
             PrebuiltAar.NTGCALLS.downloadUrl("e8ab467185017827625f664d024824947b5c5d5f-purrsi1"),
