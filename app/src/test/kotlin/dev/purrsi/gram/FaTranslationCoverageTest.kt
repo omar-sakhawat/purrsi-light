@@ -37,38 +37,36 @@ class FaTranslationCoverageTest {
 
         val translatable = default.filterValues { "translatable=false" !in it }.keys
         val missing = translatable.filter { it !in fa }
-        assertEquals(
-            "names present in values but missing from values-fa (each shows English in the Persian UI)",
-            emptySet<String>(),
-            missing,
-        )
+        val noFa = "names present in values but missing from values-fa (each shows English in the Persian UI)"
+        assertEquals(noFa, emptySet<String>(), missing)
 
         val extra = fa.keys - default.keys
-        assertEquals(
-            "names present in values-fa but absent from values — they resolve to nothing and fail lint ExtraTranslation",
-            emptySet<String>(),
-            extra,
-        )
+        val noEn = "names present in values-fa but absent from values: they fail lint ExtraTranslation"
+        assertEquals(noEn, emptySet<String>(), extra)
     }
 
     private fun collect(dir: File, into: MutableMap<String, MutableSet<String>>) {
-        dir.listFiles { file -> file.isFile && file.extension == "xml" }
-            ?.sortedBy { it.name }
-            ?.forEach { file ->
-                val root = factory.newDocumentBuilder().parse(file).documentElement
-                var index = 0
-                while (index < root.childNodes.length) {
-                    val node = root.childNodes.item(index)
-                    index++
-                    if (node !is Element) continue
-                    when (node.localName) {
-                        "string", "plurals" ->
-                            if (node.isTranslatable()) {
-                                into.getOrPut(node.getAttribute("name")) { mutableSetOf() } += node.localName
-                            }
-                    }
-                }
-            }
+        val files = dir.listFiles { file -> file.isFile && file.extension == "xml" } ?: return
+        for (file in files.sortedBy { it.name }) {
+            addFile(file, into)
+        }
+    }
+
+    private fun addFile(file: File, into: MutableMap<String, MutableSet<String>>) {
+        val nodes = factory.newDocumentBuilder().parse(file).documentElement.childNodes
+        var index = 0
+        while (index < nodes.length) {
+            val node = nodes.item(index)
+            index++
+            if (node !is Element || !node.isTranslatable()) continue
+            if (node.localName == "string" || node.localName == "plurals") record(into, node)
+        }
+    }
+
+    private fun record(into: MutableMap<String, MutableSet<String>>, node: Element) {
+        val name = node.getAttribute("name")
+        val kinds = into.getOrPut(name) { mutableSetOf() }
+        kinds += node.localName
     }
 
     private fun Element.isTranslatable(): Boolean {
