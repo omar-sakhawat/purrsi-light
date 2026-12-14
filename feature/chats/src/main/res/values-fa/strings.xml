@@ -238,7 +238,7 @@
     <string name="unanswered_reply">پاسخ</string>
     <string name="unanswered_dismiss">رد کردن %1$s</string>
     <string name="downloads_title">بارگیری‌ها</string>
-    <string name="downloads_header_progress">%1$s، %2$s، %3$d٪</string>
+    <string name="downloads_header_progress">%1$s، %2$s، %3$d%%</string>
     <string name="downloads_header_files_only">%1$s، %2$s</string>
     <string name="downloads_header_done">%1$s، تمام</string>
     <plurals name="downloads_header_files">
@@ -403,7 +403,7 @@
     <string name="create_not_added_ok">باشه</string>
     <string name="stories_your_story">استوری شما</string>
     <string name="stories_add_story">افزودن استوری</string>
-    <string name="stories_posting_percent">انتشار %1$d٪</string>
+    <string name="stories_posting_percent">انتشار %1$d%%</string>
     <string name="stories_posting">در حال انتشار…</string>
     <string name="stories_not_posted">منتشر نشد</string>
     <plurals name="stories_upload_title">
@@ -414,7 +414,7 @@
         <item quantity="one">استوری شما منتشر نشد</item>
         <item quantity="other">%1$d استوری منتشر نشد</item>
     </plurals>
-    <string name="stories_upload_sent">%1$d٪ ارسال شد</string>
+    <string name="stories_upload_sent">%1$d%% ارسال شد</string>
     <string name="stories_upload_waiting">در انتظار ارسال</string>
     <string name="stories_upload_note">تا هنگام انتشار، پِرسی گرام را باز بگذارید. توقف، آنچه منتشر نشده را حذف می‌کند.</string>
     <string name="stories_upload_stop">توقف انتشار</string>
