@@ -1,11 +1,11 @@
 package dev.purrsi.gram
 
-import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * A translation may only cover names the default `values` files declare, and only names that are translatable: a
@@ -20,20 +20,17 @@ class FaTranslationCoverageTest {
 
     @Test
     fun `every translatable default string has a fa translation and fa adds nothing extra`() {
-        // canonicalFile: the Gradle test working directory is this module's directory, not the repository root.
-        val repoRoot = generateSequence(File(".").canonicalFile) { it.parentFile }
-            .firstOrNull { it.resolve(".git").exists() }
-            ?: error("repository root not found from ${File(".").canonicalPath}")
-
+        val root = repoRoot()
         val default = mutableMapOf<String, MutableSet<String>>()
         val fa = mutableMapOf<String, MutableSet<String>>()
-        repoRoot.walkTopDown()
+        root
+            .walkTopDown()
             .filter { it.isDirectory && it.name == "res" && !it.invariantSeparatorsPath.contains("/build/") }
             .forEach { res ->
                 File(res, "values").takeIf { it.isDirectory }?.let { collect(it, default) }
                 File(res, "values-fa").takeIf { it.isDirectory }?.let { collect(it, fa) }
             }
-        assertTrue("no values directory found under $repoRoot", default.isNotEmpty())
+        assertTrue("no values directory found under $root", default.isNotEmpty())
 
         val translatable = default.filterValues { "translatable=false" !in it }.keys
         val missing = translatable.filter { it !in fa }
@@ -45,15 +42,27 @@ class FaTranslationCoverageTest {
         assertEquals(noEn, emptySet<String>(), extra)
     }
 
-    private fun collect(dir: File, into: MutableMap<String, MutableSet<String>>) {
+    // The Gradle test working directory is this module's directory, not the repository root.
+    private fun repoRoot(): File =
+        generateSequence(File(".").canonicalFile) { it.parentFile }
+            .firstOrNull { it.resolve(".git").exists() }
+            ?: error("repository root not found from ${File(".").canonicalPath}")
+
+    private fun collect(
+        dir: File,
+        into: MutableMap<String, MutableSet<String>>,
+    ) {
         val files = dir.listFiles { file -> file.isFile && file.extension == "xml" } ?: return
         for (file in files.sortedBy { it.name }) {
             addFile(file, into)
         }
     }
 
-    private fun addFile(file: File, into: MutableMap<String, MutableSet<String>>) {
-        val nodes = factory.newDocumentBuilder().parse(file).documentElement.childNodes
+    private fun addFile(
+        file: File,
+        into: MutableMap<String, MutableSet<String>>,
+    ) {
+        val nodes = parse(file).childNodes
         var index = 0
         while (index < nodes.length) {
             val node = nodes.item(index)
@@ -63,7 +72,12 @@ class FaTranslationCoverageTest {
         }
     }
 
-    private fun record(into: MutableMap<String, MutableSet<String>>, node: Element) {
+    private fun parse(file: File): Element = factory.newDocumentBuilder().parse(file).documentElement
+
+    private fun record(
+        into: MutableMap<String, MutableSet<String>>,
+        node: Element,
+    ) {
         val name = node.getAttribute("name")
         val kinds = into.getOrPut(name) { mutableSetOf() }
         kinds += node.localName
