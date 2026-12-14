@@ -5,10 +5,10 @@ Categories:
   - Internet
   - Messaging
 License: GPL-3.0-or-later
-AuthorName: Kyra Labs
-SourceCode: https://github.com/kyra-labs/purrsi-android
-IssueTracker: https://github.com/kyra-labs/purrsi-android/issues
-Changelog: https://github.com/kyra-labs/purrsi-android/blob/HEAD/CHANGELOG.md
+AuthorName: Omar Sakhawat
+SourceCode: https://github.com/omar-sakhawat/purrsi-light
+IssueTracker: https://github.com/omar-sakhawat/purrsi-light/issues
+Changelog: https://github.com/omar-sakhawat/purrsi-light/blob/HEAD/CHANGELOG.md
 Translation: https://hosted.weblate.org/engage/purrsi/
 
 AntiFeatures:
@@ -22,7 +22,7 @@ AutoName: Purrsi
 # Descriptions, graphics and screenshots come from fastlane/metadata/android/en-US/ in the repository.
 
 RepoType: git
-Repo: https://github.com/kyra-labs/purrsi-android.git
+Repo: https://github.com/omar-sakhawat/purrsi-light.git
 
 Builds:
   # One build per ABI, as the GitHub releases: version codes MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + ABI index

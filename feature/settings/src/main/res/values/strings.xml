@@ -611,7 +611,7 @@
     <!-- %1$s is the version, such as "0.3.0". -->
     <string name="settings_about_version">Version %1$s</string>
     <string name="settings_about_source_code">Source code</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/purrsi-android</string>
+    <string name="settings_about_source_code_summary">github.com/omar-sakhawat/purrsi-light</string>
     <!-- Opens Purrsi's own privacy policy (its website) in the browser; Telegram's has its own on the first screen. -->
     <string name="settings_about_privacy_policy">Privacy policy</string>
     <!-- Under "Privacy policy" in About. -->

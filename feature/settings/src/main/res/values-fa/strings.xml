@@ -380,7 +380,7 @@
     <string name="settings_about_app_name">پِرسی گرام</string>
     <string name="settings_about_version">نسخهٔ %1$s</string>
     <string name="settings_about_source_code">کد منبع</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/purrsi-android</string>
+    <string name="settings_about_source_code_summary">github.com/omar-sakhawat/purrsi-light</string>
     <string name="settings_about_privacy_policy">سیاست حریم خصوصی</string>
     <string name="settings_about_privacy_policy_summary">پِرسی گرام با داده‌های شما چه می‌کند</string>
     <string name="settings_about_license">پروانه</string>
