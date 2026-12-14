@@ -83,16 +83,22 @@ jobs:
 
       # Every release ships the gms flavor too (docs/RELEASE.md, LICENSE-EXCEPTION.md). Its Firebase configuration is
       # written only after the foss build, so foss never sees it (docs/adr/0004-push-delivery.md).
+      # This repository (purrsi-light) has no Firebase project, so the gms build is skipped when the secret is unset.
       - name: Write google-services.json (gms)
+        id: gms
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
           if [[ -z "$GOOGLE_SERVICES_JSON_BASE64" ]]; then
-            echo "::error::GOOGLE_SERVICES_JSON_BASE64 secret is not set (docs/OWNER_SETUP.md §8b)"; exit 1
+            echo "::warning::GOOGLE_SERVICES_JSON_BASE64 secret is not set; skipping the gms flavor (foss only)"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > app/src/gms/google-services.json
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
 
       - name: Build signed release APKs and AAB (gms)
+        if: steps.gms.outputs.enabled == 'true'
         env:
           SIGNING_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
@@ -199,6 +205,7 @@ jobs:
       # The bundle for Google Play: the gms flavor, signed like the rest (docs/PLAY_STORE.md §7). The owner uploads it
       # in Play Console, or the play job below does when it is turned on.
       - name: Upload the Play bundle (gms)
+        if: steps.gms.outputs.enabled == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: purrsi-${{ steps.version.outputs.version }}-play
@@ -214,7 +221,7 @@ jobs:
   channel:
     name: releases channel
     needs: release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && vars.RELEASES_CHANNEL == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     continue-on-error: true

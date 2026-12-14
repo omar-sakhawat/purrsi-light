@@ -7,6 +7,29 @@ All notable changes to Purrsi are documented here. The format follows
 The release workflow copies the section for the tagged version into the GitHub Release notes,
 so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
+## [1.0.0] - 2026-12-14
+
+First release of **پِرسی گرام (Purrsi Gram)**, the Persian-first build of Purrsi (based on Pingogram, GPL-3.0-or-later).
+
+### Added
+
+- Persian (فارسی) as a first-class language: 4,683 of 4,683 strings and plurals translated, right-to-left layouts, and
+  Persian numerals in counts. The app language list (`locales_config.xml`) ships `en` and `fa`.
+- The app name, launcher label (`پِرسی گرام`), package `dev.purrsi.gram`, icons and URLs belong to this fork; the
+  privacy policy, source code, issue tracker and "latest release" links point to
+  `github.com/omar-sakhawat/purrsi-light`.
+- `art/illustrations`: the 49 SVG illustration sources the app draws from (ADR 0046), so `core:ui`'s
+  `IllustrationSourcesTest` runs in this repository.
+- Screenshot goldens (`src/test/snapshots`) recorded for the rebranded UI, including 13 goldens of the `:app` module
+  (`PurrsiAppScreenshotTest`, `PurrsiNavigationBarScreenshotTest`) that were missing upstream.
+- A manual **Record screenshot goldens** workflow (`.github/workflows/record-goldens.yml`) that re-records the
+  Roborazzi goldens on a CI runner and uploads them as one artifact.
+
+### Changed
+
+- `release.yml` skips the `gms` (Firebase) flavor when `GOOGLE_SERVICES_JSON_BASE64` is not set, and the releases
+  channel upload only runs when the repository variable `RELEASES_CHANNEL` is `true`.
+
 ## [Unreleased]
 
 ### Added
