@@ -1,0 +1,531 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Persian (fa) — Purrsi Gram -->
+    <string name="chat_list_title">گفتگوها</string>
+    <string name="chat_list_status">%1$s · %2$s</string>
+    <plurals name="chat_list_status_unread">
+        <item quantity="one">%d خوانده‌نشده</item>
+        <item quantity="other">%d خوانده‌نشده</item>
+    </plurals>
+    <plurals name="chat_list_status_mentions">
+        <item quantity="one">%d اشاره</item>
+        <item quantity="other">%d اشاره</item>
+    </plurals>
+    <string name="chat_list_pinned">سنجاق‌شده</string>
+    <string name="chat_list_search">جستجو</string>
+    <string name="chat_list_your_profile">نمایهٔ شما</string>
+    <string name="chat_list_waiting_for_network">در انتظار شبکه…</string>
+    <string name="chat_list_connecting_to_proxy">اتصال به پروکسی…</string>
+    <string name="chat_list_connecting">در حال اتصال…</string>
+    <string name="chat_list_updating">در حال به‌روزرسانی…</string>
+    <string name="chat_list_connected">متصل</string>
+    <string name="chat_list_loading">بارگیری گفتگوها</string>
+    <string name="chat_list_all_chats">همهٔ گفتگوها</string>
+    <string name="chat_list_keyword_alerts">هشدارهای کلیدواژه</string>
+    <string name="chat_list_a11y_keyword">کلیدواژه: %1$s</string>
+    <string name="chat_list_empty_title">هنوز گفتگویی نیست</string>
+    <string name="chat_list_empty_body">وقتی گفتگویی را شروع کنید یا به گروهی بپیوندید، اینجا نمایش داده می‌شود.</string>
+    <string name="chat_list_folder_empty_title">در این پوشه گفتگویی نیست</string>
+    <string name="chat_list_folder_empty_body">گفتگوهای این پوشه اینجا نمایش داده می‌شوند.</string>
+    <string name="chat_list_error_title">گفتگوهای شما بارگیری نشد</string>
+    <string name="chat_list_retry">تلاش دوباره</string>
+    <string name="chat_list_sender">%1$s:</string>
+    <string name="chat_list_a11y_sender_text">%1$s %2$s</string>
+    <string name="chat_list_draft">پیش‌نویس:</string>
+    <string name="chat_list_badge_scam">کلاهبرداری</string>
+    <string name="chat_list_badge_fake">جعلی</string>
+    <string name="chat_list_unread_count">%1$d</string>
+    <string name="chat_list_unread_overflow">%1$d+</string>
+    <string name="chat_list_a11y_verified">تأییدشده</string>
+    <string name="chat_list_a11y_secret">گفتگوی محرمانه</string>
+    <string name="chat_list_a11y_online">آنلاین</string>
+    <string name="chat_list_a11y_muted">بی‌صدا</string>
+    <string name="chat_list_a11y_pinned">سنجاق‌شده</string>
+    <string name="chat_list_a11y_pending">در حال ارسال</string>
+    <string name="chat_list_a11y_failed">ارسال نشد</string>
+    <string name="chat_list_a11y_sent">ارسال شد</string>
+    <string name="chat_list_a11y_read">خوانده شد</string>
+    <string name="chat_list_a11y_marked_unread">خوانده‌نشده علامت خورد</string>
+    <string name="chat_list_a11y_mention">اشارهٔ خوانده‌نشده</string>
+    <string name="chat_list_a11y_reaction">واکنش خوانده‌نشده</string>
+    <plurals name="chat_list_a11y_unread">
+        <item quantity="one">%d پیام خوانده‌نشده</item>
+        <item quantity="other">%d پیام خوانده‌نشده</item>
+    </plurals>
+    <string name="chat_list_a11y_topics">موضوع‌ها: %1$s</string>
+    <string name="chat_list_open_topic">بازکردن %1$s</string>
+    <plurals name="chat_list_a11y_unread_topics">
+        <item quantity="one">%d موضوع با پیام خوانده‌نشده</item>
+        <item quantity="other">%d موضوع با پیام خوانده‌نشده</item>
+    </plurals>
+    <plurals name="chat_list_a11y_unread_community_chats">
+        <item quantity="one">%d گفتگو با پیام خوانده‌نشده</item>
+        <item quantity="other">%d گفتگو با پیام خوانده‌نشده</item>
+    </plurals>
+    <string name="chat_list_a11y_tab">%1$s، %2$s</string>
+    <plurals name="chat_list_a11y_unread_chats">
+        <item quantity="one">%d گفتگوی خوانده‌نشده</item>
+        <item quantity="other">%d گفتگوی خوانده‌نشده</item>
+    </plurals>
+    <plurals name="chat_list_community_chats">
+        <item quantity="one">انجمن · %s گفتگویی که پیوسته‌اید</item>
+        <item quantity="other">انجمن · %s گفتگویی که پیوسته‌اید</item>
+    </plurals>
+    <plurals name="chat_list_community_chats_muted">
+        <item quantity="one">انجمن · %s گفتگو · بی‌صدا</item>
+        <item quantity="other">انجمن · %s گفتگو · بی‌صدا</item>
+    </plurals>
+    <string name="chat_list_community_expanded">بازشده</string>
+    <string name="chat_list_community_collapsed">بسته</string>
+    <string name="chat_list_community_menu">بازکردن منوی انجمن</string>
+    <string name="chat_list_community_separately">نمایش جداگانهٔ گفتگوها</string>
+    <string name="chat_list_action_mark_read">علامت‌زدن به‌عنوان خوانده‌شده</string>
+    <string name="chat_list_action_mark_unread">علامت‌زدن به‌عنوان خوانده‌نشده</string>
+    <string name="chat_list_action_archive">بایگانی</string>
+    <string name="chat_list_action_unarchive">خروج از بایگانی</string>
+    <string name="chat_list_action_pin">سنجاق</string>
+    <string name="chat_list_action_unpin">برداشتن سنجاق</string>
+    <string name="chat_list_action_mute">بی‌صدا کردن</string>
+    <string name="chat_list_action_unmute">باصدا کردن</string>
+    <string name="chat_list_action_delete">حذف</string>
+    <string name="chat_list_swipe_read">خوانده</string>
+    <string name="chat_list_swipe_unread">خوانده‌نشده</string>
+    <string name="chat_list_archived_one">گفتگو بایگانی شد</string>
+    <plurals name="chat_list_archived_many">
+        <item quantity="one">%d گفتگو بایگانی شد</item>
+        <item quantity="other">%d گفتگو بایگانی شد</item>
+    </plurals>
+    <string name="chat_list_undo">واگرد</string>
+    <plurals name="chat_list_selected">
+        <item quantity="one">%d انتخاب‌شده</item>
+        <item quantity="other">%d انتخاب‌شده</item>
+    </plurals>
+    <string name="chat_list_clear_selection">پاک‌کردن انتخاب</string>
+    <string name="chat_list_select">انتخاب</string>
+    <string name="chat_list_archived_chats">گفتگوهای بایگانی‌شده</string>
+    <string name="chat_list_locked_chats">گفتگوهای قفل‌شده</string>
+    <string name="chat_list_locked_chats_summary">با رمز عبور باز کنید</string>
+    <plurals name="chat_list_archive_chat_count">
+        <item quantity="one">%d گفتگو</item>
+        <item quantity="other">%d گفتگو</item>
+    </plurals>
+    <string name="chat_list_archive_back">بازگشت</string>
+    <string name="chat_list_archive_empty_title">گفتگوی بایگانی‌شده‌ای نیست</string>
+    <string name="chat_list_archive_empty_body">گفتگوهایی که بایگانی می‌کنید اینجا، دور از دید، نگه داشته می‌شوند.</string>
+    <string name="chat_list_archive_row_menu">نمایش گزینه‌ها</string>
+    <string name="chat_list_archive_row_hide">پنهان‌کردن از فهرست گفتگوها</string>
+    <string name="chat_list_archive_row_swipe_hide">پنهان</string>
+    <string name="chat_list_archive_row_hidden">گفتگوهای بایگانی پنهان شد. از نوار بالا بازشان کنید.</string>
+    <string name="chat_list_edit_folder">ویرایش پوشه</string>
+    <string name="chat_list_edit_folders">ویرایش پوشه‌ها</string>
+    <string name="chat_list_mark_all_as_read">علامت‌زدن همه به‌عنوان خوانده‌شده</string>
+    <string name="archive_settings_title">تنظیمات بایگانی</string>
+    <string name="archive_settings_loading">بارگیری تنظیمات بایگانی</string>
+    <string name="archive_settings_error">تنظیمات بایگانی بارگیری نشد</string>
+    <string name="archive_settings_new_chats_header">گفتگوهای جدید</string>
+    <string name="archive_settings_new_chats">بایگانی و بی‌صدا کردن گفتگوهای جدید</string>
+    <string name="archive_settings_new_chats_summary">از افرادی که در مخاطبان شما نیستند</string>
+    <string name="archive_settings_new_chats_footer">مستقیم به بایگانی می‌روند، بدون اعلان. گفتگوهای مخاطبان شما سر جایشان می‌مانند.</string>
+    <string name="archive_settings_new_chats_unavailable">تلگرام این را فعلاً برای حساب شما ارائه نمی‌دهد.</string>
+    <string name="archive_settings_kept_header">وقتی پیام تازه می‌رسد</string>
+    <string name="archive_settings_keep_unmuted">گفتگوهای باصدا در بایگانی بمانند</string>
+    <string name="archive_settings_keep_unmuted_summary">در بایگانی می‌مانند</string>
+    <string name="archive_settings_keep_folders">گفتگوهای پوشه‌ها در بایگانی بمانند</string>
+    <string name="archive_settings_keep_folders_summary">گفتگوهای باصدا که پوشه شاملشان است یا سنجاقشان کرده در بایگانی می‌مانند</string>
+    <string name="archive_settings_keep_folders_implied">نگه داشته می‌شوند، مثل همهٔ گفتگوهای باصدا</string>
+    <string name="archive_settings_kept_footer">در غیر این صورت پیام تازه گفتگوی بایگانی‌شده را به گفتگوهای شما برمی‌گرداند، مگر بی‌صدا باشد. این تنظیمات به حساب تلگرام شما تعلق دارند.</string>
+    <string name="archive_settings_row_header">در فهرست گفتگوها</string>
+    <string name="archive_settings_row_full">کامل</string>
+    <string name="archive_settings_row_full_summary">با نام گفتگوهای بایگانی‌شده</string>
+    <string name="archive_settings_row_compact">فشرده</string>
+    <string name="archive_settings_row_compact_summary">یک خط، با شمار خوانده‌نشده‌ها</string>
+    <string name="archive_settings_row_hidden">پنهان</string>
+    <string name="archive_settings_row_hidden_summary">بایگانی را با دکمهٔ نوار بالا باز کنید</string>
+    <string name="archive_settings_row_footer">روی این دستگاه نگه داشته می‌شود. نگه‌داشتن انگشت روی ردیف هم آن را تغییر می‌دهد و کشیدن، پنهانش می‌کند.</string>
+    <string name="search_placeholder">جستجوی گفتگوها، افراد و پیام‌ها</string>
+    <string name="search_back">بازگشت</string>
+    <string name="search_clear">پاک‌کردن جستجو</string>
+    <string name="search_filter_all">همه</string>
+    <string name="search_filter_chats">گفتگوها</string>
+    <string name="search_filter_contacts">مخاطبان</string>
+    <string name="search_filter_messages">پیام‌ها</string>
+    <string name="search_filter_media">رسانه</string>
+    <string name="search_filter_links">پیوندها</string>
+    <string name="search_filter_posts">نوشته‌ها</string>
+    <plurals name="search_filter_count">
+        <item quantity="one">%1$s، %2$d نتیجه</item>
+        <item quantity="other">%1$s، %2$d نتیجه</item>
+    </plurals>
+    <string name="search_section_recent">اخیر</string>
+    <string name="search_section_chats">گفتگوها</string>
+    <string name="search_section_contacts">مخاطبان</string>
+    <string name="search_section_global">جستجوی سراسری</string>
+    <string name="search_section_messages">پیام‌ها</string>
+    <string name="search_section_media">عکس‌ها و ویدیوها</string>
+    <string name="search_section_links">پیوندها</string>
+    <string name="search_section_posts">نوشته‌های کانال‌های عمومی</string>
+    <string name="search_posts_title">جستجوی نوشته‌ها در کانال‌های عمومی</string>
+    <plurals name="search_posts_offer">
+        <item quantity="one">هر جستجو یکی از جستجوهای رایگان روزانهٔ شما را مصرف می‌کند. %1$d از %2$d باقی مانده.</item>
+        <item quantity="other">هر جستجو یکی از جستجوهای رایگان روزانهٔ شما را مصرف می‌کند. %1$d از %2$d باقی مانده.</item>
+    </plurals>
+    <string name="search_posts_search">جستجوی نوشته‌ها</string>
+    <plurals name="search_posts_exhausted_title">
+        <item quantity="one">جستجوی رایگان امروز را مصرف کردید</item>
+        <item quantity="other">%1$d جستجوی رایگان امروز را مصرف کردید</item>
+    </plurals>
+    <string name="search_posts_exhausted_body">جستجوی رایگان بعدی شما %1$s است. تلگرام جستجوهای بیشتری برای استارز تلگرام می‌دهد که پِرسی گرام نمی‌تواند بپردازد.</string>
+    <plurals name="search_posts_left">
+        <item quantity="one">%1$d از %2$d جستجوی رایگان امروز باقی مانده</item>
+        <item quantity="other">%1$d از %2$d جستجوی رایگان امروز باقی مانده</item>
+    </plurals>
+    <string name="search_clear_recents">پاک‌کردن همه</string>
+    <string name="search_remove_recent">حذف %1$s از جستجوهای اخیر</string>
+    <string name="search_username">\@%1$s</string>
+    <plurals name="search_members">
+        <item quantity="one">%1$s عضو</item>
+        <item quantity="other">%1$s عضو</item>
+    </plurals>
+    <plurals name="search_subscribers">
+        <item quantity="one">%1$s مشترک</item>
+        <item quantity="other">%1$s مشترک</item>
+    </plurals>
+    <string name="search_hint_title">هر چیزی را بیابید</string>
+    <string name="search_hint_body">گفتگوها و مخاطبان، کانال‌ها و گروه‌های عمومی با نام کاربری، و پیام‌های همهٔ گفتگوهایتان را جستجو کنید.</string>
+    <string name="search_no_results_title">نتیجه‌ای برای «%1$s» نیست</string>
+    <string name="search_no_results_body">املا را بررسی کنید یا واژهٔ دیگری بیازمایید.</string>
+    <string name="search_no_media_title">عکس یا ویدیویی نیست</string>
+    <string name="search_no_media_body">عکس‌ها و ویدیوهای فرستاده‌شده در گفتگوهایتان اینجا نمایش داده می‌شوند.</string>
+    <string name="search_no_links_title">پیوندی نیست</string>
+    <string name="search_no_links_body">پیام‌های حاوی پیوند در گفتگوهایتان اینجا نمایش داده می‌شوند.</string>
+    <string name="search_retry">تلاش دوباره</string>
+    <string name="search_searching">در حال جستجو…</string>
+    <plurals name="search_a11y_results">
+        <item quantity="one">%d نتیجه</item>
+        <item quantity="other">%d نتیجه</item>
+    </plurals>
+    <string name="search_a11y_no_results">نتیجه‌ای نیست</string>
+    <string name="notification_prompt_title">اعلان‌ها را روشن کنید</string>
+    <string name="notification_prompt_body">از پیام‌ها و تماس‌های تازه باخبر شوید. هر زمان می‌توانید گفتگوها را بی‌صدا کنید.</string>
+    <string name="notification_prompt_blocked_title">اعلان‌ها خاموش است</string>
+    <string name="notification_prompt_blocked_body">برای باخبر شدن از پیام‌ها و تماس‌های تازه، در تنظیمات دستگاه اعلان‌های پِرسی گرام را مجاز کنید.</string>
+    <string name="notification_prompt_not_now">بعداً</string>
+    <string name="notification_prompt_allow">اجازه دادن</string>
+    <string name="notification_prompt_open_settings">بازکردن تنظیمات</string>
+    <string name="mentions_title">اشاره‌ها و پاسخ‌ها</string>
+    <string name="mentions_back">بازگشت</string>
+    <plurals name="mentions_a11y_unread_chats">
+        <item quantity="one">%d گفتگو با اشارهٔ خوانده‌نشده</item>
+        <item quantity="other">%d گفتگو با اشارهٔ خوانده‌نشده</item>
+    </plurals>
+    <string name="mentions_unread">خوانده‌نشده</string>
+    <string name="mentions_earlier">پیش‌تر</string>
+    <string name="mentions_loading">بارگیری اشاره‌ها و پاسخ‌ها</string>
+    <string name="mentions_empty_title">اشاره یا پاسخی نیست</string>
+    <string name="mentions_empty_body">وقتی کسی در گروهی به شما اشاره کند یا پاسخ دهد، اینجا نمایش داده می‌شود.</string>
+    <string name="mentions_error_title">اشاره‌ها بارگیری نشد</string>
+    <string name="mentions_retry">تلاش دوباره</string>
+    <string name="drafts_title">پیش‌نویس‌ها</string>
+    <string name="drafts_back">بازگشت</string>
+    <string name="drafts_loading">بارگیری پیش‌نویس‌ها</string>
+    <string name="drafts_empty_title">پیش‌نویسی نیست</string>
+    <string name="drafts_empty_body">پیامی که بنویسید و نفرستید، تا ارسال یا پاک‌کردنش اینجا می‌ماند.</string>
+    <string name="unanswered_title">پاسخ‌داده‌نشده</string>
+    <string name="unanswered_back">بازگشت</string>
+    <string name="unanswered_loading">بارگیری گفتگوهای پاسخ‌داده‌نشده</string>
+    <string name="unanswered_empty_title">همه پاسخ داده شده</string>
+    <string name="unanswered_empty_body">افرادی که آخر از همه به شما نوشتند و منتظر پاسخ‌اند اینجا نمایش داده می‌شوند.</string>
+    <string name="unanswered_reply">پاسخ</string>
+    <string name="unanswered_dismiss">رد کردن %1$s</string>
+    <string name="downloads_title">بارگیری‌ها</string>
+    <string name="downloads_header_progress">%1$s، %2$s، %3$d٪</string>
+    <string name="downloads_header_files_only">%1$s، %2$s</string>
+    <string name="downloads_header_done">%1$s، تمام</string>
+    <plurals name="downloads_header_files">
+        <item quantity="one">%d فایل</item>
+        <item quantity="other">%d فایل</item>
+    </plurals>
+    <string name="downloads_back">بازگشت</string>
+    <string name="downloads_loading">بارگیری فهرست</string>
+    <string name="downloads_pause_all">توقف همه</string>
+    <string name="downloads_resume_all">ادامهٔ همه</string>
+    <string name="downloads_automatic">بارگیری خودکار</string>
+    <string name="downloads_automatic_body">چه چیزی با دادهٔ همراه، وای‌فای و رومینگ خودبه‌خود بارگیری شود</string>
+    <string name="downloads_filter_downloading">در حال بارگیری %1$d</string>
+    <string name="downloads_filter_downloaded">بارگیری‌شده %1$d</string>
+    <string name="downloads_empty_downloading_title">چیزی در حال بارگیری نیست</string>
+    <string name="downloads_empty_downloading_body">فایل‌هایی که از گفتگوها بارگیری می‌کنید، حین بارگیری اینجا نمایش داده می‌شوند.</string>
+    <string name="downloads_empty_downloaded_title">هنوز بارگیری‌ای نیست</string>
+    <string name="downloads_empty_downloaded_body">فایل‌هایی که از گفتگوها بارگیری می‌کنید اینجا نمایش داده می‌شوند. فایل‌هایی که خودبه‌خود بارگیری می‌شوند نه.</string>
+    <string name="downloads_error_title">بارگیری‌ها بارگذاری نشد</string>
+    <string name="downloads_retry">تلاش دوباره</string>
+    <string name="downloads_kind_photo">عکس</string>
+    <string name="downloads_kind_video">ویدیو</string>
+    <string name="downloads_kind_gif">GIF</string>
+    <string name="downloads_kind_audio">صدا</string>
+    <string name="downloads_kind_voice">پیام صوتی</string>
+    <string name="downloads_kind_video_note">پیام ویدیویی</string>
+    <string name="downloads_kind_file">فایل</string>
+    <string name="downloads_progress">%1$s از %2$s</string>
+    <string name="downloads_paused_progress">متوقف · %1$s</string>
+    <string name="downloads_detail">%1$s · %2$s</string>
+    <string name="downloads_detail_finished">%1$s · %2$s · %3$s</string>
+    <string name="downloads_a11y_downloading">%1$s، %2$s، %3$s، در حال بارگیری</string>
+    <string name="downloads_a11y_paused">%1$s، %2$s، %3$s، متوقف</string>
+    <string name="downloads_a11y_downloaded">%1$s، %2$s، %3$s، بارگیری شد %4$s</string>
+    <string name="downloads_show_in_chat">نمایش در گفتگو</string>
+    <string name="downloads_pause">توقف</string>
+    <string name="downloads_resume">ادامه</string>
+    <plurals name="downloads_removed">
+        <item quantity="one">%d فایل حذف شد</item>
+        <item quantity="other">%d فایل حذف شد</item>
+    </plurals>
+    <string name="downloads_freed">%1$s آزاد شد</string>
+    <string name="downloads_more">گزینه‌های بیشتر</string>
+    <string name="downloads_clear_downloaded">پاک‌کردن بارگیری‌شده‌ها</string>
+    <string name="downloads_remove_from_downloads">حذف از بارگیری‌ها</string>
+    <string name="downloads_delete_from_phone">حذف از گوشی</string>
+    <plurals name="downloads_remove_title">
+        <item quantity="one">حذف %d فایل از بارگیری‌ها؟</item>
+        <item quantity="other">حذف %d فایل از بارگیری‌ها؟</item>
+    </plurals>
+    <plurals name="downloads_remove_body">
+        <item quantity="one">روی این گوشی (%1$s) و در گفتگویش می‌ماند.</item>
+        <item quantity="other">روی این گوشی (%1$s) و در گفتگوهایشان می‌مانند.</item>
+    </plurals>
+    <plurals name="downloads_delete_title">
+        <item quantity="one">حذف %d فایل از این گوشی؟</item>
+        <item quantity="other">حذف %d فایل از این گوشی؟</item>
+    </plurals>
+    <plurals name="downloads_delete_body">
+        <item quantity="one">%1$s آزاد می‌شود. در گفتگویش می‌ماند و می‌توان دوباره بارگیری کرد.</item>
+        <item quantity="other">%1$s آزاد می‌شود. در گفتگوهایشان می‌مانند و می‌توان دوباره بارگیری کرد.</item>
+    </plurals>
+    <plurals name="downloads_clear_title">
+        <item quantity="one">پاک‌کردن %d فایل بارگیری‌شده؟</item>
+        <item quantity="other">پاک‌کردن %d فایل بارگیری‌شده؟</item>
+    </plurals>
+    <string name="downloads_clear_keep">نگه‌داشتن فایل‌ها روی این گوشی</string>
+    <string name="downloads_clear_frees">%1$s آزاد می‌کند</string>
+    <string name="downloads_remove">حذف</string>
+    <string name="downloads_delete">حذف</string>
+    <string name="downloads_cancel">لغو</string>
+    <plurals name="downloads_selected">
+        <item quantity="one">%d انتخاب‌شده</item>
+        <item quantity="other">%d انتخاب‌شده</item>
+    </plurals>
+    <string name="downloads_select">انتخاب</string>
+    <string name="downloads_select_all">انتخاب همه</string>
+    <string name="downloads_close_selection">بستن انتخاب</string>
+    <string name="new_chat">گفتگوی جدید</string>
+    <string name="new_chat_back">بازگشت</string>
+    <string name="new_chat_group">گروه جدید</string>
+    <string name="new_chat_channel">کانال جدید</string>
+    <string name="new_chat_contact">مخاطب جدید</string>
+    <string name="new_chat_contacts">مخاطبان</string>
+    <string name="new_chat_loading">بارگیری مخاطبان</string>
+    <string name="new_chat_no_contacts">هنوز مخاطبی نیست. افرادی که به مخاطبانتان می‌افزایید اینجا نمایش داده می‌شوند.</string>
+    <string name="create_next">بعدی</string>
+    <string name="create_skip">ردکردن</string>
+    <string name="create_add">افزودن</string>
+    <string name="create_search">جستجوی مخاطبان</string>
+    <string name="create_search_clear">پاک‌کردن جستجو</string>
+    <string name="create_member_remove">حذف %1$s</string>
+    <string name="create_no_contacts">هنوز مخاطبی نیست. بعداً می‌توانید با پیوند دعوت افراد را بیفزایید.</string>
+    <string name="create_no_results">هیچ مخاطبی با جستجوی شما نمی‌خواند.</string>
+    <plurals name="create_too_many_members">
+        <item quantity="one">اکنون می‌توانید تا %d نفر بیفزایید. بعداً افراد بیشتری را با پیوند دعوت کنید.</item>
+        <item quantity="other">اکنون می‌توانید تا %d نفر بیفزایید. بعداً افراد بیشتری را با پیوند دعوت کنید.</item>
+    </plurals>
+    <string name="create_photo_remove">حذف عکس</string>
+    <string name="create_flood_wait">تلاش‌های بیش از حد. در %1$s دوباره تلاش کنید.</string>
+    <string name="create_group_photo">تعیین عکس گروه</string>
+    <string name="create_group_name">نام گروه</string>
+    <string name="create_group_name_error">نامی برای گروه وارد کنید.</string>
+    <string name="create_group_no_members">فعلاً فقط شما. بعداً می‌توانید افراد بیفزایید.</string>
+    <plurals name="create_group_members">
+        <item quantity="one">%d نفر افزوده می‌شود.</item>
+        <item quantity="other">%d نفر افزوده می‌شوند.</item>
+    </plurals>
+    <string name="create_auto_delete">حذف خودکار پیام‌ها</string>
+    <string name="create_auto_delete_off">خاموش</string>
+    <string name="create_auto_delete_day">۱ روز</string>
+    <string name="create_auto_delete_week">۱ هفته</string>
+    <string name="create_auto_delete_month">۱ ماه</string>
+    <string name="create_auto_delete_off_note">پیام‌ها می‌مانند تا کسی حذفشان کند.</string>
+    <string name="create_auto_delete_note">پیام‌های تازه پس از این مدت برای همه حذف می‌شوند.</string>
+    <string name="create_group">ساخت</string>
+    <string name="create_channel_photo">تعیین عکس کانال</string>
+    <string name="create_channel_name">نام کانال</string>
+    <string name="create_channel_name_error">نامی برای کانال وارد کنید.</string>
+    <string name="create_channel_description">توضیحات (اختیاری)</string>
+    <string name="create_channel_description_note">به مردم بگویید کانال شما دربارهٔ چیست.</string>
+    <string name="create_channel_type">نوع کانال</string>
+    <string name="create_private">خصوصی</string>
+    <string name="create_public">عمومی</string>
+    <string name="create_private_note">فقط کسانی که پیوند دعوت دارند می‌توانند بپیوندند.</string>
+    <string name="create_public_note">هر کسی می‌تواند کانال را در جستجو بیابد و بپیوندد.</string>
+    <string name="create_link">پیوند</string>
+    <string name="create_link_prefix">t.me/</string>
+    <string name="create_link_note">مردم می‌توانند این پیوند را به اشتراک بگذارند و کانال شما را با آن بیابند.</string>
+    <string name="create_link_checking">در حال بررسی…</string>
+    <string name="create_link_check_failed">این پیوند بررسی نشد. با این حال می‌توانید بیازمایید.</string>
+    <plurals name="create_link_too_short">
+        <item quantity="one">پیوند باید دست‌کم %d نویسه داشته باشد.</item>
+        <item quantity="other">پیوند باید دست‌کم %d نویسه داشته باشد.</item>
+    </plurals>
+    <plurals name="create_link_too_long">
+        <item quantity="one">پیوند می‌تواند حداکثر %d نویسه داشته باشد.</item>
+        <item quantity="other">پیوند می‌تواند حداکثر %d نویسه داشته باشد.</item>
+    </plurals>
+    <string name="create_link_characters">فقط از a–z، ۰–۹ و زیرخط استفاده کنید.</string>
+    <string name="create_link_first_letter">پیوند باید با یک حرف آغاز شود.</string>
+    <string name="create_link_ends_with_underscore">پیوند نمی‌تواند با زیرخط پایان یابد.</string>
+    <string name="create_link_consecutive_underscores">پیوند نمی‌تواند دو زیرخط پشت‌سرهم داشته باشد.</string>
+    <string name="create_link_available">t.me/%1$s آزاد است.</string>
+    <string name="create_link_invalid">تلگرام این پیوند را نمی‌پذیرد.</string>
+    <string name="create_link_taken">این پیوند قبلاً گرفته شده است.</string>
+    <string name="create_link_for_sale">این پیوند در Fragment برای فروش است.</string>
+    <string name="create_link_unavailable">این پیوند قابل استفاده نیست. ممکن است پیوندهای عمومی زیادی داشته باشید.</string>
+    <string name="create_link_loading">بارگیری پیوند دعوت</string>
+    <string name="create_link_copy">رونوشت</string>
+    <string name="create_link_share">اشتراک‌گذاری</string>
+    <string name="create_link_copied">پیوند رونوشت شد</string>
+    <string name="create_channel_members">افزودن مشترک</string>
+    <string name="add_members_title">افزودن عضو</string>
+    <plurals name="create_not_added_title">
+        <item quantity="one">%d نفر افزوده نشد</item>
+        <item quantity="other">%d نفر افزوده نشدند</item>
+    </plurals>
+    <string name="create_not_added_text">تنظیمات حریم خصوصی‌شان نمی‌گذارد به گروه‌ها بیفزاییدشان. می‌توانید به‌جایش پیوند دعوت بفرستید.</string>
+    <string name="create_not_added_text_channel">تنظیمات حریم خصوصی‌شان نمی‌گذارد به کانال‌ها بیفزاییدشان. می‌توانید به‌جایش پیوند دعوت بفرستید.</string>
+    <string name="create_not_added_share">اشتراک‌گذاری پیوند دعوت</string>
+    <string name="create_not_added_ok">باشه</string>
+    <string name="stories_your_story">استوری شما</string>
+    <string name="stories_add_story">افزودن استوری</string>
+    <string name="stories_posting_percent">انتشار %1$d٪</string>
+    <string name="stories_posting">در حال انتشار…</string>
+    <string name="stories_not_posted">منتشر نشد</string>
+    <plurals name="stories_upload_title">
+        <item quantity="one">انتشار استوری شما</item>
+        <item quantity="other">انتشار %1$d استوری</item>
+    </plurals>
+    <plurals name="stories_upload_failed_title">
+        <item quantity="one">استوری شما منتشر نشد</item>
+        <item quantity="other">%1$d استوری منتشر نشد</item>
+    </plurals>
+    <string name="stories_upload_sent">%1$d٪ ارسال شد</string>
+    <string name="stories_upload_waiting">در انتظار ارسال</string>
+    <string name="stories_upload_note">تا هنگام انتشار، پِرسی گرام را باز بگذارید. توقف، آنچه منتشر نشده را حذف می‌کند.</string>
+    <string name="stories_upload_stop">توقف انتشار</string>
+    <string name="stories_upload_remove">حذف</string>
+    <string name="stories_upload_view">دیدن استوری شما</string>
+    <plurals name="stories_count">
+        <item quantity="one">%d استوری</item>
+        <item quantity="other">%d استوری</item>
+    </plurals>
+    <string name="stories_a11y_unseen">دیده‌نشده</string>
+    <string name="stories_a11y_seen">دیده‌شده</string>
+    <string name="chat_list_focus_pill">تمرکز: %1$s</string>
+    <string name="chat_list_focus_pill_until">تمرکز: %1$s · تا %2$s</string>
+    <string name="chat_list_focus_pill_spoken">%1$s. برای تغییر بزنید.</string>
+    <string name="chat_list_focus_switch">تغییر تمرکز</string>
+    <string name="chat_list_focus_title">تمرکز</string>
+    <string name="chat_list_focus_manage">مدیریت</string>
+    <string name="chat_list_focus_off">خاموش</string>
+    <string name="chat_list_focus_off_summary">همهٔ اعلان‌ها مثل همیشه</string>
+    <string name="chat_list_focus_until_schedule">تا %1$s (زمان‌بندی)</string>
+    <string name="chat_list_focus_until">تا %1$s</string>
+    <string name="chat_list_focus_until_off">تا وقتی خاموشش کنید</string>
+    <string name="chat_list_focus_starts">از %1$s آغاز می‌شود</string>
+    <string name="chat_list_focus_by_hand">دستی</string>
+    <string name="chat_list_focus_keep">روشن بماند</string>
+    <string name="chat_list_focus_keep_until">تا %1$s</string>
+    <string name="chat_list_focus_keep_hour">۱ ساعت</string>
+    <string name="chat_list_focus_keep_off">تا وقتی خاموشش کنم</string>
+    <plurals name="catch_up_chip">
+        <item quantity="one">رسیدگی · %d گفتگو</item>
+        <item quantity="other">رسیدگی · %d گفتگو</item>
+    </plurals>
+    <plurals name="catch_up_chip_description">
+        <item quantity="one">رسیدگی، %d گفتگوی خوانده‌نشده</item>
+        <item quantity="other">رسیدگی، %d گفتگوی خوانده‌نشده</item>
+    </plurals>
+    <string name="catch_up_title">رسیدگی</string>
+    <string name="catch_up_close">بستن رسیدگی</string>
+    <string name="catch_up_settings">تنظیمات رسیدگی</string>
+    <string name="catch_up_position">%1$d از %2$d · %3$s</string>
+    <plurals name="catch_up_minutes_left">
+        <item quantity="one">حدود %d دقیقه مانده</item>
+        <item quantity="other">حدود %d دقیقه مانده</item>
+    </plurals>
+    <string name="catch_up_progress">گفتگوی %1$d از %2$d</string>
+    <plurals name="catch_up_card">
+        <item quantity="one">%1$s، %2$d خوانده‌نشده</item>
+        <item quantity="other">%1$s، %2$d خوانده‌نشده</item>
+    </plurals>
+    <plurals name="catch_up_unread">
+        <item quantity="one">%d خوانده‌نشده</item>
+        <item quantity="other">%d خوانده‌نشده</item>
+    </plurals>
+    <plurals name="catch_up_mentions">
+        <item quantity="one">%d اشاره</item>
+        <item quantity="other">%d اشاره</item>
+    </plurals>
+    <string name="catch_up_since">از %s</string>
+    <string name="catch_up_separator">« · »</string>
+    <plurals name="catch_up_earlier">
+        <item quantity="one">%d پیام پیش‌تر</item>
+        <item quantity="other">%d پیام پیش‌تر</item>
+    </plurals>
+    <string name="catch_up_mark_as_read">علامت‌زدن به‌عنوان خوانده‌شده</string>
+    <string name="catch_up_reply">پاسخ در همان‌جا</string>
+    <string name="catch_up_reply_placeholder">پاسخ</string>
+    <string name="catch_up_reply_to">پاسخ به %s</string>
+    <string name="catch_up_reply_to_message">پاسخ به این پیام</string>
+    <string name="catch_up_reply_cancel">لغو پاسخ</string>
+    <string name="catch_up_send_and_next">ارسال و رفتن به بعدی</string>
+    <string name="catch_up_reply_note">ارسال، این گفتگو را خوانده‌شده هم می‌کند و به بعدی می‌رود.</string>
+    <string name="catch_up_open_chat">بازکردن گفتگو</string>
+    <string name="catch_up_skip">ردکردن</string>
+    <string name="catch_up_stamp_read">خوانده شد</string>
+    <string name="catch_up_stamp_skip">رد شد</string>
+    <string name="catch_up_swipe_hint">برای خوانده‌شدن دور کنید · برای ردکردن برگردانید</string>
+    <string name="catch_up_done_title">همه پاسخ داده شد</string>
+    <plurals name="catch_up_done_summary">
+        <item quantity="one">%1$d گفتگو در %2$s. عالی.</item>
+        <item quantity="other">%1$d گفتگو در %2$s. عالی.</item>
+    </plurals>
+    <plurals name="catch_up_done_minutes">
+        <item quantity="one">%d دقیقه</item>
+        <item quantity="other">%d دقیقه</item>
+    </plurals>
+    <plurals name="catch_up_done_read">
+        <item quantity="one">خوانده</item>
+        <item quantity="other">خوانده</item>
+    </plurals>
+    <plurals name="catch_up_done_replied">
+        <item quantity="one">پاسخ داده</item>
+        <item quantity="other">پاسخ داده</item>
+    </plurals>
+    <plurals name="catch_up_done_skipped">
+        <item quantity="one">رد شده</item>
+        <item quantity="other">رد شده</item>
+    </plurals>
+    <string name="catch_up_back">بازگشت به گفتگوها</string>
+    <plurals name="catch_up_review_skipped">
+        <item quantity="one">مرور %d گفتگوی ردشده</item>
+        <item quantity="other">مرور %d گفتگوی ردشده</item>
+    </plurals>
+    <string name="catch_up_empty_title">چیزی برای رسیدگی نیست</string>
+    <string name="catch_up_empty_body">گفتگوی خوانده‌نشده‌ای در انتظار نیست. گفتگوها و کانال‌های بی‌صدا کنار گذاشته می‌شوند مگر شامل‌شان کنید.</string>
+    <string name="catch_up_settings_title">رسیدگی</string>
+    <string name="catch_up_include_muted">شامل گفتگوها و کانال‌های بی‌صدا</string>
+    <string name="catch_up_include_muted_summary">رسیدگی آن‌ها را هم نشان می‌دهد. این تنظیم روی همین دستگاه می‌ماند.</string>
+    <string name="restore_prompt_title_folder">از پشتیبان %1$s بازیابی شود؟</string>
+    <string name="restore_prompt_title_file">تنظیمات از یک پشتیبان بازیابی شود؟</string>
+    <string name="restore_prompt_body">تنظیمات، نشانک‌ها، یادآورها، هشدارهای کلیدواژه و قطعه‌های شما، فقط روی این گوشی نگه داشته می‌شوند.</string>
+    <string name="restore_prompt_not_now">بعداً</string>
+    <string name="restore_prompt_restore">بازیابی</string>
+    <string name="restore_prompt_choose">انتخاب فایل</string>
+</resources>
