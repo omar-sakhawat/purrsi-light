@@ -33,7 +33,8 @@ class FaTranslationCoverageTest {
         assertTrue("no values directory found under $root", default.isNotEmpty())
 
         val translatable = default.filterValues { "translatable=false" !in it }.keys
-        val missing = translatable.filter { it !in fa }
+        // Set.filter returns a List in Kotlin, and assertEquals against a Set rejects non-Sets even when empty.
+        val missing = translatable.filter { it !in fa }.toSet()
         val noFa = "names present in values but missing from values-fa (each shows English in the Persian UI)"
         assertEquals(noFa, emptySet<String>(), missing)
 
