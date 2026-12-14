@@ -1,0 +1,61 @@
+name: Record screenshot goldens
+
+# Manual, one-off: re-records every Roborazzi golden (`src/test/snapshots/*.png`) on the same runner image
+# as CI, and uploads them as one artifact. Used when the goldens must follow a change to the UI.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: "17"
+
+jobs:
+  record:
+    name: record goldens
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Write secrets.properties
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          printf 'TELEGRAM_API_ID=%s\nTELEGRAM_API_HASH=%s\n' \
+            "${TELEGRAM_API_ID:-0}" "${TELEGRAM_API_HASH:-00000000000000000000000000000000}" \
+            > secrets.properties
+
+      - name: Record goldens
+        run: |
+          tools/ci/gradle-plugin-retry.sh -I tools/ci/maven-central-mirror.gradle recordRoborazziDebug --continue --stacktrace --no-daemon
+
+      - name: Prune empty files and upload
+        if: always()
+        run: |
+          find . -path '*/src/test/snapshots/*.png' -size 0 -delete
+          find . -path '*/src/test/snapshots/*.png' | wc -l
+          tar czf /tmp/snapshots.tar.gz $(find . -type d -path '*/src/test/snapshots' -not -path '*/build/*')
+
+      - name: Upload goldens
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshots
+          path: /tmp/snapshots.tar.gz
+          retention-days: 7

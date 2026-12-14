@@ -499,16 +499,16 @@
         <item quantity="other">%d دقیقه</item>
     </plurals>
     <plurals name="catch_up_done_read">
-        <item quantity="one">خوانده</item>
-        <item quantity="other">خوانده</item>
+        <item quantity="one">%d خوانده</item>
+        <item quantity="other">%d خوانده</item>
     </plurals>
     <plurals name="catch_up_done_replied">
-        <item quantity="one">پاسخ داده</item>
-        <item quantity="other">پاسخ داده</item>
+        <item quantity="one">%d پاسخ داده</item>
+        <item quantity="other">%d پاسخ داده</item>
     </plurals>
     <plurals name="catch_up_done_skipped">
-        <item quantity="one">رد شده</item>
-        <item quantity="other">رد شده</item>
+        <item quantity="one">%d رد شده</item>
+        <item quantity="other">%d رد شده</item>
     </plurals>
     <string name="catch_up_back">بازگشت به گفتگوها</string>
     <plurals name="catch_up_review_skipped">
