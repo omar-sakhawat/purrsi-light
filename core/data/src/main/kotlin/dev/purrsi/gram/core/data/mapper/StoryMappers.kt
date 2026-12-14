@@ -10,9 +10,9 @@ import dev.purrsi.gram.core.domain.model.StoryInteractionInfo
 import dev.purrsi.gram.core.domain.model.StoryList
 import dev.purrsi.gram.core.domain.model.StoryViewer
 import dev.purrsi.gram.core.domain.model.StoryViewersPage
+import kotlin.math.roundToLong
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import kotlin.math.roundToLong
 
 /** A chat's active stories, oldest first, as TDLib lists them. */
 internal fun TdApi.ChatActiveStories.toActiveStories(): ActiveStories =

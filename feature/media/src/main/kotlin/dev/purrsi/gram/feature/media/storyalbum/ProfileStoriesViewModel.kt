@@ -10,6 +10,8 @@ import dev.purrsi.gram.core.domain.model.StoryAlbum
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -21,8 +23,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * A profile's Stories tab (owner decision 2026-11-20), keyed by the chat (`hiltViewModel(key = …)`), read once [start]

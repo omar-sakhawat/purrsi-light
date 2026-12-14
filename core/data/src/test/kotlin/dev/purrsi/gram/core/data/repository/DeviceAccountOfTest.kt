@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.domain.repository.AuthRepository
 import dev.purrsi.gram.core.domain.repository.ChatCountRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
+import java.lang.reflect.Proxy
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import java.lang.reflect.Proxy
 
 /** An account's row in the account switcher ([deviceAccountOf]). */
 class DeviceAccountOfTest {

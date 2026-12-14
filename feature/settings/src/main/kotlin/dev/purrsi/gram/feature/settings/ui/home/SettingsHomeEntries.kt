@@ -9,9 +9,9 @@ import dev.purrsi.gram.feature.settings.ui.OtherAccountUiModel
 import dev.purrsi.gram.feature.settings.ui.SettingsPage
 import dev.purrsi.gram.feature.settings.ui.SettingsPageSelection
 import dev.purrsi.gram.feature.settings.ui.SettingsSubPage
-import kotlinx.collections.immutable.ImmutableList
 import java.text.Normalizer
 import java.util.Locale
+import kotlinx.collections.immutable.ImmutableList
 import dev.purrsi.gram.core.ui.R as UiR
 
 // The one registry of Settings home's entries (docs/DESIGN_SYSTEM.md §13.9): its groups and

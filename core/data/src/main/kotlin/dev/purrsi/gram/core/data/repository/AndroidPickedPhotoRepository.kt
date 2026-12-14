@@ -16,12 +16,12 @@ import dev.purrsi.gram.core.data.attachment.UploadFiles
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
 import dev.purrsi.gram.core.domain.repository.PickedPhotoRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [PickedPhotoRepository] on the app's upload cache ([UploadFiles]). A picked image is prepared as picked photos are

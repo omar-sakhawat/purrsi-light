@@ -9,17 +9,17 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.model.AuthStep
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Schedules each account's weekly clean-up of TDLib's files ([StorageOptimizationWorker], `docs/PERFORMANCE.md` §3):

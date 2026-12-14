@@ -13,6 +13,7 @@ import dev.purrsi.gram.core.navigation.QrLoginRoute
 import dev.purrsi.gram.feature.settings.ui.SessionItem
 import dev.purrsi.gram.feature.settings.ui.SettingsTimeFormats
 import dev.purrsi.gram.feature.settings.ui.toItem
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +21,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** What the page that logs in another device by its QR code shows (`REQUIREMENTS.md` FR-P5). */
 @Immutable

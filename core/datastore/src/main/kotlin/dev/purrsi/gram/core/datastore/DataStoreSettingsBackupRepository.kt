@@ -15,9 +15,9 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.SettingsBackupRepository
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.first
 
 /**
  * [SettingsBackupRepository] on the app's settings file ([SettingsDataStore]): the keys of [BackedUpSettings] go into

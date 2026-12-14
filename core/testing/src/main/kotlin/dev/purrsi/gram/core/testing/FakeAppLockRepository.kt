@@ -5,10 +5,10 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.AppLockRepository
 import dev.purrsi.gram.core.domain.repository.LockState
 import dev.purrsi.gram.core.domain.repository.PasscodeCheck
+import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlin.time.Duration
 
 /**
  * [AppLockRepository] in memory, for tests of the screens that follow the lock: [passcode] is the right one, [state]

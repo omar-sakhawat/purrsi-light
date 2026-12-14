@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.domain.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.Flow
-import java.time.Instant
 
 /**
  * When the account's chats were last opened on this phone, for Cleanup suggestions (`REQUIREMENTS.md` FR-X24): kept on

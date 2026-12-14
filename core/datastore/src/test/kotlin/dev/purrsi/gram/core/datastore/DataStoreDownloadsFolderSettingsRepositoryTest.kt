@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import app.cash.turbine.test
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.SavedDownloadsFolder
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -15,7 +16,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
 
 /** [DataStoreDownloadsFolderSettingsRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreDownloadsFolderSettingsRepositoryTest {

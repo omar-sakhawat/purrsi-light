@@ -19,6 +19,8 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.bidiIsolated
 import dev.purrsi.gram.feature.settings.R
+import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,8 +37,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PrivacySecurityViewModelTest {

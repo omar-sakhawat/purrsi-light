@@ -29,6 +29,8 @@ import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.ChatHeader
 import dev.purrsi.gram.feature.chat.ui.ChatSubtitle
 import dev.purrsi.gram.feature.chat.ui.ChatTimeFormatter
+import java.time.Instant
+import java.util.Locale
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,8 +50,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.util.Locale
 
 /**
  * A channel's direct messages as its administrators see them (the owner's board 7b; td_api.tl

@@ -2,10 +2,6 @@ package dev.purrsi.gram.core.data.backup
 
 import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.model.BackupSection
-import kotlinx.collections.immutable.toImmutableSet
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
@@ -19,6 +15,10 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 import java.util.zip.ZipException
 import javax.crypto.SecretKey
+import kotlinx.collections.immutable.toImmutableSet
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
 
 /**
  * The bytes of a backup file (`docs/adr/0039-local-backup-and-restore.md`): "PGBACKUP", the header's length (4 bytes,

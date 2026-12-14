@@ -2,8 +2,6 @@ package dev.purrsi.gram.push
 
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.runInterruptible
 import java.io.IOException
 import java.io.InputStream
 import java.net.URL
@@ -11,6 +9,8 @@ import java.net.URLConnection
 import javax.inject.Inject
 import javax.net.ssl.HttpsURLConnection
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.runInterruptible
 
 /**
  * Posts the test push with Android's own `HttpsURLConnection`, no library (owner, 2026-12-01): HTTPS only, under the

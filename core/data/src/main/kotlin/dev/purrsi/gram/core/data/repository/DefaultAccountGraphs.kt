@@ -5,6 +5,8 @@ import dev.purrsi.gram.core.data.di.Accounts
 import dev.purrsi.gram.core.domain.repository.AccountGraph
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
@@ -16,8 +18,6 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [AccountGraphs] over [Accounts]: each account's graph, by slot (`docs/adr/0031-multiple-accounts.md`), once the

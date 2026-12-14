@@ -13,6 +13,7 @@ import dev.purrsi.gram.core.testing.FakeAppLanguageRepository
 import dev.purrsi.gram.core.testing.FakeBookmarkRepository
 import dev.purrsi.gram.core.testing.FakeReminderRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,7 +29,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsHomeViewModelTest {

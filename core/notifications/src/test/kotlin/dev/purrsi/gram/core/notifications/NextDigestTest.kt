@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.notifications
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneOffset
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
 
 /** When the next Daily digest comes ([nextDigestAt], `REQUIREMENTS.md` FR-X23). */
 class NextDigestTest {

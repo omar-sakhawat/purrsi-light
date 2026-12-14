@@ -9,8 +9,8 @@ import dev.purrsi.gram.core.domain.model.ArchiveSettingsAvailability
 import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.repository.ArchiveSettingsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [ArchiveSettingsRepository] on TDLib's `getArchiveChatListSettings`, `setArchiveChatListSettings` and

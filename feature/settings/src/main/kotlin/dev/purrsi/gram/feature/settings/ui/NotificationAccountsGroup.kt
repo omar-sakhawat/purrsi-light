@@ -10,10 +10,10 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
-import javax.inject.Inject
 
 /**
  * "Notifications from all accounts" (`docs/adr/0031-multiple-accounts.md`), with more than one account: off, only the

@@ -11,6 +11,7 @@ import dev.purrsi.gram.core.domain.model.DownloadsFilter
 import dev.purrsi.gram.core.domain.model.DownloadsFolder
 import dev.purrsi.gram.core.domain.repository.DownloadsFolderRepository
 import dev.purrsi.gram.core.domain.repository.DownloadsRepository
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -20,7 +21,6 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Data and storage's "Downloads" group (`docs/DESIGN_SYSTEM.md` §6 "Downloads"): the counts of the Downloads page's

@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.domain.model.LinkTarget
 import dev.purrsi.gram.core.domain.model.Proxy
 import dev.purrsi.gram.core.domain.model.ProxyType
 import dev.purrsi.gram.core.domain.repository.LinkRepository
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -24,7 +25,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.io.IOException
 
 /** The QR code scanner: the camera's permission, and what a code's text leads to. */
 @OptIn(ExperimentalCoroutinesApi::class)

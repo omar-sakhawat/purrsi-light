@@ -38,8 +38,8 @@ import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.ui.BubbleDownloads
 import dev.purrsi.gram.feature.chat.ui.MediaDownloads
-import kotlinx.collections.immutable.persistentSetOf
 import java.io.File
+import kotlinx.collections.immutable.persistentSetOf
 
 /** Which bubbles a [ContentSample] is shown in. */
 internal enum class SampleBubbles {

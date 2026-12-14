@@ -39,11 +39,11 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.contacts.R
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlin.math.ceil
-import kotlin.math.roundToInt
 
 /**
  * The fast-scroll index of a long contacts list (`docs/DESIGN_SYSTEM.md` §6), along its end edge: the sections'

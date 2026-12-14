@@ -85,9 +85,9 @@ import dev.purrsi.gram.feature.chat.ui.content.documentKind
 import dev.purrsi.gram.feature.chat.ui.content.fileSizeText
 import dev.purrsi.gram.feature.chat.ui.content.mediaDurationText
 import dev.purrsi.gram.feature.chat.ui.preview.AttachPreviewData
-import kotlinx.coroutines.launch
 import java.io.File
 import java.time.Instant
+import kotlinx.coroutines.launch
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

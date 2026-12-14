@@ -7,6 +7,7 @@ import dev.purrsi.gram.core.domain.model.CallDiscardReason
 import dev.purrsi.gram.core.domain.model.CallProblem
 import dev.purrsi.gram.core.domain.model.CallState
 import dev.purrsi.gram.feature.calls.engine.CallMediaState
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -17,7 +18,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.seconds
 
 /** Rating a call: asked when Telegram wants it for a call that lasted, kept until rated, declined or replaced. */
 @OptIn(ExperimentalCoroutinesApi::class)

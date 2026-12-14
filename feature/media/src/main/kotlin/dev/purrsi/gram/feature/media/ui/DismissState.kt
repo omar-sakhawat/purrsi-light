@@ -20,13 +20,13 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import dev.purrsi.gram.core.ui.theme.predictiveBackScale
 import dev.purrsi.gram.core.ui.trace.MediaViewerTrace
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sign
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import kotlin.math.roundToInt
-import kotlin.math.sign
 
 /**
  * How far the viewer is on its way out (`docs/DESIGN_SYSTEM.md` §5): a predictive back gesture's [backProgress]

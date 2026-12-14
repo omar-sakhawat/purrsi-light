@@ -21,6 +21,10 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.FakeWebViewSupportRepository
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -41,10 +45,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 
 /**
  * The note about a contact on [ProfileViewModel] (`setUserNote`, [ProfileNote]), through the real TDLib repositories on

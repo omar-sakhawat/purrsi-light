@@ -20,6 +20,8 @@ import dev.purrsi.gram.feature.chat.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chat.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chat.ui.FakeWallClock
 import dev.purrsi.gram.feature.chat.ui.ReminderEvent
+import java.time.Instant
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -36,8 +38,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** Setting a reminder on a message (the owner's board 29b): the choices, setting, undoing, deleting. */

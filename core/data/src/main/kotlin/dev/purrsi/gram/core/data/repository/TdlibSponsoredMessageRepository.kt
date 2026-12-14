@@ -10,8 +10,8 @@ import dev.purrsi.gram.core.domain.model.SponsoredMessages
 import dev.purrsi.gram.core.domain.model.SponsoredReportResult
 import dev.purrsi.gram.core.domain.repository.SponsoredMessageRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [SponsoredMessageRepository] on TDLib's sponsored message functions, one request per call with the usual timeout.

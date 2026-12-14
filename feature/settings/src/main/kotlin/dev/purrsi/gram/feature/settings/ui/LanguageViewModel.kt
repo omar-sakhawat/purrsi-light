@@ -7,6 +7,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.repository.AppLanguageRepository
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
@@ -18,8 +20,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
-import javax.inject.Inject
 
 /** What the Language page shows (`REQUIREMENTS.md` FR-S1): nothing until the languages are read, then the choice. */
 @Immutable

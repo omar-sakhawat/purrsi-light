@@ -10,6 +10,9 @@ import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import java.util.Locale
+import javax.inject.Inject
+import kotlin.math.ceil
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -28,9 +31,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Locale
-import javax.inject.Inject
-import kotlin.math.ceil
 
 /**
  * Catch-up (`docs/DESIGN_SYSTEM.md` §6 "Catch-up", the owner's board 32): the unread chats [CatchUpChats] takes, one

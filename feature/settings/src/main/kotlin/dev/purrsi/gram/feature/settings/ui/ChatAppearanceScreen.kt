@@ -40,9 +40,9 @@ import dev.purrsi.gram.core.ui.theme.isDarkTheme
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.wallpaper.PreviewWallpaper
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /** The Chat appearance page: hoists [ChatAppearanceViewModel] and shows in snackbars what could not be saved. */
 @Composable

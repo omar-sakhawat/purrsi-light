@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.domain.model.SlowModeDelays
 import dev.purrsi.gram.core.domain.repository.GroupAdministrationRepository
 import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
 import dev.purrsi.gram.core.navigation.ChatPermissionsRoute
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +32,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** What the permissions page of a group shows (`REQUIREMENTS.md` FR-P3). */
 @Immutable

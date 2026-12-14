@@ -2,10 +2,10 @@ package dev.purrsi.gram.feature.settings.ui.focus
 
 import dev.purrsi.gram.core.domain.model.FocusIcon
 import dev.purrsi.gram.core.domain.model.FocusSchedule
+import java.time.DayOfWeek
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentSet
-import java.time.DayOfWeek
 
 /** The states of the Focus page and its editor, shared by previews and screenshot tests. */
 internal object FocusPreviewStates {

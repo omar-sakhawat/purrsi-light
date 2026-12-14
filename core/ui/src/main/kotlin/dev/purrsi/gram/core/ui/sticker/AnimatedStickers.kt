@@ -9,6 +9,9 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.DownloadPriority
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.repository.FileRepository
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,9 +22,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.concurrent.ConcurrentHashMap
-import kotlin.time.TimeSource
 
 /**
  * Plays animated (TGS) stickers in the conversation and the sticker panel (`REQUIREMENTS.md` FR-C4, FR-C5;

@@ -20,8 +20,8 @@ import dev.purrsi.gram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.purrsi.gram.core.domain.repository.LockedChatIdsRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
 import dev.purrsi.gram.core.domain.repository.PushTokenSource
-import kotlinx.coroutines.CoroutineDispatcher
 import java.util.Optional
+import kotlinx.coroutines.CoroutineDispatcher
 
 /**
  * What an account's graph ([AccountComponent]) takes from the app's: the device's parts, the app's own settings and

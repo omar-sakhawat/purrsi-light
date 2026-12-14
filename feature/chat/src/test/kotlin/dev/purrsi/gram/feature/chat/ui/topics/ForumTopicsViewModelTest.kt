@@ -32,6 +32,7 @@ import dev.purrsi.gram.feature.chat.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chat.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chat.ui.FakeWallClock
 import dev.purrsi.gram.feature.chat.ui.search.FakeGroupInfoRepository
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -52,7 +53,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

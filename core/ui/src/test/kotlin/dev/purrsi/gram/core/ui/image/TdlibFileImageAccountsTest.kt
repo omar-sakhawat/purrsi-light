@@ -16,6 +16,7 @@ import dev.purrsi.gram.core.domain.model.DownloadPriority
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.model.FileUpload
 import dev.purrsi.gram.core.domain.repository.FileRepository
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -30,7 +31,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Images of several accounts through [TdlibFileImageKeyer] and [TdlibFileFetcher.Factory]: each from its own account's

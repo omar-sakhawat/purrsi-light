@@ -2,14 +2,14 @@ package dev.purrsi.gram.core.data.backup
 
 import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.model.BackupSection
+import java.io.ByteArrayOutputStream
+import java.time.Instant
 import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.ByteArrayOutputStream
-import java.time.Instant
 
 /**
  * Backup files ([BackupFile]) written and read back: the header reads without the password, the body only with it, a

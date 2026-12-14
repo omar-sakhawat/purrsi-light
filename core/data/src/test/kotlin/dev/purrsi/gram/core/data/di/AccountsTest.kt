@@ -17,6 +17,10 @@ import dev.purrsi.gram.core.tdlib.AccountSlot
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import java.io.File
+import java.lang.reflect.Proxy
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,10 +41,6 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.lang.reflect.Proxy
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AccountsTest {

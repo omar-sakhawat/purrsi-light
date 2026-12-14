@@ -11,9 +11,9 @@ import dev.purrsi.gram.feature.contacts.ui.DeleteContactDialog
 import dev.purrsi.gram.feature.contacts.ui.InviteItem
 import dev.purrsi.gram.feature.contacts.ui.birthdays.BirthdaysEntry
 import dev.purrsi.gram.feature.contacts.ui.contactSections
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.util.Locale
 
 /**
  * Sample states of the Contacts tab, shared by the previews and the screenshot tests: contacts in sections (some

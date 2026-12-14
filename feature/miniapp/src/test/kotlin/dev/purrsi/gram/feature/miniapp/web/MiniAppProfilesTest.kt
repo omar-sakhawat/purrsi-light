@@ -4,6 +4,7 @@ import android.webkit.WebView
 import dev.purrsi.gram.core.domain.repository.AccountGraph
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.testing.FakeAccountGraphs
+import java.lang.reflect.Proxy
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,7 +19,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.lang.reflect.Proxy
 
 /**
  * Each account's WebView profile, and which go once their account left the device, without loading WebView as the

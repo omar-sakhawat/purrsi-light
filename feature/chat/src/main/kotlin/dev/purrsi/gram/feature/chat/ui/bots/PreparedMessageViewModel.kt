@@ -31,6 +31,7 @@ import dev.purrsi.gram.feature.chat.ui.forward.ForwardTarget
 import dev.purrsi.gram.feature.chat.ui.forward.TargetPreferences
 import dev.purrsi.gram.feature.chat.ui.inline.InlineResultEntry
 import dev.purrsi.gram.feature.chat.ui.share.ShareEvent
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -47,7 +48,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The sheet of a message a bot prepared for its Mini App to share ([PreparedMessageRoute], `docs/adr/0044-mini-apps.md`

@@ -19,10 +19,10 @@ import dev.purrsi.gram.feature.chat.ui.ChatEvent
 import dev.purrsi.gram.feature.chat.ui.ForwardEvent
 import dev.purrsi.gram.feature.chat.ui.forwardNotice
 import dev.purrsi.gram.feature.chat.ui.showNotice
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The forward destination (`ForwardRoute` of `:core:navigation`): the conversation's forward sheet

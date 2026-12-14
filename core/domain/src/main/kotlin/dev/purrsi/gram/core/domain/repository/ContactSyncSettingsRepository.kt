@@ -2,8 +2,8 @@ package dev.purrsi.gram.core.domain.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.ContactSyncSettings
-import kotlinx.coroutines.flow.Flow
 import java.time.Instant
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Contacts sync's settings (`docs/adr/0011-contacts-sync.md`), kept on this device for the logged-in account: whether

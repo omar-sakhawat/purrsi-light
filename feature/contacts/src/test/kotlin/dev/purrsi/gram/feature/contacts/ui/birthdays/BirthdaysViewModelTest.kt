@@ -11,6 +11,8 @@ import dev.purrsi.gram.feature.contacts.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.contacts.ui.FakeUserRepository
 import dev.purrsi.gram.feature.contacts.ui.FakeWallClock
 import dev.purrsi.gram.feature.contacts.ui.contact
+import java.time.Instant
+import java.util.Locale
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +30,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.util.Locale
 
 /**
  * [BirthdaysViewModel] (`REQUIREMENTS.md` FR-X18): the close birthdays grouped around today with their dates and ages,

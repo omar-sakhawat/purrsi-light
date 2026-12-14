@@ -12,12 +12,12 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.DoubleTapAction
 import dev.purrsi.gram.core.domain.model.DoubleTapReactions
 import dev.purrsi.gram.core.domain.repository.DoubleTapSettingsRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [DoubleTapSettingsRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that

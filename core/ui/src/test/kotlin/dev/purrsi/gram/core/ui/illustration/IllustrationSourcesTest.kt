@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.ui.illustration
 
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.w3c.dom.Element
-import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * The generated scenes against their sources in `art/illustrations` (ADR 0046, point 2): every scene of the motion spec

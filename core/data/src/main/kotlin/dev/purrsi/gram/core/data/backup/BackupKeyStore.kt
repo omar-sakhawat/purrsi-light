@@ -4,11 +4,6 @@ import android.content.Context
 import android.security.keystore.KeyProperties
 import android.security.keystore.KeyProtection
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emitAll
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.flow
 import java.io.File
 import java.io.IOException
 import java.security.GeneralSecurityException
@@ -17,6 +12,11 @@ import java.util.Base64
 import javax.crypto.SecretKey
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
 
 /**
  * The key automatic backups encrypt with (`docs/adr/0039-local-backup-and-restore.md`, "Automatic backups"): made from

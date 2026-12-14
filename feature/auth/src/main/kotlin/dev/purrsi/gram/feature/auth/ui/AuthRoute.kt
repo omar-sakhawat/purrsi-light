@@ -59,8 +59,8 @@ import dev.purrsi.gram.feature.auth.ui.components.ConnectionBanner
 import dev.purrsi.gram.feature.auth.ui.components.FloodWaitBanner
 import dev.purrsi.gram.feature.auth.ui.components.LocalAuthFloodWait
 import dev.purrsi.gram.feature.auth.ui.components.isAppLanguageListAvailable
-import kotlinx.coroutines.launch
 import kotlin.reflect.KClass
+import kotlinx.coroutines.launch
 
 /**
  * The login flow destination: hoists [AuthViewModel], handles its effects (links, email, snackbars) and calls

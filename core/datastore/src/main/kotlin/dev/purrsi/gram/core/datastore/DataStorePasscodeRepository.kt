@@ -18,6 +18,9 @@ import dev.purrsi.gram.core.domain.model.AutoLock
 import dev.purrsi.gram.core.domain.model.PasscodeSettings
 import dev.purrsi.gram.core.domain.model.PasscodeType
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
+import java.util.Base64
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -25,9 +28,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.util.Base64
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [PasscodeRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]), which is never backed up

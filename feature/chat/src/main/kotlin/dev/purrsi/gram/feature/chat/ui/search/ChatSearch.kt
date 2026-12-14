@@ -24,6 +24,8 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.ChatEffect
 import dev.purrsi.gram.feature.chat.ui.ChatSearchEvent
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -50,8 +52,6 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.ZoneId
 
 /**
  * The search in the conversation of chat [chatId] (of its forum topic or message thread [topic], if not null) for

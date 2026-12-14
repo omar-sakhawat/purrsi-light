@@ -15,8 +15,8 @@ import dev.purrsi.gram.core.domain.model.ChatFolderSettings
 import dev.purrsi.gram.core.domain.model.RecommendedChatFolder
 import dev.purrsi.gram.core.domain.repository.ChatFolderRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [ChatFolderRepository] on TDLib's chat folder requests (no cache: `updateChatFolders`, which `TdlibChatRepository`

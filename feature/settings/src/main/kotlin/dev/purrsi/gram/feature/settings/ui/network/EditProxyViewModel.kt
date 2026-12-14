@@ -13,6 +13,7 @@ import dev.purrsi.gram.core.domain.model.ProxyType
 import dev.purrsi.gram.core.domain.model.SavedProxy
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.navigation.EditProxyRoute
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +24,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Adds a proxy, or edits proxy [proxyId] (`docs/adr/0027-proxies.md`): the protocol, the address, the port, what the

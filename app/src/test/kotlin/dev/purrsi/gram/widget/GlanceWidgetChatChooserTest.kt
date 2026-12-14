@@ -2,6 +2,7 @@ package dev.purrsi.gram.widget
 
 import android.app.Application
 import android.content.Context
+import kotlin.coroutines.ContinuationInterceptor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -13,7 +14,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import kotlin.coroutines.ContinuationInterceptor
 
 /** Keeping a picked chat in a Conversation widget ([GlanceWidgetChatChooser]) runs off the caller's thread. */
 @OptIn(ExperimentalCoroutinesApi::class)

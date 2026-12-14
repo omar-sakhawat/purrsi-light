@@ -9,6 +9,8 @@ import dev.purrsi.gram.core.domain.model.SavedMessagesTopic
 import dev.purrsi.gram.core.domain.model.SavedTopicKind
 import dev.purrsi.gram.core.domain.repository.SavedMessagesTopicRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -18,8 +20,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [SavedMessagesTopicRepository] on TDLib's Saved Messages topics. TDLib announces each topic only with

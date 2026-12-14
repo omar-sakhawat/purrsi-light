@@ -14,14 +14,14 @@ import dev.purrsi.gram.core.domain.model.ProfileLink
 import dev.purrsi.gram.core.domain.model.UsernameCheck
 import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [ProfileRepository] on TDLib. It keeps two options from TDLib's updates: `bio_length_max`, which TDLib announces

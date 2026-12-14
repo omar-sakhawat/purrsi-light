@@ -5,13 +5,13 @@ import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.Photo
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.message
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.text
-import kotlinx.collections.immutable.persistentListOf
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.Locale
+import kotlinx.collections.immutable.persistentListOf
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
 
 /**
  * [ChatItemMapper]'s keys: unique in every emission, as the list requires, though the history goes by message id and

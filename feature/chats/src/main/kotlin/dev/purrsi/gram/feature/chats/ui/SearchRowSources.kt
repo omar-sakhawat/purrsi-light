@@ -20,10 +20,10 @@ import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.core.ui.text.messagePreviewText
 import dev.purrsi.gram.core.ui.text.shortName
 import dev.purrsi.gram.feature.chats.R
-import kotlinx.collections.immutable.ImmutableMap
-import kotlinx.collections.immutable.persistentMapOf
 import java.text.NumberFormat
 import java.time.Instant
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.persistentMapOf
 import dev.purrsi.gram.core.ui.R as UiR
 
 // How SearchViewModel maps chats and found messages to rows, reusing the chat list's mapping (ChatListItemMapper.kt)

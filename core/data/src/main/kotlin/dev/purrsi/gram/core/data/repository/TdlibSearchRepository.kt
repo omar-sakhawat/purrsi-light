@@ -19,6 +19,9 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.SearchRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.text.Collator
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -29,9 +32,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
-import java.text.Collator
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * [SearchRepository] on TDLib's searches. Nothing is cached, so it is no `TdlibUpdateCache`: TDLib announces every

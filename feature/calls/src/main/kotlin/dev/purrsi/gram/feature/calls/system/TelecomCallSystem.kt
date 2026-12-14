@@ -13,6 +13,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.feature.calls.AudioRoute
 import dev.purrsi.gram.feature.calls.AudioRouteType
 import dev.purrsi.gram.feature.calls.CallAudio
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -22,8 +24,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [CallSystem] on Android's Telecom through Jetpack's `core-telecom` (`docs/adr/0018-calls-and-telecom.md`): Purrsi

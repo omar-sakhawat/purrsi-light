@@ -11,6 +11,8 @@ import dev.purrsi.gram.core.ui.file.ExternalFileResult
 import dev.purrsi.gram.core.ui.file.shareTdlibFile
 import dev.purrsi.gram.core.ui.file.tdlibFileUri
 import dev.purrsi.gram.core.ui.file.viewTdlibFile
+import java.io.File
+import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -22,8 +24,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.io.File
-import java.nio.file.Files
 
 /**
  * The app's `FileProvider` with `core:ui`'s `TdlibFiles`: TDLib's downloaded files (`TdlibDirectories.files`) get

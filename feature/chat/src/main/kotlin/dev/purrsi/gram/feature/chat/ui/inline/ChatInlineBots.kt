@@ -19,6 +19,9 @@ import dev.purrsi.gram.feature.chat.ui.InlineBotEvent
 import dev.purrsi.gram.feature.chat.ui.bot.MiniAppOpener
 import dev.purrsi.gram.feature.chat.ui.composer.ChatComposer
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerMode
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineScope
@@ -42,9 +45,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Inline bots in chat [chatId]'s composer for `ChatViewModel` (`REQUIREMENTS.md` FR-C5, "@gif cats"): while the field

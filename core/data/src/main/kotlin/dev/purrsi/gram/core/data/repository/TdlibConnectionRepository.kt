@@ -5,9 +5,9 @@ import dev.purrsi.gram.core.data.mapper.toConnectionStatus
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
 import dev.purrsi.gram.core.domain.repository.ConnectionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 @AccountScoped
 class TdlibConnectionRepository

@@ -8,8 +8,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettingsRepository
-import kotlinx.coroutines.flow.first
 import java.time.LocalTime
+import kotlinx.coroutines.flow.first
 
 /**
  * Posts the Daily digest (`REQUIREMENTS.md` FR-X23, scheduled by [DailyDigestSchedule]): while it is on, reads it

@@ -5,8 +5,8 @@ import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.repository.BotInfoRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import kotlinx.coroutines.flow.first
 
 /**
  * What a Mini App reads of its bot (`docs/adr/0044-mini-apps.md`): its privacy policy, shown before the first open

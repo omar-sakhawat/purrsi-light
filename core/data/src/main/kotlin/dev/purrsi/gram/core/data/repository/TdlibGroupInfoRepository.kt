@@ -24,6 +24,7 @@ import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.isAdministrator
 import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
@@ -35,7 +36,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [GroupInfoRepository] on TDLib: `getBasicGroup` or `getSupergroup` and their full info, followed through

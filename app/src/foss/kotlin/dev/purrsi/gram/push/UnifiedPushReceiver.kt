@@ -8,10 +8,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import dev.purrsi.gram.core.common.ApplicationScope
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The distributor's broadcasts (`docs/adr/0043-unifiedpush-for-foss.md`): handed to [UnifiedPushWake] within the

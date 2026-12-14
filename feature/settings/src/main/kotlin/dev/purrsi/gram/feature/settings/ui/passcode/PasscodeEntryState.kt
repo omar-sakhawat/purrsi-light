@@ -8,6 +8,8 @@ import androidx.compose.runtime.Stable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.PasscodeType
 import dev.purrsi.gram.core.domain.repository.PasscodeCheck
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -16,8 +18,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 // What every passcode entry shares (the lock screen, checking the passcode before its settings, setting a new one): the
 // text entered, what the entry says about it, and the wait after too many wrong attempts.

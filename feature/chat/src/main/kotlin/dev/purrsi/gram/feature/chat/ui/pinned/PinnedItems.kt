@@ -16,11 +16,11 @@ import dev.purrsi.gram.feature.chat.ui.inputsOf
 import dev.purrsi.gram.feature.chat.ui.itemUnits
 import dev.purrsi.gram.feature.chat.ui.textOrCaption
 import dev.purrsi.gram.feature.chat.ui.toItem
+import java.time.Instant
+import java.time.LocalDate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.time.Instant
-import java.time.LocalDate
 
 /**
  * What the page's items are made from, as of one emission: the [chat], its pins that the search keeps ([messages]: the

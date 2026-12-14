@@ -1,9 +1,9 @@
 package dev.purrsi.gram.core.data.di
 
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
+import java.lang.reflect.Modifier
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import java.lang.reflect.Modifier
 
 /**
  * An account repository is bound in three places (`docs/adr/0031-multiple-accounts.md`): [RepositoryModule] binds it in

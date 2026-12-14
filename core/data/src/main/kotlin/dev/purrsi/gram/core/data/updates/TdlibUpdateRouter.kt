@@ -1,6 +1,9 @@
 package dev.purrsi.gram.core.data.updates
 
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.util.WeakHashMap
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.DisposableHandle
@@ -13,9 +16,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import java.util.WeakHashMap
-import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.reflect.KClass
 
 /**
  * The one collector of a [TdlibClient]'s updates (`docs/ARCHITECTURE.md`, "TDLib updates"; `docs/PERFORMANCE.md`

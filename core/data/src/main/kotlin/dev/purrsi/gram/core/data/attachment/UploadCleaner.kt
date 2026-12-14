@@ -7,16 +7,16 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.data.repository.TdlibUpdateCache
 import dev.purrsi.gram.core.data.updates.updateRouter
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Deletes the copies of sent files (`UploadFiles`) once TDLib no longer needs them, so the cache does not fill up

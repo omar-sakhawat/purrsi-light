@@ -9,15 +9,15 @@ import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.model.BackupSection
 import dev.purrsi.gram.core.testing.FakeBackupRepository
 import dev.purrsi.gram.core.testing.FakeBackupSettingsRepository
+import java.io.OutputStream
+import java.time.Instant
+import javax.crypto.spec.SecretKeySpec
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import java.io.OutputStream
-import java.time.Instant
-import javax.crypto.spec.SecretKeySpec
 
 /**
  * [KeystoreAutomaticBackupRepository] on a folder in memory: Weekly once a folder is kept, ready with a kept key, and

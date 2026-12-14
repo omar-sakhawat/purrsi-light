@@ -5,11 +5,11 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.data.error.toOutcome
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /** How long a request may wait for TDLib, which queues requests while offline (`docs/PERFORMANCE.md` §3). */
 internal val REQUEST_TIMEOUT = 30.seconds

@@ -46,9 +46,9 @@ import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.media.R
-import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 /**
  * What shows in the toolbar's place while the photo is zoomed in (board 25): the zoom level as a chip ("2.5×",

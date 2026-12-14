@@ -18,6 +18,7 @@ import dev.purrsi.gram.feature.chats.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
+import java.util.Locale
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +36,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * [DraftsViewModel] on a fake [ChatRepository] (`REQUIREMENTS.md` FR-X16): the drafts of both lists, newest first,

@@ -13,14 +13,14 @@ import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.TextCompositionStyle
 import dev.purrsi.gram.core.domain.repository.AiTextRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [AiTextRepository] on TDLib: a [TdlibUpdateCache] of `updateTextCompositionStyles`, which TDLib announces once per

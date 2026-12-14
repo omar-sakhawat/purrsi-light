@@ -9,6 +9,8 @@ import dev.purrsi.gram.core.domain.model.Transfers
 import dev.purrsi.gram.core.domain.repository.StoryPostRepository
 import dev.purrsi.gram.core.domain.repository.TransferRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.minus
 import kotlinx.collections.immutable.persistentListOf
@@ -23,8 +25,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [TransferRepository] on TDLib's updates, followed from before TDLib starts (`UpdateCacheModule`):

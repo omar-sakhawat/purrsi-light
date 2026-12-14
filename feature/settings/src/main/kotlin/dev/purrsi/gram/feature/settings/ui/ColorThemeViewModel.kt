@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.ColorSource
 import dev.purrsi.gram.core.domain.model.ThemePalette
 import dev.purrsi.gram.core.domain.repository.AppearanceRepository
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** A color theme the Theme page offers (`docs/adr/0016-color-themes.md`). */
 @Immutable

@@ -21,6 +21,7 @@ import dev.purrsi.gram.core.navigation.ForwardRoute
 import dev.purrsi.gram.feature.chat.ui.ChatEffect
 import dev.purrsi.gram.feature.chat.ui.ForwardEvent
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The forward destination ([ForwardRoute], `docs/ARCHITECTURE.md` Navigation): the forward sheet of the route's

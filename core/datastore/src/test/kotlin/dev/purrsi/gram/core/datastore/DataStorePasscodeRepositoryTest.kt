@@ -10,6 +10,8 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.AutoLock
 import dev.purrsi.gram.core.domain.model.PasscodeSettings
 import dev.purrsi.gram.core.domain.model.PasscodeType
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -25,8 +27,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import java.io.IOException
 
 /** [DataStorePasscodeRepository] on a real Preferences DataStore in a temporary file. */
 class DataStorePasscodeRepositoryTest {

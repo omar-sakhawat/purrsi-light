@@ -16,12 +16,12 @@ import dev.purrsi.gram.core.ui.sticker.AnimatedStickers
 import dev.purrsi.gram.core.ui.sticker.LottieStickerDecoder
 import dev.purrsi.gram.core.ui.sticker.StickerFileDecoder
 import dev.purrsi.gram.core.ui.sticker.VideoStickerDecoder
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Singleton
 
 /**
  * The player of animated stickers (`core:ui` [AnimatedStickers], `docs/adr/0008-lottie-for-animated-stickers.md`),

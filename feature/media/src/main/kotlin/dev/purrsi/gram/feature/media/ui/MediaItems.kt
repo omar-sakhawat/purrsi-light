@@ -14,14 +14,14 @@ import dev.purrsi.gram.core.ui.R
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toImmutableList
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 // How the viewer's items are made from the loaded messages: their media, sender and date.
 

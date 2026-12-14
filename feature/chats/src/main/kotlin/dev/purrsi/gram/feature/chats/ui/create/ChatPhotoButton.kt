@@ -37,9 +37,9 @@ import coil3.decode.DataSource
 import coil3.request.ImageRequest
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.feature.chats.R
+import java.io.File
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
-import java.io.File
 import dev.purrsi.gram.core.ui.R as UiR
 
 // The photo of a new group or channel (docs/DESIGN_SYSTEM.md §6, "New group").

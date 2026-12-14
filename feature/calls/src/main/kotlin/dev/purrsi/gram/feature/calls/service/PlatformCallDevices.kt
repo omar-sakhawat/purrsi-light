@@ -19,11 +19,11 @@ import dev.purrsi.gram.feature.calls.ChatTitles
 import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.ui.GroupCallChat
 import dev.purrsi.gram.feature.calls.ui.GroupCallChats
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * The caller's tones from the platform's [ToneGenerator] on the voice call stream, so they come from where the call's

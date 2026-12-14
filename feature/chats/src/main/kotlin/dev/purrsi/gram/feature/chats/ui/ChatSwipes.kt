@@ -9,12 +9,12 @@ import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
 import dev.purrsi.gram.core.domain.repository.CompactChatListRepository
 import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.domain.repository.SwipeAction
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 /**
  * What swiping a chat row does (Appearance → Chat list → Swipe actions): toward the end ([start], from the start

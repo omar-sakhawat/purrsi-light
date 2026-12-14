@@ -24,6 +24,8 @@ import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
 import dev.purrsi.gram.feature.chat.ui.preview.ChatSearchPreviewData
 import dev.purrsi.gram.feature.chat.ui.search.ChatSearchUiState
+import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -32,8 +34,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.time.LocalDate
-import java.time.ZoneId
 
 /**
  * The search in the conversation on screen (`REQUIREMENTS.md` §5.9): the top bar's button opens it, the field takes

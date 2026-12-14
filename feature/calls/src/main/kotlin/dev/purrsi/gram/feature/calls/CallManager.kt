@@ -27,6 +27,11 @@ import dev.purrsi.gram.feature.calls.system.SystemCall
 import dev.purrsi.gram.feature.calls.system.SystemCallListener
 import dev.purrsi.gram.feature.calls.system.SystemCallRequest
 import dev.purrsi.gram.feature.calls.system.SystemEndCause
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -46,11 +51,6 @@ import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Runs the user's call (`REQUIREMENTS.md` FR-V1, `docs/ARCHITECTURE.md`, Calls): TDLib's signaling ([CallRepository]),

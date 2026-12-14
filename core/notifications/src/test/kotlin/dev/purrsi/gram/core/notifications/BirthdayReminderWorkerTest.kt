@@ -19,6 +19,9 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.FakeBirthdayReminderRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -33,9 +36,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 
 /** A birthday reminder ringing: its notification on the day, silence otherwise, and next year's ring. */
 @RunWith(RobolectricTestRunner::class)

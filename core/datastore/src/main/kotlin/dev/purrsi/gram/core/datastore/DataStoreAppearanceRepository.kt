@@ -25,12 +25,12 @@ import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.model.ThemePalette
 import dev.purrsi.gram.core.domain.repository.AppearanceRepository
 import dev.purrsi.gram.core.domain.repository.ChatAppearanceRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [AppearanceRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). Enums are stored by

@@ -33,6 +33,10 @@ import dev.purrsi.gram.core.testing.FakeChatNoteRepository
 import dev.purrsi.gram.core.testing.FakeKeywordHitRepository
 import dev.purrsi.gram.core.testing.FakeReminderRepository
 import dev.purrsi.gram.core.testing.FakeSnippetRepository
+import java.io.ByteArrayOutputStream
+import java.lang.reflect.Proxy
+import java.time.Instant
+import java.time.ZoneId
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentSetOf
@@ -50,10 +54,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.ByteArrayOutputStream
-import java.lang.reflect.Proxy
-import java.time.Instant
-import java.time.ZoneId
 
 /**
  * [LocalBackupRepository] on fake accounts: what a backup holds and leaves out, its password, a newer format, and a

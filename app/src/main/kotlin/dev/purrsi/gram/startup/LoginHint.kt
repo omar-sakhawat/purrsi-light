@@ -2,11 +2,11 @@ package dev.purrsi.gram.startup
 
 import dev.purrsi.gram.core.data.account.SignInHint
 import dev.purrsi.gram.core.data.di.Accounts
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Whether the start may show the shown account signed in before TDLib has opened its database

@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.ui.passkey.PasskeyResult
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsTimeFormats
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
 import kotlinx.coroutines.Job
@@ -27,7 +28,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Privacy and security → Passkeys (`docs/adr/0037-passkeys.md`): the account's passkeys, loaded when the page opens

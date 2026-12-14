@@ -13,6 +13,10 @@ import dev.purrsi.gram.core.domain.model.BotMenuButton
 import dev.purrsi.gram.core.domain.model.ChatBots
 import dev.purrsi.gram.core.domain.repository.BotInfoRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.net.URI
+import java.net.URISyntaxException
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -21,10 +25,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import java.net.URI
-import java.net.URISyntaxException
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [BotInfoRepository] on TDLib: a chat's bots from the full info of its user or group, followed through

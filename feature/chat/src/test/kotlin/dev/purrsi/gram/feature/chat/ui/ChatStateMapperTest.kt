@@ -5,11 +5,11 @@ import dev.purrsi.gram.core.domain.model.AppInfo
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.NOW
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerMode
 import dev.purrsi.gram.feature.chat.ui.thread.ThreadState
+import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotSame
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /** [ChatStateMapper] on its own: what the conversation shows before its chat is known, and its kept formatter. */
 class ChatStateMapperTest {

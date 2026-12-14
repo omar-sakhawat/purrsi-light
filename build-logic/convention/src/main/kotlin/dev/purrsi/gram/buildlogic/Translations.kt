@@ -1,9 +1,9 @@
 package dev.purrsi.gram.buildlogic
 
-import org.w3c.dom.Element
 import java.io.File
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 
 /**
  * Which languages Purrsi ships (`docs/TRANSLATING.md`): English, the source language, and every language whose

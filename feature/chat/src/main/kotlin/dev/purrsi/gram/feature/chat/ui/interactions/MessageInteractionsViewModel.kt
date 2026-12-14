@@ -25,6 +25,9 @@ import dev.purrsi.gram.feature.chat.ui.ChatTimeFormatter
 import dev.purrsi.gram.feature.chat.ui.DayAndTime
 import dev.purrsi.gram.feature.chat.ui.label
 import dev.purrsi.gram.feature.chat.ui.reactionType
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
@@ -44,9 +47,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

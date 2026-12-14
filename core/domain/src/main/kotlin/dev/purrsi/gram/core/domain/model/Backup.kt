@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.domain.model
 
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
-import java.time.Instant
 
 /**
  * The header of a backup file (`docs/adr/0039-local-backup-and-restore.md`), which reads without the backup's password:

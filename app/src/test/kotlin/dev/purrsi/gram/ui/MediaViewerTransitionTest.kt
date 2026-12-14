@@ -37,6 +37,9 @@ import dev.purrsi.gram.feature.media.ui.MediaViewerUiState
 import dev.purrsi.gram.feature.media.ui.MediaViewerViewModel
 import dev.purrsi.gram.ui.ChatsScript.ADA
 import dev.purrsi.gram.ui.ChatsScript.ADA_TITLE
+import java.lang.management.ManagementFactory
+import java.time.LocalTime
+import kotlin.reflect.KClass
 import org.drinkless.tdlib.TdApi
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -47,9 +50,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
-import java.lang.management.ManagementFactory
-import java.time.LocalTime
-import kotlin.reflect.KClass
 import dev.purrsi.gram.feature.chat.R as ChatR
 import dev.purrsi.gram.feature.media.R as MediaR
 

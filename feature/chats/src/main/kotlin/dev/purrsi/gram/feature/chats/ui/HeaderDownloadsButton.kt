@@ -41,8 +41,8 @@ import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.feature.chats.navigation.HeaderPage
 import dev.purrsi.gram.feature.chats.navigation.headerButtonTransform
 import dev.purrsi.gram.feature.chats.navigation.opensHeaderPage
-import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.collectLatest
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

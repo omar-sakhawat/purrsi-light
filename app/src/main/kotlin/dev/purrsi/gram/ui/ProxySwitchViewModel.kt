@@ -10,8 +10,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.data.repository.ProxyAutoSwitch
 import dev.purrsi.gram.core.domain.model.SavedProxy
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 
 /** The proxies Purrsi switched to by itself ([ProxyAutoSwitch]), for the app shell's snackbar. */
 @HiltViewModel

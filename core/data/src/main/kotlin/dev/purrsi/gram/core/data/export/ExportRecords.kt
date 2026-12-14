@@ -7,9 +7,9 @@ import dev.purrsi.gram.core.domain.model.ExportSender
 import dev.purrsi.gram.core.domain.model.ExportSkipReason
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.TextEntity
-import kotlinx.collections.immutable.toImmutableList
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import kotlinx.collections.immutable.toImmutableList
 
 // The temporary records of an export (docs/adr/0021-chat-export.md): TDLib gives the history newest first, the file
 // lists it oldest first, and a stream cannot be written backwards. So each page goes to a file of its own in the

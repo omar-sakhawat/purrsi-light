@@ -5,6 +5,13 @@ import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
+import java.time.DayOfWeek
+import java.time.DayOfWeek.FRIDAY
+import java.time.DayOfWeek.MONDAY
+import java.time.DayOfWeek.SATURDAY
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableSet
@@ -13,13 +20,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.DayOfWeek
-import java.time.DayOfWeek.FRIDAY
-import java.time.DayOfWeek.MONDAY
-import java.time.DayOfWeek.SATURDAY
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
 
 /** Which Focus profile is on at a moment (board 31): schedules, ranges across midnight, and Focus set by hand. */
 class FocusClockTest {

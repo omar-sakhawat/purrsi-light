@@ -9,6 +9,7 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
 import dev.purrsi.gram.feature.chats.ui.create.FakeChatCreationRepository.Companion.LINK
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,7 +29,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * [AddMembersViewModel] on fakes: the people picked are added to the chat once, those Telegram did not add are named

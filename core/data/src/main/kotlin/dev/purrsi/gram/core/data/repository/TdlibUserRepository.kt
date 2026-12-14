@@ -10,6 +10,8 @@ import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.domain.repository.pick
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -21,8 +23,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [UserRepository] on TDLib's users. TDLib announces each user with `updateUser` before any of its ids reaches the

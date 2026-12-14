@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.TranscriptionLanguages
 import dev.purrsi.gram.core.domain.repository.TranscriptionSettingsRepository
 import dev.purrsi.gram.core.domain.repository.VoiceTranscriber
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -21,7 +22,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The page of voice message transcription (`docs/DESIGN_SYSTEM.md` §6 "Voice message transcription", the owner's board

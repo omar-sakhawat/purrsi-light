@@ -1,10 +1,10 @@
 package dev.purrsi.gram.feature.chats.ui.focus
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Asks the chat list to open its Focus switcher from outside it: the Quick Settings tile's long press (board 31), which

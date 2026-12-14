@@ -10,6 +10,9 @@ import dev.purrsi.gram.core.domain.model.Proxy
 import dev.purrsi.gram.core.domain.model.SavedProxy
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,9 +21,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.update
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * [ProxyRepository] on TDLib's `getProxies`, `addProxy`, `editProxy`, `enableProxy`, `disableProxy`, `removeProxy` and

@@ -12,13 +12,13 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.UnifiedPushRegistration
 import dev.purrsi.gram.core.domain.repository.UnifiedPushRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [UnifiedPushRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that cannot be

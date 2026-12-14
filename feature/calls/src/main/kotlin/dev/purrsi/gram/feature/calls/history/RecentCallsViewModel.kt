@@ -17,6 +17,10 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.calls.ui.formatDuration
+import java.time.Instant
+import java.time.LocalDate
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
@@ -32,10 +36,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
-import java.util.Locale
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

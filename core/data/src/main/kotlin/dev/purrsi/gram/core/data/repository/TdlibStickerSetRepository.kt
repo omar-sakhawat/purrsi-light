@@ -11,11 +11,11 @@ import dev.purrsi.gram.core.domain.model.StickerSetKind
 import dev.purrsi.gram.core.domain.model.StickerSetSummary
 import dev.purrsi.gram.core.domain.repository.StickerSetRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [StickerSetRepository] on TDLib: `getInstalledStickerSets`, `getArchivedStickerSets` and `getTrendingStickerSets` of

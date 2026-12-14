@@ -4,6 +4,7 @@ import android.graphics.Color
 import androidx.core.graphics.createBitmap
 import dev.purrsi.gram.core.ui.sticker.VideoFramePixels.Picture
 import dev.purrsi.gram.core.ui.sticker.VideoFramePixels.PlaneBuffer
+import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -12,7 +13,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.nio.ByteBuffer
 
 /** [VideoFrameRenderer] over decoders that record what they are asked and give flat white pictures. */
 @RunWith(RobolectricTestRunner::class)

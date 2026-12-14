@@ -20,6 +20,9 @@ import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.model.TopicColor
 import dev.purrsi.gram.core.domain.repository.ForumTopicRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -38,9 +41,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.drinkless.tdlib.TdApi
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [ForumTopicRepository] on TDLib's forum topics. Each forum someone observes has its loaded topics in memory

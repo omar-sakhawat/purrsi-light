@@ -43,6 +43,10 @@ import dev.purrsi.gram.feature.profile.ui.ProfileWarning
 import dev.purrsi.gram.feature.profile.ui.SharedMediaEvent
 import dev.purrsi.gram.feature.profile.ui.SharedMediaMapper
 import dev.purrsi.gram.feature.profile.ui.SharedMediaUiState
+import java.text.NumberFormat
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -64,10 +68,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The info page of group or channel [chatId] (`REQUIREMENTS.md` FR-P3, FR-P4) as [uiState], its shared media as

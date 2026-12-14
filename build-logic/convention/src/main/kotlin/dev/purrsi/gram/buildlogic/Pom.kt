@@ -1,11 +1,11 @@
 package dev.purrsi.gram.buildlogic
 
-import org.w3c.dom.Element
-import org.xml.sax.InputSource
 import java.io.Serializable
 import java.io.StringReader
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
 
 /** A Maven module version, `group:artifact:version`. */
 data class MavenCoordinates(

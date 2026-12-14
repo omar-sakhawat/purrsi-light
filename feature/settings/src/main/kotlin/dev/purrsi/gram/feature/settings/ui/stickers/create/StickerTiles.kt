@@ -64,9 +64,9 @@ import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.account.StepProgress
 import dev.purrsi.gram.feature.settings.ui.account.StepText
 import dev.purrsi.gram.feature.settings.ui.settingsRowContainerColor
-import kotlinx.collections.immutable.ImmutableList
 import java.io.File
 import java.text.NumberFormat
+import kotlinx.collections.immutable.ImmutableList
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

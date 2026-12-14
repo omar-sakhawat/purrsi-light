@@ -5,14 +5,14 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.AccountFreeze
 import dev.purrsi.gram.core.domain.repository.AccountFreezeRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [AccountFreezeRepository] on TDLib: the last `updateFreezeState` (a [TdlibUpdateCache], as TDLib announces it only

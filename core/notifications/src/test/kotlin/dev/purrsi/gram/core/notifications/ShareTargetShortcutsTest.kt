@@ -14,6 +14,7 @@ import dev.purrsi.gram.core.testing.TdApiFixtures.chatPosition
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateNewChat
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateUser
 import dev.purrsi.gram.core.testing.TdApiFixtures.user
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -28,7 +29,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The Direct Share targets ([ShareTargetShortcuts], `REQUIREMENTS.md` FR-N2): the most recent chats the user can write

@@ -5,8 +5,8 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.BackupFileInfo
 import dev.purrsi.gram.core.domain.model.BackupFrequency
 import dev.purrsi.gram.core.domain.repository.AutomaticBackupRepository
-import kotlinx.coroutines.flow.MutableStateFlow
 import java.time.Instant
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** [AutomaticBackupRepository] in memory: tests set [frequency] and [isReady]; [backUps] counts the backups written. */
 class FakeAutomaticBackupRepository : AutomaticBackupRepository {

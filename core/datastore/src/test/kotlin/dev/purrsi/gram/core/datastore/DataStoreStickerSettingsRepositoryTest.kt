@@ -5,6 +5,7 @@ import app.cash.turbine.test
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.StickerSettings
 import dev.purrsi.gram.core.domain.repository.StickerSuggestions
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -17,7 +18,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
 
 /** [DataStoreStickerSettingsRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreStickerSettingsRepositoryTest {

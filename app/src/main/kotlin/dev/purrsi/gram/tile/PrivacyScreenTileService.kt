@@ -7,12 +7,12 @@ import android.service.quicksettings.TileService
 import dagger.hilt.android.AndroidEntryPoint
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.domain.repository.PrivacyScreenRepository
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

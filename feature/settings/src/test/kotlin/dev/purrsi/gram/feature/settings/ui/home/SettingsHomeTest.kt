@@ -27,6 +27,7 @@ import dev.purrsi.gram.feature.settings.ui.SettingsScreen
 import dev.purrsi.gram.feature.settings.ui.SettingsSubPage
 import dev.purrsi.gram.feature.settings.ui.SettingsUiState
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -35,7 +36,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

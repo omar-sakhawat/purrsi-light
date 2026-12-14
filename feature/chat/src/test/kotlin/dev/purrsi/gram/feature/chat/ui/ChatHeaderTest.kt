@@ -21,6 +21,8 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.history
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.message
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.supergroup
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.user
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -30,8 +32,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.Duration
-import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** The header of [ChatViewModel]: title, avatar and every kind of subtitle. */

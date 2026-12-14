@@ -5,9 +5,9 @@ import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.domain.repository.PushTokenSource
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 /**
  * The `gms` flavor's push service, Firebase Cloud Messaging (`docs/adr/0004-push-delivery.md`). Its automatic start is

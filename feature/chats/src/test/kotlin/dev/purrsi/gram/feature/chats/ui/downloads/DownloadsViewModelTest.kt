@@ -14,6 +14,7 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.FakeChatRepository
 import dev.purrsi.gram.feature.chats.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -29,7 +30,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * [DownloadsViewModel] on [FakeDownloadsRepository]: the part shown first and the one chosen, kept across process

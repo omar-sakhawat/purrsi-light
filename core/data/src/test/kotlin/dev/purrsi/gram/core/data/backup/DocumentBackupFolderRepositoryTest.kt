@@ -12,6 +12,13 @@ import dev.purrsi.gram.core.domain.model.BackupRestored
 import dev.purrsi.gram.core.domain.model.BackupSection
 import dev.purrsi.gram.core.domain.repository.BackupRepository
 import dev.purrsi.gram.core.testing.FakeBackupSettingsRepository
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.FileNotFoundException
+import java.io.InputStream
+import java.io.OutputStream
+import java.time.Instant
+import java.time.ZoneId
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
@@ -21,13 +28,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import java.io.FileNotFoundException
-import java.io.InputStream
-import java.io.OutputStream
-import java.time.Instant
-import java.time.ZoneId
 
 /** [DocumentBackupFolderRepository] on a folder in memory and a fake backup writer. */
 class DocumentBackupFolderRepositoryTest {

@@ -36,9 +36,9 @@ import dev.purrsi.gram.feature.media.ui.MediaItem
 import dev.purrsi.gram.feature.media.ui.MediaViewerUiState
 import dev.purrsi.gram.feature.media.ui.VideoPlayback
 import dev.purrsi.gram.feature.media.ui.ViewerMedia
+import java.io.File
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-import java.io.File
 
 /**
  * The viewer's states for previews and screenshot tests: a photo with a caption (with Share and Save, or in a chat

@@ -1,12 +1,12 @@
 package dev.purrsi.gram.feature.chat.ui.location
 
 import dev.purrsi.gram.core.domain.model.Location
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
-import java.util.Locale
 
 /** How the "Location" sheet writes coordinates and accuracy: hemispheres, five decimals, the language's units. */
 @RunWith(RobolectricTestRunner::class)

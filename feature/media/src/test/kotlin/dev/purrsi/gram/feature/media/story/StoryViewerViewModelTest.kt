@@ -34,6 +34,9 @@ import dev.purrsi.gram.feature.media.ui.FakeVideoPlayer
 import dev.purrsi.gram.feature.media.ui.FakeWallClock
 import dev.purrsi.gram.feature.media.ui.MediaFixtures
 import dev.purrsi.gram.feature.media.ui.player.VideoKind
+import java.time.Instant
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
@@ -57,9 +60,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 
 /**
  * The stories viewer: where it opens, playing and moving on, taps, pausing, changing chats, the end, marking viewed,

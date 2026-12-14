@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.ReactionNotificationSettings
 import dev.purrsi.gram.core.domain.model.ReactionNotificationSource
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * What the reactions page shows: the [settings] as TDLib announced them, or a choice on its way to Telegram; null until

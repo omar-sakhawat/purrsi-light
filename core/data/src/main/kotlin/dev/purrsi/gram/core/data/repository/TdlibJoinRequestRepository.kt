@@ -7,9 +7,9 @@ import dev.purrsi.gram.core.domain.model.JoinRequest
 import dev.purrsi.gram.core.domain.model.JoinRequestsPage
 import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [JoinRequestRepository] on TDLib's `getChatJoinRequests` (every link's requests: an empty link),

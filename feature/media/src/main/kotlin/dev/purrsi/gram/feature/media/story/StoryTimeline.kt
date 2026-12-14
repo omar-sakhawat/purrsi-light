@@ -4,6 +4,10 @@ import androidx.compose.runtime.mutableFloatStateOf
 import dev.purrsi.gram.feature.media.ui.player.PlaySource
 import dev.purrsi.gram.feature.media.ui.player.VideoKind
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -11,10 +15,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TimeMark
-import kotlin.time.TimeSource
 
 /**
  * How far the story on screen has played, for [StoryViewerViewModel]: the segment of the story fills over its length,

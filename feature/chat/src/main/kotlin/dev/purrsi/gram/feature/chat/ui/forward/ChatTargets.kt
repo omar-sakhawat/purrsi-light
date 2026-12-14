@@ -21,6 +21,7 @@ import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.feature.chat.ui.userId
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -42,7 +43,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 /**
  * The chats a sheet that picks chats offers (the forward sheet, `ChatForwarding`; the share sheet, `ShareViewModel`):

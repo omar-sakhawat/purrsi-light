@@ -6,6 +6,7 @@ import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.KeywordAlertsRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -13,7 +14,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 /**
  * The chat list's "Keyword alerts" tab (board 30, owner decision 2026-11-15): the chats with a match of the user's

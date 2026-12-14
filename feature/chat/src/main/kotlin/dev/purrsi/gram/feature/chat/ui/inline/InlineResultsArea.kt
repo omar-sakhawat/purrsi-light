@@ -81,10 +81,10 @@ import dev.purrsi.gram.feature.chat.ui.bot.isHardwareEnter
 import dev.purrsi.gram.feature.chat.ui.composer.ScheduleDialog
 import dev.purrsi.gram.feature.chat.ui.content.PreviewImages
 import dev.purrsi.gram.feature.chat.ui.preview.InlinePreviewData
+import java.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
-import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

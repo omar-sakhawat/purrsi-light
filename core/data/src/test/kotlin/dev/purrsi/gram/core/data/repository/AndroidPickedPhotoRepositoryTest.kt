@@ -8,6 +8,7 @@ import dev.purrsi.gram.core.data.attachment.ImageInfo
 import dev.purrsi.gram.core.data.attachment.Orientation
 import dev.purrsi.gram.core.data.attachment.UploadFiles
 import dev.purrsi.gram.core.domain.repository.PickedPhotoLimits
+import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -18,7 +19,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
 
 /**
  * [AndroidPickedPhotoRepository] on fake content and decoders: a picked image becomes an upright JPEG copy no larger

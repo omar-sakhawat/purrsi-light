@@ -1,7 +1,7 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import java.io.File
+import org.drinkless.tdlib.TdApi
 
 /**
  * The demo's state: the sample chats ([DemoData]) with what the user did to them. Each change returns the updates

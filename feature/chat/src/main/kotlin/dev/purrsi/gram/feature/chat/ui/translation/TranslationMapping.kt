@@ -13,10 +13,10 @@ import dev.purrsi.gram.feature.chat.ui.OverlayCopies
 import dev.purrsi.gram.feature.chat.ui.SummaryEvent
 import dev.purrsi.gram.feature.chat.ui.TranslationEffect
 import dev.purrsi.gram.feature.chat.ui.TranslationEvent
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
-import java.util.Locale
 
 /**
  * The state with each bubble of [translations] showing its translation in place of its text, its meta shown for the

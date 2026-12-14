@@ -61,10 +61,10 @@ import dev.purrsi.gram.feature.media.ui.zoom.ZoomBounds
 import dev.purrsi.gram.feature.media.ui.zoom.ZoomState
 import dev.purrsi.gram.feature.media.ui.zoom.detectZoomGestures
 import dev.purrsi.gram.feature.media.ui.zoom.fittedSize
+import java.text.NumberFormat
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

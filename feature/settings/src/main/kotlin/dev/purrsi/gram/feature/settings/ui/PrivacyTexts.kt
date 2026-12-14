@@ -12,8 +12,8 @@ import dev.purrsi.gram.core.domain.model.PrivacyExceptions
 import dev.purrsi.gram.core.domain.model.PrivacyRules
 import dev.purrsi.gram.core.domain.model.PrivacySetting
 import dev.purrsi.gram.feature.settings.R
-import kotlinx.collections.immutable.toImmutableList
 import java.text.NumberFormat
+import kotlinx.collections.immutable.toImmutableList
 
 // The texts of the privacy settings (REQUIREMENTS.md FR-S1): their names, their choices and their exceptions.
 

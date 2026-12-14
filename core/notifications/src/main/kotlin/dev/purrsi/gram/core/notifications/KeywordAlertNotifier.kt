@@ -22,6 +22,9 @@ import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.domain.repository.KeywordAlertsRepository
 import dev.purrsi.gram.core.ui.text.bidiIsolated
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -29,9 +32,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** What the keyword alerts of the account in [slot] need from its repositories. */
 internal class KeywordAlertAccount(

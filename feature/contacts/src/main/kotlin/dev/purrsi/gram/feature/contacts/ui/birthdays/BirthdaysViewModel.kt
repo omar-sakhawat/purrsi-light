@@ -15,6 +15,14 @@ import dev.purrsi.gram.core.domain.repository.BirthdayRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import java.time.Instant
+import java.time.LocalDate
+import java.time.MonthDay
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+import javax.inject.Inject
+import kotlin.math.abs
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
@@ -26,14 +34,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
-import java.time.MonthDay
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
-import java.util.Locale
-import javax.inject.Inject
-import kotlin.math.abs
 
 /**
  * The Birthdays page (`REQUIREMENTS.md` FR-X18) as [uiState]: the contacts Telegram names as having a birthday these

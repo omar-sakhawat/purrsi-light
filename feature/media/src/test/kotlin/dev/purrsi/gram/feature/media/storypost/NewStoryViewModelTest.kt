@@ -17,6 +17,8 @@ import dev.purrsi.gram.core.domain.model.TextEntityType
 import dev.purrsi.gram.feature.media.storypost.FakeAttachmentRepository.Companion.CAMERA_FILE
 import dev.purrsi.gram.feature.media.storypost.FakeAttachmentRepository.Companion.photo
 import dev.purrsi.gram.feature.media.storypost.FakeAttachmentRepository.Companion.video
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -32,8 +34,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 
 /**
  * Picking a story's photos and videos (`docs/adr/0036-posting-stories.md`): the picker opening once, items added in

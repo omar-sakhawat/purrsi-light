@@ -6,6 +6,7 @@ import dev.purrsi.gram.core.datastore.DataStoreChatWallpaperSeedsRepository
 import dev.purrsi.gram.core.datastore.DataStoreSettingsBackupRepository
 import dev.purrsi.gram.core.domain.model.ChatWallpaperSeeds
 import dev.purrsi.gram.core.domain.model.ColorSource
+import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -16,7 +17,6 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.io.File
 
 /**
  * The color source and the chat wallpaper's seeds through a backup

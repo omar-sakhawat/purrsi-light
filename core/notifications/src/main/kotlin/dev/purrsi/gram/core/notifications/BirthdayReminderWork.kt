@@ -6,9 +6,9 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import dev.purrsi.gram.core.domain.model.BirthdayReminder
-import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.time.Instant
+import kotlinx.coroutines.flow.first
 
 /** WorkManager's side of the birthday reminders' scheduling, a seam for tests. */
 internal interface BirthdayReminderWork {

@@ -19,6 +19,12 @@ import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.domain.repository.BackupRepository
 import dev.purrsi.gram.core.domain.repository.LockedChatIdsRepository
 import dev.purrsi.gram.core.domain.repository.SettingsBackupRepository
+import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
+import java.time.Instant
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.collections.immutable.toImmutableSet
@@ -28,12 +34,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.IOException
-import java.io.InputStream
-import java.io.OutputStream
-import java.time.Instant
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [BackupRepository] in [BackupFile]s: a body of the `settings` section ([SettingsBackupRepository]) and an `account`

@@ -57,9 +57,9 @@ import dev.purrsi.gram.feature.settings.ui.SettingsPageSelection
 import dev.purrsi.gram.feature.settings.ui.SettingsRoute
 import dev.purrsi.gram.feature.settings.ui.SettingsSubPage
 import dev.purrsi.gram.feature.settings.ui.settingsPageColor
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import kotlin.reflect.KClass
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

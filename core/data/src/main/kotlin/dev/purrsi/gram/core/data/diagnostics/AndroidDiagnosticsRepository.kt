@@ -10,13 +10,13 @@ import dev.purrsi.gram.core.domain.model.CrashReport
 import dev.purrsi.gram.core.domain.model.DiagnosticReport
 import dev.purrsi.gram.core.domain.repository.DiagnosticsRepository
 import dev.purrsi.gram.core.tdlib.TdlibDirectories
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
 import javax.inject.Inject
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /**
  * The feedback report from what is on the device (`docs/TESTING_GUIDE.md`): [AppInfo], the device, the crash

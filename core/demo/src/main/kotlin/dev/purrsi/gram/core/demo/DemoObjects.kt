@@ -1,7 +1,7 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import java.io.File
+import org.drinkless.tdlib.TdApi
 
 /** TDLib's file objects for the demo's [DemoFile]s: remote until written, then local and complete. */
 internal object DemoFiles {

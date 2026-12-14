@@ -5,8 +5,8 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.ChatBoostStatus
 import dev.purrsi.gram.core.domain.repository.ChatBoostRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [ChatBoostRepository] on TDLib's `getChatBoostStatus` and `getAvailableChatBoostSlots`, read only: nothing here

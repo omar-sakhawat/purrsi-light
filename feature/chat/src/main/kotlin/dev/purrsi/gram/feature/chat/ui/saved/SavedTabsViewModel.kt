@@ -13,6 +13,7 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.SavedMessagesTopicRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chat.R
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -28,7 +29,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The tabs of Saved Messages (`docs/DESIGN_SYSTEM.md` §6 "Saved Messages tabs"): "All", then its topics in TDLib's

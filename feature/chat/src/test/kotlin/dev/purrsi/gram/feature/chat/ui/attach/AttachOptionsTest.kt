@@ -18,6 +18,7 @@ import dev.purrsi.gram.feature.chat.ui.ComponentActivityRegistration
 import dev.purrsi.gram.feature.chat.ui.EXPANDED
 import dev.purrsi.gram.feature.chat.ui.FONT_SCALE_200
 import dev.purrsi.gram.feature.chat.ui.NARROW
+import kotlin.math.roundToInt
 import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -26,7 +27,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import kotlin.math.roundToInt
 
 /**
  * The attach menu's options (owner decision 2026-12-04): all in sight in centred rows of tiles of one width, with

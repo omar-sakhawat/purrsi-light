@@ -99,11 +99,11 @@ import dev.purrsi.gram.feature.chats.navigation.rowFocus
 import dev.purrsi.gram.feature.chats.navigation.rowFocusList
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewStates
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.seconds
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

@@ -1,13 +1,13 @@
 package dev.purrsi.gram.feature.chats.ui
 
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The connection's state as the chat list's header shows it (`REQUIREMENTS.md` FR-L5): [ConnectionStatus.Ready] until

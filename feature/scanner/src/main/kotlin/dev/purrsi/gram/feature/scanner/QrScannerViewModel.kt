@@ -12,6 +12,8 @@ import dev.purrsi.gram.core.domain.model.LinkTarget
 import dev.purrsi.gram.core.domain.model.isTelegramLink
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.navigation.QrScannerRoute
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -21,8 +23,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.IOException
-import javax.inject.Inject
 
 /** What the QR code scanner shows (`REQUIREMENTS.md` FR-P5, `docs/DESIGN_SYSTEM.md` §6 "QR code scanner"). */
 @Immutable

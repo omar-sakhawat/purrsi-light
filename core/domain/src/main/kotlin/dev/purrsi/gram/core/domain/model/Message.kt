@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.domain.model
 
 import dev.purrsi.gram.core.common.result.DomainError
-import kotlinx.collections.immutable.ImmutableList
 import kotlin.time.Duration
+import kotlinx.collections.immutable.ImmutableList
 
 /**
  * A message in a chat, for the conversation screen and the chat list preview (`REQUIREMENTS.md` FR-C1–C4). Plain data,

@@ -1,5 +1,7 @@
 package dev.purrsi.gram.feature.chat.ui.inline
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.Flow
@@ -7,8 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Whether the user lets each inline bot that asks for it know their location (td_api.tl `userTypeBot.need_location`),

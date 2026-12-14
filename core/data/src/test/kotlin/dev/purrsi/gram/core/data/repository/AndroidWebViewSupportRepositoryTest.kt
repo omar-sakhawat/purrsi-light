@@ -2,6 +2,7 @@ package dev.purrsi.gram.core.data.repository
 
 import android.util.AndroidRuntimeException
 import androidx.webkit.WebViewFeature
+import java.util.concurrent.Executors
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -10,7 +11,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.util.concurrent.Executors
 
 /** Whether WebView runs Mini Apps: both of androidx.webkit's features, asked off the main thread. */
 @RunWith(RobolectricTestRunner::class)

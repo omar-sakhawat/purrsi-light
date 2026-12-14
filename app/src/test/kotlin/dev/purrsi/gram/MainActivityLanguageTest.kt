@@ -13,6 +13,8 @@ import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
@@ -21,8 +23,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
-import javax.inject.Inject
 import dev.purrsi.gram.feature.auth.R as AuthR
 
 /**

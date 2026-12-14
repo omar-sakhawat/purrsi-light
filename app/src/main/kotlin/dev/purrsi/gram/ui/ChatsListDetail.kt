@@ -71,10 +71,10 @@ import dev.purrsi.gram.feature.chats.navigation.ChatRowFocus
 import dev.purrsi.gram.feature.chats.navigation.GlobalSearchState
 import dev.purrsi.gram.feature.chats.navigation.SearchPane
 import dev.purrsi.gram.navigation.ChatToShow
+import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
-import kotlin.math.min
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

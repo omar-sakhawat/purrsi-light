@@ -44,9 +44,9 @@ import dev.purrsi.gram.feature.settings.ui.network.DataOptionsViewModel
 import dev.purrsi.gram.feature.settings.ui.network.NetworkGroup
 import dev.purrsi.gram.feature.settings.ui.network.ProxyRowActions
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
+import java.text.NumberFormat
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

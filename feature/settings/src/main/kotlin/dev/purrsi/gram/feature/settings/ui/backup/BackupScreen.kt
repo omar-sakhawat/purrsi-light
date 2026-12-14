@@ -32,10 +32,10 @@ import dev.purrsi.gram.feature.settings.ui.SettingsExplainer
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
-import kotlinx.coroutines.launch
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlinx.coroutines.launch
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

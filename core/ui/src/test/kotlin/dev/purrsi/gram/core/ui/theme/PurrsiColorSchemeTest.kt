@@ -7,6 +7,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.ThemePalette
+import kotlin.math.max
+import kotlin.math.min
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -14,8 +16,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 import org.junit.jupiter.params.provider.ValueSource
-import kotlin.math.max
-import kotlin.math.min
 
 class PurrsiColorSchemeTest {
     // Stand-ins for the platform's Material You schemes.

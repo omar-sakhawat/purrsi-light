@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.StickerSetKind
 import dev.purrsi.gram.core.domain.repository.StickerSetRepository
 import dev.purrsi.gram.core.navigation.StickerSetListRoute
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -23,7 +24,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Settings → Stickers' Trending stickers ([archived] false) or Archived stickers page (`REQUIREMENTS.md` FR-C5), or

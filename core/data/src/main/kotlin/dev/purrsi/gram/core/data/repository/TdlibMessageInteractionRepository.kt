@@ -14,10 +14,10 @@ import dev.purrsi.gram.core.domain.model.MessageViewer
 import dev.purrsi.gram.core.domain.model.ReactionType
 import dev.purrsi.gram.core.domain.repository.MessageInteractionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [MessageInteractionRepository] on TDLib's `getMessageViewers` and `getMessageAddedReactions`, one request per call,

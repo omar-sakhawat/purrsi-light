@@ -1,12 +1,12 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.lang.reflect.Field
 import java.lang.reflect.Modifier
+import org.drinkless.tdlib.TdApi
 
 /**
  * Writes TDLib's objects to bytes and back, so the demo's journal can keep the functions the user's actions sent

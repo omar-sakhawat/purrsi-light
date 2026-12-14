@@ -5,8 +5,8 @@ import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.repository.SuggestedPostRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [SuggestedPostRepository] on `approveSuggestedPost` and `declineSuggestedPost`, without a cache: TDLib reports the

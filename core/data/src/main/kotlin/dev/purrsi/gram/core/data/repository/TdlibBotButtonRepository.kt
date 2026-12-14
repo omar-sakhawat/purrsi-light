@@ -12,10 +12,10 @@ import dev.purrsi.gram.core.domain.repository.BotButtonRepository
 import dev.purrsi.gram.core.tdlib.TdError
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [BotButtonRepository] on `getCallbackQueryAnswer`, `getLoginUrlInfo`, `getLoginUrl`, `shareUsersWithBot` and

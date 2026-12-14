@@ -19,6 +19,7 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.feature.settings.R
+import javax.inject.Inject
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
@@ -40,7 +41,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

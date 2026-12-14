@@ -27,6 +27,7 @@ import dev.purrsi.gram.feature.chat.ui.search.ChatSearch
 import dev.purrsi.gram.feature.chat.ui.search.FakeChatSearchRepository.Companion.found
 import dev.purrsi.gram.feature.chat.ui.search.FakeGroupInfoRepository.Companion.page
 import dev.purrsi.gram.feature.chat.ui.search.SearchResults
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -40,7 +41,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.Instant
 
 /**
  * The search in the conversation of [ChatViewModel] (`REQUIREMENTS.md` §5.9): opening and closing it, searching what

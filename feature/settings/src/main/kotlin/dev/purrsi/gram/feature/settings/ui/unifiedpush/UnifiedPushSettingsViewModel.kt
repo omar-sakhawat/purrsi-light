@@ -7,6 +7,11 @@ import dev.purrsi.gram.core.domain.model.UnifiedPushRegistration
 import dev.purrsi.gram.core.domain.repository.PushDistributors
 import dev.purrsi.gram.core.domain.repository.UnifiedPushRepository
 import dev.purrsi.gram.core.domain.repository.UnifiedPushTester
+import java.net.URI
+import java.net.URISyntaxException
+import java.util.Optional
+import javax.inject.Inject
+import kotlin.jvm.optionals.getOrNull
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,11 +21,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.net.URI
-import java.net.URISyntaxException
-import java.util.Optional
-import javax.inject.Inject
-import kotlin.jvm.optionals.getOrNull
 
 /**
  * The UnifiedPush switch of Settings → Notifications (`docs/adr/0043-unifiedpush-for-foss.md`, point 4): on, with one

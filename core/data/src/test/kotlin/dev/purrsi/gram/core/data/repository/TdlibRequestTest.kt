@@ -5,6 +5,7 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -16,7 +17,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.minutes
 
 /** [requestWhenReady]: a request sent only once TDLib has opened its database, and only for a signed-in account. */
 @OptIn(ExperimentalCoroutinesApi::class)

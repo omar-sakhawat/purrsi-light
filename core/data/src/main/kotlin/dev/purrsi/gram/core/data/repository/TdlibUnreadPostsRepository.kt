@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.data.mapper.toMessage
 import dev.purrsi.gram.core.domain.model.Message
 import dev.purrsi.gram.core.domain.repository.UnreadPostsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [UnreadPostsRepository] on TDLib's `getChatHistory`, from the message to read after with an offset of

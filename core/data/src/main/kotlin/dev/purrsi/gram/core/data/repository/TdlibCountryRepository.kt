@@ -9,8 +9,8 @@ import dev.purrsi.gram.core.domain.model.Country
 import dev.purrsi.gram.core.domain.model.PhoneNumberInfo
 import dev.purrsi.gram.core.domain.repository.CountryRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /** [CountryRepository] on TDLib's country list, which works before login too. */
 @AccountScoped

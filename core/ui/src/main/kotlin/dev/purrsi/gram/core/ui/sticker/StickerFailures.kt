@@ -2,8 +2,8 @@ package dev.purrsi.gram.core.ui.sticker
 
 import android.graphics.Bitmap
 import android.util.Log
-import kotlinx.coroutines.CancellationException
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
 
 /**
  * The sticker files that could not be drawn, and the guard that finds them: sticker files come from the network, and

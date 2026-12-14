@@ -2,13 +2,13 @@ package dev.purrsi.gram.core.data.speech
 
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 /** [offlineVoice]: only installed voices that need no network, of the device's language, the closest first. */
 @RunWith(RobolectricTestRunner::class)

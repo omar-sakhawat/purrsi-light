@@ -9,13 +9,13 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.PickedSongRepository
 import dev.purrsi.gram.core.domain.repository.ProfileMusicRepository
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * A profile's music (boards 13a, 13b), keyed by the user (`hiltViewModel(key = …)`), read once [start] names them:

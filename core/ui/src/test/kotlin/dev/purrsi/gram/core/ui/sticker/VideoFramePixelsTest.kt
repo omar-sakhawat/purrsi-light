@@ -2,11 +2,11 @@ package dev.purrsi.gram.core.ui.sticker
 
 import dev.purrsi.gram.core.ui.sticker.VideoFramePixels.Picture
 import dev.purrsi.gram.core.ui.sticker.VideoFramePixels.PlaneBuffer
+import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.nio.ByteBuffer
 
 /** [VideoFramePixels] on small frames laid out the ways the platform's decoders lay them out. */
 class VideoFramePixelsTest {

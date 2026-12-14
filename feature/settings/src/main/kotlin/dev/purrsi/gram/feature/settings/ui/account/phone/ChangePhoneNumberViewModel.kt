@@ -15,6 +15,8 @@ import dev.purrsi.gram.core.domain.repository.PhoneNumberChangeRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.phone.PhoneNumberForm
 import dev.purrsi.gram.core.ui.phone.toUiModel
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -30,8 +32,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Changing the account's phone number (`REQUIREMENTS.md` FR-S1, `ChangePhoneNumberRoute`): the explanation, the new

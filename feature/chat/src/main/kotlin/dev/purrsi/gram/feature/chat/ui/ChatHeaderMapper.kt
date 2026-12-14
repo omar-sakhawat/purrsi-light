@@ -18,10 +18,10 @@ import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.core.ui.text.shortName
 import dev.purrsi.gram.core.ui.text.stateText
 import dev.purrsi.gram.feature.chat.ui.secret.SecretChatHeader
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.time.Instant
 import dev.purrsi.gram.feature.chat.R as ChatR
 
 /**

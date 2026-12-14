@@ -10,10 +10,10 @@ import dagger.hilt.components.SingletonComponent
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
+import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.time.Duration
 
 /**
  * A reminder notification's "Snooze 1 h" ([ReminderNotificationBuilder]): moves the reminder an hour from now in its

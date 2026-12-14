@@ -18,6 +18,8 @@ import dev.purrsi.gram.core.domain.repository.PrivacyRepository
 import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.component.PhotoTask
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -36,8 +38,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * The Edit profile page (`REQUIREMENTS.md` FR-S1, Account): the user's photo, names, username, bio and birthday.

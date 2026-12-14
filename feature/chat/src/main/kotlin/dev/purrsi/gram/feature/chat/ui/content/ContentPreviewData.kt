@@ -36,9 +36,9 @@ import dev.purrsi.gram.core.domain.model.Video
 import dev.purrsi.gram.core.domain.model.VideoNote
 import dev.purrsi.gram.core.domain.model.VoiceNote
 import dev.purrsi.gram.core.domain.model.Waveform
+import java.io.ByteArrayOutputStream
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.io.ByteArrayOutputStream
 
 /**
  * Sample content for the previews and screenshot tests ([ContentSamples]). File ids are distinct, so the preview

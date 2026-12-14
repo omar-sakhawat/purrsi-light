@@ -6,6 +6,9 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.model.BirthdayReminder
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -13,9 +16,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the birthday reminders' rings scheduled (`REQUIREMENTS.md` FR-X18), as [ReminderAlarms] does the message

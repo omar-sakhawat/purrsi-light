@@ -2,8 +2,8 @@ import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.variant.AndroidComponentsExtension
 import com.android.build.api.variant.HasHostTests
 import com.android.build.api.variant.HostTestBuilder
-import dev.purrsi.gram.buildlogic.PurrsiAndroid
 import dev.purrsi.gram.buildlogic.PruneStaleGoldens
+import dev.purrsi.gram.buildlogic.PurrsiAndroid
 import dev.purrsi.gram.buildlogic.RobolectricConfigTask
 import dev.purrsi.gram.buildlogic.libs
 import io.github.takahirom.roborazzi.RoborazziExtension

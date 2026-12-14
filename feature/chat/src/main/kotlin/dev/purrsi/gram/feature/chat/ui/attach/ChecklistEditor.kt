@@ -8,8 +8,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.purrsi.gram.core.domain.model.NewChecklist
-import kotlinx.collections.immutable.toImmutableList
 import java.util.Locale
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * What the form of a new checklist holds (`REQUIREMENTS.md` FR-C5): the title, 1–30 tasks, and who else may change

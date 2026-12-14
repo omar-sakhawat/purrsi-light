@@ -12,9 +12,9 @@ import dev.purrsi.gram.feature.chat.ui.ChatPeople
 import dev.purrsi.gram.feature.chat.ui.ChatTimeFormatter
 import dev.purrsi.gram.feature.chat.ui.MessageState
 import dev.purrsi.gram.feature.chat.ui.ReplyState
-import kotlinx.collections.immutable.toImmutableList
 import java.time.Instant
 import java.util.Locale
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Builds the pinned messages page's state from what [PinnedMessagesViewModel] follows: the count, the search and the

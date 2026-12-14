@@ -6,13 +6,13 @@ import dev.purrsi.gram.core.domain.model.Proxy
 import dev.purrsi.gram.core.domain.model.SavedProxy
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Keeps every account's proxies in step with the active account's (`docs/adr/0027-proxies.md`, owner decision

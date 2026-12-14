@@ -14,6 +14,8 @@ import dev.purrsi.gram.core.domain.model.ChatSettings
 import dev.purrsi.gram.core.domain.model.GroupKind
 import dev.purrsi.gram.core.domain.repository.ChatSettingsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -26,8 +28,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [ChatSettingsRepository] on TDLib: the chat (`getChat`: reactions, protected content), a supergroup or channel

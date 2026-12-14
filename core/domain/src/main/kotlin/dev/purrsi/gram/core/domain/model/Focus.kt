@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.domain.model
 
+import java.time.DayOfWeek
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
-import java.time.DayOfWeek
 
 // Focus profiles (board 31, owner decisions 2026-11-15): kept on this phone only, never sent to Telegram. One profile
 // is on at a time; a profile turned on by hand overrides the schedule until the schedule's next change. Focus changes

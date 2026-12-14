@@ -19,6 +19,8 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.testing.TdApiFixtures.message
 import dev.purrsi.gram.core.testing.TdApiFixtures.messages
+import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -32,8 +34,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
-import kotlin.time.Duration.Companion.milliseconds
 
 /** What [TdlibShareRepository] sends to several chats, and how it keeps and frees the copies of shared files. */
 @OptIn(ExperimentalCoroutinesApi::class)

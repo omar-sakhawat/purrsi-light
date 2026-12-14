@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.data.mapper.toGiveawayInfo
 import dev.purrsi.gram.core.domain.model.GiveawayInfo
 import dev.purrsi.gram.core.domain.repository.GiveawayRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [GiveawayRepository] on `getGiveawayInfo`, without a cache: TDLib asks Telegram each time, and the answer changes

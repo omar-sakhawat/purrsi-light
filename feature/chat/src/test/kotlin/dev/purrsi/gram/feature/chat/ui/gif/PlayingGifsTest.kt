@@ -1,11 +1,11 @@
 package dev.purrsi.gram.feature.chat.ui.gif
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
 import kotlin.math.abs
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /** The trace counter of the GIFs playing follows each start and stop, in order, from any thread. */
 class PlayingGifsTest {

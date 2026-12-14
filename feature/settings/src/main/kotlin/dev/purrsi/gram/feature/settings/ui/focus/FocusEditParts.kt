@@ -60,9 +60,9 @@ import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.SettingsSegment
 import dev.purrsi.gram.feature.settings.ui.SwitchItem
-import kotlinx.collections.immutable.persistentListOf
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlinx.collections.immutable.persistentListOf
 
 // The parts of the Focus profile editor (FocusEditScreen), board 31.
 

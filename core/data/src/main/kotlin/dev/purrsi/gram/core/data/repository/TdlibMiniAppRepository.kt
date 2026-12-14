@@ -21,11 +21,11 @@ import dev.purrsi.gram.core.domain.model.MiniAppUserAction
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.repository.MiniAppRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [MiniAppRepository] on TDLib's web app functions. Nothing is cached: each address is built by Telegram's server for

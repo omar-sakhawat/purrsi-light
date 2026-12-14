@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.data.mapper.toAuthCodeType
 import dev.purrsi.gram.core.domain.model.LoginCodeInfo
 import dev.purrsi.gram.core.domain.repository.PhoneNumberChangeRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [PhoneNumberChangeRepository] on TDLib's `sendPhoneNumberCode` with `phoneNumberCodeTypeChange`,

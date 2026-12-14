@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.domain.model
 
+import kotlin.time.TimeSource
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.time.TimeSource
 
 class AuthModelTest {
     @Test

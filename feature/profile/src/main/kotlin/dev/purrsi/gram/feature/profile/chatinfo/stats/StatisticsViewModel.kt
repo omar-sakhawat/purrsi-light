@@ -19,6 +19,8 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.profile.R
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -31,8 +33,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import java.util.Locale
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

@@ -9,12 +9,12 @@ import dev.purrsi.gram.feature.settings.ui.ComponentActivityRegistration
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsScreen
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsUiState
 import dev.purrsi.gram.feature.settings.ui.captureScreen
+import java.time.LocalTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.time.LocalTime
 
 /**
  * The Daily digest's rows on the Notifications page (`REQUIREMENTS.md` FR-X23), the kinds of chats still loading so

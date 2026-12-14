@@ -14,6 +14,7 @@ import dev.purrsi.gram.core.domain.repository.ChatJoinRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.ChatInviteRoute
 import dev.purrsi.gram.core.ui.text.fullName
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -27,7 +28,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The join sheet of invite link [inviteLink] (`REQUIREMENTS.md` FR-P5, `docs/adr/0013-deep-links.md`): asks Telegram

@@ -16,13 +16,13 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import dev.purrsi.gram.feature.calls.engine.CallTrace
 import dev.purrsi.gram.feature.calls.engine.FrameRateCounter
 import dev.purrsi.gram.feature.calls.engine.VideoFrameSink
+import java.nio.ByteBuffer
+import java.util.concurrent.ConcurrentLinkedQueue
 import org.webrtc.EglBase
 import org.webrtc.EglRenderer
 import org.webrtc.GlRectDrawer
 import org.webrtc.JavaI420Buffer
 import org.webrtc.VideoFrame
-import java.nio.ByteBuffer
-import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
  * A call's video (`docs/adr/0019-video-and-group-calls-scope.md`): WebRTC's [EglRenderer], which the engine's AAR

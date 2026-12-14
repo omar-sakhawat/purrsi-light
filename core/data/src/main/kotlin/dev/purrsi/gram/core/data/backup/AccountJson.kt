@@ -9,10 +9,10 @@ import dev.purrsi.gram.core.domain.model.ChatNote
 import dev.purrsi.gram.core.domain.model.KeywordHit
 import dev.purrsi.gram.core.domain.model.MessageReminder
 import dev.purrsi.gram.core.domain.model.Snippet
+import java.time.Instant
 import kotlinx.collections.immutable.toImmutableList
 import org.json.JSONArray
 import org.json.JSONObject
-import java.time.Instant
 
 /** An `account` section of a backup's body: the account's Telegram user id and its data, as JSON. */
 internal fun AccountBackup.toJson(): JSONObject =

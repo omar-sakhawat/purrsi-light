@@ -15,6 +15,8 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.text.Collator
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -31,8 +33,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
-import java.text.Collator
-import javax.inject.Inject
 
 /**
  * [ContactRepository] on TDLib's contacts. It caches nothing of its own, so it is no `TdlibUpdateCache`: TDLib has no

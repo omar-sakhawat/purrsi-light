@@ -22,9 +22,9 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.purrsi.gram.core.ui.component.scrollingListState
+import kotlin.math.sign
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kotlin.math.sign
 
 /**
  * A folder's list beside the selected one, which a swipe pulls in ([folderSwipe]): [state] as its list would show it,

@@ -11,6 +11,7 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.PowerSavingMode
 import dev.purrsi.gram.core.domain.model.PowerSavingPart
 import dev.purrsi.gram.core.domain.model.PowerSavingSettings
+import java.io.File
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -22,7 +23,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
 
 /** [DataStorePowerSavingRepository] on a real Preferences DataStore in a temporary file. */
 class DataStorePowerSavingRepositoryTest {

@@ -12,10 +12,10 @@ import dev.purrsi.gram.core.domain.model.StoryAlbumCover
 import dev.purrsi.gram.core.domain.model.StoryAlbumPage
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [StoryAlbumRepository] on TDLib's story album calls and `getChatPostedToChatPageStories`, without a cache: td_api.tl

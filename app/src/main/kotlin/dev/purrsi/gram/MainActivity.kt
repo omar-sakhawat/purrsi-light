@@ -86,6 +86,8 @@ import dev.purrsi.gram.ui.PurrsiApp
 import dev.purrsi.gram.ui.rememberLinkUriHandler
 import dev.purrsi.gram.widget.ConversationWidgetSetup
 import dev.purrsi.gram.widget.WidgetReply
+import java.util.Optional
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -96,8 +98,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Optional
-import javax.inject.Inject
 
 /**
  * The only activity. Draws edge to edge behind transparent system bars; Compose handles the insets

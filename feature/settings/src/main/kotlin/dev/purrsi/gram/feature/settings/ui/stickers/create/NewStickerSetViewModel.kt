@@ -12,6 +12,7 @@ import dev.purrsi.gram.core.domain.model.StickerSetLimits
 import dev.purrsi.gram.core.domain.model.StickerSetNameCheck
 import dev.purrsi.gram.core.domain.repository.EmojiCatalogRepository
 import dev.purrsi.gram.core.domain.repository.StickerSetCreationRepository
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Making a sticker set (`docs/DESIGN_SYSTEM.md` §6 "New sticker set", the owner's boards 21a–c) as [uiState]:

@@ -4,11 +4,11 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import dev.purrsi.gram.core.domain.model.Contrast
+import kotlin.math.max
+import kotlin.math.min
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
-import kotlin.math.max
-import kotlin.math.min
 
 /**
  * A conversation in its wallpaper's colors (`docs/adr/0041-chat-colors-from-the-wallpaper.md`) keeps the contrast the

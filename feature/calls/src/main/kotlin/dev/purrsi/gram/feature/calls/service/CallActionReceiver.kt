@@ -8,9 +8,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.feature.calls.CallManager
 import dev.purrsi.gram.feature.calls.GroupCallManager
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * "Decline", "Hang up" and "Stop sharing" of the call's notification, and "Leave" of a voice chat's (and of a live

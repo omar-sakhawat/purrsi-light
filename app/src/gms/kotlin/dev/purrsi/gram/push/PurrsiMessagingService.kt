@@ -4,8 +4,8 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
 import dev.purrsi.gram.core.domain.repository.DevicePushRepository
-import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
+import kotlinx.coroutines.runBlocking
 
 /**
  * Receives Firebase Cloud Messaging's pushes and tokens (`docs/adr/0004-push-delivery.md`). The process may have been

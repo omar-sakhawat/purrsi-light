@@ -86,10 +86,10 @@ import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.preview.PanelPreviewData
+import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

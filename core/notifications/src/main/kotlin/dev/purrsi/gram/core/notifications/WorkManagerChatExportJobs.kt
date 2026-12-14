@@ -11,11 +11,11 @@ import dev.purrsi.gram.core.domain.model.ChatExportJob
 import dev.purrsi.gram.core.domain.model.ChatExportOptions
 import dev.purrsi.gram.core.domain.model.ChatExportStatus
 import dev.purrsi.gram.core.domain.repository.ChatExportJobs
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [ChatExportJobs] on WorkManager: unique work per chat (`chat_export_<id>`) of [ChatExportWorker], expedited (it

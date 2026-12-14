@@ -10,6 +10,8 @@ import dev.purrsi.gram.core.domain.model.SavedProxy
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.domain.repository.ProxyAutoSwitchRepository
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
+import javax.inject.Inject
+import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -24,8 +26,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import javax.inject.Inject
-import kotlin.time.Duration
 
 /**
  * The Proxy page (`docs/adr/0027-proxies.md`): the proxies TDLib keeps, which one it connects through, and how each

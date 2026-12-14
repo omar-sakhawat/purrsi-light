@@ -29,6 +29,7 @@ import dev.purrsi.gram.feature.calls.system.SystemCall
 import dev.purrsi.gram.feature.calls.system.SystemCallListener
 import dev.purrsi.gram.feature.calls.system.SystemCallRequest
 import dev.purrsi.gram.feature.calls.system.SystemEndCause
+import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -47,7 +48,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration
 
 val FRONT_CAMERA = CallCamera(id = "1", isFront = true, metadata = "{\"id\":\"1\",\"is_front\":true}")
 val BACK_CAMERA = CallCamera(id = "0", isFront = false, metadata = "{\"id\":\"0\",\"is_front\":false}")

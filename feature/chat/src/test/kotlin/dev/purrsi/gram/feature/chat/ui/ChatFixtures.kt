@@ -26,9 +26,9 @@ import dev.purrsi.gram.core.domain.model.TopicColor
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.time.Instant
 
 /** Domain models for the conversation's tests, with defaults for everything a test does not care about. */
 object ChatFixtures {

@@ -7,6 +7,8 @@ import dev.purrsi.gram.core.testing.FakeDeviceLocationRepository
 import dev.purrsi.gram.core.testing.FakeMiniAppConsentRepository
 import dev.purrsi.gram.feature.miniapp.bridge.MiniAppEvent
 import dev.purrsi.gram.feature.miniapp.bridge.RequestAnswers
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -22,8 +24,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TestTimeSource
 
 /**
  * A page asking for the location (`docs/adr/0044-mini-apps.md` point 6): one answer kept per bot, a dismissal asked

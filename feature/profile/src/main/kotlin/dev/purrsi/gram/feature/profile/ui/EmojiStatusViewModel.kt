@@ -5,10 +5,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.CustomEmoji
 import dev.purrsi.gram.core.domain.repository.CustomEmojiRepository
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The custom emoji of a profile's emoji status (the owner's board 22a): [show] loads one through

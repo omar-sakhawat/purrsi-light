@@ -7,6 +7,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.repository.BackupFolderRepository
 import dev.purrsi.gram.core.domain.repository.BackupSettingsRepository
 import dev.purrsi.gram.core.domain.repository.DemoRepository
+import java.time.Instant
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,8 +17,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
-import javax.inject.Inject
 
 /** What the chat list offers about restoring a backup (`docs/adr/0039-local-backup-and-restore.md`). */
 @Immutable

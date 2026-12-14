@@ -23,6 +23,7 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
 import dev.purrsi.gram.feature.chat.ui.preview.SponsoredPreviewData
+import kotlin.math.abs
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -34,7 +35,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import kotlin.math.abs
 
 /**
  * [ReportSponsoredViews] reports exactly the views it reported before a frame of a scroll stopped walking every item

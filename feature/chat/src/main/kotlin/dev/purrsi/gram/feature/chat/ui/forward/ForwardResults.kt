@@ -1,12 +1,12 @@
 package dev.purrsi.gram.feature.chat.ui.forward
 
 import dev.purrsi.gram.feature.chat.ui.ChatEffect
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * What came of the forward destination's sheets ([ForwardViewModel]), for the snackbars of the screen below it

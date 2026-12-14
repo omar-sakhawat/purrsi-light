@@ -8,13 +8,13 @@ import dev.purrsi.gram.core.domain.model.StoryContent
 import dev.purrsi.gram.core.domain.model.Thumbnail
 import dev.purrsi.gram.core.domain.model.ThumbnailFormat
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toImmutableList
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 /** The album's cover tile, holding [count] stories where that is known. */
 internal fun StoryAlbum.toTile(count: Int? = null): StoryAlbumTile =

@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.domain.repository.CountryRepository
 import dev.purrsi.gram.core.domain.repository.DemoRepository
 import dev.purrsi.gram.core.domain.repository.DeviceAccountsRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -34,7 +35,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The Settings screen: the logged-in account at the top, and logging out with a confirmation (`REQUIREMENTS.md`

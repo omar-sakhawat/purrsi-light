@@ -36,6 +36,9 @@ import dev.purrsi.gram.core.domain.model.UnreadChatCount
 import dev.purrsi.gram.core.domain.model.UnreadMessageCount
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
@@ -54,9 +57,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import org.drinkless.tdlib.TdApi
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [ChatRepository] on TDLib's chats. TDLib announces each chat with `updateNewChat` before any of its ids reaches the

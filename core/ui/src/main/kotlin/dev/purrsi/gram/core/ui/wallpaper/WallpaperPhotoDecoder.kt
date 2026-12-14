@@ -21,10 +21,10 @@ import coil3.size.Dimension
 import coil3.size.Precision
 import coil3.size.Scale
 import coil3.size.Size
-import okio.FileSystem
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
+import okio.FileSystem
 
 /**
  * Decodes a sharp photo wallpaper as Coil's own decoder does from Android 10 on (`ImageDecoder`, filling the window's

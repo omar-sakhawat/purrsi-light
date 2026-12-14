@@ -6,10 +6,10 @@ import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatOpeningsRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Records a chat as opened ([ChatOpeningsRepository.markOpened], `REQUIREMENTS.md` FR-X24) each time its conversation

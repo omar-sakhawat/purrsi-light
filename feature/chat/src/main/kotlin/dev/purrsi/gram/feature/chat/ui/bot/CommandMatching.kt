@@ -1,8 +1,8 @@
 package dev.purrsi.gram.feature.chat.ui.bot
 
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import java.util.Locale
 
 /**
  * The command being typed in [text], for the suggestions above the composer: what follows its "/", where the text is a

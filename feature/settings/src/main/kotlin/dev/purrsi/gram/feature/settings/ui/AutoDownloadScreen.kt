@@ -35,9 +35,9 @@ import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
  * The automatic download page of [network]: hoists [AutoDownloadViewModel] and shows why a change could not be saved

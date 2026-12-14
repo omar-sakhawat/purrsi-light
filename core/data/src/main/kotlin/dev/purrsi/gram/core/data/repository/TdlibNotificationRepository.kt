@@ -14,6 +14,8 @@ import dev.purrsi.gram.core.domain.model.NotificationGroup
 import dev.purrsi.gram.core.domain.repository.NotificationRepository
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -28,8 +30,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [NotificationRepository] on TDLib's notification engine (`docs/TDLIB.md`, Notifications). TDLib leaves the engine

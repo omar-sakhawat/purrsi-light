@@ -25,6 +25,7 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.core.ui.time.AndroidTimePatterns
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.di.TimeModule
+import java.util.concurrent.atomic.AtomicBoolean
 import org.drinkless.tdlib.TdApi
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +33,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The Chats tab as a phone shows it, with the floating navigation bar, the "New chat" button beside it and the list

@@ -7,10 +7,10 @@ import dev.purrsi.gram.core.domain.model.BackupFolder
 import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.model.BackupOpening
 import dev.purrsi.gram.core.domain.repository.BackupFolderRepository
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
-import java.time.Instant
 
 /**
  * [BackupFolderRepository] in memory: tests set the kept [folder], the backup files there or picked ([files], with

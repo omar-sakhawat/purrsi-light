@@ -16,6 +16,7 @@ import dev.purrsi.gram.core.domain.model.rights
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.ChatSettingsRepository
 import dev.purrsi.gram.core.navigation.ChatSettingsRoute
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -35,7 +36,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The settings page of group or channel [chatId] (`REQUIREMENTS.md` FR-P3): reactions, restricting saving content

@@ -65,6 +65,10 @@ import dev.purrsi.gram.feature.chat.ui.player.MessageOrigin
 import dev.purrsi.gram.feature.chat.ui.player.NowPlaying
 import dev.purrsi.gram.feature.chat.ui.player.PlaybackAccount
 import dev.purrsi.gram.feature.chat.ui.player.PlaybackControls
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -79,10 +83,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onStart
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 
 // Fakes of the domain repositories the conversation reads, holding their state in flows the tests set.
 

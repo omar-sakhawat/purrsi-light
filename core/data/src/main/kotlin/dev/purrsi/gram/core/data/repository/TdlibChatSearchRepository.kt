@@ -13,11 +13,11 @@ import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.repository.ChatSearchRepository
 import dev.purrsi.gram.core.domain.repository.ChatSearchRepository.Companion.PAGE_SIZE
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.time.Instant
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import java.time.Instant
-import javax.inject.Inject
 
 /**
  * [ChatSearchRepository] on TDLib, without a cache: each search is asked for when the user types or pages.

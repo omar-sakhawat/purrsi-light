@@ -10,6 +10,9 @@ import dev.purrsi.gram.core.domain.repository.FileRange
 import dev.purrsi.gram.core.domain.repository.FileStreamRepository
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -17,9 +20,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
 
 /**
  * [FileStreamRepository] on TDLib's partial downloads: `downloadFile` from an offset (`limit` 0: to the end), then

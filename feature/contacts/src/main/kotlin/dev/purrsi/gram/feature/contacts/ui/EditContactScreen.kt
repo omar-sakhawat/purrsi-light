@@ -70,8 +70,8 @@ import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.contacts.R
 import dev.purrsi.gram.feature.contacts.ui.preview.EditContactPreviewStates
-import kotlinx.coroutines.launch
 import java.util.Locale
+import kotlinx.coroutines.launch
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.domain.repository.MiniAppRepository
 import dev.purrsi.gram.core.navigation.MiniAppRoute
 import dev.purrsi.gram.feature.miniapp.bridge.MiniAppEvent
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * A bot's Mini App (`REQUIREMENTS.md` FR-X30, `docs/adr/0044-mini-apps.md`), opened as [route] says: the address is

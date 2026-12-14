@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.chats.ui
 
 import dev.purrsi.gram.core.domain.model.Transfers
 import dev.purrsi.gram.core.testing.FakeTransferRepository
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +19,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * The Chats tab's Downloads button (`docs/DESIGN_SYSTEM.md` §6 "Downloads"): shown while a download the user started

@@ -41,9 +41,9 @@ import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.SettingsSegment
 import dev.purrsi.gram.feature.settings.ui.SwitchItem
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

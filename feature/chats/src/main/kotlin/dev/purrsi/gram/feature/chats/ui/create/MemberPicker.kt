@@ -9,6 +9,8 @@ import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.model.isOnlineAt
 import dev.purrsi.gram.core.domain.repository.ContactRepository
+import java.time.Instant
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -28,8 +30,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
-import java.time.Instant
-import java.util.Locale
 
 /**
  * Picking people from the contacts for a new group or channel (`REQUIREMENTS.md` FR-P4), a part of the flow's view

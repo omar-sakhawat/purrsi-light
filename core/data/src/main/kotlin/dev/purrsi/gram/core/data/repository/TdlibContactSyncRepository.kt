@@ -17,6 +17,9 @@ import dev.purrsi.gram.core.domain.repository.ContactSyncSettingsRepository
 import dev.purrsi.gram.core.domain.repository.DeviceContactsRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.text.Collator
+import java.time.Duration
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.CoroutineScope
@@ -30,9 +33,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.drinkless.tdlib.TdApi
-import java.text.Collator
-import java.time.Duration
-import javax.inject.Inject
 
 /**
  * [ContactSyncRepository] on TDLib's import of the phone's contacts (`docs/adr/0011-contacts-sync.md`), the phone's

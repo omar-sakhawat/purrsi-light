@@ -7,6 +7,8 @@ import dev.purrsi.gram.core.domain.model.PasscodeType
 import dev.purrsi.gram.core.domain.repository.LockState
 import dev.purrsi.gram.core.testing.FakeAppLockRepository
 import dev.purrsi.gram.core.testing.FakePasscodeRepository
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -26,8 +28,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LockViewModelTest {

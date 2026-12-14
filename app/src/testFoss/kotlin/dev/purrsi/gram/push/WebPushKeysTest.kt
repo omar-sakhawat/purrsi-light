@@ -1,9 +1,5 @@
 package dev.purrsi.gram.push
 
-import org.junit.Assert.assertNull
-import org.junit.jupiter.api.Assertions.assertArrayEquals
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
@@ -17,6 +13,10 @@ import java.security.spec.ECPublicKeySpec
 import java.util.Base64
 import javax.crypto.AEADBadTagException
 import javax.crypto.KeyAgreement
+import org.junit.Assert.assertNull
+import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
 
 /** How [WebPushKeys] encodes a P-256 public key for Telegram's `p256dh` (the Keystore itself needs a device). */
 class WebPushKeysTest {

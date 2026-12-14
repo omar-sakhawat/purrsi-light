@@ -22,6 +22,7 @@ import dev.purrsi.gram.core.domain.repository.FileRepository
 import dev.purrsi.gram.core.testing.FakeAccountGraphs
 import dev.purrsi.gram.core.ui.image.TdlibFileFetcher
 import dev.purrsi.gram.core.ui.image.TdlibFileImage
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -43,7 +44,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The app's Coil image loader: TDLib files through the fetcher, from the account each image names or the active one,

@@ -20,13 +20,13 @@ import dev.purrsi.gram.core.domain.model.StickerSetLimits
 import dev.purrsi.gram.core.domain.model.StickerSetNameCheck
 import dev.purrsi.gram.core.domain.repository.StickerSetCreationRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.minutes
 
 /**
  * [StickerSetCreationRepository] on TDLib, without a cache. A sticker is prepared as picked photos are

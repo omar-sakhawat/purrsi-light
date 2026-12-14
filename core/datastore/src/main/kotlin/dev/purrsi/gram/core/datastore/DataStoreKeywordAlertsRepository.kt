@@ -14,14 +14,14 @@ import dev.purrsi.gram.core.domain.keyword.KeywordMatcher
 import dev.purrsi.gram.core.domain.model.KeywordAlertSettings
 import dev.purrsi.gram.core.domain.model.KeywordScope
 import dev.purrsi.gram.core.domain.repository.KeywordAlertsRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [KeywordAlertsRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]): the words one per

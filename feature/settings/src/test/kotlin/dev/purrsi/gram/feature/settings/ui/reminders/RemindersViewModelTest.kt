@@ -22,6 +22,8 @@ import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.settings.ui.FakeWallClock
 import dev.purrsi.gram.feature.settings.ui.TEST_NOW
+import java.time.Instant
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -39,8 +41,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.util.Locale
 
 /**
  * The Reminders page (the owner's board 29e), through the real chat, message and user repositories on a

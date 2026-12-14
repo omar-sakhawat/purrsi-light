@@ -4,9 +4,9 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * The link preview options of a text sent to a chat: none in a secret chat while the user has not allowed link

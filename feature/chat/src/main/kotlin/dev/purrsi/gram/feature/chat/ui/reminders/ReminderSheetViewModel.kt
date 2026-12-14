@@ -23,6 +23,8 @@ import dev.purrsi.gram.core.ui.text.messagePreviewText
 import dev.purrsi.gram.core.ui.time.ReminderTimeLabels
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chat.ui.ReminderEvent
+import java.time.Instant
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -42,8 +44,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.util.Locale
 
 /**
  * Setting a reminder on a message of chat [chatId] (`docs/DESIGN_SYSTEM.md` §6 "Message reminders", the owner's board

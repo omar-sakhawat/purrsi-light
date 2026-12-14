@@ -1,6 +1,7 @@
 package dev.purrsi.gram.core.demo
 
 import dev.purrsi.gram.core.tdlib.TdResult
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -8,7 +9,6 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import org.drinkless.tdlib.TdApi
-import java.io.File
 
 /**
  * A demo client on the test's scheduler, with a journal in memory that outlives it (as the file outlives a process),

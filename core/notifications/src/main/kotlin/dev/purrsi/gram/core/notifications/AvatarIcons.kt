@@ -28,14 +28,14 @@ import dev.purrsi.gram.core.ui.component.avatarInitials
 import dev.purrsi.gram.core.ui.memory.trimWhenUiHidden
 import dev.purrsi.gram.core.ui.theme.avatarPlaceholderColors
 import dev.purrsi.gram.core.ui.theme.standaloneColorScheme
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

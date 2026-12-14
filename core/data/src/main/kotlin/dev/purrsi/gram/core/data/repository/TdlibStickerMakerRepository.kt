@@ -17,15 +17,15 @@ import dev.purrsi.gram.core.domain.model.StickerSetLimits
 import dev.purrsi.gram.core.domain.model.StickerSetSummary
 import dev.purrsi.gram.core.domain.repository.StickerMakerRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import java.io.File
+import java.io.IOException
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
-import java.io.File
-import java.io.IOException
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.minutes
 
 /**
  * [StickerMakerRepository] on TDLib, without a cache: td_api.tl announces no change to the user's own sets. The

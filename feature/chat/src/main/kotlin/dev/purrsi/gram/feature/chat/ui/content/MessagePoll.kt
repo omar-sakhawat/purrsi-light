@@ -57,9 +57,9 @@ import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
+import java.text.NumberFormat
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
-import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

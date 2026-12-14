@@ -4,10 +4,10 @@ import android.os.Handler
 import android.os.Looper
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.repository.PlaybackSettingsRepository
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Whether voice messages skip their silences (`REQUIREMENTS.md` FR-X4, Settings → Appearance → Chats), for

@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.chats.ui
 
+import kotlin.math.ceil
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -16,7 +17,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.math.ceil
 
 /** [atCountPace]: the first value at once, then at most one every [COUNT_PACE], ending on the latest. */
 @OptIn(ExperimentalCoroutinesApi::class)

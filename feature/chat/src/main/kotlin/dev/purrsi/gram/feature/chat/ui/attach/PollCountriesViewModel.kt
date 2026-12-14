@@ -8,6 +8,7 @@ import dev.purrsi.gram.core.domain.model.Country
 import dev.purrsi.gram.core.domain.repository.CountryRepository
 import dev.purrsi.gram.core.ui.phone.CountryPickerUiState
 import dev.purrsi.gram.core.ui.phone.matching
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,7 +16,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The countries a channel's poll may limit voting to (`docs/DESIGN_SYSTEM.md` §6 "New poll", "Who can vote"):

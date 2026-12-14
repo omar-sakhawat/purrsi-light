@@ -1,10 +1,10 @@
 package dev.purrsi.gram.buildlogic
 
+import java.io.File
 import org.gradle.api.Action
 import org.gradle.api.Task
 import org.gradle.api.file.Directory
 import org.gradle.api.provider.Provider
-import java.io.File
 
 /**
  * Keeps Roborazzi's copy of the goldens in `build/` from holding a golden that `src/test/snapshots` no longer has.

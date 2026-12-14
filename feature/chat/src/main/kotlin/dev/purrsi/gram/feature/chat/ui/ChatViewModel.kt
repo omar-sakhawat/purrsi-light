@@ -146,6 +146,10 @@ import dev.purrsi.gram.feature.chat.ui.voice.ChatRecorder
 import dev.purrsi.gram.feature.chat.ui.voice.RecordModeUiState
 import dev.purrsi.gram.feature.chat.ui.voice.VoiceRecorder
 import dev.purrsi.gram.feature.chat.ui.voice.VoiceRecordingUiState
+import java.time.Instant
+import java.time.format.TextStyle
+import java.util.Locale
+import java.util.concurrent.TimeUnit.SECONDS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentSet
@@ -180,10 +184,6 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.format.TextStyle
-import java.util.Locale
-import java.util.concurrent.TimeUnit.SECONDS
 
 /**
  * The conversation of chat [chatId] (`REQUIREMENTS.md` FR-C1–C3, FR-C5, FR-C8) as [uiState], and the text of its

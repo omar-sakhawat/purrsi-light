@@ -1,9 +1,9 @@
 package dev.purrsi.gram
 
-import org.w3c.dom.Element
 import java.io.File
 import java.util.Properties
 import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
 
 // The merged manifest of the variant under test, for the manifest tests of both flavors.
 

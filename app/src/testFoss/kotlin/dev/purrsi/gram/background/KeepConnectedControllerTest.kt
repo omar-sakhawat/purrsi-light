@@ -3,6 +3,7 @@ package dev.purrsi.gram.background
 import dev.purrsi.gram.core.data.repository.TdlibAuthRepository
 import dev.purrsi.gram.core.testing.FakeKeepConnectedRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import kotlin.time.TimeSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -12,7 +13,6 @@ import kotlinx.coroutines.test.runTest
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import kotlin.time.TimeSource
 
 /** When "Keep connected" starts and stops its service, and when it may start again after a reboot. */
 @OptIn(ExperimentalCoroutinesApi::class)

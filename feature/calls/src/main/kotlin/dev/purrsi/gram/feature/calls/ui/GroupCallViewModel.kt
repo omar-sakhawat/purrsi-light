@@ -20,6 +20,7 @@ import dev.purrsi.gram.feature.calls.GroupCallManager
 import dev.purrsi.gram.feature.calls.GroupCallPhase
 import dev.purrsi.gram.feature.calls.JoinResult
 import dev.purrsi.gram.feature.calls.engine.VideoFrameSink
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -43,7 +44,6 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The voice chat's screen (`docs/adr/0023-group-voice-chats-and-live-streams.md`): the voice chat from

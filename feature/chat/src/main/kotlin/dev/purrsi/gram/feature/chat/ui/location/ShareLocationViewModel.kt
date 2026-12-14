@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.LocationAccess
 import dev.purrsi.gram.core.domain.repository.DeviceLocationRepository
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -22,8 +24,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withTimeoutOrNull
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * The "Location" sheet of the conversation's attach menu (`REQUIREMENTS.md` FR-C5): the device's location, found while

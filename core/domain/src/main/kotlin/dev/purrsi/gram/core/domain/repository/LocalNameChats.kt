@@ -3,9 +3,9 @@ package dev.purrsi.gram.core.domain.repository
 import dev.purrsi.gram.core.common.result.getOrNull
 import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.matchesWords
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import java.util.Locale
 
 /**
  * The chats whose name on this phone (`REQUIREMENTS.md` FR-X20, [names]) matches a query, as search matches the top

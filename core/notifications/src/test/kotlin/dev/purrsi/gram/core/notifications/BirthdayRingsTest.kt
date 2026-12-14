@@ -1,13 +1,13 @@
 package dev.purrsi.gram.core.notifications
 
 import dev.purrsi.gram.core.domain.model.BirthdayReminder
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 
 /** When a birthday reminder rings next: in the morning of the day, this year or the next. */
 class BirthdayRingsTest {

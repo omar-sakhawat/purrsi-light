@@ -4,8 +4,8 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettings
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettingsRepository
-import kotlinx.coroutines.flow.MutableStateFlow
 import java.time.LocalTime
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** [DailyDigestSettingsRepository] in memory, from [initial] (the app's defaults); saves fail while [fails]. */
 class FakeDailyDigestSettingsRepository(

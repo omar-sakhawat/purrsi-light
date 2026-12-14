@@ -20,6 +20,9 @@ import dev.purrsi.gram.navigation.ChatToOpen
 import dev.purrsi.gram.share.IncomingShare
 import dev.purrsi.gram.startup.FirstFrameSettings
 import dev.purrsi.gram.startup.SplashStateTrace
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TestTimeSource
+import kotlin.time.TimeSource
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -41,9 +44,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TestTimeSource
-import kotlin.time.TimeSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainActivityViewModelTest {

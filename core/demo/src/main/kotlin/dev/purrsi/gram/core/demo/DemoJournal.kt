@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import java.io.File
 import java.util.Base64
+import org.drinkless.tdlib.TdApi
 
 /**
  * What the user did in the demo, so a process death keeps it (`docs/adr/0034-demo-mode-for-store-review.md`): one

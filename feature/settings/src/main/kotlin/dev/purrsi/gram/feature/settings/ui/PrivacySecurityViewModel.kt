@@ -19,6 +19,7 @@ import dev.purrsi.gram.core.domain.repository.TwoStepVerificationRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.bidiIsolated
 import dev.purrsi.gram.feature.settings.R
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.CoroutineStart
@@ -30,7 +31,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The Privacy and security page (`REQUIREMENTS.md` FR-S1): the main choice of every privacy setting, how many users and

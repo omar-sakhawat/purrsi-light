@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.domain.repository.AiTextRepository
 import dev.purrsi.gram.core.domain.repository.AppLanguageRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.TranslationRepository
+import java.util.Locale
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 /**
  * The AI text editor of chat [chatId]'s composer (`docs/DESIGN_SYSTEM.md` §6 "AI text editor"): Telegram's AI fixes,

@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import java.net.URI
 import java.net.URLDecoder
+import org.drinkless.tdlib.TdApi
 
 /**
  * What kind of Telegram link a text is, as TDLib's `getInternalLinkType` tells it: TDLib parses links on the device,

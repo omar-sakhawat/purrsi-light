@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.domain.model.AutoLock
 import dev.purrsi.gram.core.domain.model.PasscodeSettings
 import dev.purrsi.gram.core.domain.repository.AppLockRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +21,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** What the Passcode lock page shows (`REQUIREMENTS.md` FR-S1). */
 @Immutable

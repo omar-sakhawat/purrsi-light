@@ -16,6 +16,11 @@ import dev.purrsi.gram.core.navigation.InviteLinksRoute
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.profile.R
+import java.time.Instant
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
@@ -31,11 +36,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The invite links page of group or channel [chatId] (`REQUIREMENTS.md` FR-P3): the primary link and the other links

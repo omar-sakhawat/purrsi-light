@@ -12,14 +12,14 @@ import dev.purrsi.gram.core.domain.focus.FocusToggle
 import dev.purrsi.gram.core.domain.focus.FocusToggleResult
 import dev.purrsi.gram.core.domain.repository.FocusRepository
 import dev.purrsi.gram.core.ui.component.symbol
+import java.util.Date
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import java.util.Date
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

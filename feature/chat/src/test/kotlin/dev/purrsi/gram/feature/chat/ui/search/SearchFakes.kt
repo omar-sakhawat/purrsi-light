@@ -12,11 +12,11 @@ import dev.purrsi.gram.core.domain.model.MemberFilter
 import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.repository.ChatSearchRepository
 import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
+import java.time.Instant
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
-import java.time.Instant
 
 /** A search in one chat: what was asked, and the answers the test gives. */
 internal class FakeChatSearchRepository : ChatSearchRepository {

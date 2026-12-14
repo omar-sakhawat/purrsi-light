@@ -17,6 +17,7 @@ import dev.purrsi.gram.core.domain.model.UserProfilePhoto
 import dev.purrsi.gram.core.domain.model.UserProfilePhotosPage
 import dev.purrsi.gram.core.domain.repository.UserProfileRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [UserProfileRepository] on TDLib: `getUserFullInfo` and its `updateUserFullInfo`s, and `getUserProfilePhotos`.

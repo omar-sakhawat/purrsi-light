@@ -19,6 +19,9 @@ import dev.purrsi.gram.startup.StartupTrace.LOCK_KNOWN
 import dev.purrsi.gram.startup.StartupTrace.LOGIN_ASSUMED
 import dev.purrsi.gram.startup.StartupTrace.LOGIN_HINT_WRONG
 import dev.purrsi.gram.startup.StartupTrace.LOGIN_KNOWN
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -29,9 +32,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TimeSource
 
 /**
  * Whether the account is logged in ([uiState]), from TDLib's login steps; the Appearance settings the app's theme

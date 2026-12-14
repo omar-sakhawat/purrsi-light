@@ -13,11 +13,11 @@ import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.domain.model.LanguageDetection
 import dev.purrsi.gram.core.domain.repository.DeviceLanguageDetector
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /**
  * [DeviceLanguageDetector] on the platform (message translation, `REQUIREMENTS.md` FR-C3, §6.2).

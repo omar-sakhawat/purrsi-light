@@ -11,6 +11,7 @@ import dev.purrsi.gram.core.domain.model.ProxyKind
 import dev.purrsi.gram.core.domain.model.ProxyType
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.navigation.ProxyLinkRoute
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The sheet of a proxy link (`tg://proxy`, `t.me/socks`, `docs/adr/0027-proxies.md`): shows the proxy, pings it, and

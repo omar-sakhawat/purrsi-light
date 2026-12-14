@@ -19,6 +19,9 @@ import dev.purrsi.gram.core.ui.chart.ChartFormat
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.profile.R
+import java.text.NumberFormat
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,9 +29,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The statistics of the poll of message [messageId] in chat [chatId]: its totals from the message

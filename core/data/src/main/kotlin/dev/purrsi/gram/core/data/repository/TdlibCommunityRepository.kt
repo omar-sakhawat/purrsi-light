@@ -18,6 +18,8 @@ import dev.purrsi.gram.core.domain.model.CommunityDetails
 import dev.purrsi.gram.core.domain.model.isJoined
 import dev.purrsi.gram.core.domain.repository.CommunityRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -33,8 +35,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [CommunityRepository] on TDLib's communities. TDLib announces each community the account knows with

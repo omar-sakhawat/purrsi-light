@@ -39,6 +39,8 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.service
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.text
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.user
 import dev.purrsi.gram.feature.chat.ui.content.ContentPreviewData
+import java.time.Duration
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CompletableDeferred
@@ -51,8 +53,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.Duration
-import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** The items of [ChatViewModel]: grouping, dates, the unread divider, and what each bubble shows. */

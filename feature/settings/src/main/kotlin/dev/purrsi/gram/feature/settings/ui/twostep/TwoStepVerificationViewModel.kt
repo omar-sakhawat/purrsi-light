@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.domain.model.PasswordResetResult
 import dev.purrsi.gram.core.domain.model.TwoStepVerificationState
 import dev.purrsi.gram.core.domain.repository.TwoStepVerificationRepository
 import dev.purrsi.gram.feature.settings.ui.SettingsTimeFormats
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The 2-step verification page (`REQUIREMENTS.md` FR-S1): whether a password is set, with its recovery email, and a

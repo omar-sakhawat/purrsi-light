@@ -3,8 +3,8 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.domain.link.LinkCleaner
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.repository.CleanLinksRepository
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import kotlinx.coroutines.flow.first
 
 /**
  * What a text being sent loses before it goes (`REQUIREMENTS.md` FR-X8): its links' tracking parameters

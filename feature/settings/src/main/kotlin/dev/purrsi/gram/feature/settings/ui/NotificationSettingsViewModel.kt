@@ -14,6 +14,7 @@ import dev.purrsi.gram.core.domain.repository.ContactJoinedRepository
 import dev.purrsi.gram.core.domain.repository.KeepConnectedRepository
 import dev.purrsi.gram.core.domain.repository.NotificationPromptRepository
 import dev.purrsi.gram.core.domain.repository.NotificationSettingsRepository
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.collections.immutable.toPersistentMap
@@ -32,7 +33,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The Notifications page (`REQUIREMENTS.md` FR-S1, FR-N1): the defaults of private chats, groups and channels, which

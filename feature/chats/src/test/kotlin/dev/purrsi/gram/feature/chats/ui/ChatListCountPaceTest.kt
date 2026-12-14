@@ -4,6 +4,7 @@ import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.model.UnreadChatCount
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.folder
+import kotlin.math.ceil
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -14,7 +15,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.math.ceil
 
 /**
  * The chat list's counts at their pace ([COUNT_PACE], owner decision 2026-11-21): while TDLib catching up changes them

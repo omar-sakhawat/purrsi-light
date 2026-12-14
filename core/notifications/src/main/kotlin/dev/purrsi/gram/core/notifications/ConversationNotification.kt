@@ -29,10 +29,10 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.messagePreviewText
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.shortName
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.flow.first
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

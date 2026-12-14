@@ -15,12 +15,12 @@ import dev.purrsi.gram.core.domain.model.ReplyTo
 import dev.purrsi.gram.core.domain.model.SelfDestruct
 import dev.purrsi.gram.core.domain.model.SendingState
 import dev.purrsi.gram.core.testing.TdApiFixtures
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.seconds
 
 class MessageMappersTest {
     @Test

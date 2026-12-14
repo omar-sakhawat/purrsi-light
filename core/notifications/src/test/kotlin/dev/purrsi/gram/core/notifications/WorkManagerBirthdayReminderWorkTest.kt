@@ -7,6 +7,7 @@ import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
 import dev.purrsi.gram.core.domain.model.BirthdayReminder
+import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -14,7 +15,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
-import java.time.Instant
 
 /** The birthday reminders' work in WorkManager: the next ring replaces another, not one that is overdue. */
 @RunWith(RobolectricTestRunner::class)

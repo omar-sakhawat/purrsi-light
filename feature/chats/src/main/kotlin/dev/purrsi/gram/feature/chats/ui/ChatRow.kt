@@ -59,9 +59,9 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.IntSize
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chats.R
+import kotlin.math.abs
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /**
  * A chat in the list with its swipe actions (`REQUIREMENTS.md` FR-L4, FR-L8; `docs/DESIGN_SYSTEM.md` §5–6, §9): a

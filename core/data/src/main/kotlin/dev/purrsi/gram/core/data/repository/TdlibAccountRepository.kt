@@ -5,8 +5,8 @@ import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.repository.AccountRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [AccountRepository] on TDLib's `getAccountTtl`, `setAccountTtl`, `deleteAccount`, `getDefaultMessageAutoDeleteTime`

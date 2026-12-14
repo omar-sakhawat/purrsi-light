@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.testing.FakeStoryRepository
 import dev.purrsi.gram.feature.media.ui.FakeUserRepository
 import dev.purrsi.gram.feature.media.ui.FakeWallClock
 import dev.purrsi.gram.feature.media.ui.MediaFixtures
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,7 +28,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
 
 /** Who saw the user's own story (board 26): paging, filters, search and failures, on fakes. */
 @OptIn(ExperimentalCoroutinesApi::class)

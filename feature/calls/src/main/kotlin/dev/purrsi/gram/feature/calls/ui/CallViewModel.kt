@@ -17,6 +17,7 @@ import dev.purrsi.gram.feature.calls.GroupCallManager
 import dev.purrsi.gram.feature.calls.GroupCallPhase
 import dev.purrsi.gram.feature.calls.engine.VideoFrameSink
 import dev.purrsi.gram.feature.calls.slot
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -34,7 +35,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The call screen (`REQUIREMENTS.md` FR-V1): the user's call from [CallManager], the other person from

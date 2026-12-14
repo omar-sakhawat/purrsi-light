@@ -11,10 +11,10 @@ import dev.purrsi.gram.push.UnifiedPushProtocol.ACTION_UNREGISTER
 import dev.purrsi.gram.push.UnifiedPushProtocol.EXTRA_ID
 import dev.purrsi.gram.push.UnifiedPushProtocol.EXTRA_MESSAGE
 import dev.purrsi.gram.push.UnifiedPushProtocol.EXTRA_TOKEN
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Purrsi's own client of the UnifiedPush protocol (`docs/adr/0043-unifiedpush-for-foss.md`, no connector library).

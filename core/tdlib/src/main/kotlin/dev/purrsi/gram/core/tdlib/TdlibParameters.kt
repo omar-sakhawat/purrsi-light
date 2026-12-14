@@ -5,12 +5,12 @@ import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
-import org.drinkless.tdlib.TdApi
 import java.io.File
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import org.drinkless.tdlib.TdApi
 
 /**
  * Build-time TDLib settings, provided by `:app` from its `BuildConfig`. [apiId] and [apiHash] come from the

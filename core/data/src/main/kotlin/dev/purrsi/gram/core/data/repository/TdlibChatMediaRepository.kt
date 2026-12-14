@@ -16,6 +16,7 @@ import dev.purrsi.gram.core.domain.model.isViewableImage
 import dev.purrsi.gram.core.domain.model.richMediaMessages
 import dev.purrsi.gram.core.domain.repository.ChatMediaRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
@@ -23,7 +24,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [ChatMediaRepository] on TDLib's `searchChatMessages` with `searchMessagesFilterPhotoAndVideo` or

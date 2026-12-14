@@ -46,9 +46,9 @@ import dev.purrsi.gram.feature.settings.ui.SettingsLoading
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.settingsRowColors
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import kotlin.time.Duration
+import kotlinx.coroutines.launch
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

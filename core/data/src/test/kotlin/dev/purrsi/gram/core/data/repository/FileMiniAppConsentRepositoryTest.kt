@@ -2,6 +2,7 @@ package dev.purrsi.gram.core.data.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import java.io.File
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -12,7 +13,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.io.File
 
 /**
  * The bots whose Mini Apps the user agreed to, and the answers about their location, kept on the device in files of

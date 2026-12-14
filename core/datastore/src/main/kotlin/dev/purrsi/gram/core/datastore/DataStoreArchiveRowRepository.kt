@@ -10,12 +10,12 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.ArchiveRowStyle
 import dev.purrsi.gram.core.domain.repository.ArchiveRowRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * [ArchiveRowRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]), the style stored by its

@@ -9,10 +9,10 @@ import dev.purrsi.gram.core.domain.model.AvailableSender
 import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.repository.SendAsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [SendAsRepository] on `getChatAvailableMessageSenders` and `setChatMessageSender`, without a cache: the list is

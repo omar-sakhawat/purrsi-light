@@ -21,10 +21,10 @@ import dev.purrsi.gram.core.ui.image.TdlibFileFetcher
 import dev.purrsi.gram.core.ui.image.TdlibFileImage
 import dev.purrsi.gram.core.ui.image.TdlibFileImageKeyer
 import dev.purrsi.gram.core.ui.memory.trimWhenUiHidden
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import javax.inject.Singleton
 
 /**
  * The app's Coil [ImageLoader] (`docs/PERFORMANCE.md` §4), which `PurrsiApplication` hands to Coil the first time an

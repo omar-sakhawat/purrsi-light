@@ -27,6 +27,11 @@ import dev.purrsi.gram.core.domain.repository.NotesLocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.notifications.AvatarIcons
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -51,11 +56,6 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.math.roundToInt
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the home screen widgets of recent chats current (`docs/adr/0017-home-screen-widget.md`), without polling: it

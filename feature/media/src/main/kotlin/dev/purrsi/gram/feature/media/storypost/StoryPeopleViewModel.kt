@@ -13,6 +13,8 @@ import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.repository.ContactRepository
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -21,8 +23,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
-import java.util.Locale
-import javax.inject.Inject
 
 /** What "Selected people" shows (`docs/DESIGN_SYSTEM.md` §6 "New story: who sees it"). */
 @Immutable

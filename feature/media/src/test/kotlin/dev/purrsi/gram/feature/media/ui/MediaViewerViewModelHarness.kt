@@ -10,6 +10,9 @@ import dev.purrsi.gram.core.navigation.MediaViewerRoute
 import dev.purrsi.gram.feature.media.pip.PictureInPictureVideos
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.CHAT
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.NOW
+import java.util.Locale
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,9 +26,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
-import java.util.Locale
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 
 /**
  * The fakes and helpers the tests of [MediaViewerViewModel] share: the view model on fakes of the domain repositories,

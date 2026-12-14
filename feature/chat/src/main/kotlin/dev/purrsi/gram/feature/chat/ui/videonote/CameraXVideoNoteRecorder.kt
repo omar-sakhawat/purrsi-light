@@ -39,6 +39,11 @@ import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.domain.model.AttachmentThumbnail
 import dev.purrsi.gram.feature.chat.ui.voice.amplitudeLevel
+import java.io.File
+import java.io.IOException
+import javax.inject.Inject
+import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,11 +51,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
-import java.io.IOException
-import javax.inject.Inject
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * [VideoNoteRecorder] on CameraX (`docs/adr/0032-round-video-messages.md`): a [Preview] for the round preview and a

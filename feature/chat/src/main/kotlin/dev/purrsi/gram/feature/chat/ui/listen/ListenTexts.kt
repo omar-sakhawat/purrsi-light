@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.repository.UnreadPostsRepository
 import dev.purrsi.gram.feature.chat.ui.composer.textOrCaption
-import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import kotlinx.coroutines.flow.first
 
 /**
  * What Listen to posts reads in a chat: a message's text or caption, or those of a channel's posts after the last one

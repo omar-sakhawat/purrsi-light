@@ -8,6 +8,7 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.feature.settings.ui.TEST_NOW
 import dev.purrsi.gram.feature.settings.ui.plainSpaces
 import dev.purrsi.gram.feature.settings.ui.testTimeFormats
+import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -24,7 +25,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TwoStepVerificationViewModelTest {

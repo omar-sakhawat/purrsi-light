@@ -22,8 +22,8 @@ import dev.purrsi.gram.feature.settings.ui.SettingsError
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsLoading
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
+import kotlinx.coroutines.launch
 
 /** Who may message the user first: hoists [NewChatPrivacyViewModel] and shows its errors in snackbars. */
 @Composable

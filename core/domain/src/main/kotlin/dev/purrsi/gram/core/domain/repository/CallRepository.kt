@@ -6,9 +6,9 @@ import dev.purrsi.gram.core.domain.model.CallProblem
 import dev.purrsi.gram.core.domain.model.CallProtocol
 import dev.purrsi.gram.core.domain.model.CallSignalingData
 import dev.purrsi.gram.core.domain.model.CallState
+import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.coroutines.flow.Flow
-import kotlin.time.Duration
 
 /**
  * One-to-one calls as TDLib signals them (`REQUIREMENTS.md` FR-V1, `docs/ARCHITECTURE.md`, Calls). TDLib announces

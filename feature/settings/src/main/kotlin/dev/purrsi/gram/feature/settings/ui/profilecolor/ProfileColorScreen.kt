@@ -41,9 +41,9 @@ import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.SenderHue
 import dev.purrsi.gram.core.ui.theme.SenderHues
-import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.popIn
 import dev.purrsi.gram.core.ui.theme.popOut
+import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.rememberMorphShape
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing

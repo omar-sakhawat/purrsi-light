@@ -23,6 +23,7 @@ import dev.purrsi.gram.feature.chat.ui.FakeChatRepository
 import dev.purrsi.gram.feature.chat.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chat.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chat.ui.FakeWallClock
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -38,7 +39,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * A channel's direct messages as its administrators see them ([DirectMessagesViewModel], the owner's board 7b): the

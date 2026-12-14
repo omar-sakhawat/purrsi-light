@@ -1,12 +1,12 @@
 package dev.purrsi.gram.feature.feedback
 
+import java.net.URLDecoder
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.net.URLDecoder
 
 /** The report's text and the GitHub issue it fills. */
 class FeedbackReportTest {

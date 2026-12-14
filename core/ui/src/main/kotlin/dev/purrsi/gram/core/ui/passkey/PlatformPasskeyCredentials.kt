@@ -16,8 +16,8 @@ import android.os.OutcomeReceiver
 import androidx.annotation.RequiresApi
 import dev.purrsi.gram.core.domain.model.PasskeyAssertion
 import dev.purrsi.gram.core.domain.model.PasskeyRegistration
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * [PasskeyCredentials] on Android's own Credential Manager (Android 14, `docs/adr/0037-passkeys.md`), with no library:

@@ -1,5 +1,6 @@
 package dev.purrsi.gram.buildlogic
 
+import java.io.File
 import org.gradle.api.artifacts.ConfigurationContainer
 import org.gradle.api.artifacts.component.ComponentIdentifier
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -7,7 +8,6 @@ import org.gradle.api.artifacts.dsl.DependencyHandler
 import org.gradle.api.artifacts.result.ResolvedComponentResult
 import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.gradle.api.logging.Logger
-import java.io.File
 
 /**
  * Finds the POMs of an app variant's Maven dependencies, and their parent POMs, for [OpenSourceLicensesTask].

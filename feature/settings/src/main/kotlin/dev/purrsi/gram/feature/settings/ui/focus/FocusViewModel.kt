@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.domain.focus.FocusClock
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
 import dev.purrsi.gram.core.domain.repository.FocusRepository
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The Focus page (board 31): the profiles, and which is on now, worked out from the clock each minute while the page

@@ -40,6 +40,10 @@ import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.media.ui.player.PlaySource
 import dev.purrsi.gram.feature.media.ui.player.VideoKind
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -53,10 +57,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 
 // Fakes of what the media viewer reads, holding their state in fields the tests set.
 

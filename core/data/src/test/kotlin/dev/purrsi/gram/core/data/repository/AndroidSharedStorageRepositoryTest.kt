@@ -11,6 +11,8 @@ import dev.purrsi.gram.core.domain.model.DownloadsSave
 import dev.purrsi.gram.core.domain.model.SavedDownloadsFolder
 import dev.purrsi.gram.core.domain.model.SharedFile
 import dev.purrsi.gram.core.testing.FakeDownloadsFolderSettingsRepository
+import java.io.ByteArrayOutputStream
+import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -28,8 +30,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.io.ByteArrayOutputStream
-import java.io.File
 
 /**
  * [AndroidSharedStorageRepository] on Robolectric: on Android 10 and later the copy goes through `MediaStore` (a fake

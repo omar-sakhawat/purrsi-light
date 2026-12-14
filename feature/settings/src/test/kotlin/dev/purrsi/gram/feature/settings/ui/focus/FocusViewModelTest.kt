@@ -7,6 +7,8 @@ import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.testing.FakeFocusRepository
 import dev.purrsi.gram.feature.settings.ui.FakeWallClock
+import java.time.DayOfWeek
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
@@ -27,8 +29,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.DayOfWeek
-import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FocusViewModelTest {

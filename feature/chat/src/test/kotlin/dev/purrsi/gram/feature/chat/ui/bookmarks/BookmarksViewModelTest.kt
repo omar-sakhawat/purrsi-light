@@ -11,6 +11,7 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.chat
 import dev.purrsi.gram.feature.chat.ui.FakeChatRepository
 import dev.purrsi.gram.feature.chat.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chat.ui.FakeWallClock
+import java.util.Locale
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,7 +28,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /** The Bookmarks page (the owner's board 34b): newest first, filtered by a tag, opening, removing and undoing. */
 @OptIn(ExperimentalCoroutinesApi::class)

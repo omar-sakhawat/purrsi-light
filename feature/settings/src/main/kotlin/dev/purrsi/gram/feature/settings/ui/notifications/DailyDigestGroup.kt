@@ -29,11 +29,11 @@ import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.SwitchItem
 import dev.purrsi.gram.feature.settings.ui.focus.appLocale
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 /**
  * "Daily digest" (`REQUIREMENTS.md` FR-X23) on the Notifications page: its switch, with what it is under it, then

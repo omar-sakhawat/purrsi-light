@@ -12,8 +12,8 @@ import dev.purrsi.gram.feature.settings.ui.network.ProxyField
 import dev.purrsi.gram.feature.settings.ui.network.ProxyForm
 import dev.purrsi.gram.feature.settings.ui.network.ProxyItem
 import dev.purrsi.gram.feature.settings.ui.network.ProxyLinkUiState
-import kotlinx.collections.immutable.persistentListOf
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.collections.immutable.persistentListOf
 
 /** The states of the proxy pages and the proxy link sheet, shared by previews and screenshot tests. */
 internal object ProxyPreviewStates {

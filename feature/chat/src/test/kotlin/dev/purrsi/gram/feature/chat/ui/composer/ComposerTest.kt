@@ -37,6 +37,9 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.COMPACT
 import dev.purrsi.gram.feature.chat.ui.ComponentActivityRegistration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -47,9 +50,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.time.Instant
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
 
 /**
  * The composer in use: typing, sending with the button, Enter and the split button's menu, scheduling, formatting

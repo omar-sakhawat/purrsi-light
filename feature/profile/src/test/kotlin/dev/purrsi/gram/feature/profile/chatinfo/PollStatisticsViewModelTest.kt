@@ -20,6 +20,7 @@ import dev.purrsi.gram.feature.profile.R
 import dev.purrsi.gram.feature.profile.chatinfo.stats.GraphState
 import dev.purrsi.gram.feature.profile.chatinfo.stats.PollStatisticsUiState
 import dev.purrsi.gram.feature.profile.chatinfo.stats.PollStatisticsViewModel
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -29,7 +30,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /** A poll's statistics page on a fake [ChatStatisticsRepository] and a message read by a lambda. */
 @OptIn(ExperimentalCoroutinesApi::class)

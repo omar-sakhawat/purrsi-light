@@ -5,14 +5,14 @@ import dev.purrsi.gram.core.domain.model.NetworkStatus
 import dev.purrsi.gram.core.domain.repository.CallDataSaving
 import dev.purrsi.gram.core.domain.repository.CallSettingsRepository
 import dev.purrsi.gram.core.domain.repository.NetworkRepository
+import javax.inject.Inject
+import javax.inject.Qualifier
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import javax.inject.Qualifier
-import javax.inject.Singleton
 
 /** The network as the call managers see it ([DataSavingNetworkRepository]). */
 @Qualifier

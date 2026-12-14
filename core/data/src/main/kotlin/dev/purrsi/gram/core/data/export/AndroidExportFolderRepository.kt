@@ -11,9 +11,9 @@ import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ExportFolderRepository
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 /**
  * [ExportFolderRepository] on the Storage Access Framework: the folder's grant persisted with

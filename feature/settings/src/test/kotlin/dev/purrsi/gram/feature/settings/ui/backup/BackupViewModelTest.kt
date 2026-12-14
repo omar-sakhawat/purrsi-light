@@ -8,6 +8,7 @@ import dev.purrsi.gram.core.testing.FakeAutomaticBackupRepository
 import dev.purrsi.gram.core.testing.FakeBackupFolderRepository
 import dev.purrsi.gram.core.testing.FakeBackupRepository
 import dev.purrsi.gram.core.testing.FakeDeviceAccountsRepository
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,7 +25,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
 
 /**
  * The Backup & restore page: the kept folder and its newest backup, a picked folder kept, "Back up now" through the

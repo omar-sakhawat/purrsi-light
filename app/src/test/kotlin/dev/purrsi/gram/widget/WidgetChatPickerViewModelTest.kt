@@ -7,6 +7,7 @@ import dev.purrsi.gram.core.domain.model.ChatPermissions
 import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.ui.component.AvatarShape
+import java.util.concurrent.Executors
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +33,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.concurrent.Executors
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** The Conversation widget's chat picker ([WidgetChatPickerViewModel], board 33). */

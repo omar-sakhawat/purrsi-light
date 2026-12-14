@@ -14,6 +14,9 @@ import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.repository.DownloadsRepository
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chats.ui.ChatListTimeFormatter
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -30,9 +33,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The Downloads page (`REQUIREMENTS.md` "Downloads", `docs/DESIGN_SYSTEM.md` §6 "Downloads") as [uiState]: one part

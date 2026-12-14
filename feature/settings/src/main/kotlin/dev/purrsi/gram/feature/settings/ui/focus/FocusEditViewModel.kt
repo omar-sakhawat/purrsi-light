@@ -12,6 +12,8 @@ import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.FocusRepository
 import dev.purrsi.gram.core.navigation.FocusProfileRoute
+import java.time.DayOfWeek
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
@@ -26,8 +28,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.DayOfWeek
-import javax.inject.Inject
 
 /**
  * A Focus profile's editor (board 31): profile [profileId], or a new one from [template]. The draft lives in the saved

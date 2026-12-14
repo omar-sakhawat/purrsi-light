@@ -11,12 +11,12 @@ import dev.purrsi.gram.core.domain.model.CallHistoryPage
 import dev.purrsi.gram.core.domain.model.CallOutcome
 import dev.purrsi.gram.core.domain.repository.CallHistoryRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
 
 /**
  * [CallHistoryRepository] on TDLib: `searchCallMessages` (every private chat's call messages, newest first, paged by

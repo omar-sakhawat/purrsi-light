@@ -11,6 +11,7 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.NOW
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
 import dev.purrsi.gram.feature.chats.ui.FakeSearchRepository.Companion.found
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
@@ -31,7 +32,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * [NewChatViewModel] on a [FakeSearchRepository] (`REQUIREMENTS.md` FR-L7): the contacts read once the screen collects

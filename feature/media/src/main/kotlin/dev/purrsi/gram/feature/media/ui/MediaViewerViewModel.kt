@@ -39,6 +39,8 @@ import dev.purrsi.gram.feature.media.pip.PipVideo
 import dev.purrsi.gram.feature.media.ui.player.PlaySource
 import dev.purrsi.gram.feature.media.ui.player.VideoKind
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentSet
@@ -68,8 +70,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The full-screen media viewer (`REQUIREMENTS.md` FR-C10) of the photo, video or GIF the route opens it on, among the

@@ -24,6 +24,10 @@ import dev.purrsi.gram.core.ui.phone.PhoneNumberForm
 import dev.purrsi.gram.core.ui.text.isPlausibleEmailAddress
 import dev.purrsi.gram.core.ui.time.timeLeft
 import dev.purrsi.gram.core.ui.time.wholeSecondsRoundedUp
+import javax.inject.Inject
+import kotlin.time.ComparableTimeMark
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -33,10 +37,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import kotlin.time.ComparableTimeMark
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeSource
 
 /**
  * The login flow (`REQUIREMENTS.md` §5.1, `docs/TDLIB.md` authorization state machine): one [uiState] for every step,

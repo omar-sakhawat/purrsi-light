@@ -4,6 +4,7 @@ import android.os.Looper
 import dev.purrsi.gram.core.domain.repository.PlaybackSettingsRepository
 import dev.purrsi.gram.core.domain.repository.RaiseToListenSettings
 import dev.purrsi.gram.core.testing.FakePlaybackSettingsRepository
+import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -17,7 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
-import java.time.Duration
 
 /** Raise to listen: the earpiece while the phone is at the ear, never with headphones or a call, a raise only. */
 @RunWith(RobolectricTestRunner::class)

@@ -1,7 +1,7 @@
 package dev.purrsi.gram.core.demo
 
-import org.drinkless.tdlib.TdApi
 import kotlin.random.Random
+import org.drinkless.tdlib.TdApi
 
 /**
  * Scripted calls in the demo (`docs/adr/0034-demo-mode-for-store-review.md`): the other side of TDLib's signaling,

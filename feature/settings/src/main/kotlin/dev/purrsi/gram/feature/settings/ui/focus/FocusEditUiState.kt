@@ -4,10 +4,10 @@ import androidx.compose.runtime.Immutable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.FocusIcon
 import dev.purrsi.gram.core.domain.model.ProfilePhoto
+import java.time.DayOfWeek
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
-import java.time.DayOfWeek
 
 /**
  * A Focus profile being edited: its [name] and [icon], the folders it lets through ([folderIds]) and its chats

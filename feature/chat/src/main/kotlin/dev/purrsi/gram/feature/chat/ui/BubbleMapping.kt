@@ -23,10 +23,10 @@ import dev.purrsi.gram.feature.chat.ui.checklist.checklistUi
 import dev.purrsi.gram.feature.chat.ui.dates.withReaderDates
 import dev.purrsi.gram.feature.chat.ui.giveaway.giveawayUi
 import dev.purrsi.gram.feature.chat.ui.suggested.suggestedPostUi
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.time.Instant
 import dev.purrsi.gram.feature.chat.R as ChatR
 
 // What one item of the conversation shows (REQUIREMENTS.md FR-C2–C4), from its ItemInputs alone.

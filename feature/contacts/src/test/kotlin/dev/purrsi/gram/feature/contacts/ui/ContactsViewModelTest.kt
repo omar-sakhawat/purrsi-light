@@ -15,6 +15,8 @@ import dev.purrsi.gram.core.ui.contactsync.ContactSyncEffect
 import dev.purrsi.gram.core.ui.contactsync.ContactSyncEvent
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.contacts.R
+import java.time.Instant
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
@@ -38,8 +40,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.util.Locale
 
 /**
  * [ContactsViewModel] on a [FakeContactRepository] (`REQUIREMENTS.md` FR-P1): the contacts listed once the screen

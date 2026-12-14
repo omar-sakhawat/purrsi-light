@@ -13,6 +13,8 @@ import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chats.ui.ChatListTimeFormatter
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
 import dev.purrsi.gram.feature.chats.ui.SearchRowSources
+import java.util.Locale
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
@@ -24,8 +26,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
-import javax.inject.Inject
 
 /**
  * The Unanswered page (`REQUIREMENTS.md` FR-X22) as [uiState]: the private chats waiting for the user's answer

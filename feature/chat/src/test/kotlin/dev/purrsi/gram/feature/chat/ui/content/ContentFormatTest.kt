@@ -1,10 +1,10 @@
 package dev.purrsi.gram.feature.chat.ui.content
 
+import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
-import java.util.Locale
 
 class ContentFormatTest {
     @Test

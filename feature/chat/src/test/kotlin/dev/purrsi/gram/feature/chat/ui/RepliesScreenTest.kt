@@ -38,6 +38,7 @@ import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
 import dev.purrsi.gram.feature.chat.ui.preview.ForwardPreviewData
 import dev.purrsi.gram.feature.chat.ui.preview.ReplyPreviewData
 import dev.purrsi.gram.feature.chat.ui.reply.ReplyChatsBottomSheet
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
@@ -52,7 +53,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * Quote replies, replies in another chat, message links and replacing media on screen (`docs/DESIGN_SYSTEM.md` §6

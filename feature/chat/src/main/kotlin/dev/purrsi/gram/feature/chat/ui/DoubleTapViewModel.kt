@@ -9,11 +9,11 @@ import dev.purrsi.gram.core.domain.model.DoubleTapAction
 import dev.purrsi.gram.core.domain.model.ReactionType
 import dev.purrsi.gram.core.domain.repository.DoubleTapSettingsRepository
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 /**
  * What a double tap on a bubble does: on others' messages [incoming], on the user's own [outgoing] (Settings → Chats →

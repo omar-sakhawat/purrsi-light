@@ -31,6 +31,7 @@ import dev.purrsi.gram.feature.chat.ui.forward.ChatTargets
 import dev.purrsi.gram.feature.chat.ui.forward.TargetPreferences
 import dev.purrsi.gram.feature.chat.ui.share.ShareClose
 import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 /**
  * The chat picker of a Mini App's inline query switch ([SwitchInlineRoute], `docs/adr/0044-mini-apps.md` point 6): the

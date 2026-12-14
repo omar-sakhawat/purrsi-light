@@ -1,14 +1,14 @@
 package dev.purrsi.gram.feature.chats.ui
 
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.util.Locale
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 class ChatListTimeFormatterTest {
     private val now = Instant.parse("2026-10-18T09:41:30Z")

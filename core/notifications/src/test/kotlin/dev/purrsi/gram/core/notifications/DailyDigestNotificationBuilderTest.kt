@@ -3,6 +3,7 @@ package dev.purrsi.gram.core.notifications
 import android.app.Application
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -11,7 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import java.time.Instant
 
 /** The Daily digest's notification (`REQUIREMENTS.md` FR-X23): quiet, its counts over names, opening Catch-up. */
 @RunWith(RobolectricTestRunner::class)

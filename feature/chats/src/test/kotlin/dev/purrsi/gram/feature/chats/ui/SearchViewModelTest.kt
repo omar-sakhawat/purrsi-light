@@ -25,6 +25,7 @@ import dev.purrsi.gram.feature.chats.ui.FakeSearchRepository.Companion.found
 import dev.purrsi.gram.feature.chats.ui.SearchViewModel.Companion.DEBOUNCE_MILLIS
 import dev.purrsi.gram.feature.chats.ui.SearchViewModel.Companion.KEY_FILTER
 import dev.purrsi.gram.feature.chats.ui.SearchViewModel.Companion.KEY_QUERY
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -53,7 +54,6 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

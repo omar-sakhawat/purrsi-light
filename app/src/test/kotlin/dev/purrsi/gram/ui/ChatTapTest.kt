@@ -1,6 +1,7 @@
 package dev.purrsi.gram.ui
 
 import dev.purrsi.gram.core.domain.usecase.PrefetchChatHistory
+import kotlin.time.Duration
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -8,7 +9,6 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration
 
 /** [ChatTap]: a tap on a chat opens its conversation once its messages are read, or at the timeout, at most once. */
 @OptIn(ExperimentalCoroutinesApi::class)

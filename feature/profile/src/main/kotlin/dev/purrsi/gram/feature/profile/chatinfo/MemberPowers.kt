@@ -16,10 +16,10 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.core.ui.time.UserStatusFormatter
 import dev.purrsi.gram.feature.profile.R
+import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

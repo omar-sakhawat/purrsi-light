@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.testing.FakeAppLockRepository
 import dev.purrsi.gram.core.testing.FakePasscodeRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -23,7 +24,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * [DefaultChatLockRepository] (`docs/adr/0029-locked-chats.md`) on in-memory ids, [FakePasscodeRepository],

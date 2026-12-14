@@ -14,6 +14,8 @@ import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.model.FileUpload
 import dev.purrsi.gram.core.domain.repository.FileRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -24,8 +26,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [FileRepository] on TDLib's file API. Only files being observed are followed: [observe] and [observeUpload] add a

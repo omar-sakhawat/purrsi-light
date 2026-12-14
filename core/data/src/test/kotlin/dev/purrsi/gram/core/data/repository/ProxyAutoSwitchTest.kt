@@ -12,6 +12,8 @@ import dev.purrsi.gram.core.domain.repository.ConnectionRepository
 import dev.purrsi.gram.core.testing.FakeAccountGraphs
 import dev.purrsi.gram.core.testing.FakeProxyAutoSwitchRepository
 import dev.purrsi.gram.core.testing.FakeProxyRepository
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,8 +27,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 import java.lang.reflect.Proxy as ReflectProxy
 
 /**

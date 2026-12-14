@@ -11,6 +11,9 @@ import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
+import java.time.DayOfWeek
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableSet
 import org.junit.Assert.assertEquals
@@ -19,9 +22,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.time.DayOfWeek
-import java.time.LocalDateTime
-import java.time.ZoneOffset
 
 /** The Focus tile (board 31): what it shows, and which page its intents open. */
 @RunWith(RobolectricTestRunner::class)

@@ -13,6 +13,9 @@ import dev.purrsi.gram.core.domain.repository.CleanupSettings
 import dev.purrsi.gram.core.testing.FakeChatOpeningsRepository
 import dev.purrsi.gram.core.testing.FakeCleanupSettingsRepository
 import dev.purrsi.gram.core.testing.FakeLocalChatNamesRepository
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.Dispatchers
@@ -32,9 +35,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 
 /**
  * The Cleanup suggestions page (`REQUIREMENTS.md` FR-X24): one chat at a time, the longest unopened first; Mute,

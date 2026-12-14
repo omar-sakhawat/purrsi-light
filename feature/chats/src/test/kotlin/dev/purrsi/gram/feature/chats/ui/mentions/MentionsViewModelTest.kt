@@ -15,6 +15,7 @@ import dev.purrsi.gram.feature.chats.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CompletableDeferred
@@ -33,7 +34,6 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /**
  * [MentionsViewModel] on a fake [MentionRepository] (`REQUIREMENTS.md` FR-X1): the messages read once the page

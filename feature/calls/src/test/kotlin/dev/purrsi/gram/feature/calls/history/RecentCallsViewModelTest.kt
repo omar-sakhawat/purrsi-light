@@ -16,6 +16,10 @@ import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.ui.FakeUserRepository
 import dev.purrsi.gram.feature.calls.ui.user
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
@@ -33,10 +37,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** Recent calls: pages, days, names, the filter, calling back, deleting and the changes that arrive. */

@@ -6,6 +6,8 @@ import android.os.LocaleList
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.datastore.DataStoreLanguagePreference
+import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -23,8 +25,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.io.File
-import java.util.Locale
 
 /**
  * [PlatformAppLanguageRepository] on Robolectric's Android: the languages of the generated

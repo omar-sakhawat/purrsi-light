@@ -11,14 +11,14 @@ import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.domain.model.TextFindings
 import dev.purrsi.gram.core.domain.repository.DeviceTextFinder
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 
 /**
  * [DeviceTextFinder] on Android's own text classifier (`TextClassifier.generateLinks`, Android 10+), which runs on the

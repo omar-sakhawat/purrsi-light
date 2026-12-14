@@ -37,11 +37,11 @@ import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.BubbleDownloads
 import dev.purrsi.gram.feature.chat.ui.attach.MessageUpload
 import dev.purrsi.gram.feature.chat.ui.privacy.LocalPrivacyHidden
+import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
-import kotlin.math.roundToInt
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

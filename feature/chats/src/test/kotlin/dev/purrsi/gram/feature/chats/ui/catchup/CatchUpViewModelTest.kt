@@ -24,6 +24,7 @@ import dev.purrsi.gram.feature.chats.ui.FakeGroupRepository
 import dev.purrsi.gram.feature.chats.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -42,7 +43,6 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.Locale
 
 /** Catch-up's round ([CatchUpViewModel]): the order, marking as read, skipping, the done state, the settings. */
 @OptIn(ExperimentalCoroutinesApi::class)

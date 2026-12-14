@@ -10,6 +10,11 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.model.MessageReminder
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
+import java.time.Duration
+import java.time.Instant
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -18,11 +23,6 @@ import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import java.time.Duration
-import java.time.Instant
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the message reminders' rings scheduled (the owner's board 29): one-time work per reminder that has not rung

@@ -21,6 +21,11 @@ import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.startup.LoginHint
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit.MILLISECONDS
+import javax.inject.Inject
+import kotlin.concurrent.thread
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.drinkless.tdlib.TdApi
@@ -33,11 +38,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit.MILLISECONDS
-import javax.inject.Inject
-import kotlin.concurrent.thread
-import kotlin.coroutines.EmptyCoroutineContext
 import dev.purrsi.gram.feature.auth.R as AuthR
 
 /**

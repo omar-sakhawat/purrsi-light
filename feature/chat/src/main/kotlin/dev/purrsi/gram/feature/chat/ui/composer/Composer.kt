@@ -110,8 +110,8 @@ import dev.purrsi.gram.feature.chat.ui.voice.RecordModeUiState
 import dev.purrsi.gram.feature.chat.ui.voice.RecordingBar
 import dev.purrsi.gram.feature.chat.ui.voice.VoiceRecordingUiState
 import dev.purrsi.gram.feature.chat.ui.voice.rememberRecordDrag
-import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * The bottom of the conversation (`REQUIREMENTS.md` FR-C5, FR-C6, `docs/DESIGN_SYSTEM.md` §6): the [Composer] where

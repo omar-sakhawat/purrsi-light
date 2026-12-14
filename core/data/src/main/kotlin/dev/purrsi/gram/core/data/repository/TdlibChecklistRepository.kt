@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.data.mapper.toInputChecklistTasks
 import dev.purrsi.gram.core.domain.model.NewChecklistTask
 import dev.purrsi.gram.core.domain.repository.ChecklistRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
+import org.drinkless.tdlib.TdApi
 
 /**
  * [ChecklistRepository] on `markChecklistTasksAsDone` and `addChecklistTasks`, without a cache: TDLib announces the

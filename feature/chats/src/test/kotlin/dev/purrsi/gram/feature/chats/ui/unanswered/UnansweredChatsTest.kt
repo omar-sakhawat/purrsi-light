@@ -17,15 +17,15 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
 import dev.purrsi.gram.feature.chats.ui.FakeChatRepository
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.toJavaDuration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
-import kotlin.time.toJavaDuration
 
 /**
  * The chats of the Unanswered page (`REQUIREMENTS.md` FR-X22): private chats where the other person wrote last and

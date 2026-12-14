@@ -12,12 +12,12 @@ import dev.purrsi.gram.core.domain.repository.BookmarkRepository
 import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.domain.repository.SessionRepository
 import dev.purrsi.gram.core.domain.repository.StorageRepository
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * The values the Settings home shows beside its rows (`docs/DESIGN_SYSTEM.md` §13.9): how many

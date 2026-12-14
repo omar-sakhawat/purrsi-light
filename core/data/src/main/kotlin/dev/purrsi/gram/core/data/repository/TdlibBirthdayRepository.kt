@@ -6,14 +6,14 @@ import dev.purrsi.gram.core.data.mapper.toBirthdate
 import dev.purrsi.gram.core.domain.model.CloseBirthday
 import dev.purrsi.gram.core.domain.repository.BirthdayRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import javax.inject.Inject
+import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 import org.drinkless.tdlib.TdApi
-import javax.inject.Inject
-import kotlin.reflect.KClass
 
 /**
  * [BirthdayRepository] on TDLib: the contacts of `updateContactCloseBirthdays`, a [TdlibUpdateCache], as TDLib
