@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Persian (fa) — Purrsi Gram -->
+    <string name="notification_channel_private_chats">گفتگوهای خصوصی</string>
+    <string name="notification_channel_private_chats_description">پیام‌های تازه در گفتگوهای یک‌به‌یک و محرمانه</string>
+    <string name="notification_channel_groups">گروه‌ها</string>
+    <string name="notification_channel_groups_description">پیام‌های تازه در گروه‌ها</string>
+    <string name="notification_channel_channels">کانال‌ها</string>
+    <string name="notification_channel_channels_description">نوشته‌های تازه در کانال‌ها</string>
+    <string name="notification_channel_calls">تماس‌ها</string>
+    <string name="notification_channel_calls_description">تماس‌های ورودی، با آهنگ زنگ شما</string>
+    <string name="notification_channel_ongoing_calls">تماس‌های جاری</string>
+    <string name="notification_channel_ongoing_calls_description">تماسی که در آن هستید</string>
+    <string name="call_notification_incoming">تماس صوتی ورودی</string>
+    <string name="call_notification_incoming_focus">تماس ورودی · تمرکز روشن است</string>
+    <string name="call_notification_voice_chat">گفتگوی صوتی</string>
+    <string name="call_notification_stop_sharing">توقف اشتراک‌گذاری</string>
+    <string name="notification_channel_other">دیگر</string>
+    <string name="notification_channel_other_description">هر چیز دیگر، مثل پاسخ‌هایی که فرستاده می‌شوند</string>
+    <string name="notification_channel_transfers">انتقال‌ها</string>
+    <string name="notification_channel_transfers_description">پیشرفت فایل‌هایی که می‌فرستید و بارگیری می‌کنید، و برون‌بری گفتگوها</string>
+    <string name="notification_channel_reminders">یادآورها</string>
+    <string name="notification_channel_reminders_description">یادآورهای پیامی که می‌گذارید، روی این گوشی نگه داشته می‌شوند. حتی وقتی گفتگویی بی‌صدا است زنگ می‌زنند.</string>
+    <string name="reminder_notification_title">یادآور · %1$s</string>
+    <string name="reminder_notification_deleted">پیام حذف شد</string>
+    <string name="reminder_notification_title_locked">یادآور</string>
+    <string name="reminder_notification_locked">پیامی در یک گفتگوی قفل‌شده</string>
+    <string name="reminder_action_open">بازکردن</string>
+    <string name="reminder_action_snooze">تعویق ۱ ساعت</string>
+    <string name="birthday_notification_title">زادروز %1$s</string>
+    <string name="birthday_notification_title_unnamed">زادروزی امروز</string>
+    <string name="birthday_notification_text">امروز زادروزش است. برایش پیام بفرستید؟</string>
+    <string name="notification_channel_keyword_alerts">هشدارهای کلیدواژه</string>
+    <string name="notification_channel_keyword_alerts_description">پیام‌های حاوی کلیدواژه‌های شما از گفتگوهای بی‌صدا، که روی این گوشی تطبیق داده می‌شوند.</string>
+    <string name="notification_channel_daily_digest">خلاصهٔ روزانه</string>
+    <string name="notification_channel_daily_digest_description">یک خلاصهٔ آرام صبحگاهی از گفتگوهای خوانده‌نشده، اشاره‌ها و یادآورهای شما.</string>
+    <plurals name="daily_digest_unread">
+        <item quantity="one">%d گفتگوی خوانده‌نشده</item>
+        <item quantity="other">%d گفتگوی خوانده‌نشده</item>
+    </plurals>
+    <plurals name="daily_digest_mentions">
+        <item quantity="one">%d اشاره به شما</item>
+        <item quantity="other">%d اشاره به شما</item>
+    </plurals>
+    <plurals name="daily_digest_reminders">
+        <item quantity="one">%d یادآور امروز</item>
+        <item quantity="other">%d یادآور امروز</item>
+    </plurals>
+    <string name="daily_digest_text">برای رسیدگی بزنید</string>
+    <plurals name="daily_digest_more">
+        <item quantity="one">%1$s و %2$d مورد دیگر</item>
+        <item quantity="other">%1$s و %2$d مورد دیگر</item>
+    </plurals>
+    <string name="keyword_alert_subtext">کلیدواژه: %1$s · بی‌صدا</string>
+    <string name="keyword_alert_open">بازکردن</string>
+    <string name="keyword_alert_mark_as_read">علامت‌زدن به‌عنوان خوانده‌شده</string>
+    <string name="keyword_alert_group">هشدارهای کلیدواژه</string>
+    <plurals name="keyword_alert_group_count">
+        <item quantity="one">%1$d پیام با واژه‌های شما</item>
+        <item quantity="other">%1$d پیام با واژه‌های شما</item>
+    </plurals>
+    <string name="notification_new_message">پیام جدید</string>
+    <string name="notification_spoiler">اسپویلر</string>
+    <string name="notification_new_secret_chat">گفتگوی محرمانه آغاز شد</string>
+    <string name="notification_incoming_call">تماس ورودی</string>
+    <string name="notification_someone">یک نفر</string>
+    <string name="notification_unknown_chat">گفتگو</string>
+    <string name="notification_you">شما</string>
+    <plurals name="notification_new_messages">
+        <item quantity="one">%d پیام جدید</item>
+        <item quantity="other">%d پیام جدید</item>
+    </plurals>
+    <string name="notification_reply">پاسخ</string>
+    <string name="notification_reply_label">پیام</string>
+    <string name="notification_mark_as_read">علامت‌زدن به‌عنوان خوانده‌شده</string>
+    <string name="notification_working">در حال به‌روزرسانی گفتگوها…</string>
+    <plurals name="transfer_sending">
+        <item quantity="one">ارسال %d فایل</item>
+        <item quantity="other">ارسال %d فایل</item>
+    </plurals>
+    <plurals name="transfer_downloading">
+        <item quantity="one">بارگیری %d فایل</item>
+        <item quantity="other">بارگیری %d فایل</item>
+    </plurals>
+    <plurals name="transfer_sending_and_downloading">
+        <item quantity="one">ارسال و بارگیری %d فایل</item>
+        <item quantity="other">ارسال و بارگیری %d فایل</item>
+    </plurals>
+    <string name="transfer_progress">%1$s از %2$s</string>
+    <string name="transfer_percent">%d%%</string>
+    <string name="transfer_cancel">لغو</string>
+    <string name="chat_export_notification_title">برون‌بری %1$s</string>
+    <plurals name="chat_export_notification_messages">
+        <item quantity="one">%s پیام</item>
+        <item quantity="other">%s پیام</item>
+    </plurals>
+    <string name="chat_export_notification_waiting">انتظار %d ثانیه برای تلگرام</string>
+    <string name="chat_export_notification_cancel">لغو</string>
+    <string name="chat_export_notification_done">%1$s برون‌برده شد</string>
+    <string name="chat_export_notification_failed">برون‌بری %1$s ناموفق بود</string>
+    <string name="chat_export_file_exported_on">برون‌برده از پِرسی گرام در %1$s</string>
+    <plurals name="chat_export_file_messages">
+        <item quantity="one">%s پیام</item>
+        <item quantity="other">%s پیام</item>
+    </plurals>
+    <string name="chat_export_file_forwarded_from">بازفرست از %1$s</string>
+    <string name="chat_export_file_in_reply_to">در پاسخ به این پیام</string>
+    <string name="chat_export_file_reply_not_exported">در پاسخ به پیامی که در این برون‌بری نیست</string>
+    <string name="chat_export_file_edited">ویرایش‌شده</string>
+    <string name="chat_export_file_not_exported">%1$s برون‌برده نشد</string>
+    <string name="chat_export_file_too_large">%1$s برون‌برده نشد: بزرگ‌تر از حد مجاز</string>
+    <string name="chat_export_file_self_destructing">%1$s برون‌برده نشد: پس از دیدن خودبه‌خود نابود می‌شود</string>
+    <string name="chat_export_file_unavailable">%1$s برون‌برده نشد: دیگر در دسترس نیست</string>
+    <string name="chat_export_file_no_messages">پیامی نیست</string>
+</resources>

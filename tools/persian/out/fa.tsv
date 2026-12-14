@@ -1006,3 +1006,1132 @@ feature/media	make_sticker_added	به %1$s افزوده شد
 feature/media	make_sticker_share	اشتراک‌گذاری پیوند
 feature/media	make_sticker_done	تمام
 feature/media	make_sticker_no_share	هیچ برنامه‌ای در این گوشی نمی‌تواند پیوند را به اشتراک بگذارد
+feature/chat	chat_back	بازگشت
+feature/chat	chat_open_profile	بازکردن نمایه
+feature/chat	chat_open_info	بازکردن اطلاعات
+feature/chat	chat_more_options	گزینه‌های بیشتر
+feature/chat	chat_group_info	اطلاعات گروه
+feature/chat	chat_channel_info	اطلاعات کانال
+feature/chat	chat_notifications	اعلان‌ها
+feature/chat	chat_mute	بی‌صدا
+feature/chat	chat_unmute	باصدا
+feature/chat	chat_wallpaper	تصویر پس‌زمینهٔ گفتگو
+feature/chat	chat_menu_clear_history	پاک‌کردن تاریخچه
+feature/chat	chat_menu_leave_group	ترک گروه
+feature/chat	chat_menu_leave_channel	ترک کانال
+feature/chat	chat_menu_delete	حذف گفتگو
+feature/chat	chat_menu_clear_history_title	تاریخچه پاک شود؟
+feature/chat	chat_menu_clear_history_text	پیام‌های این گفتگو برای شما حذف می‌شوند. دیگران در آن هنوز می‌بینندشان.
+feature/chat	chat_menu_clear_history_confirm	پاک کردن
+feature/chat	chat_menu_history_cleared	تاریخچه پاک شد
+feature/chat	chat_subtitle_separator	« · »
+feature/chat	chat_subtitle_online	one=%d آنلاین	other=%d آنلاین
+feature/chat	chat_jump_to_mention	پرش به اشاره
+feature/chat	chat_unread_posts_divider	one=%d نوشتهٔ خوانده‌نشده	other=%d نوشتهٔ خوانده‌نشده
+feature/chat	chat_unread_messages_divider	one=%d پیام خوانده‌نشده	other=%d پیام خوانده‌نشده
+feature/chat	chat_mention_sign	\@
+feature/chat	chat_unread_mentions	one=%d اشارهٔ خوانده‌نشده	other=%d اشارهٔ خوانده‌نشده
+feature/chat	chat_waiting_for_network	در انتظار شبکه…
+feature/chat	chat_connecting_to_proxy	اتصال به پروکسی…
+feature/chat	chat_connecting	در حال اتصال…
+feature/chat	chat_updating	در حال به‌روزرسانی…
+feature/chat	chat_subtitle_bot	ربات
+feature/chat	chat_subtitle_members	one=%,d عضو	other=%,d عضو
+feature/chat	chat_subtitle_subscribers	one=%,d مشترک	other=%,d مشترک
+feature/chat	chat_subtitle_group	گروه
+feature/chat	chat_subtitle_channel	کانال
+feature/chat	chat_date_today	امروز
+feature/chat	chat_date_yesterday	دیروز
+feature/chat	chat_date_tomorrow	فردا
+feature/chat	chat_unread_divider	پیام‌های خوانده‌نشده
+feature/chat	chat_edited	ویرایش‌شده
+feature/chat	chat_forwarded_from	بازفرست از %1$s
+feature/chat	chat_forwarded_name_signed	%1$s (%2$s)
+feature/chat	chat_forward_open_source	بازکردن منبع
+feature/chat	chat_forward_source_hidden	این شخص حسابش را در پیام‌های بازفرست پنهان می‌کند
+feature/chat	chat_reply_loading	در حال بارگیری…
+feature/chat	chat_reply_deleted	پیام حذف‌شده
+feature/chat	chat_reply_unavailable	پیام در دسترس نیست
+feature/chat	chat_reply_message	پیام
+feature/chat	chat_reply_open	نمایش پیام پاسخ‌داده‌شده
+feature/chat	chat_message_unavailable	این پیام دیگر در دسترس نیست
+feature/chat	chat_empty_title	هنوز پیامی اینجا نیست
+feature/chat	chat_empty_body	پیام‌های این گفتگو اینجا نمایش داده می‌شوند.
+feature/chat	chat_error_title	پیام‌ها بارگیری نشد
+feature/chat	chat_not_found_title	گفتگو یافت نشد
+feature/chat	chat_not_found_body	این گفتگو وجود ندارد، یا دیگر به آن دسترسی ندارید.
+feature/chat	chat_retry	تلاش دوباره
+feature/chat	preview_sender_label	%1$s:
+feature/chat	chat_older_error	پیام‌های قدیمی‌تر بارگیری نشد
+feature/chat	chat_newer_error	پیام‌های تازه‌تر بارگیری نشد
+feature/chat	chat_next_channel_unread	one=%d خوانده‌نشده	other=%d خوانده‌نشده
+feature/chat	chat_next_channel_release	برای بازکردن رها کنید
+feature/chat	chat_next_channel_action	کانال بعدی: %1$s
+feature/chat	chat_next_topic_action	موضوع بعدی: %1$s
+feature/chat	chat_jump_to_bottom	رفتن به تازه‌ترین پیام‌ها
+feature/chat	chat_unread_badge	%1$d
+feature/chat	chat_unread_badge_overflow	%1$d+
+feature/chat	chat_reactions_more	+%1$d
+feature/chat	chat_not_sent_retry	ارسال نشد · برای تلاش دوباره بزنید
+feature/chat	chat_not_sent	ارسال نشد
+feature/chat	chat_bubble_description	%1$s، %2$s: %3$s، %4$s
+feature/chat	chat_bubble_description_incoming	%1$s، %2$s: %3$s
+feature/chat	chat_bubble_time_edited	%1$s، ویرایش‌شده
+feature/chat	chat_bubble_reply	پاسخ به %1$s: %2$s
+feature/chat	chat_bubble_reaction	%1$s %2$d
+feature/chat	chat_bubble_spoiler	اسپویلر
+feature/chat	chat_status_pending	در حال ارسال
+feature/chat	chat_status_failed	ارسال نشد
+feature/chat	chat_status_sent	ارسال شد
+feature/chat	chat_status_read	خوانده شد
+feature/chat	chat_reaction_custom_emoji	ایموجی سفارشی
+feature/chat	chat_reaction_paid	ستاره
+feature/chat	chat_unread_count	one=%d پیام خوانده‌نشده	other=%d پیام خوانده‌نشده
+feature/chat	composer_placeholder	پیام
+feature/chat	composer_send	ارسال
+feature/chat	composer_send_silently	ارسال بی‌صدا
+feature/chat	composer_send_with_sound	ارسال با صدا
+feature/chat	bot_command_confirm_title	%1$s ارسال شود؟
+feature/chat	bot_command_confirm_body	دستور به‌عنوان پیام به گفتگو می‌رود و ربات پاسخش را می‌دهد.
+feature/chat	bot_command_confirm_send	ارسال
+feature/chat	bot_command_confirm_cancel	لغو
+feature/chat	composer_undo	واگرد
+feature/chat	composer_redo	ازنو
+feature/chat	composer_schedule	زمان‌بندی پیام
+feature/chat	composer_restricted	در این گفتگو نمی‌توانید پیام بفرستید
+feature/chat	composer_not_member	شما عضو این گروه نیستید
+feature/chat	composer_join_group	پیوستن به گروه
+feature/chat	composer_join_channel	پیوستن به کانال
+feature/chat	composer_request_to_join	درخواست پیوستن
+feature/chat	composer_message_channel	پیام به کانال
+feature/chat	composer_message_channel_paid	پیام · %1$s ★
+feature/chat	composer_message_channel_paid_description	one=پیام به کانال، %d ستارهٔ تلگرام به‌ازای هر پیام	other=پیام به کانال، %d ستارهٔ تلگرام به‌ازای هر پیام
+feature/chat	composer_channel_charges	one=این کانال %d ★ به‌ازای هر پیام می‌گیرد. پِرسی گرام هنوز نمی‌تواند بپردازد.	other=این کانال %d ★ به‌ازای هر پیام می‌گیرد. پِرسی گرام هنوز نمی‌تواند بپردازد.
+feature/chat	composer_join_request_sent	درخواست فرستاده شد. پس از پذیرش مدیر می‌توانید بپیوندید.
+feature/chat	composer_join_refused	از پِرسی گرام نمی‌توانید به این گفتگو بپیوندید.
+feature/chat	composer_format_bold	پررنگ
+feature/chat	composer_format_italic	مورب
+feature/chat	composer_format_underline	زیرخط
+feature/chat	composer_format_strikethrough	خط‌خورده
+feature/chat	composer_format_monospace	تک‌عرض
+feature/chat	composer_format_spoiler	اسپویلر
+feature/chat	composer_format_link	پیوند
+feature/chat	composer_link_title	افزودن پیوند
+feature/chat	composer_link_edit_title	ویرایش پیوند
+feature/chat	composer_link_address	نشانی
+feature/chat	composer_link_save	ذخیره
+feature/chat	composer_link_remove	حذف
+feature/chat	composer_cancel	لغو
+feature/chat	composer_schedule_next	بعدی
+feature/chat	composer_schedule_back	بازگشت
+feature/chat	composer_schedule_confirm	زمان‌بندی
+feature/chat	composer_schedule_past	زمانی در آینده برگزینید
+feature/chat	composer_schedule_repeat	تکرار
+feature/chat	composer_schedule_repeat_never	هرگز
+feature/chat	composer_scheduled	پیام برای %1$s زمان‌بندی شد
+feature/chat	composer_reply_cancel	لغو پاسخ
+feature/chat	composer_edit_title	ویرایش
+feature/chat	composer_edit_cancel	لغو ویرایش
+feature/chat	composer_edit_save	ذخیرهٔ تغییرات
+feature/chat	composer_bar_show	نمایش پیام
+feature/chat	send_as_button	ارسال به‌عنوان %1$s
+feature/chat	send_as_title	ارسال پیام به‌عنوان
+feature/chat	send_as_account	حساب شما
+feature/chat	send_as_channel	کانال
+feature/chat	send_as_anonymous	مدیر ناشناس
+feature/chat	send_as_group	گروه
+feature/chat	send_as_needs_premium	به پریمیوم تلگرام نیاز دارد
+feature/chat	bot_commands_button	دستورهای ربات
+feature/chat	bot_mini_app_button	%1$s، مینی‌اپ
+feature/chat	bot_mini_apps_unsupported	مینی‌اپ‌ها اینجا باز نمی‌شوند
+feature/chat	bot_mini_apps_off	مینی‌اپ‌ها خاموش است
+feature/chat	bot_mini_apps_settings	تنظیمات
+feature/chat	bot_mini_apps_webview_outdated	برای بازکردن مینی‌اپ‌ها، Android System WebView را به‌روز کنید
+feature/chat	bot_mini_apps_update_webview	به‌روزرسانی
+feature/chat	bot_commands_title	دستورها
+feature/chat	bot_commands_search	جستجوی دستورها
+feature/chat	bot_commands_none_found	دستوری یافت نشد
+feature/chat	bot_command_insert	درج %1$s
+feature/chat	bot_command_suggestions	one=%d دستور	other=%d دستور
+feature/chat	composer_insert_snippet	درج قطعه
+feature/chat	snippets_sheet_title	قطعه‌ها
+feature/chat	snippet_suggestions	one=%d قطعه	other=%d قطعه
+feature/chat	bot_start	شروع
+feature/chat	inline_result_send	ارسال
+feature/chat	inline_result_article	نوشته
+feature/chat	inline_result_venue	مکان
+feature/chat	inline_results_empty	نتیجه‌ای نیست
+feature/chat	inline_results_failed	نتیجه‌ها بارگیری نشد
+feature/chat	inline_results_retry	تلاش دوباره
+feature/chat	inline_results_title	one=%1$s، %2$d نتیجه	other=%1$s، %2$d نتیجه
+feature/chat	inline_games_unsupported	پِرسی گرام هنوز نمی‌تواند بازی کند
+feature/chat	inline_location_title	موقعیتتان با %1$s به اشتراک گذاشته شود؟
+feature/chat	inline_location_body	%1$s می‌پرسد کجایید تا نتایج نزدیک را نشان دهد. موقعیت شما همراه با آنچه برایش می‌نویسید به همین ربات می‌رود و به کس دیگری نه. پِرسی گرام پس از راه‌اندازی دوباره می‌پرسد.
+feature/chat	inline_location_share	اشتراک‌گذاری موقعیت
+feature/chat	bot_intro_title	این ربات چه می‌کند؟
+feature/chat	panel_open	ایموجی و استیکر
+feature/chat	panel_keyboard	نمایش صفحه‌کلید
+feature/chat	panel_tab_emoji	ایموجی
+feature/chat	panel_tab_stickers	استیکرها
+feature/chat	panel_tab_gifs	GIF
+feature/chat	panel_gifs_search	جستجوی GIF
+feature/chat	chat_gif_caption_note	متن شما به‌عنوان توضیح همراه GIF می‌رود
+feature/chat	chat_gif_caption_below_description	توضیح زیر GIF
+feature/chat	chat_gif_caption_above_description	توضیح بالای GIF
+feature/chat	chat_gif_caption_below	زیر
+feature/chat	chat_gif_caption_above	بالا
+feature/chat	panel_gifs_clear	پاک‌کردن جستجو
+feature/chat	panel_gifs_empty_title	GIF ذخیره‌شده‌ای نیست
+feature/chat	panel_gifs_empty_body	GIFهایی که می‌فرستید اینجا نمایش داده می‌شوند. برای یافتن یکی، بالا جستجو کنید.
+feature/chat	panel_gifs_no_results	GIF یافت نشد
+feature/chat	panel_gifs_error_title	GIFها بارگیری نشد
+feature/chat	panel_gifs_retry	تلاش دوباره
+feature/chat	panel_gifs_send	ارسال
+feature/chat	panel_gifs_remove	حذف از GIFهای ذخیره‌شده
+feature/chat	panel_backspace	حذف
+feature/chat	panel_emoji_recent	اخیر
+feature/chat	panel_emoji_smileys	شکلک‌ها و احساسات
+feature/chat	panel_emoji_people	افراد
+feature/chat	panel_emoji_animals	حیوانات و طبیعت
+feature/chat	panel_emoji_food	خوراک و نوشیدنی
+feature/chat	panel_emoji_travel	سفر و مکان‌ها
+feature/chat	panel_emoji_activities	فعالیت‌ها
+feature/chat	panel_emoji_objects	اشیا
+feature/chat	panel_emoji_symbols	نمادها
+feature/chat	panel_emoji_flags	پرچم‌ها
+feature/chat	panel_stickers_favorites	موردعلاقه‌ها
+feature/chat	panel_stickers_recent	اخیراً استفاده‌شده
+feature/chat	panel_stickers_empty_title	هنوز استیکری نیست
+feature/chat	panel_stickers_empty_body	مجموعه‌های استیکری که در تلگرام می‌افزایید اینجا نمایش داده می‌شوند.
+feature/chat	panel_stickers_error_title	استیکرها بارگیری نشد
+feature/chat	panel_stickers_retry	تلاش دوباره
+feature/chat	panel_sticker_send	ارسال
+feature/chat	voice_record	ضبط پیام صوتی
+feature/chat	voice_record_action	ضبط
+feature/chat	voice_slide_to_cancel	برای لغو بکشید
+feature/chat	voice_slide_to_lock	برای نگه‌داشتن ضبط، بالا بکشید
+feature/chat	voice_send	ارسال پیام صوتی
+feature/chat	voice_delete	حذف ضبط
+feature/chat	voice_state_recording	در حال ضبط
+feature/chat	voice_state_paused	متوقف
+feature/chat	voice_pause	توقف ضبط
+feature/chat	voice_resume	ادامهٔ ضبط
+feature/chat	voice_trim_description	برش: %1$s تا %2$s از %3$s را نگه می‌دارد
+feature/chat	voice_trim_start_later	یک ثانیه دیرتر آغاز
+feature/chat	voice_trim_start_earlier	یک ثانیه زودتر آغاز
+feature/chat	voice_trim_end_earlier	یک ثانیه زودتر پایان
+feature/chat	voice_trim_end_later	یک ثانیه دیرتر پایان
+feature/chat	transcription_transcribe	پیاده‌سازی متن پیام صوتی
+feature/chat	transcription_transcribe_video	پیاده‌سازی متن پیام ویدیویی
+feature/chat	transcription_hide	پنهان‌کردن متن
+feature/chat	transcription_transcribing	پیاده‌سازی متن روی این گوشی…
+feature/chat	transcription_on_this_phone	روی این گوشی
+feature/chat	transcription_automatic	خودکار پیاده‌سازی شد
+feature/chat	transcription_show_more	نمایش بیشتر
+feature/chat	transcription_no_words	واژه‌ای شنیده نشد
+feature/chat	transcription_unavailable	روی این دستگاه در دسترس نیست.
+feature/chat	transcription_language_settings	تنظیمات زبان اندروید
+feature/chat	transcription_failed	متن این پیام پیاده‌سازی نشد.
+feature/chat	transcription_try_again	تلاش دوباره
+feature/chat	transcription_a11y_text	متن، پیاده‌سازی‌شده روی این گوشی: %1$s
+feature/chat	transcription_permission_rationale	اندروید به برنامه‌ها اجازهٔ استفاده از تشخیص گفتار را فقط با مجوز میکروفون می‌دهد. پِرسی گرام برای آن چیزی ضبط نمی‌کند.
+feature/chat	transcription_permission_allow	اجازه دادن
+feature/chat	transcription_permission_denied	برای پیاده‌سازی متن پیام‌های صوتی، در تنظیمات میکروفون را مجاز کنید
+feature/chat	transcription_permission_settings	تنظیمات
+feature/chat	transcription_no_settings	این گوشی صفحه‌ای برای زبان‌های گفتار ندارد
+feature/chat	voice_permission_rationale	پیام‌های صوتی به دسترسی میکروفون نیاز دارند
+feature/chat	voice_permission_allow	اجازه دادن
+feature/chat	voice_permission_denied	برای ضبط پیام صوتی، در تنظیمات میکروفون را مجاز کنید
+feature/chat	voice_permission_settings	تنظیمات
+feature/chat	voice_hold_to_record	برای ضبط نگه دارید، برای ارسال رها کنید
+feature/chat	voice_recording_failed	ضبط نشد. ممکن است برنامهٔ دیگری از میکروفون استفاده کند.
+feature/chat	attach	پیوست
+feature/chat	attach_gallery	گالری
+feature/chat	attach_camera	دوربین
+feature/chat	attach_file	فایل
+feature/chat	attach_location	موقعیت
+feature/chat	attach_contact	مخاطب
+feature/chat	attach_poll	نظرسنجی
+feature/chat	attach_no_camera_app	برنامهٔ دوربینی یافت نشد
+feature/chat	attach_no_picker_app	برنامه‌ای برای گزینش آن یافت نشد
+feature/chat	attach_preview_photos	one=%d عکس	other=%d عکس
+feature/chat	attach_preview_videos	one=%d ویدیو	other=%d ویدیو
+feature/chat	attach_preview_items	one=%d مورد	other=%d مورد
+feature/chat	attach_preview_files	one=%d فایل	other=%d فایل
+feature/chat	attach_original	ارسال بدون فشرده‌سازی
+feature/chat	attach_original_summary	به‌صورت فایل، با اندازه و کیفیت کامل. جزئیات موقعیت و دوربین حذف می‌شود.
+feature/chat	attach_caption	افزودن توضیح
+feature/chat	attach_item_photo	عکس %1$d از %2$d
+feature/chat	attach_item_video	ویدیو %1$d از %2$d، %3$s
+feature/chat	attach_item_preparing	آماده‌سازی مورد %1$d از %2$d
+feature/chat	attach_item_file	فایل %1$s
+feature/chat	attach_remove	حذف %1$s
+feature/chat	attach_cancel_upload	لغو بارگذاری
+feature/chat	location_title	ارسال موقعیت
+feature/chat	location_permission_body	پِرسی گرام از موقعیت شما فقط برای فرستادنش در این گفتگو استفاده می‌کند، و فقط تا وقتی این برگه باز است.
+feature/chat	location_permission_continue	ادامه
+feature/chat	location_permission_denied_body	برای ارسال موقعیت، در تنظیمات برنامه به پِرسی گرام اجازهٔ استفاده بدهید.
+feature/chat	location_permission_settings	بازکردن تنظیمات
+feature/chat	location_not_now	بعداً
+feature/chat	location_searching	یافتن موقعیت شما…
+feature/chat	location_refining	بهبود دقت…
+feature/chat	location_accuracy	دقیق تا %1$s
+feature/chat	location_found_description	%1$s. %2$s
+feature/chat	location_approximate	موقعیت تقریبی
+feature/chat	location_use_precise	استفاده از موقعیت دقیق
+feature/chat	location_open_in_maps	بازکردن در نقشه
+feature/chat	location_not_found_title	موقعیت شما یافت نشد
+feature/chat	location_not_found_body	مطمئن شوید موقعیت روشن است، یا به پنجره نزدیک‌تر شوید و دوباره تلاش کنید.
+feature/chat	location_try_again	تلاش دوباره
+feature/chat	location_north	%1$s° شمالی
+feature/chat	location_south	%1$s° جنوبی
+feature/chat	location_east	%1$s° شرقی
+feature/chat	location_west	%1$s° غربی
+feature/chat	location_coordinates	%1$s، %2$s
+feature/chat	location_north_spoken	%1$s درجه شمالی
+feature/chat	location_south_spoken	%1$s درجه جنوبی
+feature/chat	location_east_spoken	%1$s درجه شرقی
+feature/chat	location_west_spoken	%1$s درجه غربی
+feature/chat	location_off	موقعیت خاموش است
+feature/chat	location_off_settings	تنظیمات
+feature/chat	poll_title	نظرسنجی جدید
+feature/chat	poll_question	پرسش
+feature/chat	poll_options	گزینه‌ها
+feature/chat	poll_option	گزینهٔ %1$d
+feature/chat	poll_option_repeated	این گزینه از قبل هست
+feature/chat	poll_add_option	افزودن گزینه
+feature/chat	poll_remove_option	حذف گزینهٔ %1$d
+feature/chat	poll_correct_option	گزینهٔ %1$d پاسخ درست است
+feature/chat	poll_choose_correct	پاسخ‌های درست را برگزینید
+feature/chat	poll_settings	تنظیمات
+feature/chat	poll_anonymous	رأی ناشناس
+feature/chat	poll_anonymous_channel	نظرسنجی در کانال‌ها همیشه ناشناس است
+feature/chat	poll_multiple	چند پاسخ
+feature/chat	poll_quiz	حالت آزمون
+feature/chat	poll_quiz_note	برخی پاسخ‌ها درست‌اند و رأی‌ها تغییر نمی‌کنند
+feature/chat	message_actions	کنش‌های پیام
+feature/chat	message_actions_close	بستن کنش‌های پیام
+feature/chat	message_action_resend	ارسال دوباره
+feature/chat	message_action_reply	پاسخ
+feature/chat	message_action_copy	رونوشت متن
+feature/chat	message_action_listen	شنیدن
+feature/chat	message_action_forward	بازفرست
+feature/chat	message_share	اشتراک‌گذاری
+feature/chat	message_action_bookmark	نشانک
+feature/chat	message_action_remind	یادآوری
+feature/chat	reminder_title	یادآوری
+feature/chat	reminder_when	چه زمانی
+feature/chat	reminder_in_one_hour	یک ساعت دیگر
+feature/chat	reminder_this_evening	امشب
+feature/chat	reminder_tomorrow_morning	فردا صبح
+feature/chat	reminder_next_week	هفتهٔ آینده
+feature/chat	reminder_next_week_at	هفتهٔ آینده · %1$s
+feature/chat	reminder_pick	انتخاب تاریخ و زمان
+feature/chat	reminder_note	یادداشت (اختیاری)
+feature/chat	reminder_on_this_phone	روی این گوشی می‌ماند. به تلگرام فرستاده نمی‌شود.
+feature/chat	reminder_cancel	لغو
+feature/chat	reminder_set	تعیین یادآور
+feature/chat	reminder_delete	حذف یادآور
+feature/chat	reminder_set_for	یادآور برای %1$s تعیین شد
+feature/chat	reminder_undo	واگرد
+feature/chat	reminder_deleted	یادآور حذف شد
+feature/chat	chat_bubble_reminder	یادآور %1$s
+feature/chat	reminder_chip_open	تغییر یادآور
+feature/chat	drop_title	برای ارسال به %1$s رها کنید
+feature/chat	drop_media	عکس‌ها و ویدیوها. می‌توانید پیش از ارسال توضیح بیفزایید.
+feature/chat	drop_files	فایل‌ها. می‌توانید پیش از ارسال توضیح بیفزایید.
+feature/chat	bookmark_title	نشانک
+feature/chat	bookmark_tags	برچسب‌ها
+feature/chat	bookmark_new_tag	برچسب جدید
+feature/chat	bookmark_tag_name	نام برچسب
+feature/chat	bookmark_add_tag	افزودن
+feature/chat	bookmark_note	یادداشت (اختیاری)
+feature/chat	bookmark_on_this_phone	نشانک‌ها روی این گوشی می‌مانند و هرگز به تلگرام فرستاده نمی‌شوند. برچسب‌های پیام‌های ذخیره‌شدهٔ تلگرام جدا هستند و به پریمیوم نیاز دارند.
+feature/chat	bookmark_cancel	لغو
+feature/chat	bookmark_save	ذخیره
+feature/chat	bookmark_remove	حذف نشانک
+feature/chat	bookmark_saved	نشانک شد
+feature/chat	bookmark_removed	نشانک حذف شد
+feature/chat	bookmarks_title	نشانک‌ها
+feature/chat	bookmarks_back	بازگشت
+feature/chat	bookmarks_all	همه
+feature/chat	bookmarks_saved	one=%d روی این گوشی ذخیره شده	other=%d روی این گوشی ذخیره شده
+feature/chat	bookmarks_open_in_chat	بازکردن در گفتگو
+feature/chat	bookmarks_undo	واگرد
+feature/chat	bookmarks_empty_title	هنوز چیزی نشانک نشده
+feature/chat	bookmarks_empty_body	روی پیامی نگه دارید و «نشانک» را برگزینید تا با برچسب و یادداشت اینجا نگه داشته شود. نشانک‌ها روی این گوشی می‌مانند.
+feature/chat	saved_bookmarks_card	one=نشانک‌ها · %d	other=نشانک‌ها · %d
+feature/chat	saved_bookmarks_on_this_phone	از همهٔ گفتگوهای شما، روی این گوشی نگه داشته شده
+feature/chat	bookmarks_edit_tags	ویرایش برچسب‌ها
+feature/chat	bookmarks_search	جستجوی نشانک‌ها
+feature/chat	bookmarks_no_matches	نشانکی یافت نشد
+feature/chat	bookmark_tags_title	ویرایش برچسب‌ها
+feature/chat	bookmark_tags_footer	برچسب‌ها هنگام نشانک‌کردن پیام و در صفحهٔ نشانک‌ها به این ترتیب نمایش داده می‌شوند. روی این گوشی می‌مانند.
+feature/chat	bookmark_tag_count	one=%d نشانک	other=%d نشانک
+feature/chat	bookmark_tag_rename	تغییر نام %1$s
+feature/chat	bookmark_tag_delete	حذف %1$s
+feature/chat	bookmark_tag_move_up	جابه‌جایی به بالا
+feature/chat	bookmark_tag_move_down	جابه‌جایی به پایین
+feature/chat	bookmark_tag_color_red	رنگ: سرخ
+feature/chat	bookmark_tag_color_orange	رنگ: نارنجی
+feature/chat	bookmark_tag_color_violet	رنگ: بنفش
+feature/chat	bookmark_tag_color_green	رنگ: سبز
+feature/chat	bookmark_tag_color_teal	رنگ: سبزآبی
+feature/chat	bookmark_tag_color_blue	رنگ: آبی
+feature/chat	bookmark_tag_color_pink	رنگ: صورتی
+feature/chat	bookmark_tag_color_gold	رنگ: طلایی
+feature/chat	bookmark_tag_delete_title	«%1$s» حذف شود؟
+feature/chat	bookmark_tag_delete_others	one=%d نشانک برچسب‌های دیگرش را نگه می‌دارد.	other=%d نشانک برچسب‌های دیگرشان را نگه می‌دارند.
+feature/chat	bookmark_tag_delete_alone	one=%d نشانک که فقط این برچسب را دارد، برچسبی نخواهد داشت.	other=%d نشانک که فقط این برچسب را دارند، برچسبی نخواهند داشت.
+feature/chat	bookmark_tag_delete_kept	هیچ نشانکی حذف نمی‌شود.
+feature/chat	bookmark_tag_delete_unused	هیچ نشانکی این برچسب را ندارد.
+feature/chat	bookmark_tag_delete_confirm	حذف برچسب
+feature/chat	bookmark_tag_deleted	«%1$s» حذف شد
+feature/chat	bookmark_tags_empty_title	هنوز برچسبی نیست
+feature/chat	bookmark_tags_empty_body	برچسب‌ها نشانک‌های شما را مرتب می‌کنند. یکی اینجا بیفزایید، یا هنگام نشانک‌کردن پیام.
+feature/chat	message_action_edit	ویرایش
+feature/chat	message_action_pin	سنجاق
+feature/chat	message_action_pin_for_self	سنجاق فقط برای من
+feature/chat	message_action_unpin	برداشتن سنجاق
+feature/chat	message_action_delete	حذف
+feature/chat	message_reaction_add	واکنش با %1$s
+feature/chat	message_reaction_remove	حذف واکنش %1$s
+feature/chat	message_reaction_count	one=%1$s، %2$d واکنش	other=%1$s، %2$d واکنش
+feature/chat	message_reactions_more	واکنش‌های بیشتر
+feature/chat	message_reactions_all	همهٔ واکنش‌ها
+feature/chat	reaction_picker_title	واکنش‌ها
+feature/chat	reaction_picker_back	بازگشت به کنش‌های پیام
+feature/chat	reaction_picker_on_message	روی این پیام
+feature/chat	reaction_picker_top	پرکاربرد
+feature/chat	reaction_picker_recent	اخیراً استفاده‌شده
+feature/chat	reaction_picker_popular	محبوب
+feature/chat	message_copy_label	متن پیام
+feature/chat	message_copied	متن رونوشت شد
+feature/chat	message_action_unavailable	این دیگر برای این پیام ممکن نیست
+feature/chat	message_delete_title	پیام حذف شود؟
+feature/chat	message_delete_title_many	one=%d پیام حذف شود؟	other=%d پیام حذف شود؟
+feature/chat	message_delete_for_me_body	این فقط برای شما حذف می‌شود.
+feature/chat	message_delete_for_everyone_body	این برای همهٔ افراد این گفتگو حذف می‌شود.
+feature/chat	message_delete_choice_body	این برای شما حذف می‌شود.
+feature/chat	message_delete_also_for	حذف برای %1$s هم
+feature/chat	message_delete_for_everyone	حذف برای همه
+feature/chat	message_delete_confirm	حذف
+feature/chat	message_delete_cancel	لغو
+feature/chat	forward_title	بازفرست به
+feature/chat	forward_title_many	one=بازفرست %d پیام به	other=بازفرست %d پیام به
+feature/chat	forward_selected	one=%d گفتگو انتخاب‌شده	other=%d گفتگو انتخاب‌شده
+feature/chat	forward_search	جستجوی گفتگوها
+feature/chat	forward_search_clear	پاک‌کردن جستجو
+feature/chat	forward_no_chats	گفتگویی برای بازفرست نیست
+feature/chat	forward_nothing_found	گفتگویی یافت نشد
+feature/chat	forward_hide_sender	پنهان‌کردن نام فرستنده
+feature/chat	forward_hide_captions	پنهان‌کردن توضیح‌ها
+feature/chat	forward_comment	افزودن نظر
+feature/chat	forward_send	ارسال
+feature/chat	forward_send_description	one=ارسال به %d گفتگو	other=ارسال به %d گفتگو
+feature/chat	forward_done	one=به %d گفتگو بازفرست شد	other=به %d گفتگو بازفرست شد
+feature/chat	forward_done_to	به %1$s بازفرست شد
+feature/chat	forward_open_chat	بازکردن
+feature/chat	forward_failed_some	one=به %1$d گفتگو بازفرست نشد. %2$s	other=به %1$d گفتگو بازفرست نشد. %2$s
+feature/chat	share_title	ارسال به
+feature/chat	share_media	one=%d عکس یا ویدیو	other=%d عکس و ویدیو
+feature/chat	share_files	one=%d فایل	other=%d فایل
+feature/chat	share_story	۱ استوری
+feature/chat	share_voice_title	ضبط پیام صوتی
+feature/chat	share_voice_hint	برای آغاز ضبط در آن، روی گفتگویی بزنید
+feature/chat	share_text_description	متن به اشتراک‌گذاشته‌شده: %1$s
+feature/chat	share_no_chats	گفتگویی برای ارسال نیست
+feature/chat	share_open_chat	بازکردن گفتگو
+feature/chat	share_open_chat_hint	پیش از ارسال می‌توانید بررسی‌اش کنید و چیزی بیفزایید
+feature/chat	share_comment	افزودن نظر
+feature/chat	share_send	ارسال
+feature/chat	prepared_message_via	از طریق %1$s
+feature/chat	prepared_message_hint	ربات پیامی را که فرستاده می‌شود می‌نویسد
+feature/chat	share_done	one=به %d گفتگو ارسال شد	other=به %d گفتگو ارسال شد
+feature/chat	share_failed_some	one=به %1$d از %2$d گفتگو ارسال نشد. %3$s	other=به %1$d از %2$d گفتگو ارسال نشد. %3$s
+feature/chat	chat_call	تماس
+feature/chat	chat_call_back	تماس تازه
+feature/chat	chat_call_missed	بی‌پاسخ
+feature/chat	chat_call_declined	رد‌شده
+feature/chat	chat_call_cancelled	لغو‌شده
+feature/chat	chat_call_status_and_time	%1$s · %2$s
+feature/chat	chat_muted_message	پیام از %1$s · واژهٔ بی‌صدا · برای نمایش بزنید
+feature/chat	chat_muted_show	نمایش پیام
+feature/chat	chat_join_group_call	پیوستن
+feature/chat	bot_button_link_action	%1$s، پیوندی را باز می‌کند
+feature/chat	bot_button_inline_action	%1$s، پرسشی درون‌خطی را آغاز می‌کند
+feature/chat	bot_buttons_count	one=%d دکمه	other=%d دکمه
+feature/chat	bot_unsupported_game	پِرسی گرام هنوز نمی‌تواند بازی باز کند
+feature/chat	bot_unsupported_payment	پِرسی گرام هنوز نمی‌تواند پرداخت کند
+feature/chat	bot_unsupported_inline_link	پِرسی گرام هنوز نمی‌تواند این دکمه را باز کند
+feature/chat	bot_alert_ok	باشه
+feature/chat	bot_link_title	این پیوند باز شود؟
+feature/chat	bot_link_open	بازکردن
+feature/chat	bot_dialog_cancel	لغو
+feature/chat	bot_login_title	%1$s باز شود؟
+feature/chat	bot_login_text	%1$s می‌تواند با حساب تلگرام شما وارد %2$s شود: نام، نام کاربری و عکس شما.
+feature/chat	bot_login_as	ورود به‌عنوان %1$s
+feature/chat	bot_login_write	اجازه دادن %1$s برای فرستادن پیام به من
+feature/chat	bot_password_title	گذرواژه را وارد کنید
+feature/chat	bot_password_text	%1$s برای تأیید این کنش، گذرواژهٔ تأیید دو مرحله‌ای شما را می‌خواهد.
+feature/chat	bot_password_label	گذرواژه
+feature/chat	bot_password_confirm	تأیید
+feature/chat	bot_chats_title	انتخاب گفتگو
+feature/chat	bot_chats_query	%1$s به گفتگویی که برمی‌گزینید می‌رود. تا نفرستید، چیزی ارسال نمی‌شود.
+feature/chat	bot_chats_none	گفتگویی که این ربات در آن کاربرد دارد نیست
+feature/chat	search_open	جستجو در گفتگو
+feature/chat	search_placeholder	جستجو
+feature/chat	search_close	بستن جستجو
+feature/chat	search_clear	پاک‌کردن جستجو
+feature/chat	search_older	نتیجهٔ قدیمی‌تر
+feature/chat	search_newer	نتیجهٔ تازه‌تر
+feature/chat	search_position	%1$d از %2$d
+feature/chat	search_position_more	%1$d از %2$d+
+feature/chat	search_no_results	نتیجه‌ای نیست
+feature/chat	search_searching	در حال جستجو…
+feature/chat	search_failed	جستجو ناموفق بود
+feature/chat	search_retry	تلاش دوباره
+feature/chat	search_by_sender	جستجو بر اساس فرستنده
+feature/chat	search_jump_to_date	پرش به تاریخ
+feature/chat	search_sender_chip	پیام‌های %1$s
+feature/chat	search_sender_remove	جستجوی پیام‌های همه
+feature/chat	search_sender_title	جستجوی پیام‌های
+feature/chat	search_sender_search	جستجوی اعضا
+feature/chat	search_sender_none	عضوی یافت نشد
+feature/chat	search_sender_error	اعضا بارگیری نشد
+feature/chat	search_sender_owner	مالک
+feature/chat	search_sender_admin	مدیر
+feature/chat	chat_sender_channel	کانال
+feature/chat	search_date_title	پرش به تاریخ
+feature/chat	search_date_go	برو
+feature/chat	search_date_cancel	لغو
+feature/chat	search_no_messages_for_day	در این روز یا پیش از آن پیامی نیست
+feature/chat	chat_bubble_search_match	با جستجوی شما می‌خواند
+feature/chat	chat_bubble_keyword_match	واژه‌ای از هشدارهای کلیدواژهٔ شما را دارد
+feature/chat	bot_unsupported_managed_bot	پِرسی گرام هنوز نمی‌تواند ربات بسازد
+feature/chat	bot_keyboard_show	نمایش صفحه‌کلید ربات
+feature/chat	bot_keyboard_hide	نمایش صفحه‌کلید
+feature/chat	bot_keyboard_pane	صفحه‌کلید ربات
+feature/chat	bot_phone_title	شمارهٔ تلفن شما با %1$s به اشتراک گذاشته شود؟
+feature/chat	bot_phone_text	%1$s شمارهٔ تلفن شما، %2$s، و نامتان را به‌عنوان مخاطب در این گفتگو می‌گیرد.
+feature/chat	bot_phone_share	اشتراک‌گذاری
+feature/chat	bot_share_users_title	one=یک نفر را برگزینید	other=تا %1$d نفر را برگزینید
+feature/chat	bot_share_group_title	انتخاب گروه
+feature/chat	bot_share_channel_title	انتخاب کانال
+feature/chat	bot_share_users_note	%1$s افراد برگزیده شما را با نام، نام کاربری و عکسشان — تا جایی که نشان می‌دهند — می‌گیرد.
+feature/chat	bot_share_chat_note	%1$s گفتگوی برگزیده شما را با عنوان، نام کاربری و عکسش می‌گیرد.
+feature/chat	bot_share_rights_note	فقط گفتگوهایی که مدیرشان هستید نمایش داده می‌شوند. تلگرام حقوق مدیری‌ای که ربات می‌خواهد را هنگام اشتراک‌گذاری بررسی می‌کند.
+feature/chat	bot_share_bot_admin_note	اگر %1$s آنجا مدیر نباشد، اشتراک‌گذاری مدیرش می‌کند، با حقوقی که می‌خواهد.
+feature/chat	bot_share_bot_member_note	اگر %1$s در گفتگو نباشد، اشتراک‌گذاری می‌افزایدش.
+feature/chat	bot_share_no_users	هیچ‌کس اینجا با آنچه ربات می‌خواهد نمی‌خواند
+feature/chat	bot_share_no_chats	هیچ‌یک از گفتگوهای شما با آنچه ربات می‌خواهد نمی‌خواند
+feature/chat	bot_share	اشتراک‌گذاری
+feature/chat	poll_quiz_required	ربات آزمون می‌خواهد
+feature/chat	poll_regular_required	ربات نظرسنجی بدون پاسخ درست می‌خواهد
+feature/chat	scheduled_bar_count	one=%d پیام زمان‌بندی‌شده	other=%d پیام زمان‌بندی‌شده
+feature/chat	scheduled_bar_next	بعدی: %1$s
+feature/chat	scheduled_bar_open_label	نمایش پیام‌های زمان‌بندی‌شده
+feature/chat	scheduled_title	پیام‌های زمان‌بندی‌شده
+feature/chat	scheduled_back	بازگشت
+feature/chat	scheduled_empty_title	پیام زمان‌بندی‌شده‌ای نیست
+feature/chat	scheduled_empty_body	پیام‌هایی که در این گفتگو زمان‌بندی می‌کنید تا ارسال، اینجا نمایش داده می‌شوند. برای زمان‌بندی، دکمهٔ ارسال را نگه دارید.
+feature/chat	scheduled_error_title	پیام‌های زمان‌بندی‌شده بارگیری نشد
+feature/chat	scheduled_retry	تلاش دوباره
+feature/chat	scheduled_when_user_online	وقتی %1$s آنلاین شود
+feature/chat	scheduled_when_online	وقتی آنلاین شود
+feature/chat	scheduled_meta_when_online	وقتی آنلاین شود
+feature/chat	scheduled_sends_at	ارسال %1$s
+feature/chat	scheduled_sends_when_user_online	وقتی %1$s آنلاین شود ارسال می‌شود
+feature/chat	scheduled_sends_when_online	وقتی طرف مقابل آنلاین شود ارسال می‌شود
+feature/chat	scheduled_day_time	%1$s، %2$s
+feature/chat	scheduled_repeat_daily	روزانه
+feature/chat	scheduled_repeat_weekly	هفتگی
+feature/chat	scheduled_repeat_two_weeks	هر ۲ هفته
+feature/chat	scheduled_repeat_monthly	ماهانه
+feature/chat	scheduled_repeat_three_months	هر ۳ ماه
+feature/chat	scheduled_repeat_six_months	هر ۶ ماه
+feature/chat	scheduled_repeat_yearly	سالانه
+feature/chat	scheduled_repeat_days	one=هر %d روز	other=هر %d روز
+feature/chat	scheduled_repeat_minutes	one=هر %d دقیقه	other=هر %d دقیقه
+feature/chat	scheduled_bubble_repeats	تکرار: %1$s
+feature/chat	scheduled_action_send_now	ارسال الان
+feature/chat	scheduled_action_reschedule	زمان‌بندی دوباره
+feature/chat	scheduled_action_edit	ویرایش
+feature/chat	scheduled_action_copy	رونوشت متن
+feature/chat	scheduled_action_delete	حذف
+feature/chat	scheduled_delete_title	پیام زمان‌بندی‌شده حذف شود؟
+feature/chat	scheduled_delete_body	ارسال نخواهد شد.
+feature/chat	scheduled_delete_confirm	حذف
+feature/chat	scheduled_delete_cancel	لغو
+feature/chat	scheduled_sent	پیام ارسال شد
+feature/chat	scheduled_deleted	پیام زمان‌بندی‌شده حذف شد
+feature/chat	scheduled_rescheduled	پیام برای %1$s دوباره زمان‌بندی شد
+feature/chat	scheduled_message_gone	این پیام ارسال یا حذف شد
+feature/chat	chat_wave	دست تکان دادن
+feature/chat	panel_sticker_suggestions	پیشنهاد استیکر
+feature/chat	panel_emoji_suggestions	پیشنهاد ایموجی
+feature/chat	welcome_pack_label	پیام خوش‌آمد · فقط شما می‌بینید
+feature/chat	welcome_pack_title	پیام خوش‌آمد
+feature/chat	welcome_pack_got_it	فهمیدم
+feature/chat	welcome_pack_open	بازکردن پیام خوش‌آمد
+feature/chat	ai_editor_menu	ویرایش با هوش مصنوعی
+feature/chat	ai_editor_title	ویرایش با هوش مصنوعی
+feature/chat	ai_editor_consent_text	هوش مصنوعی تلگرام می‌تواند آنچه می‌نویسید را درست کند، بازنویسی کند یا ترجمه کند. متن شما فقط وقتی «درست‌کردن»، «بازنویسی» یا «ترجمه» را بزنید به هوش مصنوعی تلگرام می‌رود. تا خودتان نفرستید، چیزی به گفتگو نمی‌رود.
+feature/chat	ai_editor_not_now	بعداً
+feature/chat	ai_editor_continue	ادامه
+feature/chat	ai_editor_mode_fix	درست‌کردن
+feature/chat	ai_editor_mode_rewrite	بازنویسی
+feature/chat	ai_editor_mode_translate	ترجمه
+feature/chat	ai_editor_action_fix	درست‌کردن متن
+feature/chat	ai_editor_action_rewrite	بازنویسی
+feature/chat	ai_editor_action_translate	ترجمه
+feature/chat	ai_editor_style	سبک
+feature/chat	ai_editor_keep_style	نگه‌داشتن سبک آن
+feature/chat	ai_editor_custom_style	%1$s · سفارشی
+feature/chat	ai_editor_no_styles	تلگرام هنوز سبک‌هایش را نفرستاده است.
+feature/chat	ai_editor_language	ترجمه به
+feature/chat	ai_editor_add_emoji	افزودن ایموجی
+feature/chat	ai_editor_working	هوش مصنوعی تلگرام در حال کار است…
+feature/chat	ai_editor_note	تا نفرستید، چیزی به گفتگو نمی‌رود. «استفاده» نتیجه را در کادر پیام می‌گذارد.
+feature/chat	ai_editor_cancel	لغو
+feature/chat	ai_editor_use	استفاده
+feature/chat	ai_editor_result_description	نتیجه: %1$s
+feature/chat	ai_editor_changes	one=%d تغییر	other=%d تغییر
+feature/chat	ai_editor_used	متن جایگزین شد
+feature/chat	ai_editor_undo	واگرد
+feature/chat	ai_style_custom	سبک سفارشی
+feature/chat	ai_style_used_by	one=سبک سفارشی · استفاده‌شده توسط %1$s نفر	other=سبک سفارشی · استفاده‌شده توسط %1$s نفر
+feature/chat	ai_style_limit	one=می‌توانید %d سبک سفارشی بیفزایید. پریمیوم تلگرام بیشتر می‌دهد.	other=می‌توانید تا %d سبک سفارشی بیفزایید. پریمیوم تلگرام بیشتر می‌دهد.
+feature/chat	ai_style_before	قبل
+feature/chat	ai_style_after	بعد
+feature/chat	ai_style_add	افزودن سبک
+feature/chat	ai_style_remove	حذف سبک
+feature/chat	ai_style_close	بستن
+feature/chat	ai_style_not_found	سبک یافت نشد
+feature/chat	ai_style_try_again	تلاش دوباره
+feature/chat	action_bar_not_contact_named	%1$s در مخاطبان شما نیست
+feature/chat	action_bar_not_contact	در مخاطبان شما نیست
+feature/chat	action_bar_spam	کسی که نمی‌شناسید شما را اینجا افزوده است
+feature/chat	action_bar_share_phone_title_named	%1$s شمارهٔ تلفن شما را نمی‌بیند
+feature/chat	action_bar_share_phone_title	این مخاطب شمارهٔ تلفن شما را نمی‌بیند
+feature/chat	action_bar_join_group_named	%1$s در %3$s درخواست پیوستن به %2$s داد
+feature/chat	action_bar_join_channel_named	%1$s در %3$s درخواست پیوستن به کانال شما %2$s داد
+feature/chat	action_bar_join_group	در %2$s درخواست پیوستن به %1$s داد
+feature/chat	action_bar_join_channel	در %2$s درخواست پیوستن به کانال شما %1$s داد
+feature/chat	action_bar_registered	در %1$s به تلگرام پیوست
+feature/chat	action_bar_phone_country	شمارهٔ تلفن از %1$s
+feature/chat	action_bar_name_changed	در %1$s نامش را عوض کرد
+feature/chat	action_bar_photo_changed	در %1$s عکسش را عوض کرد
+feature/chat	action_bar_block	مسدود
+feature/chat	action_bar_report	گزارش
+feature/chat	action_bar_add_contact	افزودن مخاطب
+feature/chat	action_bar_share_phone	هم‌رسانی شمارهٔ تلفن من
+feature/chat	action_bar_close	بستن
+feature/chat	action_bar_cancel	لغو
+feature/chat	action_bar_block_title_named	%1$s مسدود شود؟
+feature/chat	action_bar_block_title	این شخص مسدود شود؟
+feature/chat	action_bar_block_text	نمی‌تواند به شما پیام بدهد یا زنگ بزند. در حریم خصوصی و امنیت می‌توانید رفع مسدودی کنید.
+feature/chat	action_bar_blocked	مسدود شد
+feature/chat	action_bar_contact_added	به مخاطبان شما افزوده شد
+feature/chat	action_bar_phone_shared	شمارهٔ تلفن به اشتراک گذاشته شد
+feature/chat	drag_out_photo	عکس
+feature/chat	drag_out_video	ویدیو
+feature/chat	drag_out_file	فایل
+feature/chat	drag_out_items	one=%d مورد	other=%d مورد
+feature/chat	keyword_match_word	«کلیدواژه: %1$s · »
+feature/chat	keyword_match_position	%1$d از %2$d
+feature/chat	keyword_match_position_spoken	تطبیق %1$d از %2$d
+feature/chat	keyword_match_pane	تطبیق‌های کلیدواژه
+feature/chat	listen_pane	در حال شنیدن
+feature/chat	listen_position	در حال شنیدن · %1$d از %2$d
+feature/chat	listen_position_spoken	نوشتهٔ %1$d از %2$d
+feature/chat	listen_pause	توقف
+feature/chat	listen_resume	پخش
+feature/chat	listen_next	نوشتهٔ بعدی
+feature/chat	listen_stop	توقف شنیدن
+feature/chat	listen_unread	شنیدن نوشته‌های خوانده‌نشده
+feature/chat	listen_no_offline_voice	هیچ صدایی در این گوشی این زبان را برون‌خط می‌خواند
+feature/chat	listen_voices	صداها
+feature/chat	listen_unavailable	این گوشی الان نمی‌تواند بلند بخواند
+feature/chat	listen_nothing	چیزی برای بلندخوانی نیست
+feature/chat	listen_not_loaded	نوشته‌ها بارگیری نشد
+feature/chat	keyword_match_older	تطبیق قدیمی‌تر
+feature/chat	keyword_match_newer	تطبیق تازه‌تر
+feature/chat	keyword_match_close	بستن تطبیق‌های کلیدواژه
+feature/chat	chat_privacy_hidden	پیام از %1$s، پنهان‌شده با صفحهٔ حریم خصوصی
+feature/chat	chat_privacy_show	نمایش
+feature/chat	playback_channel	پیام‌های صوتی و موسیقی
+feature/chat	now_playing_pane	در حال پخش
+feature/chat	now_playing_play	پخش
+feature/chat	now_playing_pause	توقف
+feature/chat	now_playing_previous	قبلی
+feature/chat	now_playing_next	بعدی
+feature/chat	now_playing_stop	توقف پخش
+feature/chat	now_playing_open	بازکردن در گفتگو
+feature/scanner	scanner_title	اسکن کد QR
+feature/scanner	scanner_close	بستن
+feature/scanner	scanner_torch	چراغ‌قوه
+feature/scanner	scanner_from_image	اسکن از عکس
+feature/scanner	scanner_hint_any	دوربین را به‌سوی کد QR تلگرام بگیرید
+feature/scanner	scanner_hint_device	دوربین را به‌سوی کدی بگیرید که تلگرام روی کامپیوترتان نشان می‌دهد
+feature/scanner	scanner_rationale_title	اسکن کدهای QR
+feature/scanner	scanner_rationale_body	پِرسی گرام از دوربین فقط برای خواندن کدهای QR استفاده می‌کند. آنچه دوربین می‌بیند از گوشی شما بیرون نمی‌رود.
+feature/scanner	scanner_denied_body	برای اسکن با دوربین، در تنظیمات برنامه به پِرسی گرام اجازه دهید. می‌توانید کد QR را از یک عکس هم اسکن کنید.
+feature/scanner	scanner_continue	ادامه
+feature/scanner	scanner_open_settings	بازکردن تنظیمات
+feature/scanner	scanner_no_camera_title	دوربینی نیست
+feature/scanner	scanner_no_camera_body	این دستگاه دوربینی ندارد که پِرسی گرام بتواند استفاده کند. می‌توانید کد QR را از یک عکس اسکن کنید.
+feature/scanner	scanner_resolving	در حال بازکردن پیوند…
+feature/scanner	scanner_not_telegram	این کد QR پیوند تلگرام نیست
+feature/scanner	scanner_not_login	این کد ورود نیست
+feature/scanner	scanner_not_login_body	روی کامپیوترتان تلگرام را باز کنید و ورود با کد QR را برگزینید، سپس کدی را که نشان می‌دهد اسکن کنید.
+feature/scanner	scanner_login_code	این یک کد ورود است
+feature/scanner	scanner_login_code_body	هرگز به اشتراکش نگذارید: ممکن است کسی بخواهد وارد حساب شما شود.
+feature/scanner	scanner_not_found	این پیوند به جایی که ببینید نمی‌رود
+feature/scanner	scanner_unsupported	پِرسی گرام هنوز نمی‌تواند این نوع پیوند را باز کند
+feature/scanner	scanner_no_code	کد QR یافت نشد
+feature/scanner	scanner_no_code_body	عکسی برگزینید که کد QR در آن واضح است و بیشتر تصویر را می‌گیرد.
+feature/scanner	scanner_image_unreadable	این عکس خوانده نشد
+feature/scanner	scanner_failed	این پیوند باز نشد
+feature/scanner	scanner_copy	رونوشت
+feature/scanner	scanner_scan_again	اسکن دوباره
+feature/feedback	feedback_title	ارسال بازخورد
+feature/feedback	feedback_back	بازگشت
+feature/feedback	feedback_intro	بگویید چه شد، سپس گزارش را با برنامه‌ای که برمی‌گزینید به اشتراک بگذارید یا در گیت‌هاب ایشو باز کنید. پِرسی گرام به‌تنهایی چیزی نمی‌فرستد و می‌توانید اول تمام گزارش را بخوانید.
+feature/feedback	feedback_description	چه شد؟
+feature/feedback	feedback_description_hint	چه کردید، چه انتظاری داشتید و در عوض چه شد
+feature/feedback	feedback_section_report	در گزارش
+feature/feedback	feedback_app	برنامه
+feature/feedback	feedback_device	دستگاه
+feature/feedback	feedback_crash	آخرین خرابی
+feature/feedback	feedback_crash_time	%1$s، روی رشتهٔ %2$s
+feature/feedback	feedback_no_crash	هیچ‌کدام روی این دستگاه نگه داشته نشده
+feature/feedback	feedback_log	گزارش اتصال
+feature/feedback	feedback_log_lines	one=%d خط خطا	other=%d خط خطا
+feature/feedback	feedback_log_empty	خالی
+feature/feedback	feedback_redacted	پیام‌ها، نام‌ها، شماره‌های تلفن، متن‌های نقل‌شده و توکن‌ها از گزارش خرابی و لاگ حذف می‌شوند. پیش از اشتراک‌گذاری گزارش را بخوانید.
+feature/feedback	feedback_show_report	نمایش گزارش
+feature/feedback	feedback_hide_report	پنهان‌کردن گزارش
+feature/feedback	feedback_copy	رونوشت
+feature/feedback	feedback_copy_label	گزارش بازخورد
+feature/feedback	feedback_copied	گزارش رونوشت شد
+feature/feedback	feedback_delete_crash	حذف گزارش خرابی
+feature/feedback	feedback_crash_deleted	گزارش خرابی حذف شد
+feature/feedback	feedback_open_issue	بازکردن ایشو در گیت‌هاب
+feature/feedback	feedback_share	اشتراک‌گذاری گزارش
+feature/feedback	feedback_share_title	اشتراک‌گذاری گزارش بازخورد
+feature/feedback	feedback_no_browser	هیچ برنامه‌ای نمی‌تواند صفحهٔ ایشو را باز کند
+feature/feedback	feedback_issue_note	صفحهٔ ایشو فقط آن‌قدر از لاگ را نگه می‌دارد که یک نشانی وب اجازه می‌دهد؛ برای همهٔ آن، گزارش اشتراک‌گذاشته‌شده را پیوست کنید.
+feature/miniapp	miniapp_close	بستن
+feature/miniapp	miniapp_more_options	گزینه‌های بیشتر
+feature/miniapp	miniapp_reload	بارگذاری دوباره
+feature/miniapp	miniapp_settings	تنظیمات
+feature/miniapp	miniapp_location	موقعیت
+feature/miniapp	miniapp_failed_title	برنامه باز نشد
+feature/miniapp	miniapp_failed_body	اتصال خود را بررسی کنید و دوباره تلاش کنید.
+feature/miniapp	miniapp_try_again	تلاش دوباره
+feature/miniapp	miniapp_insecure_title	صفحهٔ امن نیست
+feature/miniapp	miniapp_insecure_body	نشانی این مینی‌اپ امن (HTTPS) نیست، پس پِرسی گرام بازش نمی‌کند.
+feature/miniapp	miniapp_popup_ok	باشه
+feature/miniapp	miniapp_popup_close	بستن
+feature/miniapp	miniapp_popup_cancel	لغو
+feature/miniapp	miniapp_close_title	%1$s بسته شود؟
+feature/miniapp	miniapp_close_body	تغییراتی که در آن دادید ممکن است ذخیره نشود.
+feature/miniapp	miniapp_close_confirm	بستن
+feature/miniapp	miniapp_close_keep	لغو
+feature/miniapp	miniapp_write_access_title	به %1$s اجازه می‌دهید به شما پیام بدهد؟
+feature/miniapp	miniapp_write_access_body	%1$s می‌تواند در گفتگویش به شما پیام بدهد. هر زمان می‌توانید آنجا مسدودش کنید.
+feature/miniapp	miniapp_allow	اجازه دادن
+feature/miniapp	miniapp_phone_title	شمارهٔ تلفن شما با %1$s به اشتراک گذاشته شود؟
+feature/miniapp	miniapp_phone_body	%1$s شماره و نام شما را به‌صورت پیام در گفتگویش با شما می‌گیرد.
+feature/miniapp	miniapp_share_phone	اشتراک‌گذاری
+feature/miniapp	miniapp_cancel	لغو
+feature/miniapp	miniapp_no_inline_mode	این ربات حالت درون‌خطی ندارد، پس چیزی به گفتگو افزوده نشد.
+feature/miniapp	miniapp_prepared_message_unsupported	پِرسی گرام هنوز نمی‌تواند این پیام را نشان دهد، پس فرستاده نشد.
+feature/miniapp	miniapp_location_title	%1$s موقعیت شما را بداند؟
+feature/miniapp	miniapp_location_body	مینی‌اپ %1$s تا وقتی باز است، هر بار که بخواهد موقعیت شما را می‌گیرد، هرگز در پس‌زمینه.
+feature/miniapp	miniapp_dont_allow	اجازه ندادن
+feature/miniapp	miniapp_location_off	موقعیت دستگاه شما خاموش است، پس مینی‌اپ آن را نگرفت.
+feature/miniapp	miniapp_no_location_fix	پِرسی گرام موقعیت شما را نیافت، پس مینی‌اپ آن را نگرفت.
+feature/miniapp	miniapp_no_payments	پِرسی گرام پرداخت نمی‌گیرد، پس این پرداخت لغو شد.
+feature/miniapp	miniapp_link_unavailable	پِرسی گرام نمی‌تواند این پیوند را باز کند.
+feature/miniapp	miniapp_no_privacy_policy	این ربات سیاست حریم خصوصی ندارد. برای خواندن اینکه چگونه از داده‌های شما استفاده می‌کند، به ربات /privacy بفرستید.
+feature/miniapp	miniapp_consent_title	%1$s باز شود؟
+feature/miniapp	miniapp_consent_site	%1$s را باز می‌کند، وب‌سایت خود ربات، ساختهٔ توسعه‌دهنده‌اش، نه تلگرام یا پِرسی گرام.
+feature/miniapp	miniapp_consent_data	تلگرام نام، نام کاربری، عکس، زبان و شناسهٔ تلگرام شما را به آن می‌دهد. اینکه با آن‌ها چه می‌کند به ربات و سیاست حریم خصوصی‌اش بستگی دارد.
+feature/miniapp	miniapp_consent_data_no_policy	تلگرام نام، نام کاربری، عکس، زبان و شناسهٔ تلگرام شما را به آن می‌دهد. اینکه با آن‌ها چه می‌کند به ربات بستگی دارد: به ربات /privacy بفرستید تا بدانید چگونه استفاده می‌کند.
+feature/miniapp	miniapp_consent_attachment_menu	بازکردنش %1$s را به منوی پیوست حساب تلگرام شما هم می‌افزاید، که برنامه‌های دیگر تلگرام نشانش می‌دهند، و یعنی شرایط مینی‌اپ‌ها را می‌پذیرید.
+feature/miniapp	miniapp_consent_policy	سیاست حریم خصوصی
+feature/miniapp	miniapp_consent_terms	شرایط مینی‌اپ‌ها
+feature/miniapp	miniapp_consent_write_access	اجازه دادن به %1$s برای فرستادن پیام به من
+feature/miniapp	miniapp_consent_cancel	لغو
+feature/miniapp	miniapp_consent_open	بازکردن
+core/notifications	notification_channel_private_chats	گفتگوهای خصوصی
+core/notifications	notification_channel_private_chats_description	پیام‌های تازه در گفتگوهای یک‌به‌یک و محرمانه
+core/notifications	notification_channel_groups	گروه‌ها
+core/notifications	notification_channel_groups_description	پیام‌های تازه در گروه‌ها
+core/notifications	notification_channel_channels	کانال‌ها
+core/notifications	notification_channel_channels_description	نوشته‌های تازه در کانال‌ها
+core/notifications	notification_channel_calls	تماس‌ها
+core/notifications	notification_channel_calls_description	تماس‌های ورودی، با آهنگ زنگ شما
+core/notifications	notification_channel_ongoing_calls	تماس‌های جاری
+core/notifications	notification_channel_ongoing_calls_description	تماسی که در آن هستید
+core/notifications	call_notification_incoming	تماس صوتی ورودی
+core/notifications	call_notification_incoming_focus	تماس ورودی · تمرکز روشن است
+core/notifications	call_notification_voice_chat	گفتگوی صوتی
+core/notifications	call_notification_stop_sharing	توقف اشتراک‌گذاری
+core/notifications	notification_channel_other	دیگر
+core/notifications	notification_channel_other_description	هر چیز دیگر، مثل پاسخ‌هایی که فرستاده می‌شوند
+core/notifications	notification_channel_transfers	انتقال‌ها
+core/notifications	notification_channel_transfers_description	پیشرفت فایل‌هایی که می‌فرستید و بارگیری می‌کنید، و برون‌بری گفتگوها
+core/notifications	notification_channel_reminders	یادآورها
+core/notifications	notification_channel_reminders_description	یادآورهای پیامی که می‌گذارید، روی این گوشی نگه داشته می‌شوند. حتی وقتی گفتگویی بی‌صدا است زنگ می‌زنند.
+core/notifications	reminder_notification_title	یادآور · %1$s
+core/notifications	reminder_notification_deleted	پیام حذف شد
+core/notifications	reminder_notification_title_locked	یادآور
+core/notifications	reminder_notification_locked	پیامی در یک گفتگوی قفل‌شده
+core/notifications	reminder_action_open	بازکردن
+core/notifications	reminder_action_snooze	تعویق ۱ ساعت
+core/notifications	birthday_notification_title	زادروز %1$s
+core/notifications	birthday_notification_title_unnamed	زادروزی امروز
+core/notifications	birthday_notification_text	امروز زادروزش است. برایش پیام بفرستید؟
+core/notifications	notification_channel_keyword_alerts	هشدارهای کلیدواژه
+core/notifications	notification_channel_keyword_alerts_description	پیام‌های حاوی کلیدواژه‌های شما از گفتگوهای بی‌صدا، که روی این گوشی تطبیق داده می‌شوند.
+core/notifications	notification_channel_daily_digest	خلاصهٔ روزانه
+core/notifications	notification_channel_daily_digest_description	یک خلاصهٔ آرام صبحگاهی از گفتگوهای خوانده‌نشده، اشاره‌ها و یادآورهای شما.
+core/notifications	daily_digest_unread	one=%d گفتگوی خوانده‌نشده	other=%d گفتگوی خوانده‌نشده
+core/notifications	daily_digest_mentions	one=%d اشاره به شما	other=%d اشاره به شما
+core/notifications	daily_digest_reminders	one=%d یادآور امروز	other=%d یادآور امروز
+core/notifications	daily_digest_text	برای رسیدگی بزنید
+core/notifications	daily_digest_more	one=%1$s و %2$d مورد دیگر	other=%1$s و %2$d مورد دیگر
+core/notifications	keyword_alert_subtext	کلیدواژه: %1$s · بی‌صدا
+core/notifications	keyword_alert_open	بازکردن
+core/notifications	keyword_alert_mark_as_read	علامت‌زدن به‌عنوان خوانده‌شده
+core/notifications	keyword_alert_group	هشدارهای کلیدواژه
+core/notifications	keyword_alert_group_count	one=%1$d پیام با واژه‌های شما	other=%1$d پیام با واژه‌های شما
+core/notifications	notification_new_message	پیام جدید
+core/notifications	notification_spoiler	اسپویلر
+core/notifications	notification_new_secret_chat	گفتگوی محرمانه آغاز شد
+core/notifications	notification_incoming_call	تماس ورودی
+core/notifications	notification_someone	یک نفر
+core/notifications	notification_unknown_chat	گفتگو
+core/notifications	notification_you	شما
+core/notifications	notification_new_messages	one=%d پیام جدید	other=%d پیام جدید
+core/notifications	notification_reply	پاسخ
+core/notifications	notification_reply_label	پیام
+core/notifications	notification_mark_as_read	علامت‌زدن به‌عنوان خوانده‌شده
+core/notifications	notification_working	در حال به‌روزرسانی گفتگوها…
+core/notifications	transfer_sending	one=ارسال %d فایل	other=ارسال %d فایل
+core/notifications	transfer_downloading	one=بارگیری %d فایل	other=بارگیری %d فایل
+core/notifications	transfer_sending_and_downloading	one=ارسال و بارگیری %d فایل	other=ارسال و بارگیری %d فایل
+core/notifications	transfer_progress	%1$s از %2$s
+core/notifications	transfer_percent	%d%%
+core/notifications	transfer_cancel	لغو
+core/notifications	chat_export_notification_title	برون‌بری %1$s
+core/notifications	chat_export_notification_messages	one=%s پیام	other=%s پیام
+core/notifications	chat_export_notification_waiting	انتظار %d ثانیه برای تلگرام
+core/notifications	chat_export_notification_cancel	لغو
+core/notifications	chat_export_notification_done	%1$s برون‌برده شد
+core/notifications	chat_export_notification_failed	برون‌بری %1$s ناموفق بود
+core/notifications	chat_export_file_exported_on	برون‌برده از پِرسی گرام در %1$s
+core/notifications	chat_export_file_messages	one=%s پیام	other=%s پیام
+core/notifications	chat_export_file_forwarded_from	بازفرست از %1$s
+core/notifications	chat_export_file_in_reply_to	در پاسخ به این پیام
+core/notifications	chat_export_file_reply_not_exported	در پاسخ به پیامی که در این برون‌بری نیست
+core/notifications	chat_export_file_edited	ویرایش‌شده
+core/notifications	chat_export_file_not_exported	%1$s برون‌برده نشد
+core/notifications	chat_export_file_too_large	%1$s برون‌برده نشد: بزرگ‌تر از حد مجاز
+core/notifications	chat_export_file_self_destructing	%1$s برون‌برده نشد: پس از دیدن خودبه‌خود نابود می‌شود
+core/notifications	chat_export_file_unavailable	%1$s برون‌برده نشد: دیگر در دسترس نیست
+core/notifications	chat_export_file_no_messages	پیامی نیست
+feature/calls	call_someone	یک نفر
+feature/calls	voice_chat	گفتگوی صوتی
+feature/calls	group_call	تماس گروهی
+feature/calls	group_call_confirm_title	به تماس گروهی بپیوندید؟
+feature/calls	group_call_confirm_text	هر کسی که پیوندش را داشته باشد می‌تواند بپیوندد. سرتاسر رمزنگاری‌شده است و با میکروفون خاموش می‌پیوندید.
+feature/calls	group_call_join	پیوستن
+feature/calls	call_status_requesting	در حال تماس…
+feature/calls	call_status_calling	در حال تماس…
+feature/calls	call_status_incoming	تماس صوتی ورودی
+feature/calls	call_status_incoming_video	تماس ویدیویی ورودی
+feature/calls	call_status_ringing	در حال زنگ زدن…
+feature/calls	call_status_connecting	در حال اتصال…
+feature/calls	call_status_connected	در تماس
+feature/calls	call_status_connected_spoken	متصل شد
+feature/calls	call_status_reconnecting	اتصال دوباره…
+feature/calls	call_status_on_hold	در انتظار
+feature/calls	call_status_ended	تماس پایان یافت
+feature/calls	call_end_no_answer	پاسخی نبود
+feature/calls	call_end_missed	تماس بی‌پاسخ
+feature/calls	call_end_busy	مشغول
+feature/calls	call_end_declined	تماس رد شد
+feature/calls	call_end_disconnected	اتصال قطع شد
+feature/calls	call_signal_good	اتصال خوب
+feature/calls	call_signal_weak	اتصال ضعیف
+feature/calls	call_key_compare	بزرگ‌کردن ایموجی‌ها
+feature/calls	call_key_smaller	کوچک‌کردن ایموجی‌ها
+feature/calls	call_key_description	کلید رمزنگاری: %1$s
+feature/calls	group_call_key_explanation	اگر همهٔ افراد تماس همین ایموجی‌ها را ببینند، سرتاسر رمزنگاری‌شده است.
+feature/calls	call_key_explanation	اگر %1$s همین ایموجی‌ها را ببیند، تماس شما سرتاسر رمزنگاری‌شده است.
+feature/calls	call_minimize	بازگشت به برنامه
+feature/calls	call_answer	پاسخ
+feature/calls	call_decline	رد
+feature/calls	call_hang_up	قطع
+feature/calls	call_mute	بی‌صدا
+feature/calls	call_hold	انتظار
+feature/calls	call_more	بیشتر
+feature/calls	call_resume	ادامه
+feature/calls	call_speaker	بلندگو
+feature/calls	call_audio	صدا
+feature/calls	call_camera	دوربین
+feature/calls	call_switch_camera	تعویض دوربین
+feature/calls	call_self_view	دوربین شما
+feature/calls	call_remote_video	ویدیوی %1$s
+feature/calls	call_remote_screen	صفحهٔ به‌اشتراک‌گذاشته‌شدهٔ %1$s
+feature/calls	call_share_screen	اشتراک‌گذاری صفحه
+feature/calls	call_stop_sharing	توقف اشتراک‌گذاری
+feature/calls	call_sharing_screen	در حال اشتراک‌گذاری صفحهٔ خود هستید
+feature/calls	call_sharing_stop	توقف
+feature/calls	call_video_paused	ویدیو متوقف شد
+feature/calls	group_call_pin	سنجاق ویدیو
+feature/calls	group_call_unpin	برداشتن سنجاق ویدیو
+feature/calls	group_call_video_pinned	سنجاق‌شده
+feature/calls	call_message	پیام
+feature/calls	call_slide_description	تماس ورودی. برای پاسخ به‌سوی «پاسخ» و برای رد به‌سوی «رد» بکشید
+feature/calls	call_route_phone	گوشی
+feature/calls	call_route_speaker	بلندگو
+feature/calls	call_route_headset	هدست سیمی
+feature/calls	call_route_bluetooth	بلوتوث
+feature/calls	call_route_selected	برگزیده
+feature/calls	call_microphone_rationale	برای صحبت، پِرسی گرام به میکروفون شما نیاز دارد. فقط در طول تماس استفاده می‌شود و چیزی ضبط نمی‌شود. در اندروید ۱۲ و بالاتر، اندروید برای یافتن هدست‌های بلوتوث هم می‌پرسد تا بتوانید تماس را به آن‌ها ببرید.
+feature/calls	call_microphone_settings	برای صحبت، در تنظیمات برنامه به پِرسی گرام اجازهٔ استفاده از میکروفون بدهید.
+feature/calls	call_not_now	بعداً
+feature/calls	call_continue	ادامه
+feature/calls	call_open_settings	بازکردن تنظیمات
+feature/calls	group_call_joining	در حال پیوستن…
+feature/calls	group_call_status_stream	پخش زنده
+feature/calls	group_call_left	شما خارج شدید
+feature/calls	group_call_ended	گفتگوی صوتی پایان یافت
+feature/calls	group_call_busy	برای پیوستن به گفتگوی صوتی، اول تماس خود را پایان دهید.
+feature/calls	group_call_no_voice_chat	این گفتگوی صوتی پایان یافته است.
+feature/calls	group_call_you	%1$s (شما)
+feature/calls	group_call_speaking	در حال صحبت
+feature/calls	group_call_listening	در حال شنیدن
+feature/calls	group_call_muted	بی‌صدا
+feature/calls	group_call_hand_raised	می‌خواهد صحبت کند
+feature/calls	group_call_raise_hand	بالا بردن دست
+feature/calls	group_call_leave	خروج
+feature/calls	group_call_end	پایان گفتگوی صوتی
+feature/calls	group_call_end_stream	پایان پخش زنده
+feature/calls	group_call_end_title	گفتگوی صوتی پایان یابد؟
+feature/calls	group_call_end_stream_title	پخش زنده پایان یابد؟
+feature/calls	group_call_end_text	برای همهٔ افرادش پایان می‌یابد.
+feature/calls	group_call_end_confirm	پایان
+feature/calls	group_call_cancel	لغو
+feature/calls	group_call_microphone_rationale	برای صحبت در گفتگوی صوتی، پِرسی گرام به میکروفون نیاز دارد. بی‌صدا می‌پیوندید و تا باصدا نکنید چیزی فرستاده نمی‌شود.
+feature/calls	recent_calls_title	تماس‌های اخیر
+feature/calls	recent_calls_back	بازگشت
+feature/calls	recent_calls_filter_all	همه
+feature/calls	recent_calls_filter_missed	بی‌پاسخ
+feature/calls	recent_calls_today	امروز
+feature/calls	recent_calls_yesterday	دیروز
+feature/calls	recent_calls_empty	هنوز تماسی نیست
+feature/calls	recent_calls_empty_body	تماس‌هایی که می‌گیرید و می‌گیرید اینجا نمایش داده می‌شوند. یکی را از گفتگو یا نمایه آغاز کنید.
+feature/calls	recent_calls_no_missed	تماس بی‌پاسخی نیست
+feature/calls	recent_calls_no_missed_body	تماس‌هایی که پاسخ ندادید اینجا نمایش داده می‌شوند.
+feature/calls	recent_calls_error	تماس‌های شما بارگیری نشد
+feature/calls	recent_calls_try_again	تلاش دوباره
+feature/calls	recent_calls_kind_and_length	%1$s · %2$s
+feature/calls	recent_calls_call_back	تماس تازه
+feature/calls	recent_calls_video_call_back	تماس ویدیویی تازه
+feature/calls	recent_calls_join	پیوستن به تماس گروهی
+feature/calls	recent_calls_group_call_ended	این تماس گروهی پایان یافته است
+feature/calls	recent_calls_row_menu	گزینه‌های بیشتر
+feature/calls	recent_calls_delete	حذف از تاریخچهٔ تماس
+feature/calls	recent_calls_deleted	تماس از تاریخچهٔ شما حذف شد
+feature/calls	recent_calls_start	شروع تماس
+feature/calls	start_call_title	شروع تماس
+feature/calls	start_call_new_group	تماس گروهی جدید
+feature/calls	start_call_new_group_text	تماسی آغاز کنید و افراد را به آن دعوت کنید
+feature/calls	start_call_voice	تماس صوتی
+feature/calls	start_call_video	تماس ویدیویی
+feature/calls	start_call_voice_person	تماس صوتی %1$s
+feature/calls	start_call_video_person	تماس ویدیویی %1$s
+feature/calls	start_call_no_contacts	مخاطبی برای تماس نیست
+feature/calls	recent_calls_duration	%1$s طول کشید
+feature/calls	call_rating_title	این تماس را ارزیابی کنید
+feature/calls	call_rating_group	ارزیابی، %1$d از %2$d
+feature/calls	call_rating_stars	one=%d ستاره	other=%d ستاره
+feature/calls	call_rating_problems	چه مشکلی بود؟
+feature/calls	call_problem_echo	پژواک
+feature/calls	call_problem_noise	نوفه
+feature/calls	call_problem_interruptions	صدا مدام قطع می‌شد
+feature/calls	call_problem_distorted_speech	صدای تحریف‌شده
+feature/calls	call_problem_silent_local	صدایش را نمی‌شنیدم
+feature/calls	call_problem_silent_remote	صدایم را نمی‌شنید
+feature/calls	call_problem_dropped	تماس قطع شد
+feature/calls	call_problem_distorted_video	ویدیوی تحریف‌شده
+feature/calls	call_problem_pixelated_video	ویدیوی محو
+feature/calls	call_rating_note	ارزیابی شما به تلگرام می‌رود و برای بهبود تماس‌ها استفاده می‌شود.
+feature/calls	call_rating_not_now	بعداً
+feature/calls	call_rating_send	ارسال
+feature/calls	group_call_add_people	افزودن افراد
+feature/calls	call_end_upgraded	رفتن به تماس گروهی…
+feature/calls	call_invite_title	افزودن افراد
+feature/calls	call_invite_text	هر نفر در گفتگویش با شما دعوت‌نامهٔ تماس را می‌گیرد.
+feature/calls	call_invite_search	جستجوی مخاطبان
+feature/calls	call_invite_clear	پاک‌کردن جستجو
+feature/calls	call_invite_no_matches	مخاطبی یافت نشد
+feature/calls	call_invite_no_contacts	مخاطبی برای دعوت نیست
+feature/calls	call_invite_cancel	لغو
+feature/calls	call_invite_add	افزودن
+feature/calls	call_invite_add_count	one=افزودن %d	other=افزودن %d
+feature/calls	call_invite_sent	one=دعوت‌نامه ارسال شد	other=%d دعوت‌نامه ارسال شد
+feature/calls	call_invite_refused	one=%d نفر دعوت نشد.	other=%d نفر دعوت نشدند.
+feature/calls	group_call_comments	نظرها
+feature/calls	group_call_comments_count	نظرها · %1$s
+feature/calls	group_call_comments_new	one=%1$d نظر تازه. %2$s: %3$s	other=%1$d نظر تازه. تازه‌ترین از %2$s: %3$s
+feature/calls	group_call_comments_options	گزینه‌های نظر
+feature/calls	group_call_comments_turn_off	خاموش‌کردن نظرها
+feature/calls	group_call_comments_turn_on	روشن‌کردن نظرها
+feature/calls	group_call_comments_empty	هنوز نظری نیست
+feature/calls	group_call_comments_off	نظرها خاموش است
+feature/calls	group_call_comments_paid	نظر دادن اینجا ستارهٔ تلگرام می‌خواهد. پِرسی گرام هنوز نمی‌تواند بپردازد.
+feature/calls	group_call_comments_too_large	افراد بیش از حد برای نظر دادن
+feature/calls	group_call_comment_hint	افزودن نظر
+feature/calls	group_call_comment_send	ارسال نظر
+feature/calls	group_call_comment_react	واکنش
+feature/calls	group_call_comment_send_reaction	ارسال %1$s
+feature/calls	group_call_comment_stars	★ %1$d
+feature/calls	group_call_comment_not_sent	ارسال نشد
+feature/calls	group_call_comment_delete	حذف
+feature/calls	group_call_comment_report	حذف و گزارش هرزنامه
+feature/calls	group_call_comment_delete_all	حذف همهٔ نظرات %1$s
+feature/calls	group_call_invite_link	پیوند دعوت
+feature/calls	live_story_badge	زنده
+feature/calls	live_story_close	خروج از استوری زنده
+core/demo	demo_me_first_name	سام
+core/demo	demo_me_last_name	نمونه
+core/demo	demo_ada_first_name	آدا
+core/demo	demo_ada_last_name	نمونه
+core/demo	demo_ben_first_name	بن
+core/demo	demo_ben_last_name	نمونه
+core/demo	demo_chloe_first_name	کلویی
+core/demo	demo_chloe_last_name	نمونه
+core/demo	demo_dev_first_name	دِو
+core/demo	demo_dev_last_name	نمایشی
+core/demo	demo_finn_first_name	فین
+core/demo	demo_finn_last_name	نمایشی
+core/demo	demo_dev_join_request	کانال را در یک نوشتهٔ نمونه دیدم.
+core/demo	demo_finn_join_request	خبرنامهٔ هفتگی را می‌خواهم، لطفاً.
+core/demo	demo_link_newsletter	خبرنامه
+core/demo	demo_stat_subscribers	دنبال‌کننده
+core/demo	demo_stat_joined	پیوسته
+core/demo	demo_stat_left	خارج‌شده
+core/demo	demo_stat_views	بازدید
+core/demo	demo_stat_messages	پیام
+core/demo	demo_bot_name	ربات نمونه
+core/demo	demo_story_caption	یک استوری نمونه، ساخته‌شده روی این گوشی.
+core/demo	demo_folder_unread	خوانده‌نشده
+core/demo	demo_folder_unread_description	گفتگوهایی با پیام خوانده‌نشده
+core/demo	demo_folder_personal	شخصی
+core/demo	demo_folder_personal_description	فقط گفتگوها با افراد
+core/demo	demo_ada_bio	برای نمایش ساخته شده. قطار و چای را دوست دارد.
+core/demo	demo_group_title	تیم راه‌اندازی
+core/demo	demo_channel_title	نمونهٔ هفتگی
+core/demo	demo_channel_description	خبرهای ساختگی برای نمایش، هفته‌ای یک بار.
+core/demo	demo_folder_work	کار
+core/demo	demo_ada_hello	سلام! به نمایش خوش آمدید 👋
+core/demo	demo_ada_explain	همه‌چیز اینجا دادهٔ نمونه است که روی همین گوشی نگه داشته می‌شود. اگر خواستید پاسخ دهید: پیام‌هایتان روی همین دستگاه می‌مانند.
+core/demo	demo_me_reply_ada	خوب به نظر می‌رسد!
+core/demo	demo_ada_photo_caption	چشم‌انداز از دفتر
+core/demo	demo_ada_formatting	پیام‌ها می‌توانند **پررنگ**، __مورب__ یا `کد` باشند، با پیوندهایی مثل https://example.org
+core/demo	demo_ben_slides	می‌توانی پیش از جمعه اسلایدها را ببینی؟
+core/demo	demo_me_reply_ben	حتماً، امشب یادداشت‌هایم را می‌فرستم.
+core/demo	demo_chloe_agenda	پیش‌نویس دستور جلسه: هدف‌ها، زمان‌بندی، پرسش‌ها.
+core/demo	demo_group_morning	صبح بخیر، تیم!
+core/demo	demo_group_poll_question	کِی دیدار کنیم؟
+core/demo	demo_group_poll_monday	دوشنبه
+core/demo	demo_group_poll_wednesday	چهارشنبه
+core/demo	demo_group_poll_friday	جمعه
+core/demo	demo_group_spanish	¿Alguien quiere café antes de la reunión?
+core/demo	demo_group_spanish_translation	کسی پیش از جلسه قهوه می‌خواهد؟
+core/demo	demo_sticker_set_pings	پینگ‌ها
+core/demo	demo_sticker_set_shapes	شکل‌های حلقه
+core/demo	demo_group_checklist	فهرست راه‌اندازی: طراحی تمام، نوشتار تمام، آزمون در جریان.
+core/demo	demo_channel_welcome	به **نمونهٔ هفتگی** خوش آمدید، کانالی از خبرهای ساختگی.
+core/demo	demo_channel_colors	رنگ‌های این هفته.
+core/demo	demo_rich_kicker	مقالهٔ بلند
+core/demo	demo_rich_title	این نوشته چطور ساخته می‌شود
+core/demo	demo_rich_intro	برخی کانال‌ها مقاله‌هایی با تیتر، بخش، فهرست و عکس می‌فرستند. برای بازکردن یک بخش رویش بزنید.
+core/demo	demo_rich_section_inside	چی در آن است
+core/demo	demo_rich_item_headings	تیترها و بندها
+core/demo	demo_rich_item_lists	فهرست‌هایی مثل این
+core/demo	demo_rich_item_photos	یک عکس، ساخته‌شده روی این گوشی
+core/demo	demo_rich_photo_caption	رنگ‌های دوم این هفته.
+core/demo	demo_rich_section_more	یک نکتهٔ دیگر
+core/demo	demo_rich_more	بخش‌ها همان‌گونه که رهایشان می‌کنید باز یا بسته می‌مانند تا وقتی بخوانید.
+core/demo	demo_channel_tip	نکته: برای واکنش یا پاسخ، پیام را نگه دارید.
+core/demo	demo_saved_ideas	ایده‌های آخر هفته: دوچرخه‌سواری، پختن نان.
+core/demo	demo_saved_note	یادداشت‌هایی که اینجا ذخیره می‌شوند روی همین گوشی می‌مانند.
+core/demo	demo_dev_old	ممنون از کمک ماه پیش!
+core/demo	demo_forum_title	باشگاه کتاب
+core/demo	demo_topic_general	عمومی
+core/demo	demo_topic_reading	فهرست خواندن
+core/demo	demo_topic_meetups	دیدارها
+core/demo	demo_forum_welcome	خوش آمدید! اینجا سلام کنید و برای بقیه موضوعی برگزینید.
+core/demo	demo_forum_reading	این ماه: رمانی دربارهٔ نگهبان فانوس دریایی. کسی همراه است؟
+core/demo	demo_forum_reading_reply	من! تا نیمه‌اش را خوانده‌ام.
+core/demo	demo_forum_meetup	دیدار بعدی: پنجشنبه ساعت ۷، همان کافهٔ بار قبل.
+core/demo	demo_discussion_title	گفتگوی نمونهٔ هفتگی
+core/demo	demo_comment_ada	شمارهٔ اول مبارک!
+core/demo	demo_comment_ben	دنبال کردم. منتظر شمارهٔ بعدی هستم.
+core/demo	demo_photo_walks_title	پیاده‌روی‌های عکاسی
+core/demo	demo_photo_walks_description	هر یکشنبه صبح، پیاده‌رویی با دوربین.
+core/demo	demo_photo_walks_message	پیاده‌روی یکشنبه: ساعت ۹ بندر قدیمی.
+core/demo	demo_book_swap_title	تبادل کتاب
+core/demo	demo_book_swap_description	کتابی بیاورید، کتابی ببرید. اعضای تازه را مدیرها تأیید می‌کنند.
+core/demo	demo_news_title	خبرهای نمونه
+core/demo	demo_news_description	کانال عمومی نمایش. برای دنبال‌کردنش بپیوندید.
+core/demo	demo_news_post	به خبرهای نمونه خوش آمدید: روزی یک خبر ساختگی.
+core/demo	demo_folder_hobbies	سرگرمی‌ها
+core/demo	demo_ada_links	به پیاده‌روی‌های عکاسی ما بپیوندید: https://t.me/+DemoPhotoWalks تبادل کتاب اول می‌پرسد: https://t.me/+DemoBookSwap و خبرها: https://t.me/sample_news یا ربات نمونه را امتحان کنید: @sample_login_bot
+core/demo	demo_ben_folder	پوشهٔ گفتگوهای سرگرمی من: https://t.me/addlist/DemoHobbies
+core/demo	demo_report_title	چه مشکلی هست؟
+core/demo	demo_report_spam	هرزنامه
+core/demo	demo_report_fake	حساب جعلی
+core/demo	demo_report_other	چیز دیگر
+core/demo	demo_bot_short_description	یک ربات نمونه که نشان می‌دهد ربات‌ها چه می‌توانند بکنند.
+core/demo	demo_bot_description	این ربات نمونه روی همین گوشی زندگی می‌کند. به فرمان‌ها پاسخ می‌دهد، دکمه و صفحه‌کلید نشان می‌دهد و وقتی در گفتگویی @sample_login_bot را بنویسید نتیجه پیشنهاد می‌کند.
+core/demo	demo_bot_command_start	شروع ربات
+core/demo	demo_bot_command_help	ربات چه می‌تواند بکند
+core/demo	demo_bot_command_keyboard	نمایش صفحه‌کلید ربات
+core/demo	demo_bot_welcome	سلام! یکی از دکمه‌های زیر را بزنید یا از صفحه‌کلید استفاده کنید.
+core/demo	demo_bot_help	فرمان‌ها: /start دکمه‌ها را نشان می‌دهد، /keyboard صفحه‌کلید را. در هر گفتگویی @sample_login_bot را بنویسید تا نتیجه بگیرید.
+core/demo	demo_bot_keyboard	این هم صفحه‌کلید.
+core/demo	demo_bot_echo	شما گفتید: %1$s
+core/demo	demo_bot_thanks_contact	ممنون از شماره‌تان.
+core/demo	demo_bot_thanks_location	ممنون، موقعیت شما را دارم.
+core/demo	demo_bot_thanks_poll	نظرسنجی خوبی بود!
+core/demo	demo_bot_thanks_shared	ممنون، %1$s را گرفتم.
+core/demo	demo_bot_button_hello	سلام کردن
+core/demo	demo_bot_button_alert	نمایش هشدار
+core/demo	demo_bot_button_login	ورود به example.org
+core/demo	demo_bot_button_open	بازکردن example.org
+core/demo	demo_bot_hello_answer	سلام از ربات نمونه!
+core/demo	demo_bot_alert_answer	این هشداری از ربات نمونه است.
+core/demo	demo_bot_key_hello	سلام
+core/demo	demo_bot_key_phone	اشتراک‌گذاری شماره‌ام
+core/demo	demo_bot_key_location	اشتراک‌گذاری موقعیتم
+core/demo	demo_bot_key_poll	ساختن نظرسنجی
+core/demo	demo_bot_key_person	برگزیدن یک نفر
+core/demo	demo_bot_key_group	برگزیدن یک گروه
+core/demo	demo_bot_placeholder	پیام به ربات
+core/demo	demo_bot_inline_placeholder	جستجوی نمونه‌ها
+core/demo	demo_bot_result_harbour	بندر قدیمی
+core/demo	demo_bot_result_harbour_description	قایق‌ها در طلوع، مقالهٔ نمونه.
+core/demo	demo_bot_result_lighthouse	فانوس دریایی
+core/demo	demo_bot_result_lighthouse_description	پیاده‌روی تا انتهای اسکله.
+core/demo	demo_bot_result_market	بازار
+core/demo	demo_bot_result_market_description	دکه‌های صبح شنبه.
+core/demo	demo_voice_chat_title	شب خواندن

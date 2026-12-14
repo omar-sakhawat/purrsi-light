@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Persian (fa) — Purrsi Gram -->
+    <string name="miniapp_close">بستن</string>
+    <string name="miniapp_more_options">گزینه‌های بیشتر</string>
+    <string name="miniapp_reload">بارگذاری دوباره</string>
+    <string name="miniapp_settings">تنظیمات</string>
+    <string name="miniapp_location">موقعیت</string>
+    <string name="miniapp_failed_title">برنامه باز نشد</string>
+    <string name="miniapp_failed_body">اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="miniapp_try_again">تلاش دوباره</string>
+    <string name="miniapp_insecure_title">صفحهٔ امن نیست</string>
+    <string name="miniapp_insecure_body">نشانی این مینی‌اپ امن (HTTPS) نیست، پس پِرسی گرام بازش نمی‌کند.</string>
+    <string name="miniapp_popup_ok">باشه</string>
+    <string name="miniapp_popup_close">بستن</string>
+    <string name="miniapp_popup_cancel">لغو</string>
+    <string name="miniapp_close_title">%1$s بسته شود؟</string>
+    <string name="miniapp_close_body">تغییراتی که در آن دادید ممکن است ذخیره نشود.</string>
+    <string name="miniapp_close_confirm">بستن</string>
+    <string name="miniapp_close_keep">لغو</string>
+    <string name="miniapp_write_access_title">به %1$s اجازه می‌دهید به شما پیام بدهد؟</string>
+    <string name="miniapp_write_access_body">%1$s می‌تواند در گفتگویش به شما پیام بدهد. هر زمان می‌توانید آنجا مسدودش کنید.</string>
+    <string name="miniapp_allow">اجازه دادن</string>
+    <string name="miniapp_phone_title">شمارهٔ تلفن شما با %1$s به اشتراک گذاشته شود؟</string>
+    <string name="miniapp_phone_body">%1$s شماره و نام شما را به‌صورت پیام در گفتگویش با شما می‌گیرد.</string>
+    <string name="miniapp_share_phone">اشتراک‌گذاری</string>
+    <string name="miniapp_cancel">لغو</string>
+    <string name="miniapp_no_inline_mode">این ربات حالت درون‌خطی ندارد، پس چیزی به گفتگو افزوده نشد.</string>
+    <string name="miniapp_prepared_message_unsupported">پِرسی گرام هنوز نمی‌تواند این پیام را نشان دهد، پس فرستاده نشد.</string>
+    <string name="miniapp_location_title">%1$s موقعیت شما را بداند؟</string>
+    <string name="miniapp_location_body">مینی‌اپ %1$s تا وقتی باز است، هر بار که بخواهد موقعیت شما را می‌گیرد، هرگز در پس‌زمینه.</string>
+    <string name="miniapp_dont_allow">اجازه ندادن</string>
+    <string name="miniapp_location_off">موقعیت دستگاه شما خاموش است، پس مینی‌اپ آن را نگرفت.</string>
+    <string name="miniapp_no_location_fix">پِرسی گرام موقعیت شما را نیافت، پس مینی‌اپ آن را نگرفت.</string>
+    <string name="miniapp_no_payments">پِرسی گرام پرداخت نمی‌گیرد، پس این پرداخت لغو شد.</string>
+    <string name="miniapp_link_unavailable">پِرسی گرام نمی‌تواند این پیوند را باز کند.</string>
+    <string name="miniapp_no_privacy_policy">این ربات سیاست حریم خصوصی ندارد. برای خواندن اینکه چگونه از داده‌های شما استفاده می‌کند، به ربات /privacy بفرستید.</string>
+    <string name="miniapp_consent_title">%1$s باز شود؟</string>
+    <string name="miniapp_consent_site">%1$s را باز می‌کند، وب‌سایت خود ربات، ساختهٔ توسعه‌دهنده‌اش، نه تلگرام یا پِرسی گرام.</string>
+    <string name="miniapp_consent_data">تلگرام نام، نام کاربری، عکس، زبان و شناسهٔ تلگرام شما را به آن می‌دهد. اینکه با آن‌ها چه می‌کند به ربات و سیاست حریم خصوصی‌اش بستگی دارد.</string>
+    <string name="miniapp_consent_data_no_policy">تلگرام نام، نام کاربری، عکس، زبان و شناسهٔ تلگرام شما را به آن می‌دهد. اینکه با آن‌ها چه می‌کند به ربات بستگی دارد: به ربات /privacy بفرستید تا بدانید چگونه استفاده می‌کند.</string>
+    <string name="miniapp_consent_attachment_menu">بازکردنش %1$s را به منوی پیوست حساب تلگرام شما هم می‌افزاید، که برنامه‌های دیگر تلگرام نشانش می‌دهند، و یعنی شرایط مینی‌اپ‌ها را می‌پذیرید.</string>
+    <string name="miniapp_consent_policy">سیاست حریم خصوصی</string>
+    <string name="miniapp_consent_terms">شرایط مینی‌اپ‌ها</string>
+    <string name="miniapp_consent_write_access">اجازه دادن به %1$s برای فرستادن پیام به من</string>
+    <string name="miniapp_consent_cancel">لغو</string>
+    <string name="miniapp_consent_open">بازکردن</string>
+</resources>

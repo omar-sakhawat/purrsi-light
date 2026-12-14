@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Persian (fa) — Purrsi Gram -->
+    <string name="scanner_title">اسکن کد QR</string>
+    <string name="scanner_close">بستن</string>
+    <string name="scanner_torch">چراغ‌قوه</string>
+    <string name="scanner_from_image">اسکن از عکس</string>
+    <string name="scanner_hint_any">دوربین را به‌سوی کد QR تلگرام بگیرید</string>
+    <string name="scanner_hint_device">دوربین را به‌سوی کدی بگیرید که تلگرام روی کامپیوترتان نشان می‌دهد</string>
+    <string name="scanner_rationale_title">اسکن کدهای QR</string>
+    <string name="scanner_rationale_body">پِرسی گرام از دوربین فقط برای خواندن کدهای QR استفاده می‌کند. آنچه دوربین می‌بیند از گوشی شما بیرون نمی‌رود.</string>
+    <string name="scanner_denied_body">برای اسکن با دوربین، در تنظیمات برنامه به پِرسی گرام اجازه دهید. می‌توانید کد QR را از یک عکس هم اسکن کنید.</string>
+    <string name="scanner_continue">ادامه</string>
+    <string name="scanner_open_settings">بازکردن تنظیمات</string>
+    <string name="scanner_no_camera_title">دوربینی نیست</string>
+    <string name="scanner_no_camera_body">این دستگاه دوربینی ندارد که پِرسی گرام بتواند استفاده کند. می‌توانید کد QR را از یک عکس اسکن کنید.</string>
+    <string name="scanner_resolving">در حال بازکردن پیوند…</string>
+    <string name="scanner_not_telegram">این کد QR پیوند تلگرام نیست</string>
+    <string name="scanner_not_login">این کد ورود نیست</string>
+    <string name="scanner_not_login_body">روی کامپیوترتان تلگرام را باز کنید و ورود با کد QR را برگزینید، سپس کدی را که نشان می‌دهد اسکن کنید.</string>
+    <string name="scanner_login_code">این یک کد ورود است</string>
+    <string name="scanner_login_code_body">هرگز به اشتراکش نگذارید: ممکن است کسی بخواهد وارد حساب شما شود.</string>
+    <string name="scanner_not_found">این پیوند به جایی که ببینید نمی‌رود</string>
+    <string name="scanner_unsupported">پِرسی گرام هنوز نمی‌تواند این نوع پیوند را باز کند</string>
+    <string name="scanner_no_code">کد QR یافت نشد</string>
+    <string name="scanner_no_code_body">عکسی برگزینید که کد QR در آن واضح است و بیشتر تصویر را می‌گیرد.</string>
+    <string name="scanner_image_unreadable">این عکس خوانده نشد</string>
+    <string name="scanner_failed">این پیوند باز نشد</string>
+    <string name="scanner_copy">رونوشت</string>
+    <string name="scanner_scan_again">اسکن دوباره</string>
+</resources>

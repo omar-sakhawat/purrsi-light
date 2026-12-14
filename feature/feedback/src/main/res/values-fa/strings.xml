@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Persian (fa) — Purrsi Gram -->
+    <string name="feedback_title">ارسال بازخورد</string>
+    <string name="feedback_back">بازگشت</string>
+    <string name="feedback_intro">بگویید چه شد، سپس گزارش را با برنامه‌ای که برمی‌گزینید به اشتراک بگذارید یا در گیت‌هاب ایشو باز کنید. پِرسی گرام به‌تنهایی چیزی نمی‌فرستد و می‌توانید اول تمام گزارش را بخوانید.</string>
+    <string name="feedback_description">چه شد؟</string>
+    <string name="feedback_description_hint">چه کردید، چه انتظاری داشتید و در عوض چه شد</string>
+    <string name="feedback_section_report">در گزارش</string>
+    <string name="feedback_app">برنامه</string>
+    <string name="feedback_device">دستگاه</string>
+    <string name="feedback_crash">آخرین خرابی</string>
+    <string name="feedback_crash_time">%1$s، روی رشتهٔ %2$s</string>
+    <string name="feedback_no_crash">هیچ‌کدام روی این دستگاه نگه داشته نشده</string>
+    <string name="feedback_log">گزارش اتصال</string>
+    <plurals name="feedback_log_lines">
+        <item quantity="one">%d خط خطا</item>
+        <item quantity="other">%d خط خطا</item>
+    </plurals>
+    <string name="feedback_log_empty">خالی</string>
+    <string name="feedback_redacted">پیام‌ها، نام‌ها، شماره‌های تلفن، متن‌های نقل‌شده و توکن‌ها از گزارش خرابی و لاگ حذف می‌شوند. پیش از اشتراک‌گذاری گزارش را بخوانید.</string>
+    <string name="feedback_show_report">نمایش گزارش</string>
+    <string name="feedback_hide_report">پنهان‌کردن گزارش</string>
+    <string name="feedback_copy">رونوشت</string>
+    <string name="feedback_copy_label">گزارش بازخورد</string>
+    <string name="feedback_copied">گزارش رونوشت شد</string>
+    <string name="feedback_delete_crash">حذف گزارش خرابی</string>
+    <string name="feedback_crash_deleted">گزارش خرابی حذف شد</string>
+    <string name="feedback_open_issue">بازکردن ایشو در گیت‌هاب</string>
+    <string name="feedback_share">اشتراک‌گذاری گزارش</string>
+    <string name="feedback_share_title">اشتراک‌گذاری گزارش بازخورد</string>
+    <string name="feedback_no_browser">هیچ برنامه‌ای نمی‌تواند صفحهٔ ایشو را باز کند</string>
+    <string name="feedback_issue_note">صفحهٔ ایشو فقط آن‌قدر از لاگ را نگه می‌دارد که یک نشانی وب اجازه می‌دهد؛ برای همهٔ آن، گزارش اشتراک‌گذاشته‌شده را پیوست کنید.</string>
+</resources>
