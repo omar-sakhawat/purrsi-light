@@ -1,0 +1,816 @@
+package dev.purrsi.gram.feature.chat.ui
+
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.res.Resources
+import android.os.Build
+import android.text.format.DateFormat
+import android.view.Surface
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
+import androidx.core.net.toUri
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.domain.model.MessageTopic
+import dev.purrsi.gram.core.navigation.MiniAppRoute
+import dev.purrsi.gram.core.ui.component.LocalMiniAppSettingsLauncher
+import dev.purrsi.gram.core.ui.component.LocalPollStatisticsLauncher
+import dev.purrsi.gram.core.ui.component.LocalWebViewUpdateLauncher
+import dev.purrsi.gram.core.ui.component.SecureWindow
+import dev.purrsi.gram.core.ui.file.ExternalFileResult
+import dev.purrsi.gram.core.ui.file.viewTdlibFile
+import dev.purrsi.gram.core.ui.sticker.CustomEmojiRenderer
+import dev.purrsi.gram.core.ui.sticker.LocalCustomEmoji
+import dev.purrsi.gram.core.ui.sticker.rememberCustomEmojiRenderer
+import dev.purrsi.gram.core.ui.text.IncognitoKeyboard
+import dev.purrsi.gram.core.ui.text.isDebuggable
+import dev.purrsi.gram.core.ui.theme.WallpaperColorsTheme
+import dev.purrsi.gram.core.ui.theme.isDarkTheme
+import dev.purrsi.gram.core.ui.trace.MarkWhen
+import dev.purrsi.gram.core.ui.trace.MediaViewerTrace
+import dev.purrsi.gram.core.ui.trace.OpenChatTrace
+import dev.purrsi.gram.core.ui.transition.LocalSharedMediaShapes
+import dev.purrsi.gram.core.ui.wallpaper.PhotoSeedEffect
+import dev.purrsi.gram.feature.chat.R
+import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarHost
+import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarViewModel
+import dev.purrsi.gram.feature.chat.ui.ai.AiEditorHost
+import dev.purrsi.gram.feature.chat.ui.attach.AttachLaunchers
+import dev.purrsi.gram.feature.chat.ui.attach.AttachOption
+import dev.purrsi.gram.feature.chat.ui.attach.rememberAttachInputs
+import dev.purrsi.gram.feature.chat.ui.attach.rememberAttachLaunchers
+import dev.purrsi.gram.feature.chat.ui.birthday.LocalBirthdaySuggestions
+import dev.purrsi.gram.feature.chat.ui.birthday.rememberBirthdaySuggestions
+import dev.purrsi.gram.feature.chat.ui.bookmarks.BookmarkSheetOnDemand
+import dev.purrsi.gram.feature.chat.ui.composer.ComposerFocusState
+import dev.purrsi.gram.feature.chat.ui.composer.LocalSendKeys
+import dev.purrsi.gram.feature.chat.ui.composer.LocalSendsSilently
+import dev.purrsi.gram.feature.chat.ui.composer.LocalShowsUndoRedo
+import dev.purrsi.gram.feature.chat.ui.composer.ReplaceMedia
+import dev.purrsi.gram.feature.chat.ui.composer.SendKeysViewModel
+import dev.purrsi.gram.feature.chat.ui.composer.rememberComposerFocusState
+import dev.purrsi.gram.feature.chat.ui.content.LocalVideoNoteSurface
+import dev.purrsi.gram.feature.chat.ui.dates.addToCalendar
+import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackEffects
+import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackViewModel
+import dev.purrsi.gram.feature.chat.ui.emoji.LocalEmojiPackOpener
+import dev.purrsi.gram.feature.chat.ui.emoji.rememberEmojiPackOpener
+import dev.purrsi.gram.feature.chat.ui.forward.ForwardBottomSheet
+import dev.purrsi.gram.feature.chat.ui.interactions.MessageInteractionsOnDemand
+import dev.purrsi.gram.feature.chat.ui.interactions.MessageInteractionsRequest
+import dev.purrsi.gram.feature.chat.ui.interactions.MessageInteractionsViewModel
+import dev.purrsi.gram.feature.chat.ui.keyword.KeywordMatchViewModel
+import dev.purrsi.gram.feature.chat.ui.keyword.KeywordShown
+import dev.purrsi.gram.feature.chat.ui.keyword.LocalKeywordMatchBar
+import dev.purrsi.gram.feature.chat.ui.keyword.rememberKeywordMatchSlot
+import dev.purrsi.gram.feature.chat.ui.listen.ListenEffects
+import dev.purrsi.gram.feature.chat.ui.listen.ListenViewModel
+import dev.purrsi.gram.feature.chat.ui.listen.LocalListenBar
+import dev.purrsi.gram.feature.chat.ui.listen.LocalListenToUnread
+import dev.purrsi.gram.feature.chat.ui.listen.rememberListenSlot
+import dev.purrsi.gram.feature.chat.ui.listen.rememberListenToUnread
+import dev.purrsi.gram.feature.chat.ui.listen.routing
+import dev.purrsi.gram.feature.chat.ui.listen.withListen
+import dev.purrsi.gram.feature.chat.ui.location.ShareLocationEvent
+import dev.purrsi.gram.feature.chat.ui.location.ShareLocationViewModel
+import dev.purrsi.gram.feature.chat.ui.location.rememberLocationInputs
+import dev.purrsi.gram.feature.chat.ui.menu.ChatMenuViewModel
+import dev.purrsi.gram.feature.chat.ui.menu.LocalChatMenuEnd
+import dev.purrsi.gram.feature.chat.ui.menu.rememberChatMenu
+import dev.purrsi.gram.feature.chat.ui.muted.ChatMutedWordsViewModel
+import dev.purrsi.gram.feature.chat.ui.muted.MutedMessages
+import dev.purrsi.gram.feature.chat.ui.nowplaying.LocalNowPlayingBar
+import dev.purrsi.gram.feature.chat.ui.nowplaying.NowPlayingViewModel
+import dev.purrsi.gram.feature.chat.ui.nowplaying.rememberNowPlayingSlot
+import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelViewModel
+import dev.purrsi.gram.feature.chat.ui.pinned.LocalPinnedMessagesLauncher
+import dev.purrsi.gram.feature.chat.ui.reminders.LocalReminderChips
+import dev.purrsi.gram.feature.chat.ui.reminders.ReminderChips
+import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetHost
+import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetViewModel
+import dev.purrsi.gram.feature.chat.ui.secret.SecretChatBottomSheet
+import dev.purrsi.gram.feature.chat.ui.sendas.SendAsBottomSheet
+import dev.purrsi.gram.feature.chat.ui.suggested.SuggestedPostDialogOnDemand
+import dev.purrsi.gram.feature.chat.ui.topics.TopicManagementDialogs
+import dev.purrsi.gram.feature.chat.ui.topics.rememberTopicActions
+import dev.purrsi.gram.feature.chat.ui.transcription.transcriptionNotice
+import dev.purrsi.gram.feature.chat.ui.translation.failureNotice
+import dev.purrsi.gram.feature.chat.ui.voice.voiceNoticeText
+import dev.purrsi.gram.feature.chat.ui.voice.voiceStartOrAsk
+import dev.purrsi.gram.feature.chat.ui.wallpaper.ChatWallpaperViewModel
+import dev.purrsi.gram.feature.chat.ui.wallpaper.LocalConversationWallpaper
+import dev.purrsi.gram.feature.chat.ui.welcome.WelcomePackEvent
+import dev.purrsi.gram.feature.chat.ui.welcome.WelcomePackViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import java.net.URLEncoder
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import dev.purrsi.gram.core.ui.R as UiR
+
+/**
+ * The conversation of chat [chatId] (of its forum topic or message thread [topic], if not null; [ChatRoute] decides
+ * what a chat opens to), pushed above the Chats tab or in its detail pane, opened at [messageId] when search found it
+ * there (the view model then anchors the list there instead of the unread divider): hoists its
+ * [ChatViewModel], and
+ * tells it when the screen is started and stopped, which opens and closes the chat in TDLib (`docs/PERFORMANCE.md`
+ * §3). The effect follows the screen's lifecycle rather than the view model's: the screen stops when another screen
+ * covers it or the app goes to the background, and stops and disposes when it is left, or when the pane shows another
+ * chat, whose view model replaces this one. A rotation stops and starts it again with the same view model, so the chat
+ * ends up open; the composer's text lives in the view model too. [onBack] leaves it; null shows no back button. The
+ * view model's [ChatEffect]s show snackbars, open a downloaded document in another app or a location in a maps app, or
+ * open a photo, video or GIF in the media viewer through [onOpenMedia], which the app navigates with (features do not
+ * know each other). The attach menu's options open the system's pickers and the camera app ([AttachLaunchers]); a
+ * snackbar says when no app opens; the "Location" sheet has its own view model ([ShareLocationViewModel], keyed by
+ * the chat like this one), which finds the location the conversation then sends; so does the emoji and sticker panel
+ * ([EmojiPanelViewModel]), whose stickers the conversation sends. The forward sheet
+ * ([ForwardBottomSheet]) shows over the screen while the view model has one; the snackbar after forwarding to one other
+ * chat opens it through [onOpenChat]. So does the send-as picker ([SendAsBottomSheet]), a secret chat's timer and
+ * key ([SecretChatBottomSheet]), the bots' commands (`BotCommandsBottomSheet`), and the members whose messages the
+ * search in the chat finds (`SearchSenderSheet`). Who saw a group message and who reacted to it has its own view model
+ * ([MessageInteractionsViewModel], keyed by the chat), whose rows open a profile through [onOpenProfile] or a
+ * channel's info through [onOpenChatInfo] ([onOpenChat] without it). Custom emoji draw through a [CustomEmojiRenderer]
+ * ([LocalCustomEmoji]) that follows the view model's. While a secret chat is open, the
+ * window is secure ([SecureWindow]): no screenshots. A forum topic's conversation adds "Manage topic" to the top bar
+ * ([rememberTopicActions], a view model of its own); a deleted topic leaves through [onBack].
+ * Profiles (the title of a private or secret chat, a sender's avatar or name, a mention) open through
+ * [onOpenProfile]; the title of a group or channel opens its info page through [onOpenChatInfo]; without them the
+ * title opens nothing. The bar of the chat's scheduled messages opens their list through [onOpenScheduledMessages]
+ * (without it there is no bar). A bubble's "12 comments" opens that thread's conversation through [onOpenThread], which
+ * the app navigates with; the original of a post forwarded from a channel opens through [onOpenMessage] ([onOpenChat]
+ * without it). With [focusComposer] (a chat opened from the list with a hardware keyboard) the composer's
+ * text field takes the focus once it shows.
+ */
+@Suppress(
+    "LongParameterList", // The chat and where in it, and what it opens elsewhere.
+    // Wires the view models' state, effects and sheets in one place, the screen and its sheets in the provider of
+    // the custom emoji they draw.
+    "LongMethod",
+)
+@Composable
+internal fun ConversationRoute(
+    chatId: Long,
+    onBack: (() -> Unit)?,
+    onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenChat: (chatId: Long) -> Unit = {},
+    messageId: Long? = null,
+    topic: MessageTopic? = null,
+    onOpenThread: (chatId: Long, topic: MessageTopic) -> Unit = { _, _ -> },
+    onOpenProfile: ((userId: Long) -> Unit)? = null,
+    onOpenChatInfo: ((chatId: Long) -> Unit)? = null,
+    focusComposer: Boolean = false,
+    onOpenScheduledMessages: ((chatId: Long) -> Unit)? = null,
+    onOpenWallpaper: ((chatId: Long) -> Unit)? = null,
+    onOpenNextChat: ((chatId: Long) -> Unit)? = null,
+    onOpenNextTopic: (chatId: Long, topicId: Int) -> Unit = { chat, topicId ->
+        onOpenThread(chat, MessageTopic.Forum(topicId))
+    },
+    onOpenMessage: ((chatId: Long, messageId: Long) -> Unit)? = null,
+    onOpenMiniApp: ((MiniAppRoute) -> Unit)? = null,
+    onLeft: (() -> Unit)? = onBack,
+) {
+    // Made here rather than as default arguments, so their making is traced (docs/PERFORMANCE.md §9): an async step,
+    // as a section holds one call that returns one value.
+    OpenChatTrace.beginStep(OpenChatTrace.VIEW_MODELS)
+    val viewModel: ChatViewModel =
+        OpenChatTrace.section(OpenChatTrace.CHAT_VIEW_MODEL) {
+            hiltViewModel<ChatViewModel, ChatViewModel.Factory>(key = "chat-$chatId-$topic") {
+                it.create(chatId, messageId, topic)
+            }
+        }
+    val panelViewModel: EmojiPanelViewModel =
+        hiltViewModel<EmojiPanelViewModel, EmojiPanelViewModel.Factory>(key = "emoji-panel-$chatId") {
+            it.create(chatId)
+        }
+    val connectionViewModel: ChatConnectionViewModel = hiltViewModel()
+    val sendKeysViewModel: SendKeysViewModel = hiltViewModel()
+    val doubleTapViewModel: DoubleTapViewModel = hiltViewModel()
+    val welcomeViewModel = welcomeViewModel(chatId, topic)
+    val actionBarViewModel: ChatActionBarViewModel =
+        hiltViewModel<ChatActionBarViewModel, ChatActionBarViewModel.Factory>(key = "actionbar-$chatId") {
+            it.create(chatId)
+        }
+    val reminderViewModel: ReminderSheetViewModel =
+        hiltViewModel<ReminderSheetViewModel, ReminderSheetViewModel.Factory>(key = "reminder-$chatId") {
+            it.create(chatId)
+        }
+    val keywordMatchViewModel = keywordMatchViewModel(chatId, messageId, topic)
+    val wallpaperViewModel: ChatWallpaperViewModel =
+        hiltViewModel<ChatWallpaperViewModel, ChatWallpaperViewModel.Factory>(key = "wallpaper-$chatId") {
+            it.create(chatId)
+        }
+    val localNameViewModel: ChatLocalNameViewModel =
+        hiltViewModel<ChatLocalNameViewModel, ChatLocalNameViewModel.Factory>(key = "local-name-$chatId") {
+            it.create(chatId)
+        }
+    val mutedWordsViewModel: ChatMutedWordsViewModel =
+        hiltViewModel<ChatMutedWordsViewModel, ChatMutedWordsViewModel.Factory>(key = "muted-words-$chatId") {
+            it.create(chatId)
+        }
+    val listenViewModel: ListenViewModel =
+        hiltViewModel<ListenViewModel, ListenViewModel.Factory>(key = "listen-$chatId") { it.create(chatId) }
+    val emojiPackViewModel: EmojiPackViewModel = hiltViewModel(key = "emoji-pack-$chatId")
+    val menuViewModel = menuViewModel(chatId, topic)
+    OpenChatTrace.endStep(OpenChatTrace.VIEW_MODELS)
+    val conversation by viewModel.uiState.collectAsStateWithLifecycle()
+    // The chat's name on this phone (REQUIREMENTS.md FR-X20) titles its own conversation; a topic or thread keeps its
+    // header.
+    val localName by localNameViewModel.name.collectAsStateWithLifecycle()
+    // A group's messages with a muted word collapse into a line until tapped (REQUIREMENTS.md FR-X21).
+    val mutedFilter by mutedWordsViewModel.filter.collectAsStateWithLifecycle()
+    val mutedMessages = remember { MutedMessages() }
+    // "Listen" in the message menu while Listen to messages is on (REQUIREMENTS.md FR-X26).
+    val listens by listenViewModel.enabled.collectAsStateWithLifecycle()
+    // The open-chat trace below ends when the messages show, so OpenChatBenchmark still measures until they are drawn.
+    val showsMessages = rememberShowsMessages(viewModel.opensWithMessages)
+    val state =
+        remember(conversation, localName, topic, mutedFilter, listens, showsMessages) {
+            mutedMessages
+                .apply(conversation.withLocalName(localName, topic != null), mutedFilter)
+                .withListen(listens)
+                .untilMessagesShow(showsMessages)
+        }
+    // The sheets and dialogs most conversations never open make their view models when first asked for, not in the
+    // conversation's first frame (docs/audit/smoothness-audit-2026-12.md, F4).
+    val location = rememberOnDemand<ShareLocationEvent>()
+    val interactions = rememberOnDemand<MessageInteractionsRequest>()
+    val suggestedPosts = rememberOnDemand<SuggestedPostEvent>()
+    val bookmarks = rememberOnDemand<BookmarkEvent>()
+    // A suggested post's answers and bookmarks go to view models of their own (docs/DESIGN_SYSTEM.md §6 "Suggested
+    // posts", "Bookmarks"); "Bookmark" also puts the message's actions away.
+    val sharedMedia = LocalSharedMediaShapes.current
+    val onEvent: (ChatEvent) -> Unit =
+        remember(
+            viewModel,
+            suggestedPosts,
+            bookmarks,
+            reminderViewModel,
+            mutedWordsViewModel,
+            listenViewModel,
+            sharedMedia,
+        ) {
+            // A tap on a muted message's line goes to its own view model too (REQUIREMENTS.md FR-X21), and so does
+            // "Listen", which puts the message's actions away (FR-X26).
+            val listenRouting = listenViewModel.routing { viewModel.onEvent(ChatEvent.DismissMessageActions) }
+            sharedMedia.readyingOpenedMedia(
+                listenRouting(
+                    mutedWordsViewModel.routing { event ->
+                        when (event) {
+                            is SuggestedPostEvent -> {
+                                suggestedPosts.send(event)
+                            }
+
+                            is BookmarkEvent -> {
+                                viewModel.onEvent(ChatEvent.DismissMessageActions)
+                                bookmarks.send(event)
+                            }
+
+                            is ReminderEvent -> {
+                                viewModel.onEvent(ChatEvent.DismissMessageActions)
+                                reminderViewModel.onEvent(event)
+                            }
+
+                            else -> {
+                                viewModel.onEvent(event)
+                            }
+                        }
+                    },
+                ),
+            )
+        }
+    val sendKeys by sendKeysViewModel.sendKeys.collectAsStateWithLifecycle()
+    val sendsSilently by sendKeysViewModel.sendsSilently.collectAsStateWithLifecycle()
+    val showsUndoRedo by sendKeysViewModel.showsUndoRedo.collectAsStateWithLifecycle()
+    val doubleTap by doubleTapViewModel.doubleTap.collectAsStateWithLifecycle()
+    ChatStartedEffect(viewModel)
+    MarkWhen(OpenChatTrace.CONTENT_FIRST, state.content !is ChatContent.Loading)
+    OpenChatTraceEffect(chatId, shown = state.content !is ChatContent.Loading)
+    SendMessageTraceEffect(state.content)
+    val snackbarHostState = remember { SnackbarHostState() }
+    val jumpState = rememberMessageJumpState()
+    val composerFocus = rememberComposerFocusState(requestAtStart = focusComposer)
+    val currentOnOpenMedia by rememberUpdatedState(onOpenMedia)
+    val currentOnOpenChat by rememberUpdatedState(onOpenChat)
+    val currentOnOpenProfile by rememberUpdatedState(onOpenProfile)
+    val currentOnOpenThread by rememberUpdatedState(onOpenThread)
+    val currentOnOpenNextChat by rememberUpdatedState(onOpenNextChat ?: onOpenChat)
+    val currentOnOpenNextTopic by rememberUpdatedState(onOpenNextTopic)
+    val currentOnOpenMessage by rememberUpdatedState(onOpenMessage)
+    val launchers = rememberAttachLaunchers(viewModel::onEvent, snackbarHostState)
+    val attach =
+        rememberAttachInputs(
+            launchers = launchers,
+            onEvent = viewModel::onEvent,
+            caption = viewModel.attachCaption,
+            pollEditor = viewModel.pollEditor,
+            checklistEditor = viewModel.checklistEditor,
+            snackbarHostState = snackbarHostState,
+            location = rememberLocationInputs(location, chatId, snackbarHostState),
+        )
+    ChatEffects(
+        effects = viewModel.effects,
+        snackbarHostState = snackbarHostState,
+        onOpenMedia = { currentOnOpenMedia(chatId, it) },
+        onOpenChat = { currentOnOpenChat(it) },
+        onOpenProfile = { currentOnOpenProfile?.invoke(it) },
+        onOpenThread = { chat, thread -> currentOnOpenThread(chat, thread) },
+        onOpenNextChat = { currentOnOpenNextChat(it) },
+        onOpenNextTopic = { chat, topic -> currentOnOpenNextTopic(chat, topic) },
+        onOpenMessage = { chat, message -> currentOnOpenMessage?.invoke(chat, message) ?: currentOnOpenChat(chat) },
+        onOpenMiniApp = onOpenMiniApp,
+        composerFocus = composerFocus,
+        onEvent = viewModel::onEvent,
+        onShareLocation = { attach.onPick(AttachOption.Location) },
+        onOpenInteractions = interactions::send,
+        onLaunchCamera = launchers::takePhoto,
+        onPickReplacement = launchers::replace,
+        onOpenStickerSet = emojiPackViewModel::openStickerSet,
+    )
+    // Their view model is made by the first birthday card to show, not here: most conversations have none.
+    val birthdays = rememberBirthdaySuggestions(chatId, snackbarHostState)
+    BookmarkSheetOnDemand(bookmarks, chatId, snackbarHostState)
+    ReminderSheetHost(reminderViewModel, snackbarHostState)
+    // Listen to posts: its player bar, a channel's "Listen to unread posts", its snackbars; it stops with the screen.
+    ListenEffects(listenViewModel, snackbarHostState)
+    val listenBar = rememberListenSlot(listenViewModel)
+    val listenToUnread = rememberListenToUnread(listenViewModel)
+    // What plays from another chat, or from this one while its message is off the screen: the player pill (NA-01);
+    // its two lines show the message here, or open its chat at it.
+    val nowPlaying: NowPlayingViewModel = hiltViewModel()
+    val nowPlayingBar =
+        rememberNowPlayingSlot(nowPlaying.state, chatId, viewModel.visibleMessageIds, nowPlaying::onEvent) { chat, id ->
+            if (chat == chatId) {
+                viewModel.onEvent(ChatEvent.OpenReply(id))
+            } else {
+                currentOnOpenMessage?.invoke(chat, id) ?: currentOnOpenChat(chat)
+            }
+        }
+    // A tapped custom emoji opens its pack while Settings allows it (REQUIREMENTS.md FR-X29).
+    EmojiPackEffects(emojiPackViewModel, snackbarHostState)
+    val emojiPackOpener = rememberEmojiPackOpener(emojiPackViewModel)
+    // A forum topic's own actions (rename, close, pin, delete), from a view model of their own.
+    val topicActions =
+        (topic as? MessageTopic.Forum)?.let { forum ->
+            rememberTopicActions(chatId, forum.topicId, snackbarHostState, onDeleted = { onBack?.invoke() })
+        }
+    // The end of "More options": reporting, clearing, leaving or deleting the chat, in its own conversation only.
+    val menuEnd =
+        rememberChatMenu(menuViewModel, state.header?.title, snackbarHostState, onLeft = { onLeft?.invoke() }) {
+            onEvent(ChatEvent.ReportChat)
+        }
+    // The bubbles, reactions and composer draw custom emoji as the view model loads them, without composing again.
+    val customEmoji = rememberCustomEmojiRenderer(viewModel.customEmoji)
+    val videoNoteSurface = remember(viewModel) { { surface: Surface? -> viewModel.videoNoteSurface = surface } }
+    // The bubbles' reminder chips; a tap opens the reminder in the Remind me sheet.
+    val reminderLabels = reminderViewModel.chips.collectAsStateWithLifecycle()
+    val reminderChips =
+        remember(reminderViewModel, reminderLabels) {
+            ReminderChips(reminderLabels) { reminderViewModel.onEvent(ReminderEvent.Open(it)) }
+        }
+    // Where a keyword alert opened the chat: its matches, each step shown as a tapped reply quote's message.
+    val keywordMatch = rememberKeywordMatch(keywordMatchViewModel, viewModel)
+    val onWelcomeEvent: (WelcomePackEvent) -> Unit = remember(welcomeViewModel) { { welcomeViewModel?.onEvent(it) } }
+    val conversationWallpaper by wallpaperViewModel.wallpaper.collectAsStateWithLifecycle()
+    val shownWallpaper = conversationWallpaper.forTheme(isDarkTheme())
+    // The first time a chat with someone else's photo wallpaper opens, its seed is found once and kept.
+    PhotoSeedEffect(shownWallpaper.wallpaper, seedKnown = shownWallpaper.seed != null, wallpaperViewModel::keepSeed)
+    // Remembered: a new lambda would change the static local, and recompose all below it.
+    val openWallpaper = remember(onOpenWallpaper, chatId) { onOpenWallpaper?.let { open -> { open(chatId) } } }
+    CompositionLocalProvider(
+        LocalKeywordMatchBar provides keywordMatch,
+        LocalListenBar provides listenBar,
+        LocalNowPlayingBar provides nowPlayingBar,
+        LocalListenToUnread provides listenToUnread,
+        LocalOpenChatWallpaper provides openWallpaper,
+        LocalEmojiPackOpener provides emojiPackOpener,
+        LocalCustomEmoji provides customEmoji,
+        LocalSendKeys provides sendKeys,
+        LocalSendsSilently provides sendsSilently,
+        LocalShowsUndoRedo provides showsUndoRedo,
+        LocalDoubleTapReaction provides doubleTap,
+        LocalBirthdaySuggestions provides birthdays,
+        LocalReminderChips provides reminderChips,
+        LocalVideoNoteSurface provides videoNoteSurface,
+        LocalConversationWallpaper provides conversationWallpaper,
+        LocalChatMenuEnd provides menuEnd,
+    ) {
+        // What TDLib suggests about a chat someone new started; a topic's or thread's conversation has no bar.
+        // The conversation in its wallpaper's colors (docs/adr/0041-chat-colors-from-the-wallpaper.md).
+        // A secret chat's text fields never let the keyboard learn, whatever the setting (REQUIREMENTS.md FR-X7).
+        IncognitoKeyboard(enabled = state.header?.secret != null) {
+            val themeScheme = MaterialTheme.colorScheme
+            WallpaperColorsTheme(shownWallpaper.seed) {
+                MarkWhen(OpenChatTrace.THEME_SCHEME, MaterialTheme.colorScheme !== themeScheme)
+                ChatActionBarHost(actionBarViewModel, onEvent, snackbarHostState, shown = topic == null) {
+                    AiEditorHost(chatId, viewModel.composerText, snackbarHostState) {
+                        ChatScreen(
+                            state = state,
+                            known = remember(localName) { viewModel.known?.withLocalName(localName) },
+                            onEvent = onEvent,
+                            onBack = onBack,
+                            modifier = modifier,
+                            snackbarHostState = snackbarHostState,
+                            jumpState = jumpState,
+                            composerText = viewModel.composerText,
+                            composerFocus = composerFocus,
+                            attach = attach,
+                            recording = viewModel.voiceRecording.collectAsStateWithLifecycle().value,
+                            reportComment = viewModel.reportComment,
+                            emojiPanel = panelViewModel.uiState.collectAsStateWithLifecycle().value,
+                            onEmojiPanelEvent = panelViewModel::onEvent,
+                            onOpenProfile = onOpenProfile,
+                            onOpenChatInfo = onOpenChatInfo,
+                            commandSuggestions = viewModel.commandSuggestions.collectAsStateWithLifecycle().value,
+                            inlineResults = viewModel.inlineResults.collectAsStateWithLifecycle().value,
+                            search = viewModel.searchState.collectAsStateWithLifecycle().value,
+                            searchQuery = viewModel.searchQuery,
+                            botReply = viewModel.botReply.collectAsStateWithLifecycle().value,
+                            topicAction = topicActions?.action,
+                            connection = connectionViewModel.status.collectAsStateWithLifecycle().value,
+                            onOpenScheduledMessages = onOpenScheduledMessages?.let { open -> { open(chatId) } },
+                            welcome = welcomeViewModel?.pack?.collectAsStateWithLifecycle()?.value,
+                            onWelcomeEvent = onWelcomeEvent,
+                            nextChannel = viewModel.nextChannel.collectAsStateWithLifecycle().value,
+                            recordMode = viewModel.recordMode.collectAsStateWithLifecycle().value,
+                            videoNotePreview = viewModel.videoNotePreview.collectAsStateWithLifecycle().value,
+                        )
+                    }
+                }
+            }
+        }
+        ChatSheets(viewModel)
+        SuggestedPostDialogOnDemand(suggestedPosts, chatId)
+        topicActions?.let { TopicManagementDialogs(it.management, it.onEvent) }
+        MessageInteractionsOnDemand(interactions, "$chatId-$topic", onOpenProfile, onOpenChatInfo ?: onOpenChat)
+    }
+    // No screenshots, screen recordings or recent-apps thumbnails of a secret chat (REQUIREMENTS.md FR-E1).
+    SecureWindow(secure = state.header?.secret != null)
+}
+
+/**
+ * Handles [effects]: a snackbar for errors, for a file that cannot be played, for a replied or found message that is
+ * gone, for a scheduled message's time ([scheduledTime]), for an action that is not allowed and for what is not there
+ * yet, the newest replacing the one shown; a downloaded document opens in another app through [openFile] (the app's
+ * `FileProvider`, [viewTdlibFile]) and a location in a maps app, or a snackbar says that no app can; a copied text goes
+ * to the clipboard through [copyText], with a snackbar before Android 13, which confirms copies itself; a focus request
+ * goes to [composerFocus]; media to open goes to [onOpenMedia], a profile to [onOpenProfile], a chat a mention named to
+ * [onOpenChat], a message's thread to [onOpenThread], the next unread channel to [onOpenNextChat], the next unread
+ * forum topic to [onOpenNextTopic] and a forwarded post's original to [onOpenMessage]; the camera app opens through
+ * [onLaunchCamera], which asks for the camera permission first and says in a snackbar why no camera app opened; a bot's
+ * keyboard button that asks for the location opens the "Location" sheet through [onShareLocation]. After forwarding a
+ * snackbar says to how many chats, or to which one, with an action that opens it through [onOpenChat] if it is another
+ * chat; or for how many it failed, and why. A link to open goes through [openUri] (the app's handler), a sponsored
+ * message's through [openUriUnchanged], exactly as Telegram sent it, or a snackbar says that no app can; what came of
+ * reporting one is a snackbar too. Selecting, reporting and saving messages ([SelectionEffect], [selectionNotice]) copy
+ * several texts at once, thank for a report, and say how saving to Downloads went, with an action that opens the one
+ * file saved; the storage permission that saving needs on Android 8–9 is asked for here, after a snackbar that explains
+ * it where the system wants that, and its answer goes to [onEvent]. The voice recording's snackbars explain the
+ * microphone permission with an action that asks for it (its answer goes to [onEvent] too), offer the app's settings
+ * once it is refused, and say to hold the button or that recording failed. A message's link goes to the clipboard
+ * through [copyText] too ("Link copied" before Android 13); the picker of the media that replaces the edited message's
+ * opens through [onPickReplacement], or a snackbar says that no app can. The sheet of who saw a group message and who
+ * reacted to it opens through [onOpenInteractions]. A message that failed to send while the screen is shown gets a
+ * `Reject` haptic on Android 14 and later (`docs/DESIGN_SYSTEM.md` §5), and a quiz's answer once Telegram took it a
+ * `Confirm` (right) or `Reject` (wrong).
+ */
+@Suppress(
+    // One branch per effect, all in one place: the compiler sees none is missed.
+    "CyclomaticComplexMethod",
+    "LongMethod",
+)
+@Composable
+internal fun ChatEffects(
+    effects: Flow<ChatEffect>,
+    snackbarHostState: SnackbarHostState,
+    onOpenMedia: (messageId: Long) -> Unit,
+    onOpenChat: (chatId: Long) -> Unit = {},
+    onOpenProfile: (userId: Long) -> Unit = {},
+    onOpenThread: (chatId: Long, topic: MessageTopic) -> Unit = { _, _ -> },
+    onOpenNextChat: (chatId: Long) -> Unit = onOpenChat,
+    onOpenNextTopic: (chatId: Long, topicId: Int) -> Unit = { chatId, topicId ->
+        onOpenThread(chatId, MessageTopic.Forum(topicId))
+    },
+    onOpenMessage: (chatId: Long, messageId: Long) -> Unit = { chatId, _ -> onOpenChat(chatId) },
+    onOpenMiniApp: ((MiniAppRoute) -> Unit)? = null,
+    openFile: Context.(path: String, mimeType: String?, chooserTitle: String) -> ExternalFileResult =
+        Context::viewTdlibFile,
+    copyText: Context.(text: String) -> Unit = Context::copyPlainText,
+    composerFocus: ComposerFocusState = rememberComposerFocusState(),
+    onLaunchCamera: (path: String) -> Unit = {},
+    openUri: (uri: String) -> Boolean = rememberUriOpener(),
+    openUriUnchanged: (uri: String) -> Boolean = rememberUriOpener(unchanged = true),
+    onEvent: (ChatEvent) -> Unit = {},
+    onShareLocation: () -> Unit = {},
+    onPickReplacement: (ReplaceMedia) -> Boolean = { false },
+    onOpenInteractions: (MessageInteractionsRequest) -> Unit = {},
+    onOpenStickerSet: (setId: Long) -> Unit = {},
+) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val showErrorDetails = isDebuggable()
+    val noticeActions = rememberNoticeActions(onOpenChat, NoticeFiles(openFile, copyText), showErrorDetails, onEvent)
+    val haptics = LocalHapticFeedback.current
+    val openPollStatistics by rememberUpdatedState(LocalPollStatisticsLauncher.current)
+    val currentOnOpenStickerSet by rememberUpdatedState(onOpenStickerSet)
+    val openPinnedMessages by rememberUpdatedState(LocalPinnedMessagesLauncher.current)
+    val openMiniApp by rememberUpdatedState(onOpenMiniApp)
+    val openMiniAppSettings by rememberUpdatedState(LocalMiniAppSettingsLauncher.current)
+    val updateWebView by rememberUpdatedState(LocalWebViewUpdateLauncher.current)
+    LaunchedEffect(effects) {
+        var snackbar: Job? = null
+        effects.collect { effect ->
+            val message =
+                when (effect) {
+                    is ChatEffect.ShowError, is TranslationEffect -> {
+                        failureNotice(resources, effect, showErrorDetails)
+                    }
+
+                    is ChatEffect.OpenFile -> {
+                        context.openedFileNotice(effect, resources, openFile)
+                    }
+
+                    ChatEffect.PlaybackFailed, ChatEffect.MessageUnavailable, ChatEffect.ActionUnavailable,
+                    ChatEffect.JoinRequestSent, ChatEffect.JoinRefused, ChatEffect.PinnedHidden,
+                    ChatEffect.MiniAppsUnsupported, ChatEffect.MiniAppsOff, ChatEffect.MiniAppsNeedWebView,
+                    ChatEffect.GamesUnsupported,
+                    ChatEffect.NoMessagesForDay,
+                    ChatEffect.PollPhotoOnly, ChatEffect.ForwardSourceHidden, is ChatEffect.SponsoredNotice,
+                    is VoiceEffect, is VideoNoteEffect,
+                    -> {
+                        resources.getString(effect.noticeText())
+                    }
+
+                    is ChatEffect.OpenLocation -> {
+                        context.openMap(effect, resources)
+                    }
+
+                    is ChatEffect.AddToCalendar -> {
+                        context.addToCalendar(effect.unixTime, resources)
+                    }
+
+                    is ChatEffect.MessageScheduled -> {
+                        resources.getString(R.string.composer_scheduled, context.scheduledTime(effect.at))
+                    }
+
+                    is ChatEffect.CopyText -> {
+                        context.copyText(effect.text)
+                        copiedNotice(resources)
+                    }
+
+                    is ChatEffect.OpenPinnedMessages -> {
+                        openPinnedMessages?.invoke(effect.route)
+                        ""
+                    }
+
+                    is ChatEffect.OpenPollStatistics -> {
+                        openPollStatistics?.invoke(effect.chatId, effect.messageId)
+                        ""
+                    }
+
+                    is ChatEffect.OpenStickerSet -> {
+                        currentOnOpenStickerSet(effect.setId)
+                        ""
+                    }
+
+                    // Where the app has no Mini App screen to open (a preview), as while they are off.
+                    is ChatEffect.OpenMiniApp -> {
+                        openMiniApp?.invoke(effect.route)?.let { "" }
+                            ?: resources.getString(R.string.bot_mini_apps_unsupported)
+                    }
+
+                    is ChatEffect.MiniAppRestricted -> {
+                        effect.reason
+                    }
+
+                    is ChatEffect.OpenProfile, is ChatEffect.OpenChat, is ChatEffect.OpenThread -> {
+                        openNamed(effect, onOpenProfile, onOpenChat, onOpenThread)
+                    }
+
+                    is ChatEffect.OpenNextChannel -> {
+                        val topicId = effect.topicId
+                        if (topicId != null) onOpenNextTopic(effect.chatId, topicId) else onOpenNextChat(effect.chatId)
+                        ""
+                    }
+
+                    is ChatEffect.OpenMessage -> {
+                        onOpenMessage(effect.chatId, effect.messageId)
+                        ""
+                    }
+
+                    ChatEffect.RecordVoiceNow -> {
+                        onEvent(voiceStartOrAsk(context))
+                        ""
+                    }
+
+                    is ChatEffect.OpenMedia, ChatEffect.FocusComposer, is ChatEffect.LaunchCamera,
+                    is BotKeyboardEffect,
+                    -> {
+                        handOver(effect, onOpenMedia, composerFocus, onLaunchCamera, onShareLocation)
+                        ""
+                    }
+
+                    is ChatEffect.OpenUrl -> {
+                        val opener = if (effect.sponsored) openUriUnchanged else openUri
+                        if (opener(effect.url)) "" else resources.getString(UiR.string.sponsored_no_app)
+                    }
+
+                    is ChatEffect.Forwarded, is ChatEffect.ForwardFailed, is SelectionEffect, is BotButtonEffect -> {
+                        noticeActions.noticeOf(effect)
+                    }
+
+                    ChatEffect.SendFailed -> {
+                        haptics.rejectSend()
+                    }
+
+                    is ReplyEffect -> {
+                        context.replyNotice(effect, resources, copyText, onPickReplacement)
+                    }
+
+                    is ChatEffect.OpenInteractions -> {
+                        onOpenInteractions(effect.request)
+                        ""
+                    }
+
+                    is PollEffect.QuizAnswered -> {
+                        haptics.quizAnswered(effect.correct)
+                    }
+
+                    is TranscriptionEffect -> {
+                        context.transcriptionNotice(effect, resources)
+                    }
+                }
+            if (message.isNotEmpty()) {
+                // Cancelling showSnackbar dismisses its snackbar.
+                snackbar?.cancel()
+                snackbar =
+                    launch {
+                        snackbarHostState.showNotice(
+                            message = message,
+                            effect = effect,
+                            resources = resources,
+                            miniAppAction =
+                                if (effect == ChatEffect.MiniAppsNeedWebView) updateWebView else openMiniAppSettings,
+                            onAction = noticeActions::onAction,
+                        )
+                    }
+            }
+        }
+    }
+}
+
+/**
+ * Hands [effect] to the screen: media to the viewer through [onOpenMedia], the focus to the composer through
+ * [composerFocus], a photo to take to the camera app through [onLaunchCamera] (which says in a snackbar why the camera
+ * app did not open), a bot's request for the location to the "Location" sheet through [onShareLocation], which asks
+ * the user first.
+ */
+private fun handOver(
+    effect: ChatEffect,
+    onOpenMedia: (messageId: Long) -> Unit,
+    composerFocus: ComposerFocusState,
+    onLaunchCamera: (path: String) -> Unit,
+    onShareLocation: () -> Unit = {},
+) {
+    when (effect) {
+        BotKeyboardEffect.ShareLocation -> {
+            onShareLocation()
+        }
+
+        is ChatEffect.OpenMedia -> {
+            // The viewer ends the section once it has drawn the media's page (docs/PERFORMANCE.md §9).
+            MediaViewerTrace.beginOpen()
+            onOpenMedia(effect.messageId)
+        }
+
+        ChatEffect.FocusComposer -> {
+            composerFocus.request()
+        }
+
+        is ChatEffect.LaunchCamera -> {
+            onLaunchCamera(effect.path)
+        }
+
+        else -> {}
+    }
+}
+
+/**
+ * Opens the downloaded document of [effect] in another app through [openFile], with the chooser's title; the snackbar
+ * when no app takes it or the file is gone, else nothing.
+ */
+internal fun Context.openedFileNotice(
+    effect: ChatEffect.OpenFile,
+    resources: Resources,
+    openFile: Context.(path: String, mimeType: String?, chooserTitle: String) -> ExternalFileResult,
+): String {
+    val chooserTitle = resources.getString(R.string.content_open_with)
+    return when (openFile(effect.path, effect.mimeType, chooserTitle)) {
+        ExternalFileResult.Started -> ""
+        ExternalFileResult.NoApp -> resources.getString(R.string.content_no_app_for_file)
+        ExternalFileResult.Unavailable -> resources.getString(R.string.content_file_unavailable)
+    }
+}
+
+/** The snackbar after reporting a sponsored message. */
+private val SponsoredReportNotice.text: Int
+    get() =
+        when (this) {
+            SponsoredReportNotice.Reported -> UiR.string.sponsored_reported
+            SponsoredReportNotice.AdsHidden -> UiR.string.sponsored_ads_hidden
+            SponsoredReportNotice.PremiumRequired -> UiR.string.sponsored_premium_required
+            SponsoredReportNotice.ReportFailed -> UiR.string.sponsored_report_failed
+        }
+
+/** The text of a snackbar that only tells something. */
+private fun ChatEffect.noticeText(): Int =
+    when (this) {
+        ChatEffect.PlaybackFailed -> R.string.content_playback_failed
+        ChatEffect.ActionUnavailable -> R.string.message_action_unavailable
+        ChatEffect.JoinRequestSent -> R.string.composer_join_request_sent
+        ChatEffect.JoinRefused -> R.string.composer_join_refused
+        ChatEffect.PinnedHidden -> R.string.pinned_hidden
+        ChatEffect.MiniAppsUnsupported -> R.string.bot_mini_apps_unsupported
+        ChatEffect.MiniAppsOff -> R.string.bot_mini_apps_off
+        ChatEffect.MiniAppsNeedWebView -> R.string.bot_mini_apps_webview_outdated
+        ChatEffect.GamesUnsupported -> R.string.inline_games_unsupported
+        ChatEffect.NoMessagesForDay -> R.string.search_no_messages_for_day
+        ChatEffect.PollPhotoOnly -> R.string.poll_photo_only
+        ChatEffect.ForwardSourceHidden -> R.string.chat_forward_source_hidden
+        is ChatEffect.SponsoredNotice -> notice.text
+        is VoiceEffect -> voiceNoticeText(this)
+        VideoNoteEffect.RecordingFailed -> R.string.video_note_recording_failed
+        VideoNoteEffect.FlipFailed -> R.string.video_note_flip_failed
+        else -> R.string.chat_message_unavailable
+    }
+
+/**
+ * When a message scheduled for [epochSeconds] goes out, in the device's time zone, language and 12- or 24-hour clock:
+ * "Oct 19, 9:41 AM", with the year when it is not this year's.
+ */
+internal fun Context.scheduledTime(
+    epochSeconds: Long,
+    zone: ZoneId = ZoneId.systemDefault(),
+): String {
+    val locale = resources.configuration.locales[0]
+    val time = Instant.ofEpochSecond(epochSeconds).atZone(zone)
+    val date = if (time.year == ZonedDateTime.now(zone).year) "MMMd" else "yMMMd"
+    val clock = if (DateFormat.is24HourFormat(this)) "Hm" else "hm"
+    val pattern = DateFormat.getBestDateTimePattern(locale, date + clock)
+    return DateTimeFormatter.ofPattern(pattern, locale).format(time)
+}
+
+/** Puts [text] on the clipboard as plain text, labelled for the system's clipboard preview. */
+internal fun Context.copyPlainText(text: String) {
+    val clipboard = getSystemService(ClipboardManager::class.java) ?: return
+    clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.message_copy_label), text))
+}
+
+/**
+ * Opens [location] in a maps app with a `geo:` link; the snackbar's text if no app on the device handles one, else
+ * nothing.
+ */
+internal fun Context.openMap(
+    location: ChatEffect.OpenLocation,
+    resources: Resources,
+): String =
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, geoUri(location).toUri()))
+        ""
+    } catch (_: ActivityNotFoundException) {
+        resources.getString(R.string.content_no_maps_app)
+    }
+
+/**
+ * `geo:lat,long?q=lat,long(label)`, which maps apps show as a pin named [ChatEffect.OpenLocation.label]; coordinates
+ * with a dot whatever the language.
+ */
+internal fun geoUri(location: ChatEffect.OpenLocation): String {
+    val point = String.format(Locale.ROOT, "%.6f,%.6f", location.latitude, location.longitude)
+    val label = location.label?.let { "(${uriEncoded(it)})" }.orEmpty()
+    return "geo:$point?q=$point$label"
+}
+
+/** [text] percent-encoded for a URI. `URLEncoder` writes spaces as "+", which maps apps would show as such. */
+private fun uriEncoded(text: String): String = URLEncoder.encode(text, Charsets.UTF_8.name()).replace("+", "%20")

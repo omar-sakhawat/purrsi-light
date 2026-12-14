@@ -1,0 +1,61 @@
+package dev.purrsi.gram.feature.settings.ui.account
+
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import dev.purrsi.gram.core.ui.text.numericContent
+import dev.purrsi.gram.feature.settings.R
+import dev.purrsi.gram.feature.settings.ui.PageItem
+import dev.purrsi.gram.feature.settings.ui.PrivacySecurityPage
+import dev.purrsi.gram.feature.settings.ui.SettingsGroup
+import dev.purrsi.gram.feature.settings.ui.SettingsGroupScope
+import dev.purrsi.gram.feature.settings.ui.SettingsRow
+import dev.purrsi.gram.feature.settings.ui.account.autodelete.autoDeleteText
+import dev.purrsi.gram.core.ui.R as UiR
+
+/**
+ * Privacy and security's "Account" group, each row opening its page with [onOpen]: "Login email" with Telegram's
+ * pattern of it ([loginEmailPattern], only where the account has one, as Telegram lets change it only then),
+ * "Auto-delete messages" with the timer of new chats ([autoDeleteSeconds]), the rows of [beforeDeleteAccount] ("Delete
+ * cloud drafts"), and "Delete account" with how long the account may stay unused before Telegram deletes it
+ * ([accountTtlDays]).
+ */
+@Composable
+internal fun AccountGroup(
+    loginEmailPattern: String?,
+    autoDeleteSeconds: Int,
+    accountTtlDays: Int,
+    onOpen: (PrivacySecurityPage) -> Unit,
+    beforeDeleteAccount: SettingsGroupScope.() -> Unit = {},
+) {
+    SettingsGroup(title = stringResource(R.string.settings_section_account)) {
+        if (loginEmailPattern != null) {
+            item(key = PrivacySecurityPage.LoginEmail) { shapes ->
+                SettingsRow(
+                    title = stringResource(R.string.settings_login_email),
+                    shapes = shapes,
+                    supportingContent = { Text(loginEmailPattern, style = LocalTextStyle.current.numericContent) },
+                    onClick = { onOpen(PrivacySecurityPage.LoginEmail) },
+                )
+            }
+        }
+        item(key = PrivacySecurityPage.AutoDelete) { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_auto_delete),
+                summary = autoDeleteText(autoDeleteSeconds),
+                shapes = shapes,
+                onClick = { onOpen(PrivacySecurityPage.AutoDelete) },
+            )
+        }
+        beforeDeleteAccount()
+        item(key = PrivacySecurityPage.DeleteAccount) { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_delete_account),
+                summary = stringResource(R.string.settings_delete_account_summary, ttlText(accountTtlDays)),
+                shapes = shapes,
+                onClick = { onOpen(PrivacySecurityPage.DeleteAccount) },
+            )
+        }
+    }
+}

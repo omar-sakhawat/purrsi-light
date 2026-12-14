@@ -1,0 +1,124 @@
+package dev.purrsi.gram.feature.chat.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import dev.purrsi.gram.core.common.result.DomainError
+import dev.purrsi.gram.core.ui.component.DelayedLoadingIndicator
+import dev.purrsi.gram.core.ui.component.EmptyState
+import dev.purrsi.gram.core.ui.illustration.Illustrations
+import dev.purrsi.gram.core.ui.text.errorText
+import dev.purrsi.gram.core.ui.theme.spacing
+import dev.purrsi.gram.feature.chat.R
+import dev.purrsi.gram.feature.chat.ui.bot.BotIntroArea
+import dev.purrsi.gram.feature.chat.ui.secret.SecretChatIntro
+import dev.purrsi.gram.core.ui.R as UiR
+
+// The conversation without messages to show (docs/DESIGN_SYSTEM.md §6: empty states), and the state of older pages
+// above the oldest message and of newer ones below the newest.
+
+/**
+ * The loading indicator while older or newer messages load ([isLoading]), or [errorText] with a retry when they could
+ * not be loaded ([error]).
+ */
+@Composable
+internal fun PagesState(
+    isLoading: Boolean,
+    error: DomainError?,
+    @StringRes errorText: Int,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (error != null && !isLoading) {
+            Text(
+                text = stringResource(errorText),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            TextButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.chat_retry), style = MaterialTheme.typography.labelLarge)
+            }
+        } else {
+            DelayedLoadingIndicator()
+        }
+    }
+}
+
+/** A chat without messages: a secret chat's intro, a bot's, or the empty state. */
+@Composable
+internal fun EmptyChatBody(
+    state: ChatUiState,
+    modifier: Modifier,
+) {
+    val header = state.header
+    val botIntro = state.botIntro
+    if (header?.secret != null) {
+        Box(modifier.padding(MaterialTheme.spacing.medium), contentAlignment = Alignment.Center) {
+            SecretChatIntro(header.title)
+        }
+    } else if (botIntro != null) {
+        BotIntroArea(botIntro, modifier)
+    } else {
+        ChatEmpty(modifier)
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ChatEmpty(modifier: Modifier = Modifier) {
+    EmptyState(
+        scene = Illustrations.s02,
+        title = stringResource(R.string.chat_empty_title),
+        body = stringResource(R.string.chat_empty_body),
+        modifier = modifier,
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ChatError(
+    content: ChatContent.Error,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    EmptyState(
+        scene = Illustrations.s06,
+        title = stringResource(R.string.chat_error_title),
+        body = errorText(content.error),
+        modifier = modifier,
+        action = {
+            Button(onClick = onRetry, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.chat_retry), style = MaterialTheme.typography.labelLargeEmphasized)
+            }
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ChatNotFound(modifier: Modifier = Modifier) {
+    EmptyState(
+        scene = Illustrations.s03,
+        title = stringResource(R.string.chat_not_found_title),
+        body = stringResource(R.string.chat_not_found_body),
+        modifier = modifier,
+    )
+}

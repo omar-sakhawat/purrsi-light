@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The location sheet offers "Open in maps" only where an app shows geo: links; Android 11 and later hide other
+         apps from that check unless it is declared. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+    </queries>
+
+    <!-- Voice messages, round video messages and songs playing on in the background (NA-01): the
+         media session's service, of type mediaPlayback (its permission is declared, with its reason, in :app's
+         manifest). Private: the app starts it, and Android's media controls reach the session without binding it. -->
+    <application>
+        <service
+            android:name=".ui.player.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+</manifest>

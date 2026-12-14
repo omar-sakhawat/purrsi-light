@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher icon's background, from art/ic_launcher_background.svg; the mark brings its own gradient
+         (drawable/ic_launcher_foreground.xml). The app's own UI takes its colors from the theme; only the icon and the
+         splash screen's icon circle use this. -->
+    <color name="ic_launcher_background">#FFFFFFFF</color>
+    <!-- The app shortcuts' icons (res/xml/shortcuts.xml): the owner's light blue behind the mark's deep blue. Launchers
+         draw them outside the app's theme. -->
+    <color name="shortcut_background">#FFD9E6FF</color>
+    <color name="shortcut_foreground">#FF1D3FBF</color>
+</resources>

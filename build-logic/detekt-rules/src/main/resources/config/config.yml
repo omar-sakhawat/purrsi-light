@@ -1,0 +1,26 @@
+purrsi:
+  active: true
+  PurrsiHardcodedToken:
+    active: true
+  PurrsiGlobalScope:
+    active: true
+  PurrsiRunBlocking:
+    active: true
+  PurrsiComposedModifier:
+    active: true
+  PurrsiSubcomposeAsyncImage:
+    active: true
+  PurrsiMotionDefault:
+    active: true
+    checks:
+      - visibility
+      - content
+      - crossfade
+      - contentSize
+      - asState
+      - transitions
+      - springDefault
+      - loops
+      - schemeDirect
+      - otherAnimators
+      - literals

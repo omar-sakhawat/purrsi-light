@@ -1,0 +1,66 @@
+package dev.purrsi.gram.feature.chat.ui
+
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.Composable
+import dev.purrsi.gram.feature.chat.ui.privacy.PrivacyHiding
+
+/**
+ * The floating menu of the open [actions] ([MessageActionsMenu]), with the [lifted] copy of their message ([message],
+ * given whether the privacy screen hides it) where a long press left it ([MessageLiftState.anchor]).
+ */
+@Composable
+internal fun LiftedMessageMenu(
+    actions: MessageActionsSheet?,
+    lifted: ChatItem.Bubble,
+    lift: MessageLiftState,
+    onEvent: (ChatEvent) -> Unit,
+    message: @Composable (PrivacyHiding) -> Unit,
+) {
+    val anchor = lift.anchor ?: return
+    if (actions == null) return
+    MessageActionsMenu(actions, anchor, lifted.isOutgoing, lift, onEvent) { message(anchor.privacy()) }
+}
+
+/**
+ * The conversation's menus: the [LiftedMessageMenu] of [lifted], if a message is, drawn with the list's [resources],
+ * files and playback ([state]); and that of a long-pressed link ([PressedLinkMenu]).
+ */
+@Composable
+internal fun ConversationMenus(
+    state: ChatUiState,
+    lifted: ChatItem.Bubble?,
+    lift: MessageLiftState,
+    resources: BubbleResources,
+    onEvent: (ChatEvent) -> Unit,
+) {
+    if (lifted != null) {
+        LiftedMessageMenu(state.messageActions, lifted, lift, onEvent) { privacy ->
+            LiftedBubble(lifted, state.transfers, state.playback, resources, privacy)
+        }
+    }
+    PressedLinkMenu(lift, onEvent)
+}
+
+/**
+ * What shows over the conversation: a message's actions where they are not in the floating menu ([actionsInSheet]),
+ * the report of messages with its [reportComment], "About this ad" of a sponsored message, and the confirmation before
+ * messages are deleted.
+ */
+@Composable
+internal fun ChatSheets(
+    state: ChatUiState,
+    onEvent: (ChatEvent) -> Unit,
+    reportComment: TextFieldState,
+    actionsInSheet: Boolean,
+) {
+    if (actionsInSheet) state.messageActions?.let { MessageActionsBottomSheet(it, onEvent) }
+    state.report?.let { ReportMessagesSheet(it, reportComment, onEvent) }
+    state.sponsoredSheet?.let { SponsoredMessageSheet(it, onEvent) }
+    state.deleteDialog?.let { dialog ->
+        DeleteMessagesAlert(
+            dialog = dialog,
+            onConfirm = { onEvent(ChatEvent.ConfirmDelete(it)) },
+            onDismiss = { onEvent(ChatEvent.DismissDelete) },
+        )
+    }
+}

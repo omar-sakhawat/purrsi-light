@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon layer (Android 13+), from art/ic_launcher_monochrome.svg: only its shape counts, the launcher tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M69.9174 32.3322L29.8709 48.441C27.2147 49.51 27.4379 53.3565 30.2158 54.0992L43.8847 57.7626C46.9889 58.6069 49.4004 61.0195 50.2347 64.1119L53.8985 77.7894C54.6413 80.557 58.4882 80.7903 59.5673 78.1243L75.6677 38.082C77.1232 34.4601 73.5396 30.8769 69.9174 32.3322Z" />
+</vector>

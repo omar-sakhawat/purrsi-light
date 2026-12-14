@@ -1,0 +1,70 @@
+package dev.purrsi.gram.navigation
+
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import dev.purrsi.gram.core.navigation.ArchiveSettingsRoute
+import dev.purrsi.gram.core.navigation.ChatFolderEditRoute
+import dev.purrsi.gram.core.navigation.ChatFoldersRoute
+import dev.purrsi.gram.core.navigation.ChatRoute
+import dev.purrsi.gram.core.navigation.DataStorageRoute
+import dev.purrsi.gram.core.navigation.ForwardRoute
+import dev.purrsi.gram.feature.chats.navigation.archiveScreen
+import dev.purrsi.gram.feature.chats.navigation.archiveSettingsScreen
+import dev.purrsi.gram.feature.chats.navigation.catchUpScreen
+import dev.purrsi.gram.feature.chats.navigation.downloadsScreen
+import dev.purrsi.gram.feature.chats.navigation.draftsScreen
+import dev.purrsi.gram.feature.chats.navigation.mentionsScreen
+import dev.purrsi.gram.feature.chats.navigation.unansweredScreen
+
+/**
+ * The archived chats, pushed above the Chats tab as a conversation is, and their settings, pushed above them, and
+ * Catch-up, Mentions & replies, Drafts, Unanswered and Downloads; a chat opens with [openChat], a topic a forum's row
+ * names pushed as its chat would be, and a mention, a reply or a download pushes its chat at the message.
+ */
+internal fun NavGraphBuilder.archive(
+    navController: NavHostController,
+    openChat: (chatId: Long) -> Unit,
+) {
+    archiveScreen(
+        onBack = { navController.popBackStack() },
+        onOpenChat = openChat,
+        onOpenSettings = { navController.navigate(ArchiveSettingsRoute) { launchSingleTop = true } },
+        onOpenTopic = navController::navigateToTopic,
+    )
+    archiveSettingsScreen(onBack = { navController.popBackStack() })
+    // Catch-up, pushed above the Chats tab from its header's chip: a chat it opens is pushed above it.
+    catchUpScreen(onBack = { navController.popBackStack() }, onOpenChat = openChat)
+    // Mentions & replies, pushed above the Chats tab from its header: a message it opens is pushed above it.
+    mentionsScreen(
+        onBack = { navController.popBackStack() },
+        onOpenMessage = { chatId, messageId ->
+            navController.navigate(ChatRoute(chatId, messageId)) { launchSingleTop = true }
+        },
+    )
+    // Drafts, pushed above the Chats tab from its header: a chat it opens is pushed above it.
+    draftsScreen(onBack = { navController.popBackStack() }, onOpenChat = openChat)
+    // Unanswered, pushed above the Chats tab from its header: Reply pushes the chat above it, its message box focused.
+    unansweredScreen(
+        onBack = { navController.popBackStack() },
+        onReply = { chatId ->
+            navController.navigate(ChatRoute(chatId, focusComposer = true)) { launchSingleTop = true }
+        },
+    )
+    // Downloads: a file's message pushes its chat at it, "Automatic download" Data and storage above the page.
+    downloadsScreen(
+        onBack = { navController.popBackStack() },
+        onOpenMessage = { chatId, messageId ->
+            navController.navigate(ChatRoute(chatId, messageId)) { launchSingleTop = true }
+        },
+        onOpenAutomaticDownload = { navController.navigate(DataStorageRoute) { launchSingleTop = true } },
+    )
+}
+
+/**
+ * A folder tab's "Edit folder": Settings' editor of folder [folderId], or the Chat folders page for "All chats"
+ * (null), pushed above the Chats tab as Settings' pages are.
+ */
+internal fun NavHostController.navigateToFolderEditor(folderId: Int?) {
+    val route = if (folderId == null) ChatFoldersRoute else ChatFolderEditRoute(folderId)
+    navigate(route) { launchSingleTop = true }
+}

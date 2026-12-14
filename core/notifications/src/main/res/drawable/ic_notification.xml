@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification small icon, from art/ic_notification.svg: Android draws only its alpha. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19.4656 2.13843L2.77954 8.85042C1.67278 9.29582 1.76581 10.8985 2.92325 11.208L8.61864 12.7344C9.91204 13.0862 10.9168 14.0915 11.2645 15.38L12.791 21.0789C13.1005 22.2321 14.7034 22.3293 15.153 21.2185L21.8616 4.53416C22.468 3.02505 20.9748 1.53204 19.4656 2.13843Z" />
+</vector>
