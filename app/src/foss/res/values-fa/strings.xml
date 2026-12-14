@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keep_connected_channel">اتصال</string>
+    <string name="keep_connected_channel_description">تا وقتی پِرسی گرام در پس‌زمینه متصل می‌ماند نشان داده می‌شود</string>
+    <string name="keep_connected_notification_title">برای پیام‌های تازه متصل است</string>
+    <string name="keep_connected_notification_text">پِرسی گرام در پس‌زمینه متصل می‌ماند، تا پیام‌ها بی‌درنگ برسند</string>
+    <string name="keep_connected_turn_off">خاموش‌کردن</string>
+    <string name="unified_push_lost_title">اعلان‌ها متوقف شد</string>
+    <string name="unified_push_lost_text">برنامهٔ اعلانتان ثبت‌نام پِرسی گرام را پایان داد. اعلان‌ها را در تنظیمات → اعلان‌ها دوباره روشن کنید، یا از «اتصال پایدار» استفاده کنید.</string>
+    <string name="unified_push_checking">بررسی پیام‌های تازه</string>
+</resources>
