@@ -2452,3 +2452,673 @@ core/ui	delete_chat_for_subscribers	حذف برای همهٔ دنبال‌کنن
 core/ui	delete_chat_confirm	حذف
 core/ui	delete_chat_leave_confirm	خروج
 core/ui	delete_chat_cancel	لغو
+feature/profile	profile_back	بازگشت
+feature/profile	profile_loading	بارگیری نمایه
+feature/profile	profile_error_title	این نمایه نمایش داده نمی‌شود
+feature/profile	profile_not_found_body	تلگرام این حساب را نمی‌شناسد یا دیگر برای شما در دسترس نیست.
+feature/profile	profile_retry	تلاش دوباره
+feature/profile	profile_photo_description	عکس نمایهٔ %1$s
+feature/profile	profile_status_bot	ربات
+feature/profile	profile_status_support	پشتیبانی تلگرام
+feature/profile	profile_badge_premium	پرمیوم
+feature/profile	profile_badge_scam	کلاهبرداری
+feature/profile	profile_badge_fake	جعلی
+feature/profile	profile_badge_verified	تأییدشده
+feature/profile	profile_action_message	پیام
+feature/profile	profile_action_saved_messages	پیام‌های ذخیره‌شده
+feature/profile	profile_action_mute	بی‌صدا
+feature/profile	profile_action_unmute	باصدا
+feature/profile	profile_action_secret_chat	گفتگوی محرمانه
+feature/profile	profile_more_options	گزینه‌های بیشتر
+feature/profile	profile_section_photos	عکس‌ها
+feature/profile	profile_photo_position	عکس نمایهٔ %1$d از %2$d
+feature/profile	profile_section_info	اطلاعات
+feature/profile	profile_bio	بیوگرافی
+feature/profile	profile_bot_about	درباره
+feature/profile	profile_username	نام کاربری
+feature/profile	profile_username_value	\@%1$s
+feature/profile	profile_phone	موبایل
+feature/profile	profile_birthday	زادروز
+feature/profile	profile_birthday_suggest_title	در نمایهٔ %1$s زادروزی نیست
+feature/profile	profile_birthday_suggest_text	یکی پیشنهاد دهید. %1$s تصمیم می‌گیرد نگهش دارد و چه کسی ببیندش.
+feature/profile	profile_birthday_suggest_action	پیشنهاد زادروز
+feature/profile	profile_birthday_suggest_confirm	پیشنهاد
+feature/profile	profile_birthday_suggested	زادروز به %1$s پیشنهاد شد
+feature/profile	profile_note	یادداشت
+feature/profile	profile_note_separator	·
+feature/profile	profile_note_private	فقط شما این را می‌بینید
+feature/profile	profile_note_add	افزودن یادداشت
+feature/profile	profile_note_edit	ویرایش یادداشت
+feature/profile	profile_note_title	یادداشت دربارهٔ %1$s
+feature/profile	profile_note_text	فقط شما این یادداشت را می‌بینید. با مخاطبان شما روی همهٔ دستگاه‌هایتان می‌ماند.
+feature/profile	profile_note_counter	%1$d / %2$d
+feature/profile	profile_note_counter_description	one=%1$d از %2$d نویسه	other=%1$d از %2$d نویسه
+feature/profile	profile_note_cancel	لغو
+feature/profile	profile_note_save	ذخیره
+feature/profile	profile_share_username	اشتراک‌گذاری پیوند
+feature/profile	profile_copy_phone	رونوشت شمارهٔ تلفن
+feature/profile	profile_copy	رونوشت
+feature/profile	profile_call	تماس
+feature/profile	profile_shared_media_open	بازکردن
+feature/profile	profile_copy_label	رونوشت از پِرسی گرام
+feature/profile	profile_username_copied	نام کاربری رونوشت شد
+feature/profile	profile_phone_copied	شمارهٔ تلفن رونوشت شد
+feature/profile	profile_id	شناسه
+feature/profile	profile_id_copied	شناسه رونوشت شد
+feature/profile	profile_bio_copied	رونوشت شد
+feature/profile	profile_no_dialer	هیچ برنامه‌ای روی این دستگاه نمی‌تواند تماس بگیرد
+feature/profile	profile_mini_apps_off	مینی‌اپ‌ها خاموش است
+feature/profile	profile_mini_apps_settings	تنظیمات
+feature/profile	profile_mini_apps_webview_outdated	برای بازکردن مینی‌اپ‌ها Android System WebView را به‌روزرسانی کنید
+feature/profile	profile_mini_apps_update_webview	به‌روزرسانی
+feature/profile	profile_share_title	اشتراک‌گذاری پیوند
+feature/profile	profile_section_more	بیشتر
+feature/profile	profile_add_contact	افزودن به مخاطبان
+feature/profile	profile_edit_contact	ویرایش مخاطب
+feature/profile	profile_block_person	مسدودکردن %1$s
+feature/profile	profile_unblock_person	برداشتن مسدودی %1$s
+feature/profile	profile_block_bot	توقف و مسدودکردن ربات
+feature/profile	profile_report	گزارش
+feature/profile	profile_stranger_title	%1$s در مخاطبان شما نیست
+feature/profile	profile_stranger_no_groups	گروه مشترکی نیست
+feature/profile	profile_stranger_groups	one=%d گروه مشترک	other=%d گروه مشترک
+feature/profile	profile_stranger_block	مسدودکردن
+feature/profile	profile_stranger_add_contact	افزودن مخاطب
+feature/profile	profile_phone_hidden	با تنظیمات حریم خصوصی %1$s پنهان است
+feature/profile	profile_export_chat	برون‌بری گفتگو
+feature/profile	profile_chat_wallpaper	تصویر پس‌زمینه برای این گفتگو
+feature/profile	profile_block_title	%1$s مسدود شود؟
+feature/profile	profile_block_text	نمی‌تواند به شما پیام بدهد یا تماس بگیرد، و نمی‌بیند که آخرین بار کِی آنلاین بودید یا عکس نمایه‌تان تغییر کرده.
+feature/profile	profile_block_confirm	مسدودکردن
+feature/profile	profile_dialog_dismiss	لغو
+feature/profile	profile_sharing	اشتراک‌گذاری
+feature/profile	profile_sharing_disabled	پیام‌های این گفتگو را نمی‌توان بازفرستاد، رونوشت کرد یا ذخیره کرد
+feature/profile	profile_blocked	%1$s مسدود شد
+feature/profile	profile_unblocked	مسدودی %1$s برداشته شد
+feature/profile	profile_secret_chat_title	گفتگوی محرمانه آغاز شود؟
+feature/profile	profile_secret_chat_text	گفتگوهای محرمانه سرتاسر رمزنگاری‌شده‌اند و فقط روی این دستگاه و دستگاه دیگری وجود دارند. در حساب تلگرام شما نیستند، پس روی دستگاه‌های دیگرتان نمی‌بینیدشان، و خروج از پِرسی گرام آن‌ها را حذف می‌کند.
+feature/profile	profile_secret_chat_confirm	شروع
+feature/profile	profile_report_title	گزارش
+feature/profile	profile_report_comment_title	به تلگرام بیشتر بگویید
+feature/profile	profile_report_comment_body	مدیران تلگرام آنچه می‌نویسید را می‌خوانند.
+feature/profile	profile_report_comment_label	توضیح
+feature/profile	profile_report_comment_label_optional	توضیح (اختیاری)
+feature/profile	profile_report_send	فرستادن گزارش
+feature/profile	profile_reported	ممنون، مدیران تلگرام بررسی می‌کنند
+feature/profile	profile_report_needs_messages	برای گزارش این حساب، پیام‌هایش را در گفتگو برگزینید و گزارششان کنید
+feature/profile	profile_section_media	رسانهٔ اشتراک‌گذاشته‌شده
+feature/profile	profile_stories	استوری‌ها
+feature/profile	profile_media_photos	عکس‌ها و ویدیوها
+feature/profile	profile_media_files	فایل‌ها
+feature/profile	profile_media_links	پیوندها
+feature/profile	profile_media_voice	صدا
+feature/profile	profile_media_music	موسیقی
+feature/profile	profile_media_gifs	GIF‌ها
+feature/profile	profile_media_loading	بارگیری رسانهٔ اشتراک‌گذاشته‌شده
+feature/profile	profile_media_empty_photos	عکس یا ویدیویی نیست
+feature/profile	profile_media_empty_files	فایلی نیست
+feature/profile	profile_media_empty_links	پیوندی نیست
+feature/profile	profile_media_empty_voice	پیام صوتی‌ای نیست
+feature/profile	profile_media_empty_music	موسیقی‌ای نیست
+feature/profile	profile_media_empty_gifs	GIF‌ای نیست
+feature/profile	profile_media_empty_body	آنچه در گفتگو با او به اشتراک می‌گذارید اینجا نمایش داده می‌شود.
+feature/profile	profile_media_error	رسانهٔ اشتراک‌گذاشته‌شده بارگیری نشد
+feature/profile	profile_media_photo	عکس، %1$s
+feature/profile	profile_media_video	ویدیو، %2$s، %1$s
+feature/profile	profile_media_gif	GIF، %1$s
+feature/profile	profile_media_voice_title	پیام صوتی، %1$s
+feature/profile	profile_media_detail	%1$s · %2$s
+feature/profile	profile_media_unknown_audio	صدا
+feature/profile	chat_info_loading	بارگیری
+feature/profile	chat_info_error_title	این گفتگو نمایش داده نمی‌شود
+feature/profile	chat_info_not_found_body	تلگرام این گروه یا کانال را نمی‌شناسد یا دیگر برای شما در دسترس نیست.
+feature/profile	chat_info_page_error	این صفحه بارگیری نشد
+feature/profile	chat_info_public_group	گروه عمومی
+feature/profile	chat_info_private_group	گروه خصوصی
+feature/profile	chat_info_public_channel	کانال عمومی
+feature/profile	chat_info_private_channel	کانال خصوصی
+feature/profile	chat_info_status	%1$s · %2$s
+feature/profile	chat_info_members	one=%1$s عضو	other=%1$s عضو
+feature/profile	chat_info_subscribers	one=%1$s دنبال‌کننده	other=%1$s دنبال‌کننده
+feature/profile	chat_info_action_voice_chat	گفتگوی صوتی
+feature/profile	chat_info_action_live_stream	پخش زنده
+feature/profile	chat_info_action_start_voice_chat	شروع گفتگوی صوتی
+feature/profile	chat_info_action_leave	خروج
+feature/profile	chat_info_description	توضیحات
+feature/profile	chat_info_public_link	پیوند عمومی
+feature/profile	chat_info_invite_link	پیوند دعوت
+feature/profile	chat_info_qr_code	کد QR
+feature/profile	chat_info_share_link	اشتراک‌گذاری پیوند
+feature/profile	chat_info_link_copied	پیوند رونوشت شد
+feature/profile	chat_info_qr_title	کد QR
+feature/profile	chat_info_qr_description	کد QR پیوند
+feature/profile	chat_info_media_empty_body	آنچه اعضا در گفتگو به اشتراک می‌گذارند اینجا نمایش داده می‌شود.
+feature/profile	chat_info_section_members	اعضا
+feature/profile	chat_info_section_subscribers	دنبال‌کنندگان
+feature/profile	chat_info_all_members	one=دیدن %1$s عضو	other=دیدن همهٔ %1$s عضو
+feature/profile	chat_info_all_subscribers	one=دیدن %1$s دنبال‌کننده	other=دیدن همهٔ %1$s دنبال‌کننده
+feature/profile	chat_info_members_hidden	فقط مدیران اعضای این گروه را می‌بینند.
+feature/profile	chat_info_role_owner	مالک
+feature/profile	chat_info_role_admin	مدیر
+feature/profile	chat_info_role_restricted	محدودشده
+feature/profile	chat_info_role_removed	برداشته‌شده
+feature/profile	chat_info_member_menu	نمایش کارها
+feature/profile	chat_info_member_promote	ارتقا به مدیر
+feature/profile	chat_info_member_edit_rights	ویرایش حقوق مدیر
+feature/profile	chat_info_member_dismiss	برکناری مدیر
+feature/profile	chat_info_member_restrict	محدودکردن
+feature/profile	chat_info_member_unrestrict	برداشتن محدودیت‌ها
+feature/profile	chat_info_member_remove	برداشتن
+feature/profile	chat_info_member_unban	اجازهٔ بازگشت
+feature/profile	chat_info_member_set_tag	گذاشتن برچسب
+feature/profile	community_label	جامعه
+feature/profile	community_title	جامعه
+feature/profile	community_loading	بارگیری جامعه
+feature/profile	community_error_title	جامعه بارگیری نشد
+feature/profile	community_kind	جامعه
+feature/profile	community_role_owner	جامعه · مالک آن هستید
+feature/profile	community_role_admin	جامعه · مدیر هستید
+feature/profile	community_chats	one=%1$s گفتگو در این جامعه	other=%1$s گفتگو در این جامعه
+feature/profile	community_footer	گفتگوهای پنهان فقط به مدیران جامعه نشان داده می‌شوند.
+feature/profile	community_no_chats	این جامعه گفتگویی ندارد که ببینید.
+feature/profile	community_hidden	پنهان · فقط مدیران
+feature/profile	community_joined	پیوسته
+feature/profile	community_join	پیوستن
+feature/profile	community_join_chat	پیوستن به %1$s
+feature/profile	community_join_requested	درخواست فرستاده شد. یک مدیر تصمیم می‌گیرد.
+feature/profile	community_join_bot	این گفتگو اعضای تازه را در یک مینی‌اپ بررسی می‌کند که پِرسی گرام هنوز نمی‌تواند بازش کند.
+feature/profile	community_join_declined	تلگرام اجازه نداد به این گفتگو بپیوندید.
+feature/profile	community_kind_group	گروه
+feature/profile	community_kind_channel	کانال
+feature/profile	community_kind_bot	ربات
+feature/profile	community_kind_chat	گفتگو
+feature/profile	community_group_members	one=گروه · %1$s عضو	other=گروه · %1$s عضو
+feature/profile	community_channel_subscribers	one=کانال · %1$s دنبال‌کننده	other=کانال · %1$s دنبال‌کننده
+feature/profile	community_options	گزینه‌های جامعه
+feature/profile	community_rename	تغییر نام
+feature/profile	community_delete	حذف جامعه
+feature/profile	community_rename_title	تغییر نام جامعه
+feature/profile	community_name	نام
+feature/profile	community_cancel	لغو
+feature/profile	community_save	ذخیره
+feature/profile	community_delete_title	%1$s حذف شود؟
+feature/profile	community_delete_text	جامعه برای همه حذف می‌شود. گفتگوهایش همان‌گونه می‌مانند.
+feature/profile	community_delete_confirm	حذف
+feature/profile	community_add_chats	افزودن گفتگو
+feature/profile	community_suggest_chat	پیشنهاد گفتگو
+feature/profile	community_mute	بی‌صدا
+feature/profile	community_unmute	باصدا
+feature/profile	community_mute_description	بی‌صداکردن گفتگوهای جامعه
+feature/profile	community_unmute_description	باصداکردن گفتگوهای جامعه
+feature/profile	community_collapse	نمایش به‌صورت یک مدخل در فهرست گفتگوها
+feature/profile	community_expand	نمایش جداگانهٔ گفتگوهایش
+feature/profile	community_collapsed_notice	فهرست گفتگوها جامعه را به‌صورت یک مدخل نشان می‌دهد.
+feature/profile	community_expanded_notice	فهرست گفتگوها گفتگوهای جامعه را جداگانه نشان می‌دهد.
+feature/profile	community_remove_chat	برداشتن از جامعه
+feature/profile	community_remove_title	%1$s از جامعه برداشته شود؟
+feature/profile	community_remove_text	گفتگو همان‌گونه می‌ماند. اعضایش از جامعه خارج می‌شوند مگر در گفتگوی دیگری از آن باشند.
+feature/profile	community_remove_confirm	برداشتن
+feature/profile	community_chat_removed	گفتگو از جامعه برداشته شد
+feature/profile	community_requests	one=%1$s درخواست افزودن گفتگو	other=%1$s درخواست افزودن گفتگو
+feature/profile	community_request_from	پیشنهادشده توسط %1$s
+feature/profile	community_request_approve	افزودن
+feature/profile	community_request_approve_chat	افزودن %1$s به جامعه
+feature/profile	community_request_decline_chat	رد %1$s
+feature/profile	community_request_approved	گفتگو به جامعه افزوده شد
+feature/profile	community_request_declined	درخواست رد شد
+feature/profile	community_add_title	افزودن گفتگو
+feature/profile	community_suggest_title	پیشنهاد گفتگو
+feature/profile	community_add_text	گروه‌ها و کانال‌های شما که می‌توانند به این جامعه بپیوندند. اعضایشان سپس می‌توانند دیگر گفتگوهای جامعه را ببینند.
+feature/profile	community_suggest_text	مدیران جامعه تصمیم می‌گیرند گفتگوهایی که پیشنهاد می‌دهید افزوده شوند یا نه.
+feature/profile	community_add_hidden	فقط برای مدیران دیده می‌شود
+feature/profile	community_add_hidden_text	اعضای جامعه این گفتگوها را در فهرستش نمی‌بینند.
+feature/profile	community_add_loading	بارگیری گفتگوهای شما
+feature/profile	community_add_none	گروه یا کانالی ندارید که بتواند افزوده شود.
+feature/profile	community_add_send	افزودن
+feature/profile	community_add_suggest	پیشنهاد
+feature/profile	community_chats_added	one=%1$d گفتگو به جامعه افزوده شد	other=%1$d گفتگو به جامعه افزوده شد
+feature/profile	community_chats_suggested	one=درخواست به مدیران جامعه فرستاده شد	other=%1$d درخواست به مدیران جامعه فرستاده شد
+feature/profile	chat_info_tag_title	گذاشتن برچسب
+feature/profile	chat_info_tag_title_own	برچسب شما
+feature/profile	chat_info_tag_for	%1$s · %2$s
+feature/profile	chat_info_tag_label	برچسب
+feature/profile	chat_info_tag_where	در این گروه کنار نامش نشان داده می‌شود
+feature/profile	chat_info_tag_where_own	در این گروه کنار نام شما نشان داده می‌شود
+feature/profile	chat_info_tag_counter	%1$d / %2$d
+feature/profile	chat_info_tag_counter_description	one=%1$d از %2$d نویسه	other=%1$d از %2$d نویسه
+feature/profile	chat_info_tag_preview	پیش‌نمایش
+feature/profile	chat_info_tag_preview_message	سلام به همه!
+feature/profile	chat_info_tag_colors	برچسب مدیران با رنگ تأکید و برچسب اعضا با رنگی آرام‌تر نشان داده می‌شود.
+feature/profile	chat_info_tag_remove	برداشتن برچسب
+feature/profile	chat_info_tag_save	ذخیره
+feature/profile	chat_info_tag_saved	برچسب برای %1$s ذخیره شد
+feature/profile	chat_info_tag_removed	برچسب از %1$s برداشته شد
+feature/profile	chat_info_tag_spoken	برچسب %1$s
+feature/profile	chat_info_member_dismissed	%1$s دیگر مدیر نیست
+feature/profile	chat_info_member_unrestricted	محدودیت‌های %1$s برداشته شد
+feature/profile	chat_info_member_unbanned	%1$s می‌تواند دوباره بپیوندد
+feature/profile	chat_info_member_removed	%1$s برداشته شد
+feature/profile	chat_info_remove_title	%1$s برداشته شود؟
+feature/profile	chat_info_remove_text	از گروه برداشته می‌شود و تا وقتی مدیری اجازه ندهد نمی‌تواند دوباره بپیوندد.
+feature/profile	chat_info_remove_text_channel	از کانال برداشته می‌شود و تا وقتی مدیری اجازه ندهد نمی‌تواند دوباره دنبال کند.
+feature/profile	chat_info_members_search	جستجوی اعضا
+feature/profile	chat_info_members_search_clear	پاک‌کردن جستجو
+feature/profile	chat_info_members_loading	بارگیری اعضا
+feature/profile	chat_info_members_empty	کسی اینجا نیست
+feature/profile	chat_info_members_empty_body	هیچ‌کس در این گفتگو با این فهرست همخوان نیست.
+feature/profile	chat_info_members_none_found	عضوی یافت نشد
+feature/profile	chat_info_members_none_found_body	هیچ‌کس با «%1$s» همخوان نیست.
+feature/profile	chat_info_members_error	اعضا بارگیری نشدند
+feature/profile	chat_info_filter_all	همه
+feature/profile	chat_info_filter_subscribers	دنبال‌کنندگان
+feature/profile	chat_info_filter_admins	مدیران
+feature/profile	chat_info_filter_restricted	محدودشده
+feature/profile	chat_info_filter_removed	برداشته‌شده
+feature/profile	chat_info_section_administration	مدیریت
+feature/profile	chat_info_edit	عکس، نام و توضیحات
+feature/profile	chat_info_permissions	دسترسی‌ها
+feature/profile	chat_info_permissions_allowed	%1$s از %2$s مجاز
+feature/profile	chat_info_administrators	مدیران
+feature/profile	chat_info_invite_links	پیوندهای دعوت
+feature/profile	chat_info_restricted	کاربران محدودشده
+feature/profile	chat_info_removed	کاربران برداشته‌شده
+feature/profile	chat_info_save	ذخیره
+feature/profile	chat_info_saving	ذخیره
+feature/profile	chat_info_group_photo	عکس گروه
+feature/profile	chat_info_channel_photo	عکس کانال
+feature/profile	chat_info_remove_photo_title	عکس گروه برداشته شود؟
+feature/profile	chat_info_remove_photo_title_channel	عکس کانال برداشته شود؟
+feature/profile	chat_info_remove_photo_text	اعضا به‌جای آن حروف اول گروه را می‌بینند.
+feature/profile	chat_info_remove_photo_text_channel	دنبال‌کنندگان به‌جای آن حروف اول کانال را می‌بینند.
+feature/profile	chat_info_remove_photo_confirm	برداشتن
+feature/profile	chat_info_group_name	نام گروه
+feature/profile	chat_info_channel_name	نام کانال
+feature/profile	chat_info_description_note	هر کسی که این گفتگو را بیابد می‌تواند توضیحاتش را بخواند.
+feature/profile	chat_info_promote_title	ارتقا به مدیر
+feature/profile	chat_info_rights_title	حقوق مدیر
+feature/profile	chat_info_restrictions_title	محدودیت‌ها
+feature/profile	chat_info_rights_header	این مدیر چه می‌تواند بکند
+feature/profile	chat_info_restrictions_header	این عضو چه می‌تواند بکند
+feature/profile	chat_info_right_change_info	تغییر اطلاعات گفتگو
+feature/profile	chat_info_right_post_messages	فرستادن پیام
+feature/profile	chat_info_right_edit_messages	ویرایش پیام‌های دیگران
+feature/profile	chat_info_right_delete_messages	حذف پیام‌ها
+feature/profile	chat_info_right_restrict_members	مسدود و محدودکردن اعضا
+feature/profile	chat_info_right_invite_users	دعوت کاربران
+feature/profile	chat_info_right_pin_messages	سنجاق پیام‌ها
+feature/profile	chat_info_right_manage_video_chats	مدیریت گفتگوهای ویدیویی
+feature/profile	chat_info_right_post_stories	انتشار استوری
+feature/profile	chat_info_right_edit_stories	ویرایش استوری‌های دیگران
+feature/profile	chat_info_right_delete_stories	حذف استوری‌های دیگران
+feature/profile	chat_info_right_manage_direct_messages	مدیریت پیام‌های مستقیم
+feature/profile	chat_info_right_manage_tags	ویرایش برچسب اعضا
+feature/profile	chat_info_right_send_welcome_messages	مدیریت پیام‌های خوش‌آمد
+feature/profile	chat_info_right_promote_members	افزودن مدیر تازه
+feature/profile	chat_info_right_anonymous	ناشناس‌ماندن
+feature/profile	chat_info_permissions_header	اعضا چه می‌توانند بکنند
+feature/profile	chat_info_permission_send_messages	فرستادن پیام
+feature/profile	chat_info_permission_send_photos	فرستادن عکس
+feature/profile	chat_info_permission_send_videos	فرستادن ویدیو
+feature/profile	chat_info_permission_send_files	فرستادن فایل
+feature/profile	chat_info_permission_send_music	فرستادن موسیقی
+feature/profile	chat_info_permission_send_voice	فرستادن پیام صوتی
+feature/profile	chat_info_permission_send_video_messages	فرستادن پیام ویدیویی
+feature/profile	chat_info_permission_send_stickers	فرستادن استیکر و GIF
+feature/profile	chat_info_permission_send_polls	فرستادن نظرسنجی
+feature/profile	chat_info_permission_link_previews	افزودن پیش‌نمایش پیوند
+feature/profile	chat_info_permission_react	واکنش به پیام‌ها
+feature/profile	chat_info_permission_edit_tag	گذاشتن برچسب خودشان
+feature/profile	chat_info_permission_add_members	افزودن اعضا
+feature/profile	chat_info_add_members	افزودن اعضا
+feature/profile	chat_info_add_subscribers	افزودن دنبال‌کننده
+feature/profile	chat_info_permission_pin_messages	سنجاق پیام‌ها
+feature/profile	chat_info_permission_change_info	تغییر اطلاعات گفتگو
+feature/profile	chat_info_slow_mode	حالت آهسته
+feature/profile	chat_info_slow_mode_summary	اعضا بین پیام‌هایشان چه‌قدر صبر می‌کنند
+feature/profile	chat_info_slow_mode_off	خاموش
+feature/profile	chat_info_slow_mode_seconds	one=هر %1$d ثانیه	other=هر %1$d ثانیه
+feature/profile	chat_info_slow_mode_minutes	one=هر دقیقه	other=هر %1$d دقیقه
+feature/profile	chat_info_slow_mode_hours	one=هر ساعت	other=هر %1$d ساعت
+feature/profile	chat_info_primary_link	پیوند اصلی
+feature/profile	chat_info_your_links	پیوندهای شما
+feature/profile	chat_info_revoked_links	پیوندهای باطل‌شده
+feature/profile	chat_info_link_create	ساختن پیوند تازه
+feature/profile	chat_info_link_copy	رونوشت
+feature/profile	chat_info_link_share	اشتراک‌گذاری
+feature/profile	chat_info_link_edit	ویرایش
+feature/profile	chat_info_link_revoke	باطل‌کردن پیوند
+feature/profile	chat_info_link_delete	حذف
+feature/profile	chat_info_link_delete_named	حذف %1$s
+feature/profile	chat_info_links_delete_all	حذف همهٔ پیوندهای باطل‌شده
+feature/profile	chat_info_link_joined	one=%1$d پیوست	other=%1$d پیوست
+feature/profile	chat_info_link_requests	one=%1$d منتظر تأیید	other=%1$d منتظر تأیید
+feature/profile	chat_info_link_detail	%1$s · %2$s
+feature/profile	chat_info_link_expires	انقضا %1$s
+feature/profile	chat_info_link_state_expired	منقضی‌شده
+feature/profile	chat_info_link_state_full	پر
+feature/profile	chat_info_link_state_revoked	باطل‌شده
+feature/profile	chat_info_link_revoke_title	این پیوند باطل شود؟
+feature/profile	chat_info_link_revoke_text	دیگر کسی با آن نمی‌تواند بپیوندد. کسانی که پیوستند می‌مانند.
+feature/profile	chat_info_link_revoke_primary_text	دیگر کسی با آن نمی‌تواند بپیوندد و پیوند اصلی تازه‌ای جایگزینش می‌شود. کسانی که پیوستند می‌مانند.
+feature/profile	chat_info_link_revoke_confirm	باطل‌کردن
+feature/profile	chat_info_link_delete_title	این پیوند حذف شود؟
+feature/profile	chat_info_links_delete_all_title	همهٔ پیوندهای باطل‌شده حذف شوند؟
+feature/profile	chat_info_link_delete_text	پیوندهای حذف‌شده بازگردانده نمی‌شوند.
+feature/profile	chat_info_link_revoked	پیوند باطل شد
+feature/profile	chat_info_link_deleted	پیوند حذف شد
+feature/profile	chat_info_links_deleted	پیوندهای باطل‌شده حذف شدند
+feature/profile	chat_info_link_new_title	پیوند دعوت تازه
+feature/profile	chat_info_link_edit_title	ویرایش پیوند دعوت
+feature/profile	chat_info_link_name	نام (اختیاری)
+feature/profile	chat_info_link_name_note	فقط مدیران می‌بینندش. %1$d/%2$d
+feature/profile	chat_info_link_expires_header	انقضا
+feature/profile	chat_info_link_never	هرگز
+feature/profile	chat_info_link_in_hour	در ۱ ساعت
+feature/profile	chat_info_link_in_day	در ۱ روز
+feature/profile	chat_info_link_in_week	در ۱ هفته
+feature/profile	chat_info_link_on	در %1$s
+feature/profile	chat_info_link_limit_header	محدودکردن اعضا
+feature/profile	chat_info_link_no_limit	بی‌محدودیت
+feature/profile	chat_info_link_limit	one=%1$s نفر	other=%1$s نفر
+feature/profile	chat_info_link_requests_switch	درخواست تأیید مدیر
+feature/profile	chat_info_link_requests_summary	مدیران هر کسی را که با این پیوند می‌پیوندد تأیید می‌کنند
+feature/profile	chat_info_link_create_button	ساختن پیوند
+feature/profile	chat_info_clear_history	پاک‌کردن تاریخچه
+feature/profile	chat_info_delete_group	حذف گروه
+feature/profile	chat_info_delete_detail	برای همه · فقط مالک می‌تواند
+feature/profile	chat_info_delete_channel	حذف کانال
+feature/profile	chat_info_leave_group_title	از گروه خارج می‌شوید؟
+feature/profile	chat_info_leave_channel_title	از کانال خارج می‌شوید؟
+feature/profile	chat_info_leave_text	از %1$s خارج می‌شوید و از گفتگوهایتان برداشته می‌شود.
+feature/profile	chat_info_delete_group_title	گروه برای همه حذف شود؟
+feature/profile	chat_info_delete_channel_title	کانال برای همه حذف شود؟
+feature/profile	chat_info_delete_text	%1$s و همهٔ پیام‌هایش برای هر عضو حذف می‌شود. این بازگشت‌پذیر نیست.
+feature/profile	chat_info_delete_confirm	حذف
+feature/profile	chat_info_clear_history_title	تاریخچه پاک شود؟
+feature/profile	chat_info_clear_history_text	پیام‌های %1$s برای شما حذف می‌شود. اعضای دیگر همچنان می‌بینندشان.
+feature/profile	chat_info_clear_history_confirm	پاک‌کردن
+feature/profile	chat_info_owner_leave_title	از %1$s خارج می‌شوید؟
+feature/profile	chat_info_owner_leave_text_group	شما مالک این گروه هستید. مدیری را برگزینید که پس از شما مالکش شود، یا بگذارید تلگرام برگزیند.
+feature/profile	chat_info_owner_leave_text_channel	شما مالک این کانال هستید. مدیری را برگزینید که پس از شما مالکش شود، یا بگذارید تلگرام برگزیند.
+feature/profile	chat_info_owner_leave_next	مالک بعدی
+feature/profile	chat_info_owner_leave_auto	بگذار تلگرام برگزیند
+feature/profile	chat_info_owner_leave_auto_later	%1$s تا ۷ روز مالک می‌شود، مگر اینکه بازگردید.
+feature/profile	chat_info_owner_leave_auto_now	%1$s به‌محض خروج شما مالک می‌شود.
+feature/profile	chat_info_owner_leave_auto_later_unknown	تلگرام عضوی را برمی‌گزیند که تا ۷ روز مالک شود، مگر اینکه بازگردید.
+feature/profile	chat_info_owner_leave_auto_now_unknown	تلگرام عضوی را برمی‌گزیند که به‌محض خروج شما مالک شود.
+feature/profile	chat_info_owner_leave_admins_note	فقط مدیران را می‌توان برگزید. برای برگزیدن کسی اول مدیرش کنید.
+feature/profile	chat_info_owner_leave_no_admins	مدیر دیگری نیست
+feature/profile	chat_info_owner_leave_transfer	انتقال و خروج
+feature/profile	chat_info_owner_leave_password_title	%1$s مالک شود؟
+feature/profile	chat_info_owner_leave_password_text_group	%1$s فوراً مالک گروه می‌شود و شما خارج می‌شوید. فقط %1$s می‌تواند مالکیت را بازگرداند. برای تأیید گذرواژهٔ تأیید دومرحله‌ای خود را وارد کنید.
+feature/profile	chat_info_owner_leave_password_text_channel	%1$s فوراً مالک کانال می‌شود و شما خارج می‌شوید. فقط %1$s می‌تواند مالکیت را بازگرداند. برای تأیید گذرواژهٔ تأیید دومرحله‌ای خود را وارد کنید.
+feature/profile	chat_info_owner_leave_back	بازگشت
+feature/profile	chat_info_history_cleared	تاریخچه پاک شد
+feature/profile	invite_join_group	پیوستن به گروه
+feature/profile	invite_join_channel	دنبال‌کردن کانال
+feature/profile	invite_request_to_join	درخواست پیوستن
+feature/profile	invite_cancel	لغو
+feature/profile	invite_joining	در حال پیوستن…
+feature/profile	invite_members_include	اعضا شامل %1$s
+feature/profile	invite_request_note_group	مدیری باید درخواست شما را برای پیوستن به این گروه بپذیرد.
+feature/profile	invite_request_note_channel	مدیری باید درخواست شما را برای دنبال‌کردن این کانال بپذیرد.
+feature/profile	invite_needs_subscription	پیوستن اشتراک پرداختی می‌خواهد که پِرسی گرام ارائه نمی‌دهد.
+feature/profile	invite_needs_bot_approval	این گروه اعضای تازه را با یک ربات بررسی می‌کند که پِرسی گرام هنوز نمی‌تواند نشان دهد.
+feature/profile	invite_declined	تلگرام اجازه نداد بپیوندید.
+feature/profile	invite_request_sent_title	درخواست فرستاده شد
+feature/profile	invite_request_sent_group	وقتی مدیری درخواستتان را بپذیرد می‌توانید به گروه بپیوندید.
+feature/profile	invite_request_sent_channel	وقتی مدیری درخواستتان را بپذیرد می‌توانید کانال را بخوانید.
+feature/profile	invite_done	تمام
+feature/profile	invite_failed_title	این دعوت باز نمی‌شود
+feature/profile	invite_try_again	تلاش دوباره
+feature/profile	invite_close	بستن
+feature/profile	chat_info_boosts	تقویت‌ها
+feature/profile	boost_title	تقویت‌ها
+feature/profile	boost_section_level	سطح
+feature/profile	boost_section_overview	نمای کلی
+feature/profile	boost_level	سطح %1$s
+feature/profile	boost_count	one=%1$s تقویت	other=%1$s تقویت
+feature/profile	boost_to_next_level	one=%1$s تقویت بیشتر برای سطح %2$s	other=%1$s تقویت بیشتر برای سطح %2$s
+feature/profile	boost_max_level	بالاترین سطح رسیده است
+feature/profile	boost_row_boosts	تقویت‌ها
+feature/profile	boost_row_premium_subscribers	دنبال‌کنندگان با تلگرام پرمیوم
+feature/profile	boost_row_premium_members	اعضا با تلگرام پرمیوم
+feature/profile	boost_premium_value	%1$s · %2$s
+feature/profile	boost_row_you	شما
+feature/profile	boost_you_boost_channel	شما این کانال را تقویت می‌کنید
+feature/profile	boost_you_boost_group	شما این گروه را تقویت می‌کنید
+feature/profile	boost_note_channel	دنبال‌کنندگان با تلگرام پرمیوم می‌توانند کانالی را تقویت کنند تا ویژگی‌هایش باز شود. پِرسی گرام تقویت‌ها را نشان می‌دهد، اما نمی‌تواند بدهد.
+feature/profile	boost_note_group	اعضا با تلگرام پرمیوم می‌توانند گروهی را تقویت کنند تا ویژگی‌هایش باز شود. پِرسی گرام تقویت‌ها را نشان می‌دهد، اما نمی‌تواند بدهد.
+feature/profile	boost_unused	one=%1$s تقویت دارید که استفاده نشده.	other=%1$s تقویت دارید که استفاده نشده.
+feature/profile	profile_action_share	اشتراک‌گذاری
+feature/profile	profile_action_open_app	بازکردن برنامه
+feature/profile	profile_action_open_app_description	بازکردن برنامه، %1$s
+feature/profile	profile_action_call	تماس
+feature/profile	profile_action_delete_chat	حذف گفتگو
+feature/profile	profile_delete_chat_title	این گفتگو حذف شود؟
+feature/profile	profile_delete_chat_text	پیام‌هایش برای شما حذف می‌شود. این بازگشت‌پذیر نیست.
+feature/profile	profile_delete_chat_confirm	حذف
+feature/profile	profile_deleted_title	این حساب حذف شده بود
+feature/profile	profile_deleted_text	هنوز می‌توانید پیام‌هایتان با او را بخوانید. او نمی‌تواند پیام تازه بگیرد و نمایه‌ای برای نمایش نیست.
+feature/profile	chat_settings_group	تنظیمات گروه
+feature/profile	chat_settings_channel	تنظیمات کانال
+feature/profile	chat_settings_reactions	واکنش‌ها
+feature/profile	chat_settings_reactions_all	همهٔ واکنش‌ها
+feature/profile	chat_settings_reactions_some	برخی واکنش‌ها
+feature/profile	chat_settings_reactions_none	بی‌واکنش
+feature/profile	chat_settings_reactions_pick	اعضا می‌توانند با واکنش‌هایی که برمی‌گزینید واکنش دهند.
+feature/profile	chat_settings_reaction	واکنش %1$s
+feature/profile	chat_settings_content	محتوا
+feature/profile	chat_settings_protected	محدودکردن ذخیرهٔ محتوا
+feature/profile	chat_settings_protected_summary	اعضا نمی‌توانند پیام‌ها را بازفرستند، ذخیره یا رونوشت کنند یا در برنامه‌های تلگرام تصویر صفحه بگیرند
+feature/profile	chat_settings_posts	نوشته‌ها
+feature/profile	chat_settings_sign	امضای پیام‌ها
+feature/profile	chat_settings_sign_summary	نوشته‌ها نشان می‌دهند چه کسی نوشته‌شان
+feature/profile	chat_settings_show_profiles	نمایش نمایهٔ نویسندگان
+feature/profile	chat_settings_show_profiles_summary	نام‌ها در نوشته‌های امضاشده نمایهٔ نویسنده را باز می‌کنند
+feature/profile	chat_settings_topics	موضوع‌ها
+feature/profile	chat_settings_topics_on	موضوع‌ها
+feature/profile	chat_settings_topics_summary	اعضا در موضوع‌های جداگانه گفتگو می‌کنند
+feature/profile	chat_settings_topic_tabs	نمایش موضوع‌ها به‌صورت زبانه
+feature/profile	chat_settings_topic_tabs_summary	به‌جای فهرستی از موضوع‌ها
+feature/profile	chat_settings_discussion	بحث
+feature/profile	chat_settings_discussion_group	گروه بحث
+feature/profile	chat_settings_linked_channel	کانال پیوندشده
+feature/profile	chat_settings_discussion_none	هیچ · نوشته‌ها نظر نمی‌گیرند
+feature/profile	chat_settings_unlink	قطع پیوند
+feature/profile	chat_settings_unlink_title	پیوند بحث قطع شود؟
+feature/profile	chat_settings_unlink_text	نوشته‌ها دیگر در گروه نظر نمی‌گیرند. گروه و پیام‌هایش می‌مانند.
+feature/profile	chat_settings_unlink_confirm	قطع پیوند
+feature/profile	chat_settings_picker_title	گروه بحث
+feature/profile	chat_settings_picker_text	نظرها روی نوشته‌ها در گروهی که برمی‌گزینید نمایش داده می‌شوند. اعضایش می‌بینند چه کسی نظر می‌دهد.
+feature/profile	chat_settings_picker_none	گروهی ندارید که بتوان پیوند داد. اول یک گروه بسازید.
+feature/profile	chat_settings_picker_loading	بارگیری گروه‌ها
+feature/profile	chat_settings_upgrade_section	نوع گروه
+feature/profile	chat_settings_upgrade	ارتقا به ابرگروه
+feature/profile	chat_settings_upgrade_summary	تا ۲۰۰٬۰۰۰ عضو، مدیران با حقوق و بیشتر
+feature/profile	chat_settings_upgrade_title	به ابرگروه ارتقا یابد؟
+feature/profile	chat_settings_upgrade_text	گروه به گفتگویی تازه تبدیل می‌شود. اعضا و پیام‌ها با آن می‌روند. این بازگشت‌پذیر نیست.
+feature/profile	chat_settings_upgrade_confirm	ارتقا
+feature/profile	join_requests	درخواست‌های پیوستن
+feature/profile	join_requests_none	کسی منتظر پیوستن نیست.
+feature/profile	join_requests_footer_group	کسانی که پیوند دعوت نیازمند تأیید را باز می‌کنند تا وقتی مدیری اضافه‌شان کند اینجا منتظر می‌مانند.
+feature/profile	join_requests_footer_channel	کسانی که پیوند دعوت نیازمند تأیید را باز می‌کنند تا وقتی مدیری اجازهٔ دنبال‌کردن دهد اینجا منتظر می‌مانند.
+feature/profile	join_requests_date	درخواست %1$s
+feature/profile	join_requests_add	افزودن
+feature/profile	join_requests_add_named	افزودن %1$s
+feature/profile	join_requests_dismiss_named	رد %1$s
+feature/profile	join_requests_add_all	افزودن همه
+feature/profile	join_requests_dismiss_all	رد همه
+feature/profile	join_requests_dismiss_all_title	همهٔ درخواست‌ها رد شوند؟
+feature/profile	join_requests_dismiss_all_text	هیچ‌یک از منتظران نمی‌پیوندد. می‌توانند با پیوند دوباره درخواست کنند.
+feature/profile	join_requests_dismiss_all_confirm	رد همه
+feature/profile	join_requests_added	%1$s پیوست
+feature/profile	join_requests_more_error	درخواست‌های بیشتر بارگیری نشد
+feature/profile	join_requests_retry	تلاش دوباره
+feature/profile	join_requests_more	بارگیری بیشتر
+feature/profile	chat_info_transfer	انتقال مالکیت
+feature/profile	chat_info_transfer_summary	%1$s مالک می‌شود. شما مدیر می‌مانید.
+feature/profile	chat_info_transfer_title	مالکیت به %1$s منتقل شود؟
+feature/profile	chat_info_transfer_text	%1$s مالک گروه می‌شود و می‌تواند حقوق شما را تغییر دهد یا بردارد. فقط %1$s می‌تواند مالکیت را بازگرداند. برای تأیید گذرواژهٔ تأیید دومرحله‌ای خود را وارد کنید.
+feature/profile	chat_info_transfer_text_channel	%1$s مالک کانال می‌شود و می‌تواند حقوق شما را تغییر دهد یا بردارد. فقط %1$s می‌تواند مالکیت را بازگرداند. برای تأیید گذرواژهٔ تأیید دومرحله‌ای خود را وارد کنید.
+feature/profile	chat_info_transfer_password	گذرواژه
+feature/profile	chat_info_transfer_confirm	انتقال
+feature/profile	chat_info_transfer_checking	بررسی اینکه می‌توانید مالکیت را منتقل کنید
+feature/profile	chat_info_transfer_password_needed	برای انتقال مالکیت، در تنظیمات → حریم خصوصی و امنیت تأیید دومرحله‌ای را روشن کنید.
+feature/profile	chat_info_transfer_password_too_new	تلگرام انتقال مالکیت را فقط مدتی پس از گذاشتن گذرواژهٔ تأیید دومرحله‌ای اجازه می‌دهد. %1$s دیگر دوباره تلاش کنید.
+feature/profile	chat_info_transfer_session_too_new	تلگرام انتقال مالکیت را فقط از دستگاهی اجازه می‌دهد که مدتی وارد شده باشد. %1$s دیگر دوباره تلاش کنید.
+feature/profile	recent_actions	کارهای اخیر
+feature/profile	recent_actions_footer	کارهایی که مدیران و اعضا در ۴۸ ساعت گذشته کردند. فقط مدیران این را می‌بینند.
+feature/profile	recent_actions_none	در ۴۸ ساعت گذشته کاری نشد
+feature/profile	recent_actions_loading	بارگیری کارها
+feature/profile	recent_actions_more_error	کارهای قدیمی‌تر بارگیری نشد
+feature/profile	recent_actions_retry	تلاش دوباره
+feature/profile	recent_actions_filter_messages	پیام‌ها
+feature/profile	recent_actions_filter_members	اعضا
+feature/profile	recent_actions_filter_admins	مدیران
+feature/profile	recent_actions_filter_restrictions	محدودیت‌ها
+feature/profile	recent_actions_filter_settings	اطلاعات و تنظیمات
+feature/profile	recent_actions_filter_links	پیوندهای دعوت
+feature/profile	recent_actions_filter_voice_chats	گفتگوهای صوتی
+feature/profile	recent_actions_edited	پیامی را ویرایش کرد
+feature/profile	recent_actions_deleted	پیامی را حذف کرد
+feature/profile	recent_actions_pinned	پیامی را سنجاق کرد
+feature/profile	recent_actions_unpinned	سنجاق پیامی را برداشت
+feature/profile	recent_actions_joined	پیوست
+feature/profile	recent_actions_joined_link	با پیوند دعوت پیوست
+feature/profile	recent_actions_joined_approved	پیوست، با تأیید %1$s
+feature/profile	recent_actions_left	خارج شد
+feature/profile	recent_actions_invited	%1$s را افزود
+feature/profile	recent_actions_promoted	%1$s را مدیر کرد
+feature/profile	recent_actions_rights_changed	حقوق مدیریت %1$s را تغییر داد
+feature/profile	recent_actions_dismissed	%1$s را از مدیریت برکنار کرد
+feature/profile	recent_actions_banned	%1$s را برداشت
+feature/profile	recent_actions_restricted	%1$s را محدود کرد
+feature/profile	recent_actions_unrestricted	محدودیت‌های %1$s را برداشت
+feature/profile	recent_actions_tag_set	به %1$s برچسب «%2$s» داد
+feature/profile	recent_actions_tag_removed	برچسب %1$s را برداشت
+feature/profile	recent_actions_unbanned	به %1$s اجازهٔ بازگشت داد
+feature/profile	recent_actions_title	نام را به «%1$s» تغییر داد
+feature/profile	recent_actions_description	توضیحات را تغییر داد
+feature/profile	recent_actions_username	پیوند را به %1$s تغییر داد
+feature/profile	recent_actions_username_removed	پیوند عمومی را برداشت
+feature/profile	recent_actions_photo	عکس را تغییر داد
+feature/profile	recent_actions_photo_removed	عکس را برداشت
+feature/profile	recent_actions_linked	%1$s را پیوند داد
+feature/profile	recent_actions_unlinked	پیوند بحث را قطع کرد
+feature/profile	recent_actions_link_edited	پیوند دعوت %1$s را ویرایش کرد
+feature/profile	recent_actions_link_revoked	پیوند دعوت %1$s را باطل کرد
+feature/profile	recent_actions_link_deleted	پیوند دعوت %1$s را حذف کرد
+feature/profile	recent_actions_voice_chat_started	گفتگوی صوتی آغاز کرد
+feature/profile	recent_actions_voice_chat_ended	گفتگوی صوتی را پایان داد
+feature/profile	recent_actions_topic	موضوعی را تغییر داد
+feature/profile	recent_actions_permissions	تغییر داد اعضا چه می‌توانند بکنند
+feature/profile	recent_actions_reactions	واکنش‌ها را تغییر داد
+feature/profile	recent_actions_slow_mode	حالت آهسته را روی %1$s گذاشت
+feature/profile	recent_actions_slow_mode_off	حالت آهسته را خاموش کرد
+feature/profile	recent_actions_signatures_on	امضاها را روشن کرد
+feature/profile	recent_actions_signatures_off	امضاها را خاموش کرد
+feature/profile	recent_actions_profiles_on	نمایهٔ نویسندگان را روشن کرد
+feature/profile	recent_actions_profiles_off	نمایهٔ نویسندگان را خاموش کرد
+feature/profile	recent_actions_protected_on	ذخیرهٔ محتوا را محدود کرد
+feature/profile	recent_actions_protected_off	ذخیرهٔ محتوا را آزاد کرد
+feature/profile	recent_actions_topics_on	موضوع‌ها را روشن کرد
+feature/profile	recent_actions_topics_off	موضوع‌ها را خاموش کرد
+feature/profile	recent_actions_invites_on	اجازه داد اعضا افراد بیفزایند
+feature/profile	recent_actions_invites_off	مانع شد اعضا افراد بیفزایند
+feature/profile	recent_actions_history_on	تاریخچه را به اعضای تازه نشان داد
+feature/profile	recent_actions_history_off	تاریخچه را از اعضای تازه پنهان کرد
+feature/profile	recent_actions_other	کاری کرد که پِرسی گرام هنوز نمی‌تواند نشان دهد
+feature/profile	statistics	آمار
+feature/profile	poll_statistics	آمار نظرسنجی
+feature/profile	poll_statistics_note	تلگرام نمودار رأی‌ها را وقتی نظرسنجی ۱۰۰ رأی دارد می‌سازد. فقط مدیران گفتگو این آمار را می‌بینند.
+feature/profile	poll_statistics_graph	رأی‌ها در زمان
+feature/profile	poll_statistics_graph_empty	هنوز نموداری نیست. تلگرام وقتی نظرسنجی ۱۰۰ رأی داشته باشد می‌سازدش.
+feature/profile	poll_statistics_results	نتایج · %1$s
+feature/profile	poll_statistics_votes	one=%1$d رأی	other=%1$d رأی
+feature/profile	statistics_period	%1$s، به‌شمارش تلگرام
+feature/profile	statistics_overview	نمای کلی
+feature/profile	statistics_top_members	اعضای برتر
+feature/profile	statistics_messages_count	one=%1$d پیام	other=%1$d پیام
+feature/profile	statistics_members	اعضا
+feature/profile	statistics_messages	پیام‌ها
+feature/profile	statistics_viewers	اعضای خواننده
+feature/profile	statistics_senders	اعضای نویسنده
+feature/profile	statistics_views_per_post	بازدید هر نوشته
+feature/profile	statistics_shares_per_post	اشتراک هر نوشته
+feature/profile	statistics_reactions_per_post	واکنش هر نوشته
+feature/profile	statistics_views_per_story	بازدید هر استوری
+feature/profile	statistics_shares_per_story	اشتراک هر استوری
+feature/profile	statistics_reactions_per_story	واکنش هر استوری
+feature/profile	statistics_notifications	دنبال‌کنندگان با اعلان روشن
+feature/profile	statistics_graph_members	رشد
+feature/profile	statistics_graph_joins	پیوسته و خارج‌شده
+feature/profile	statistics_graph_joins_by_source	اعضای تازه بر پایهٔ منبع
+feature/profile	statistics_graph_languages	زبان‌ها
+feature/profile	statistics_graph_messages	پیام‌ها
+feature/profile	statistics_graph_actions	کارها
+feature/profile	statistics_graph_by_hour	فعالیت بر پایهٔ ساعت
+feature/profile	statistics_graph_by_weekday	فعالیت بر پایهٔ روز هفته
+feature/profile	statistics_graph_muted	اعلان‌ها
+feature/profile	statistics_graph_views_by_hour	بازدید بر پایهٔ ساعت
+feature/profile	statistics_graph_views_by_source	بازدید بر پایهٔ منبع
+feature/profile	statistics_graph_interactions	تعامل‌ها
+feature/profile	statistics_graph_reactions	واکنش‌ها
+feature/profile	statistics_graph_story_interactions	تعامل‌های استوری
+feature/profile	statistics_graph_story_reactions	واکنش‌های استوری
+feature/profile	statistics_graph_instant_view	تعامل‌های نمایش فوری
+feature/profile	statistics_graph_loading	بارگیری نمودار
+feature/profile	statistics_graph_empty	دادهٔ کافی برای این نمودار نیست
+feature/profile	profile_personal_channel	کانال
+feature/profile	welcome_title	پیام خوش‌آمد
+feature/profile	welcome_loading	بارگیری پیام‌های خوش‌آمد
+feature/profile	welcome_error_title	پیام‌های خوش‌آمد بارگیری نشدند
+feature/profile	welcome_switch_title	خوش‌آمد به اعضای تازه
+feature/profile	welcome_switch_text	یک بار به هر کسی که می‌پیوندد نشان داده می‌شود
+feature/profile	welcome_messages	پیام‌ها
+feature/profile	welcome_count	%1$s از %2$s
+feature/profile	welcome_count_description	%1$s از %2$s پیام خوش‌آمد
+feature/profile	welcome_kind_text	متن
+feature/profile	welcome_kind_photo	عکس
+feature/profile	welcome_kind_photo_caption	عکس و زیرنویس
+feature/profile	welcome_kind_other	نمایش داده نمی‌شود
+feature/profile	welcome_other_text	برنامهٔ دیگری این پیام را از نوعی گذاشته که پِرسی گرام هنوز نمی‌تواند نشان دهد. می‌توانید حذفش کنید.
+feature/profile	welcome_message_description	پیام %1$d
+feature/profile	welcome_edit	ویرایش پیام %1$d
+feature/profile	welcome_delete	حذف پیام %1$d
+feature/profile	welcome_add	افزودن پیام
+feature/profile	welcome_limit	یک گروه می‌تواند تا %1$s پیام خوش‌آمد داشته باشد.
+feature/profile	welcome_footer	اعضای تازه پیام‌های خوش‌آمد را بی‌درنگ پس از پیوستن، یک بار، و فقط خودشان می‌بینند.
+feature/profile	welcome_preview_title	اعضای تازه چه می‌بینند
+feature/profile	welcome_preview_label	پیام خوش‌آمد · فقط خودشان می‌بینند
+feature/profile	welcome_photo	عکس
+feature/profile	welcome_delete_title	پیام %1$d حذف شود؟
+feature/profile	welcome_delete_text	اعضای تازه دیگر نمی‌بینندش.
+feature/profile	welcome_delete_confirm	حذف
+feature/profile	welcome_turn_off_title	خوش‌آمدگویی به اعضای تازه متوقف شود؟
+feature/profile	welcome_turn_off_text	این همهٔ پیام‌های خوش‌آمد گروه را حذف می‌کند.
+feature/profile	welcome_turn_off_confirm	خاموش‌کردن
+feature/profile	welcome_turned_off	پیام‌های خوش‌آمد خاموش شد
+feature/profile	welcome_added	پیام خوش‌آمد افزوده شد
+feature/profile	welcome_saved	پیام خوش‌آمد ذخیره شد
+feature/profile	welcome_new_title	پیام خوش‌آمد تازه
+feature/profile	welcome_edit_title	ویرایش پیام خوش‌آمد
+feature/profile	welcome_text_label	پیام
+feature/profile	welcome_caption_label	زیرنویس
+feature/profile	welcome_add_photo	افزودن عکس
+feature/profile	welcome_change_photo	تغییر عکس
+feature/profile	welcome_remove_photo	برداشتن عکس
+feature/profile	welcome_preparing	آماده‌سازی عکس
+feature/profile	welcome_plain_text	وقتی متن را تغییر دهید قالب‌بندی نگه داشته نمی‌شود.
+feature/profile	welcome_cancel	لغو
+feature/profile	welcome_save	ذخیره
+feature/profile	chat_note_section	روی این گوشی
+feature/profile	chat_note_name	نام روی این گوشی
+feature/profile	chat_note_name_add	افزودن نام
+feature/profile	chat_note_note	یادداشت
+feature/profile	chat_note_note_add	افزودن یادداشت
+feature/profile	chat_note_edit	ویرایش نام و یادداشت
+feature/profile	chat_note_title	نام و یادداشت
+feature/profile	chat_note_text	فقط این گوشی و پشتیبان‌هایتان نگهشان می‌دارند. تلگرام هرگز نمی‌بیندشان.
+feature/profile	chat_note_failed	ذخیره نشد. دوباره تلاش کنید.
+feature/profile	chat_note_counter	%1$d / %2$d
