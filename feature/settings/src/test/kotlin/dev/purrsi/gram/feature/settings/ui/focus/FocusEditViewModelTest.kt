@@ -12,7 +12,6 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.FakeFocusRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import java.time.DayOfWeek
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +33,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.DayOfWeek
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FocusEditViewModelTest {

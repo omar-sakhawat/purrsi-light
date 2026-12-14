@@ -9,10 +9,10 @@ import dev.purrsi.gram.core.domain.model.ChatEvent
 import dev.purrsi.gram.core.domain.model.ChatEventFilter
 import dev.purrsi.gram.core.domain.repository.ChatEventLogRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /** [ChatEventLogRepository] on TDLib's `getChatEventLog`, without a search query or a list of members. */
 @AccountScoped

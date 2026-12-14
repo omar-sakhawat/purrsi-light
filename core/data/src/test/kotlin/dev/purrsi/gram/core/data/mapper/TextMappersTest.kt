@@ -6,12 +6,12 @@ import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.TextEntity
 import dev.purrsi.gram.core.domain.model.TextEntityType
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import java.lang.reflect.Modifier
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.lang.reflect.Modifier
 
 class TextMappersTest {
     /** One instance of every `TextEntityType` of the pinned TDLib version, in td_api.tl order, and its mapping. */

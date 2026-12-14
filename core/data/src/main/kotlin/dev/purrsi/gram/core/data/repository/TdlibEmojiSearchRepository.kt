@@ -6,8 +6,8 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.EmojiKeyword
 import dev.purrsi.gram.core.domain.repository.EmojiSearchRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [EmojiSearchRepository] on TDLib's `searchEmojis`, which needs the file database (on, `TdlibParameters`) and answers

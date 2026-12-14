@@ -2,12 +2,12 @@ package dev.purrsi.gram.core.ui.chart
 
 import dev.purrsi.gram.core.domain.model.Chart
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import kotlinx.collections.immutable.toImmutableList
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Makes the [ChartUi] that [StatisticsChart] draws from a [Chart] (Telegram's chart JSON, as `core:data` reads it):

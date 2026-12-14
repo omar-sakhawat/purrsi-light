@@ -15,7 +15,6 @@ import dev.purrsi.gram.core.domain.repository.StickerSetRepository
 import dev.purrsi.gram.core.domain.repository.StickerSettings
 import dev.purrsi.gram.core.domain.repository.StickerSettingsRepository
 import dev.purrsi.gram.core.navigation.StickersRoute
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -33,6 +32,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Settings → Stickers (`REQUIREMENTS.md` FR-C5), or its Emoji page ([kind]): the installed sets of the kind in the

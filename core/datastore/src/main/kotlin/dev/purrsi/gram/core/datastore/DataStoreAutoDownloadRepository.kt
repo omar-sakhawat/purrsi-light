@@ -14,12 +14,12 @@ import dev.purrsi.gram.core.domain.model.AutoDownloadNetwork
 import dev.purrsi.gram.core.domain.model.AutoDownloadRules
 import dev.purrsi.gram.core.domain.model.AutoDownloadSettings
 import dev.purrsi.gram.core.domain.repository.AutoDownloadRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [AutoDownloadRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]): six keys per network,

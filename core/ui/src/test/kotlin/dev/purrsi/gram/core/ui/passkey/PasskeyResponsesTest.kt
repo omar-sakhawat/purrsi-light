@@ -2,13 +2,13 @@ package dev.purrsi.gram.core.ui.passkey
 
 import android.credentials.CreateCredentialException
 import android.credentials.GetCredentialException
-import java.util.Base64
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.util.Base64
 
 /** How a password manager's WebAuthn JSON becomes what TDLib takes, and its errors what the page says. */
 @RunWith(RobolectricTestRunner::class)

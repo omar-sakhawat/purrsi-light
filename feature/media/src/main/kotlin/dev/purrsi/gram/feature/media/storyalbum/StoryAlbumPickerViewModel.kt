@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.domain.model.Story
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.navigation.StoryAlbumPickerRoute
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.channels.Channel
@@ -26,6 +24,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * Picking stories for one of the user's own albums (owner decision 2026-11-20), as the route says: for a new album,

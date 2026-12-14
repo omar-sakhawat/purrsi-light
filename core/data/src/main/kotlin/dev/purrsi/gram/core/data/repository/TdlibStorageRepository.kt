@@ -6,8 +6,8 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.StorageUsage
 import dev.purrsi.gram.core.domain.repository.StorageRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [StorageRepository] on TDLib's storage statistics (`getStorageStatisticsFast`) and its file garbage collector

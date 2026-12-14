@@ -2,9 +2,9 @@ package dev.purrsi.gram.core.ui.passkey
 
 import dev.purrsi.gram.core.domain.model.PasskeyAssertion
 import dev.purrsi.gram.core.domain.model.PasskeyRegistration
-import java.util.Base64
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.Base64
 
 // The WebAuthn JSON that requests and password managers' answers carry, read for TDLib (`docs/adr/0037-passkeys.md`).
 

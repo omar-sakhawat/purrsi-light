@@ -6,10 +6,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.SendKeys
 import dev.purrsi.gram.core.domain.repository.ComposerSettingsRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /**
  * Which Enter sends the composer's message (Settings → Chats, [ComposerSettingsRepository]), and whether messages go

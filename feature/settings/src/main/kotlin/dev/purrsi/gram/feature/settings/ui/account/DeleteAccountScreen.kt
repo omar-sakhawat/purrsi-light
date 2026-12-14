@@ -63,8 +63,8 @@ import dev.purrsi.gram.feature.settings.ui.twostep.FloodWaitNote
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepFieldSpec
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepPasswordField
 import dev.purrsi.gram.feature.settings.ui.twostep.WatchChanges
-import java.text.NumberFormat
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

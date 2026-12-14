@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.domain.model.FoundMessages
 import dev.purrsi.gram.core.domain.model.MessageSearchFilter
 import dev.purrsi.gram.core.domain.model.PublicPostSearchLimits
 import dev.purrsi.gram.core.domain.repository.SearchRepository
-import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
 
 /** What search found, before [SearchViewModel] maps it to rows. */
 internal sealed interface SearchState {

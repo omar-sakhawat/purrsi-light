@@ -6,8 +6,8 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.EmailCodeInfo
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [LoginEmailRepository] on TDLib's `getPasswordState` (its `login_email_address_pattern`), `setLoginEmailAddress`,

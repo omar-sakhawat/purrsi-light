@@ -15,7 +15,6 @@ import dev.purrsi.gram.feature.settings.ui.passcode.PasscodeInput
 import dev.purrsi.gram.feature.settings.ui.passcode.ScreenLock
 import dev.purrsi.gram.feature.settings.ui.passcode.canUnlock
 import dev.purrsi.gram.feature.settings.ui.passcode.screenLockFor
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +27,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * What the passcode entry before locked chats shows.

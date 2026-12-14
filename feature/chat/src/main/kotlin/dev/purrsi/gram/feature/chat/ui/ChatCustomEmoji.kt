@@ -9,7 +9,6 @@ import dev.purrsi.gram.core.domain.model.TextEntityType
 import dev.purrsi.gram.core.domain.repository.CustomEmojiRepository
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.composer.textOrCaption
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * The custom emoji of a conversation (`docs/ARCHITECTURE.md`, Custom emoji), for [ChatViewModel]: the ids of those in

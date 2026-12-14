@@ -3,7 +3,6 @@ package dev.purrsi.gram.feature.chats.ui.downloads
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.FileRepository
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -12,6 +11,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.runningFold
+import javax.inject.Inject
 
 /**
  * What the Downloads page's rows show beside the list's own files: their chats' titles and the progress of the files

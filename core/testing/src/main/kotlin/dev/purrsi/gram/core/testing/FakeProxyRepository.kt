@@ -5,12 +5,12 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.Proxy
 import dev.purrsi.gram.core.domain.model.SavedProxy
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
-import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
+import kotlin.time.Duration
 
 /**
  * [ProxyRepository] in memory, as TDLib keeps one account's proxies: ids from [firstId], at most one in use. Pings

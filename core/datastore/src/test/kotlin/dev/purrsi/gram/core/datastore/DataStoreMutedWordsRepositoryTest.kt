@@ -2,7 +2,6 @@ package dev.purrsi.gram.core.datastore
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import dev.purrsi.gram.core.domain.model.MutedWordSettings
-import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -10,6 +9,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** [DataStoreMutedWordsRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreMutedWordsRepositoryTest {

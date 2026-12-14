@@ -8,14 +8,14 @@ import dev.purrsi.gram.core.domain.repository.IncognitoKeyboardRepository
 import dev.purrsi.gram.core.domain.repository.PhoneNumberVisibilityRepository
 import dev.purrsi.gram.core.domain.repository.PrivacyScreenRepository
 import dev.purrsi.gram.core.ui.theme.prepareChatWallpaperSchemes
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * The saved settings `MainActivity` waits for before its first frame, read once per process and kept, then every

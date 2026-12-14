@@ -15,8 +15,8 @@ import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.repository.InlineBotRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [InlineBotRepository] on TDLib. No cache, so no `TdlibUpdateCache`: TDLib keeps the users it resolved, and answers a

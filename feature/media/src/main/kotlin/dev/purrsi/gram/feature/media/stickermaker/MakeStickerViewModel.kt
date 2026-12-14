@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.repository.FileRepository
 import dev.purrsi.gram.core.domain.repository.StickerMakerRepository
 import dev.purrsi.gram.core.domain.repository.StickerSetCreationRepository
 import dev.purrsi.gram.core.navigation.MakeStickerRoute
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -26,6 +25,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Making a sticker from the photo of the route's file (boards 14a, 14b). The photo downloads at visible priority as

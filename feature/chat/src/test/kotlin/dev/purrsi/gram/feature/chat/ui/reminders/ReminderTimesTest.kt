@@ -1,11 +1,11 @@
 package dev.purrsi.gram.feature.chat.ui.reminders
 
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.ZoneId
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.ZoneId
 
 /** When the quick choices ring (owner decision 2026-11-15: morning 9:00, evening 20:00). */
 class ReminderTimesTest {

@@ -47,9 +47,6 @@ import dev.purrsi.gram.feature.chat.ui.fullNameOf
 import dev.purrsi.gram.feature.chat.ui.referencedChatIds
 import dev.purrsi.gram.feature.chat.ui.shortNameOf
 import dev.purrsi.gram.feature.chat.ui.userId
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
@@ -81,6 +78,9 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The scheduled messages of chat [chatId] (`REQUIREMENTS.md` FR-C5) as [uiState], for [ScheduledMessagesRoute]; events

@@ -7,8 +7,6 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.feature.settings.ui.plainSpaces
 import dev.purrsi.gram.feature.settings.ui.testTimeFormats
-import java.time.Instant
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -29,6 +27,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationFlowEvent as Event
 
 @OptIn(ExperimentalCoroutinesApi::class)

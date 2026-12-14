@@ -16,7 +16,6 @@ import dev.purrsi.gram.core.domain.repository.PickedPhotoRepository
 import dev.purrsi.gram.core.domain.repository.WelcomeMessageRepository
 import dev.purrsi.gram.core.navigation.WelcomeMessagesRoute
 import dev.purrsi.gram.feature.profile.R
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -36,6 +35,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * A group's welcome messages (`docs/DESIGN_SYSTEM.md` §6 "Welcome message setup", the owner's board 20) as [uiState]:

@@ -5,12 +5,12 @@ import dev.purrsi.gram.core.domain.model.DownloadPriority
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.model.FileUpload
 import dev.purrsi.gram.core.domain.repository.FileRepository
-import java.io.File
-import java.util.zip.GZIPOutputStream
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
+import java.io.File
+import java.util.zip.GZIPOutputStream
 
 /**
  * A TGS file in [directory]: `sticker/pulse.json` (a yellow dot in a blue ring that grows over a second at 60 frames

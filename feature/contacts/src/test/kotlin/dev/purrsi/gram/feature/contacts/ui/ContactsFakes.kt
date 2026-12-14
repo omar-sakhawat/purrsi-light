@@ -18,10 +18,6 @@ import dev.purrsi.gram.core.domain.repository.ContactSyncRepository
 import dev.purrsi.gram.core.domain.repository.CountryRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -31,6 +27,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 
 /** A contact as the view models see it, named [firstName] [lastName]. */
 fun contact(

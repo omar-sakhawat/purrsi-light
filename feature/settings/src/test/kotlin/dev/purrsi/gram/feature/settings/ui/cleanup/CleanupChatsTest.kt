@@ -13,10 +13,6 @@ import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.repository.ChatOpenings
 import dev.purrsi.gram.core.domain.repository.CleanupSettings
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import kotlin.coroutines.ContinuationInterceptor
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +27,10 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import kotlin.coroutines.ContinuationInterceptor
 
 /**
  * The chats Cleanup suggestions offer (`REQUIREMENTS.md` FR-X24): main list chats not opened for the chosen months,

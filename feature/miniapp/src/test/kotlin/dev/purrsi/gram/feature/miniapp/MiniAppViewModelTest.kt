@@ -26,8 +26,6 @@ import dev.purrsi.gram.core.testing.FakeMiniAppConsentRepository
 import dev.purrsi.gram.core.testing.FakeMiniAppRepository
 import dev.purrsi.gram.feature.miniapp.bridge.HapticFeedback
 import dev.purrsi.gram.feature.miniapp.bridge.MiniAppEvent
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +45,8 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 
 /** A Mini App's launch: the address each source asks for, HTTPS only, and closing however the screen ends. */
 @OptIn(ExperimentalCoroutinesApi::class)

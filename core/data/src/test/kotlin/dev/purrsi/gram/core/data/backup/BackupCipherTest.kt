@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.data.backup
 
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
 
 /** [BackupCipher]: AES-256-GCM with a key from the password by PBKDF2-HMAC-SHA512, as the passcode's (ADR 0005). */
 class BackupCipherTest {

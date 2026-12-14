@@ -10,12 +10,12 @@ import dev.purrsi.gram.core.domain.model.TermsOfService
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeSource
 import kotlinx.collections.immutable.persistentListOf
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 class AuthMappersTest {
     private val now = TimeSource.Monotonic.markNow()

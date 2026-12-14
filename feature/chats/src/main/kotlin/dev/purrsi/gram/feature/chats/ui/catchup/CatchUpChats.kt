@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.domain.model.isToCatchUp
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -16,6 +15,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 /**
  * The chats Catch-up goes through (`docs/DESIGN_SYSTEM.md` §6 "Catch-up", the owner's board 32): the main list's chats

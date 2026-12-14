@@ -9,10 +9,10 @@ import dev.purrsi.gram.core.domain.model.PhoneNumberInfo
 import dev.purrsi.gram.core.domain.model.TermsOfService
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
-import kotlin.time.ComparableTimeMark
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import kotlin.time.ComparableTimeMark
+import kotlin.time.Duration.Companion.seconds
 import dev.purrsi.gram.core.domain.model.flagEmoji as flagEmojiOf
 
 /**

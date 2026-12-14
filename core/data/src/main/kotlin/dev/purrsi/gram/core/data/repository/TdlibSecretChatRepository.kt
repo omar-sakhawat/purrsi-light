@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.data.mapper.toSecretChat
 import dev.purrsi.gram.core.domain.model.SecretChat
 import dev.purrsi.gram.core.domain.repository.SecretChatRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -18,6 +16,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [SecretChatRepository] on TDLib's secret chats. TDLib announces each with `updateSecretChat` before its chat reaches

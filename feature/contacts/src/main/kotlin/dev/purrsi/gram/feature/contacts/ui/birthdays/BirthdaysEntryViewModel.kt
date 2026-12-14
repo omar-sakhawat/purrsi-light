@@ -10,9 +10,6 @@ import dev.purrsi.gram.core.domain.repository.BirthdaysRowRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.fullName
-import java.time.temporal.ChronoUnit
-import javax.inject.Inject
-import kotlin.math.abs
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,6 +17,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import java.time.temporal.ChronoUnit
+import javax.inject.Inject
+import kotlin.math.abs
 
 /**
  * The Contacts tab's "Birthdays" row (`REQUIREMENTS.md` FR-X18): who has a birthday these days, nearest first, while

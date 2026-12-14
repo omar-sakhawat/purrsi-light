@@ -8,16 +8,16 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.model.BackupFrequency
 import dev.purrsi.gram.core.domain.repository.AutomaticBackupRepository
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Schedules the backups that write themselves (`docs/adr/0039-local-backup-and-restore.md`, "Automatic backups"):

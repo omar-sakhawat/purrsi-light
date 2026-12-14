@@ -41,7 +41,6 @@ import dev.purrsi.gram.R
 import dev.purrsi.gram.core.ui.text.bidiIsolated
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.navigation.TopLevelDestination
-import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -50,6 +49,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlin.math.abs
 import dev.purrsi.gram.feature.chats.R as ChatsR
 import dev.purrsi.gram.feature.contacts.R as ContactsR
 

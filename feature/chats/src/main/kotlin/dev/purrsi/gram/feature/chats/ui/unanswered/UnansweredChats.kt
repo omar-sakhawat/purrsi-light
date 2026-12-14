@@ -10,8 +10,6 @@ import dev.purrsi.gram.core.domain.repository.UnansweredDismissalRepository
 import dev.purrsi.gram.core.domain.repository.UnansweredSettingsRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.feature.chats.ui.userId
-import java.time.Instant
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -21,6 +19,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import java.time.Instant
+import javax.inject.Inject
 
 /**
  * The chats of the Unanswered page (`REQUIREMENTS.md` FR-X22), as [UnansweredRule] picks them from the main list

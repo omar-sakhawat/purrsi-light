@@ -25,7 +25,6 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.message
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.secretChat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.supergroup
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -38,6 +37,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /** The rows [ChatListViewModel] maps: previews, special chats, online dots, badges, statuses and times. */

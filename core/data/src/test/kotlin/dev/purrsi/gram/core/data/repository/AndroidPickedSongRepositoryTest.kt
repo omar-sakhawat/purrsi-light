@@ -7,7 +7,6 @@ import dev.purrsi.gram.core.data.attachment.FakeContentSource
 import dev.purrsi.gram.core.data.attachment.FakeMediaProcessor
 import dev.purrsi.gram.core.data.attachment.UploadFiles
 import dev.purrsi.gram.core.data.attachment.VideoInfo
-import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -18,6 +17,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /**
  * [AndroidPickedSongRepository] on fake content and decoders: a picked song becomes a copy with its length and tags,

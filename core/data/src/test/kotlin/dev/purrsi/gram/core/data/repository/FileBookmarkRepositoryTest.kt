@@ -5,7 +5,6 @@ import dev.purrsi.gram.core.domain.model.Bookmark
 import dev.purrsi.gram.core.domain.model.BookmarkPreview
 import dev.purrsi.gram.core.domain.model.BookmarkTag
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import java.io.File
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -18,6 +17,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** Bookmarks and their tags, kept on the device in a file of their own, the newest first, gone at logout. */
 class FileBookmarkRepositoryTest {

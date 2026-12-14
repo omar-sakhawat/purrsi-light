@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.domain.model.BasicGroup
 import dev.purrsi.gram.core.domain.model.Supergroup
 import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -18,6 +16,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [GroupRepository] on TDLib's basic groups and supergroups. TDLib announces each with `updateBasicGroup` or

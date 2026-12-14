@@ -17,7 +17,6 @@ import dev.purrsi.gram.core.domain.repository.PinnedMessageRepository
 import dev.purrsi.gram.core.domain.repository.PinnedMessageRepository.Companion.MAX_PINNED
 import dev.purrsi.gram.core.domain.repository.PinnedMessageRepository.Companion.PAGE_SIZE
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [PinnedMessageRepository] on TDLib, without a cache: TDLib introduces no pinned messages by updates, so each

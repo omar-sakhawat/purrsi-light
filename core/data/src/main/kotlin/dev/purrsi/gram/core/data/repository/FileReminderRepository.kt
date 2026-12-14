@@ -14,10 +14,6 @@ import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.tdlib.AccountSlot
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.TdlibDirectories
-import java.io.File
-import java.io.IOException
-import java.time.Instant
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentList
@@ -40,6 +36,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
+import java.io.File
+import java.io.IOException
+import java.time.Instant
+import javax.inject.Inject
 
 /**
  * [ReminderRepository] in a small file of the account's TDLib directory (`reminders.txt`), which the account leaving

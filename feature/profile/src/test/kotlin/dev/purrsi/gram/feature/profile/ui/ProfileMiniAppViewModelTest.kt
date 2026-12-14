@@ -20,10 +20,6 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.FakeWebViewSupportRepository
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -43,6 +39,10 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 
 /**
  * A bot's "Open app" on [ProfileViewModel] (`docs/adr/0044-mini-apps.md`; owner decision 2026-12-01), through the real

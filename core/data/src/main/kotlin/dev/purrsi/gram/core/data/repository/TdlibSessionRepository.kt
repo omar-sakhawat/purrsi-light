@@ -9,8 +9,8 @@ import dev.purrsi.gram.core.domain.model.ActiveSession
 import dev.purrsi.gram.core.domain.model.ActiveSessions
 import dev.purrsi.gram.core.domain.repository.SessionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [SessionRepository] on TDLib's `getActiveSessions`, `terminateSession`, `terminateAllOtherSessions`,

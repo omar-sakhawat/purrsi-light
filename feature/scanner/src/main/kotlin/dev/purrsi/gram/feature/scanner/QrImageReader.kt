@@ -10,11 +10,11 @@ import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import javax.inject.Inject
 import kotlin.math.max
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 
 /** Reads the QR code in an image the user picked ("Scan from image"). */
 internal interface QrImageReader {

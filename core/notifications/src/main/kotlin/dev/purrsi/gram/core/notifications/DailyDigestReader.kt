@@ -14,10 +14,10 @@ import dev.purrsi.gram.core.domain.repository.NotesAndNamesRepository
 import dev.purrsi.gram.core.domain.repository.NotesLocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
 import dev.purrsi.gram.core.domain.repository.awaitLoggedIn
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Reads the Daily digest (`REQUIREMENTS.md` FR-X23) of every account on the device that is signed in: once TDLib has

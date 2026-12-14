@@ -16,7 +16,6 @@ import dev.purrsi.gram.feature.profile.chatinfo.actions.RecentActionsEvent
 import dev.purrsi.gram.feature.profile.chatinfo.actions.RecentActionsFilter
 import dev.purrsi.gram.feature.profile.chatinfo.actions.RecentActionsUiState
 import dev.purrsi.gram.feature.profile.chatinfo.actions.RecentActionsViewModel
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -29,6 +28,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /** The recent actions page on the real TDLib repositories. */
 @OptIn(ExperimentalCoroutinesApi::class)

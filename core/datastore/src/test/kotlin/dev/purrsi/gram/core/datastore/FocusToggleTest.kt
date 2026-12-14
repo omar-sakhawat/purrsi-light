@@ -9,11 +9,6 @@ import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
-import java.io.File
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -24,6 +19,11 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 /** The Quick Settings tile's one tap (board 31): the last used profile on, or Focus off, on the real repository. */
 class FocusToggleTest {

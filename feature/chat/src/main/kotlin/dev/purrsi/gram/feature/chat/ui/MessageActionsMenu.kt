@@ -78,12 +78,12 @@ import dev.purrsi.gram.feature.chat.ui.content.Playback
 import dev.purrsi.gram.feature.chat.ui.content.downloadableFileId
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
 import dev.purrsi.gram.feature.chat.ui.privacy.PrivacyHiding
-import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * The floating actions of a long-pressed message (`REQUIREMENTS.md` FR-C6, FR-C7; `docs/DESIGN_SYSTEM.md` §6 "Message

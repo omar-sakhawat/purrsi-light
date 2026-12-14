@@ -44,8 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.R
 import dev.purrsi.gram.core.ui.theme.spacing
-import java.text.NumberFormat
 import kotlinx.coroutines.flow.Flow
+import java.text.NumberFormat
 
 /**
  * Voice chats and live streams (`docs/adr/0023-group-voice-chats-and-live-streams.md`): what a chat's screens (the

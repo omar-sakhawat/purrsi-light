@@ -2,9 +2,6 @@ package dev.purrsi.gram.core.notifications
 
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.model.MessageReminder
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
@@ -14,6 +11,9 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 /** Which reminders have their ring scheduled, account by account, as they change. */
 @OptIn(ExperimentalCoroutinesApi::class)

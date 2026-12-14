@@ -3,7 +3,6 @@ package dev.purrsi.gram.feature.settings.ui.stickers
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.StickerSetKind
 import dev.purrsi.gram.core.domain.repository.StickerSetRepository
-import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
@@ -20,6 +19,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import java.util.Locale
 
 /**
  * The search of Settings → Stickers (or its Emoji page), a part of [StickersViewModel]: Telegram's catalog for the

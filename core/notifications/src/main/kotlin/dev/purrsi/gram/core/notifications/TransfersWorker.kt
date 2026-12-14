@@ -16,13 +16,13 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dev.purrsi.gram.core.domain.model.Transfers
 import dev.purrsi.gram.core.domain.repository.TransferRepository
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.transformLatest
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the app running while the transfers the user started are on their way (`REQUIREMENTS.md` FR-N4,

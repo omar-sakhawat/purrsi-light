@@ -3,7 +3,6 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.ChatNote
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -14,6 +13,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** Notes and names on chats kept on the device by chat, one each, in a file of their own, gone at logout only. */
 class FileChatNoteRepositoryTest {

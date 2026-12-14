@@ -6,13 +6,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.OpenSourceLibrary
 import dev.purrsi.gram.core.domain.repository.OpenSourceLicensesRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The Open-source licenses page (`REQUIREMENTS.md` FR-S1, About): every library, font and icon set the app is built

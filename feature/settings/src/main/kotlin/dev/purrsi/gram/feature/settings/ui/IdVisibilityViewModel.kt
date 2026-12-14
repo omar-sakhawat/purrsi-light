@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.repository.IdVisibilityRepository
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Privacy and security's "Show IDs" (`docs/audit/feature-gaps-octogram.md`, P3), off by default

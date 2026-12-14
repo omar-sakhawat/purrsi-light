@@ -4,8 +4,6 @@ import android.content.ComponentName
 import android.content.Intent
 import android.provider.CalendarContract
 import androidx.activity.ComponentActivity
-import java.time.LocalDate
-import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -14,6 +12,8 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import java.time.LocalDate
+import java.time.ZoneOffset
 
 /** "Add to calendar" (`REQUIREMENTS.md` FR-X18): the calendar app's new event, all day and yearly, from the date. */
 @RunWith(RobolectricTestRunner::class)

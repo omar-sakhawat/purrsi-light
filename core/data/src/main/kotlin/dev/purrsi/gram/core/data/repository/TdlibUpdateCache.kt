@@ -3,13 +3,13 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.data.updates.TdlibUpdateRouter
 import dev.purrsi.gram.core.data.updates.updateRouter
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.drinkless.tdlib.TdApi
+import kotlin.reflect.KClass
 
 /**
  * A repository that caches state from TDLib's updates (`docs/ARCHITECTURE.md`, Repositories). TDLib introduces each

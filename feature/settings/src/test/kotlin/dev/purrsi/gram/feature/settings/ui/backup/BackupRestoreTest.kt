@@ -18,7 +18,6 @@ import dev.purrsi.gram.core.testing.FakeAutomaticBackupRepository
 import dev.purrsi.gram.core.testing.FakeBackupFolderRepository
 import dev.purrsi.gram.core.testing.FakeBackupRepository
 import dev.purrsi.gram.core.testing.FakeDeviceAccountsRepository
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentSetOf
@@ -37,6 +36,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 /**
  * Restoring a backup on the Backup & restore page: its password, what it holds (the account on this phone by its

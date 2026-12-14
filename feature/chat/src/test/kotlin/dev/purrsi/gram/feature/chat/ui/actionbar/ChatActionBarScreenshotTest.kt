@@ -13,7 +13,6 @@ import dev.purrsi.gram.feature.chat.ui.ScreenshotTheme
 import dev.purrsi.gram.feature.chat.ui.ScreenshotVariant
 import dev.purrsi.gram.feature.chat.ui.goldenPath
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
-import java.util.TimeZone
 import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -22,6 +21,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.TimeZone
 
 /**
  * Goldens of the action bar at the top of a conversation someone new started (`docs/DESIGN_SYSTEM.md` §6 "Chat action

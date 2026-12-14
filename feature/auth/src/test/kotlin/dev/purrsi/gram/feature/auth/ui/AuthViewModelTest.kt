@@ -23,7 +23,6 @@ import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.UK_INTERNATIONAL
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.UK_NUMBER
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.answerCountryRequests
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.ok
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,6 +47,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AuthViewModelTest {

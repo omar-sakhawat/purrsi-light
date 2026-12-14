@@ -123,10 +123,10 @@ import dev.purrsi.gram.feature.calls.CallEndReason
 import dev.purrsi.gram.feature.calls.CameraFacing
 import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.engine.RemoteVideo
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

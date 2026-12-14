@@ -8,9 +8,9 @@ import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.primaryLanguageOf
 import dev.purrsi.gram.core.domain.repository.TranslationRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import org.drinkless.tdlib.TdApi
 import java.util.Locale
 import javax.inject.Inject
-import org.drinkless.tdlib.TdApi
 
 /**
  * [TranslationRepository] on TDLib's `translateMessageText`, which has Telegram translate a message it knows by its id,

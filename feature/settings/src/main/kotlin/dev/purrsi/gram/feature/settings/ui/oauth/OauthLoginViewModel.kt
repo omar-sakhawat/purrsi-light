@@ -13,7 +13,6 @@ import dev.purrsi.gram.core.domain.model.OauthLoginRequest
 import dev.purrsi.gram.core.domain.repository.OauthLoginRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.OauthLoginRoute
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** The steps of the sheet. */
 enum class OauthLoginStep {

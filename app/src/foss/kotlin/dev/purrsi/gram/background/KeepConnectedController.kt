@@ -6,14 +6,14 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.data.di.Accounts
 import dev.purrsi.gram.core.domain.model.AuthStep
 import dev.purrsi.gram.core.domain.repository.KeepConnectedRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Runs "Keep connected" (`foss`, `docs/adr/0003-keep-connected-foreground-service.md`): [KeepConnectedService] runs

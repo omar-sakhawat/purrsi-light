@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.BatterySaverRepository
 import dev.purrsi.gram.core.domain.repository.PowerSavingRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -16,6 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The power saving page: its mode and parts, saved as they change, and whether Battery Saver is on now, followed while

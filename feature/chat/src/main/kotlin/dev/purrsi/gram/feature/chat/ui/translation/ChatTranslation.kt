@@ -17,7 +17,6 @@ import dev.purrsi.gram.feature.chat.ui.TranslationEffect
 import dev.purrsi.gram.feature.chat.ui.TranslationEvent
 import dev.purrsi.gram.feature.chat.ui.composer.textOrCaption
 import dev.purrsi.gram.feature.chat.ui.findById
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
@@ -50,6 +49,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Message translation in the conversation of chat [chatId], for `ChatViewModel` (`REQUIREMENTS.md` FR-C3, FR-C6): the

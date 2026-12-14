@@ -23,9 +23,6 @@ import dev.purrsi.gram.core.ui.text.shortName
 import dev.purrsi.gram.core.ui.time.ReminderTimeLabels
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.settings.R
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -45,6 +42,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The Reminders page (`docs/DESIGN_SYSTEM.md` §6 "Message reminders", the owner's boards 29e and 29f): every reminder

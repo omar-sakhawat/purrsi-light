@@ -12,9 +12,9 @@ import dev.purrsi.gram.core.domain.model.ReplyTo
 import dev.purrsi.gram.core.domain.model.SelfDestruct
 import dev.purrsi.gram.core.domain.model.SendingState
 import dev.purrsi.gram.core.tdlib.TdError
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The [Message] for a TDLib message: the one place where TDLib messages become domain messages, for the chat list

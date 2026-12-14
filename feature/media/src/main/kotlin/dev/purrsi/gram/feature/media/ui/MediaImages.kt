@@ -20,9 +20,9 @@ import coil3.request.ImageRequest
 import dev.purrsi.gram.core.domain.model.Minithumbnail
 import dev.purrsi.gram.core.ui.image.TdlibFileImage
 import dev.purrsi.gram.core.ui.image.largestImageKeys
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import dev.purrsi.gram.core.ui.image.BlurredMinithumbnail as CoreBlurredMinithumbnail
 
 // The images of the viewer's pages: TDLib files loaded by Coil, and the blurred minithumbnail under them (core:ui's,

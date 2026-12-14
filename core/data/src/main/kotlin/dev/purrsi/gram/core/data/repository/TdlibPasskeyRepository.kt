@@ -7,10 +7,10 @@ import dev.purrsi.gram.core.domain.model.Passkey
 import dev.purrsi.gram.core.domain.model.PasskeyRegistration
 import dev.purrsi.gram.core.domain.repository.PasskeyRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [PasskeyRepository] on TDLib's `getLoginPasskeys`, `getPasskeyParameters`, `addLoginPasskey` and

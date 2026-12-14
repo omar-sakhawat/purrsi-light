@@ -1,11 +1,11 @@
 package dev.purrsi.gram.feature.contacts.ui
 
 import dev.purrsi.gram.core.ui.text.UiText
-import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /** [contactSections] and [matches]: letters by the language's alphabet, the others last, and search's matching. */
 class ContactSectionsTest {

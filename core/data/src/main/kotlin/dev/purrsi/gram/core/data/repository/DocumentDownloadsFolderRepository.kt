@@ -10,11 +10,6 @@ import dev.purrsi.gram.core.domain.model.DownloadsFolder
 import dev.purrsi.gram.core.domain.model.SavedDownloadsFolder
 import dev.purrsi.gram.core.domain.repository.DownloadsFolderRepository
 import dev.purrsi.gram.core.domain.repository.DownloadsFolderSettingsRepository
-import java.io.File
-import java.io.IOException
-import java.io.OutputStream
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +20,11 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.IOException
+import java.io.OutputStream
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [DownloadsFolderRepository] on [documents], the Storage Access Framework seam backups use too: the folder's tree URI

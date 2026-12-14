@@ -6,8 +6,6 @@ import android.hardware.camera2.CameraManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.domain.model.CallConnection
 import dev.purrsi.gram.core.domain.model.CallProtocol
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +19,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * The demo's [CallEngine] (`docs/adr/0034-demo-mode-for-store-review.md`): the call screens, Telecom and the service

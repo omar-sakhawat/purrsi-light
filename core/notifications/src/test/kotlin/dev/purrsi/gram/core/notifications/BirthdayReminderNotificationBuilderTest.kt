@@ -2,13 +2,13 @@ package dev.purrsi.gram.core.notifications
 
 import android.app.Application
 import androidx.core.app.NotificationCompat
-import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.time.Instant
 
 /** A birthday reminder's notification: named in the Reminders channel, and naming nothing for a locked chat. */
 @RunWith(RobolectricTestRunner::class)

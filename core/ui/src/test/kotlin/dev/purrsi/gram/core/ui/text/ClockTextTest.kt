@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.ui.text
 
-import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /** Countdowns on screen as a clock: `m:ss` under an hour, `h:mm:ss` above (board 23). */
 class ClockTextTest {

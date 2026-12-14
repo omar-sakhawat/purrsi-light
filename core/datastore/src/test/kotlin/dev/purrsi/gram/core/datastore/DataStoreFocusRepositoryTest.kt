@@ -9,8 +9,6 @@ import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
-import java.io.File
-import java.time.DayOfWeek
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.flow.first
@@ -22,6 +20,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.time.DayOfWeek
 
 /** [DataStoreFocusRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreFocusRepositoryTest {

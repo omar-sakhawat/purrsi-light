@@ -13,9 +13,6 @@ import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.domain.repository.SearchRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import java.time.ZoneId
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -33,6 +30,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.ZoneId
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The New chat screen (`REQUIREMENTS.md` FR-L7) as [uiState]: the user's contacts to start a chat with. Events come in

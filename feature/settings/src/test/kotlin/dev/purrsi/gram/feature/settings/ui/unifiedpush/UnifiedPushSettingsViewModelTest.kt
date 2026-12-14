@@ -6,7 +6,6 @@ import dev.purrsi.gram.core.domain.repository.PushDistributor
 import dev.purrsi.gram.core.domain.repository.PushDistributors
 import dev.purrsi.gram.core.domain.repository.UnifiedPushTester
 import dev.purrsi.gram.core.testing.FakeUnifiedPushRepository
-import java.util.Optional
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,6 +20,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Optional
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UnifiedPushSettingsViewModelTest {

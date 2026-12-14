@@ -15,8 +15,6 @@ import dev.purrsi.gram.feature.calls.service.isOver
 import dev.purrsi.gram.feature.calls.ui.CallActivity
 import dev.purrsi.gram.feature.calls.ui.CameraAccess
 import dev.purrsi.gram.feature.calls.ui.GroupCallActivity
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +24,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * What the rest of the app knows of calls (`docs/ARCHITECTURE.md`, Calls): `PurrsiApplication` [start]s them with

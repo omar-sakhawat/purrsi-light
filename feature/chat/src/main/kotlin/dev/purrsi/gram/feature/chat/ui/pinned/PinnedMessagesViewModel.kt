@@ -53,8 +53,6 @@ import dev.purrsi.gram.feature.chat.ui.poll.PollVotersSheet
 import dev.purrsi.gram.feature.chat.ui.poll.StopPollDialog
 import dev.purrsi.gram.feature.chat.ui.referencedChatIds
 import dev.purrsi.gram.feature.chat.ui.textOrCaption
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.PersistentSet
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentSetOf
@@ -83,6 +81,8 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The pinned messages page of the route's chat (its forum topic or thread, if the route names one), as the conversation

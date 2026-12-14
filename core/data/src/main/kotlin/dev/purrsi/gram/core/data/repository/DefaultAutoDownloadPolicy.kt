@@ -6,12 +6,12 @@ import dev.purrsi.gram.core.domain.model.NetworkType
 import dev.purrsi.gram.core.domain.repository.AutoDownloadPolicy
 import dev.purrsi.gram.core.domain.repository.AutoDownloadRepository
 import dev.purrsi.gram.core.domain.repository.NetworkRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.runningFold
+import javax.inject.Inject
 
 /**
  * [AutoDownloadPolicy] from the settings and the network (`AutoDownloadSettings.rulesOn`). While offline the rules of

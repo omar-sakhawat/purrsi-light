@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.domain.repository.SharedMediaRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.fullName
-import javax.inject.Inject
-import javax.inject.Provider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -21,6 +19,8 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import javax.inject.Inject
+import javax.inject.Provider
 
 /**
  * What the app's playback (`ChatPlayback`) needs of the account it plays for, which is the active one as each message

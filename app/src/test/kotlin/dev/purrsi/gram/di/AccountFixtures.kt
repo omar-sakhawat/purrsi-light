@@ -5,9 +5,9 @@ import dev.purrsi.gram.core.domain.repository.AccountGraph
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.domain.repository.AuthRepository
 import dev.purrsi.gram.core.domain.repository.FileRepository
-import java.lang.reflect.Proxy
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import java.lang.reflect.Proxy
 
 /** Account [slot], whose repositories answer only for its [files] and its TDLib's [authSteps]. */
 internal fun account(

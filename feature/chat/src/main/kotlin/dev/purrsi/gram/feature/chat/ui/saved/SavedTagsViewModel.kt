@@ -16,7 +16,6 @@ import dev.purrsi.gram.core.domain.repository.SavedMessagesTagRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.messagePreviewText
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -34,6 +33,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Saved Messages' tags (the owner's board 8, `docs/DESIGN_SYSTEM.md` §6 "Saved Messages tags"): the reactions the user

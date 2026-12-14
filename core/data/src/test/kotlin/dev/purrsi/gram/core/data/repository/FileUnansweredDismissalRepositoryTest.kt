@@ -2,7 +2,6 @@ package dev.purrsi.gram.core.data.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -13,6 +12,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** Dismissed unanswered chats kept on the device by chat, in a file of their own, gone at logout only. */
 class FileUnansweredDismissalRepositoryTest {

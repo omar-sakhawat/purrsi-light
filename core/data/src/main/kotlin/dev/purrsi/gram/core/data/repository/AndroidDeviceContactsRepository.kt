@@ -14,11 +14,11 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.PhoneContact
 import dev.purrsi.gram.core.domain.repository.DeviceContactsRepository
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 
 /**
  * [DeviceContactsRepository] on Android's contacts provider (`ContactsContract`), with `READ_CONTACTS`: one query of

@@ -36,7 +36,6 @@ import dev.purrsi.gram.feature.auth.R
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.UK_INTERNATIONAL
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.answerCountryRequests
 import dev.purrsi.gram.feature.auth.ui.AuthTestFixtures.ok
-import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,6 +50,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 import dev.purrsi.gram.core.ui.R as CoreUiR
 
 /**

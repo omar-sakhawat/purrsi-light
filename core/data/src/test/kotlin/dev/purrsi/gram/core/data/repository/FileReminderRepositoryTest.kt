@@ -3,8 +3,6 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.MessageReminder
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import java.io.File
-import java.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -15,6 +13,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.time.Instant
 
 /** Message reminders kept on the device by message, in a file of their own, gone at logout. */
 class FileReminderRepositoryTest {

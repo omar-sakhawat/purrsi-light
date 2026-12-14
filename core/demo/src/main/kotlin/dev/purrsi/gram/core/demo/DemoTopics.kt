@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.demo
 
 import dev.purrsi.gram.core.tdlib.TdResult
-import kotlin.random.Random
 import org.drinkless.tdlib.TdApi
+import kotlin.random.Random
 
 /**
  * Topics and threads in the demo (`docs/adr/0034-demo-mode-for-store-review.md`): the sample forum's topics (made,

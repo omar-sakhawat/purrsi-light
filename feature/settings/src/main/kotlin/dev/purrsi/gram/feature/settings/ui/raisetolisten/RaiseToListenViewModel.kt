@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.repository.PlaybackSettingsRepository
 import dev.purrsi.gram.core.domain.repository.RaiseToListenSettings
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,6 +16,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the Raise to listen page shows: nothing until the settings are read, then the settings. */
 @Immutable

@@ -17,7 +17,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.domain.model.Wallpaper
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
-import kotlin.math.abs
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -28,6 +27,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import kotlin.math.abs
 
 /**
  * Layers in a [WallpaperFrame] draw one wallpaper across it: a layer lower in the frame shows the part of the

@@ -1,9 +1,9 @@
 package dev.purrsi.gram.core.domain.model
 
 import dev.purrsi.gram.core.common.result.DomainError
-import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import java.time.Instant
 
 /**
  * A contact of the phone's address book, as contacts sync reads it (`docs/adr/0011-contacts-sync.md`): its display

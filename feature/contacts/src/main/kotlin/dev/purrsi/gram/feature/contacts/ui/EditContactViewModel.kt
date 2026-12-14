@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.domain.model.ProfileLimits
 import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.core.domain.repository.SharePhoneNumberRepository
 import dev.purrsi.gram.core.navigation.EditContactRoute
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -25,6 +23,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Editing Telegram user [userId] as a contact, or adding them to the contacts (`REQUIREMENTS.md` FR-P1), as [uiState]:

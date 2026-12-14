@@ -18,7 +18,6 @@ import dev.purrsi.gram.core.domain.repository.AppearanceRepository
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the Appearance page shows (`REQUIREMENTS.md` FR-S2): nothing until the settings are read, then the settings. */
 @Immutable

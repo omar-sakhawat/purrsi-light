@@ -15,7 +15,6 @@ import dev.purrsi.gram.feature.calls.engine.RemoteVideo
 import dev.purrsi.gram.feature.calls.engine.VideoFrameSink
 import dev.purrsi.gram.feature.calls.engine.VideoQuality
 import dev.purrsi.gram.feature.calls.system.SystemEndCause
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,6 +27,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.seconds
 
 /** The call state machine: TDLib's signaling, the engine, Telecom, the service and the tones, one call at a time. */
 @OptIn(ExperimentalCoroutinesApi::class)

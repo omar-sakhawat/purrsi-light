@@ -5,9 +5,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.Default
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
+import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineDispatcher
 
 /**
  * Makes the TDLib clients of the accounts after the first (`docs/adr/0031-multiple-accounts.md`), each with its own

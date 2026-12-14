@@ -9,9 +9,9 @@ import dev.purrsi.gram.core.domain.model.InviteLinkSettings
 import dev.purrsi.gram.core.domain.model.InviteLinksPage
 import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [InviteLinkRepository] on TDLib: `getChatInviteLinks` (paged by the date and link of the last one),

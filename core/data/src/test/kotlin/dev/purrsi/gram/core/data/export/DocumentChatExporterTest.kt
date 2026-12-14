@@ -25,13 +25,6 @@ import dev.purrsi.gram.core.domain.model.ServiceAction
 import dev.purrsi.gram.core.domain.repository.ChatExportAccess
 import dev.purrsi.gram.core.domain.repository.ChatExportOutcome
 import dev.purrsi.gram.core.domain.repository.ChatExportRepository
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.IOException
-import java.io.OutputStream
-import java.time.Clock
-import java.time.Instant
-import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.CompletableDeferred
@@ -48,6 +41,13 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.io.OutputStream
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 
 /**
  * [DocumentChatExporter] with a folder in memory ([FakeDocumentTree]) and a [FakeExportRepository]: the history read

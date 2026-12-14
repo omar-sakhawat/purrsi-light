@@ -1,5 +1,9 @@
 package dev.purrsi.gram.push
 
+import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Test
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.KeyPair
@@ -11,10 +15,6 @@ import java.security.spec.ECPoint
 import java.security.spec.ECPrivateKeySpec
 import java.security.spec.ECPublicKeySpec
 import java.util.Base64
-import org.junit.jupiter.api.Assertions.assertArrayEquals
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Test
 
 /** [WebPushCrypto] against RFC 8291's own example (§5, Appendix A): its keys, salt, secret and message. */
 class WebPushCryptoTest {

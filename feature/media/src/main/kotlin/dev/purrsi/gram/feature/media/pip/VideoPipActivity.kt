@@ -35,8 +35,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.media.R
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

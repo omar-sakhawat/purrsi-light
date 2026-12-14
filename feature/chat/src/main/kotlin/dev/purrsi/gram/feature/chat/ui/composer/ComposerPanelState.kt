@@ -59,10 +59,10 @@ import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanel
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelEvent
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelUiState
 import dev.purrsi.gram.feature.chat.ui.panel.GifCaption
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

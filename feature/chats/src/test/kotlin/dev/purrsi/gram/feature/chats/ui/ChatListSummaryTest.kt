@@ -10,7 +10,6 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.draft
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.message
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
-import java.time.Duration
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Duration
 
 /** The Chats tab header's summary ([ChatListViewModel.summary]): the status line's counts and the account's avatar. */
 @OptIn(ExperimentalCoroutinesApi::class)

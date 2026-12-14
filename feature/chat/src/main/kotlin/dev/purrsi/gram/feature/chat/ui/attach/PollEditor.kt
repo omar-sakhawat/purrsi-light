@@ -11,10 +11,10 @@ import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.NewPoll
 import dev.purrsi.gram.core.domain.model.NewPollOption
 import dev.purrsi.gram.core.domain.model.PollLimits
-import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import java.util.Locale
 
 /**
  * What the form of a new poll holds (`REQUIREMENTS.md` FR-C5; `docs/DESIGN_SYSTEM.md` §6 "New poll"): the question, a

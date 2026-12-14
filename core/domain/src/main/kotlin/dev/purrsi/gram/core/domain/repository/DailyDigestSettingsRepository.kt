@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.domain.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
-import java.time.LocalTime
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalTime
 
 /**
  * The Daily digest's settings (`REQUIREMENTS.md` FR-X23, Settings → Notifications): whether the morning notification

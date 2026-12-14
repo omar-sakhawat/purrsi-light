@@ -10,8 +10,8 @@ import dev.purrsi.gram.core.domain.model.PollLimits
 import dev.purrsi.gram.core.domain.model.PollVoters
 import dev.purrsi.gram.core.domain.repository.PollRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [PollRepository] on `setPollAnswer`, `stopPoll`, `getPollVoters` and `addPollOption`, without a cache: TDLib marks a

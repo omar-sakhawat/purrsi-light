@@ -1,11 +1,11 @@
 package dev.purrsi.gram.feature.miniapp
 
 import dev.purrsi.gram.core.domain.model.DeviceLocation
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * One fix of the device's location for a Mini App's page (`docs/adr/0044-mini-apps.md` point 6): the first within

@@ -12,9 +12,9 @@ import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.AuthRepository
 import dev.purrsi.gram.core.domain.repository.NotificationRepository
 import dev.purrsi.gram.core.domain.repository.awaitLoggedIn
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Carries out a [NotificationAction] once TDLib is ready: the process may have been started for this, and TDLib then

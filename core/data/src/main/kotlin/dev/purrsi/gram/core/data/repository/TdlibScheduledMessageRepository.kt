@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.model.MessageSchedule
 import dev.purrsi.gram.core.domain.model.ScheduledMessage
 import dev.purrsi.gram.core.domain.repository.ScheduledMessageRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.toImmutableList
@@ -28,6 +27,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [ScheduledMessageRepository] on TDLib, without a cache: each collection asks for the chat's scheduled messages

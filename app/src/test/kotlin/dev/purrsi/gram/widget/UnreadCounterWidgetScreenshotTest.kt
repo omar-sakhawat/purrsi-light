@@ -19,7 +19,6 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.ThemePalette
 import dev.purrsi.gram.core.ui.theme.themeColorScheme
-import kotlin.math.roundToInt
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,6 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import kotlin.math.roundToInt
 
 /**
  * Goldens of the unread counter widget ([UnreadCounterContent], board 33) as the launcher shows it, at a 2 × 1

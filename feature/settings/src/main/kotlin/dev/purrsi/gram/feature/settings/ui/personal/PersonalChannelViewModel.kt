@@ -9,7 +9,6 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.PersonalChannelRepository
 import dev.purrsi.gram.core.domain.repository.ProfileRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
@@ -21,6 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the Personal channel page shows. */
 @Immutable

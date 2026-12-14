@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.navigation.StoryAlbumPickerRoute
 import dev.purrsi.gram.feature.media.storyalbum.FakeStoryAlbumRepository.Companion.story
 import dev.purrsi.gram.feature.media.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.media.ui.FakeWallClock
-import java.time.Instant
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -25,6 +23,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.util.Locale
 
 /**
  * Picking stories for one of the user's albums (owner decision 2026-11-20): a new album's from the profile, stories to

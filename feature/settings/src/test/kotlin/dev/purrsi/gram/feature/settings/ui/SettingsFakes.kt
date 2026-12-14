@@ -2,11 +2,11 @@ package dev.purrsi.gram.feature.settings.ui
 
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.ui.time.TimePatterns
+import kotlinx.coroutines.flow.MutableStateFlow
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.util.Locale
-import kotlinx.coroutines.flow.MutableStateFlow
 
 /** A clock at [now] in UTC. */
 class FakeWallClock(

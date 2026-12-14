@@ -7,7 +7,6 @@ import dev.purrsi.gram.core.testing.FakeLocalChatNamesRepository
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.ME
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.NOW
 import dev.purrsi.gram.feature.chats.ui.SearchViewModel.Companion.DEBOUNCE_MILLIS
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /**
  * The search chips' counts ([SearchUiState.counts], `docs/DESIGN_SYSTEM.md` §6 "Global search"): TDLib's totals from

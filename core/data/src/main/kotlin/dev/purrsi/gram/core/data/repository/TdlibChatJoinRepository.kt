@@ -11,9 +11,9 @@ import dev.purrsi.gram.core.domain.model.GroupKind
 import dev.purrsi.gram.core.domain.model.JoinResult
 import dev.purrsi.gram.core.domain.repository.ChatJoinRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [ChatJoinRepository] on TDLib's `checkChatInviteLink`, `joinChatByInviteLink` and `joinChat`, each a request to

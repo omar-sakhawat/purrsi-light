@@ -5,11 +5,11 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
-import kotlinx.coroutines.flow.first
 
 /** WorkManager's side of the Daily digest's scheduling, a seam for tests. */
 internal interface DailyDigestWork {

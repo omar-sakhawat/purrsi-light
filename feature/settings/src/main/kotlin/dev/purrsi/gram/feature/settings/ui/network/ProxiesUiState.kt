@@ -3,8 +3,8 @@ package dev.purrsi.gram.feature.settings.ui.network
 import androidx.compose.runtime.Immutable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.SavedProxy
-import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
+import kotlin.time.Duration
 
 /** What the Proxy page shows (`docs/adr/0027-proxies.md`). */
 @Immutable

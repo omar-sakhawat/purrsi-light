@@ -2,8 +2,6 @@ package dev.purrsi.gram.buildlogic
 
 import com.android.build.api.variant.BuiltArtifactsLoader
 import com.android.build.api.variant.FilterConfiguration
-import java.io.File
-import java.util.Locale
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
@@ -17,6 +15,8 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
+import java.io.File
+import java.util.Locale
 
 /**
  * The APK size budget of `docs/PERFORMANCE.md` §1: at most [ARM64_BUDGET_BYTES] for the arm64-v8a APK, which most

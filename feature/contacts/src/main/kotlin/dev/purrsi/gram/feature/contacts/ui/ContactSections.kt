@@ -1,11 +1,11 @@
 package dev.purrsi.gram.feature.contacts.ui
 
 import dev.purrsi.gram.core.domain.model.User
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 
 // How the contacts list groups and filters its contacts (ContactsViewModel), pure functions on the JVM.
 

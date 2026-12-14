@@ -7,9 +7,9 @@ import dev.purrsi.gram.core.data.mapper.toMessage
 import dev.purrsi.gram.core.domain.model.MessageThread
 import dev.purrsi.gram.core.domain.repository.MessageThreadRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [MessageThreadRepository] on TDLib's `getMessageThread`, without a cache: the conversation of a thread asks once as

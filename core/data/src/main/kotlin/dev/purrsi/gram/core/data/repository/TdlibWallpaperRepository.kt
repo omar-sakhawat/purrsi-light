@@ -13,10 +13,6 @@ import dev.purrsi.gram.core.domain.model.Wallpaper
 import dev.purrsi.gram.core.domain.model.WallpaperChoice
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +21,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * [WallpaperRepository] on TDLib (`docs/TDLIB.md` "Backgrounds"): two [TdlibUpdateCache] stores, the account's

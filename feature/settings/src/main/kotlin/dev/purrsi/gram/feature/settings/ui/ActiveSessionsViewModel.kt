@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.domain.repository.SessionRepository
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.bidiIsolated
 import dev.purrsi.gram.feature.settings.R
-import java.time.Instant
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
@@ -26,6 +24,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import javax.inject.Inject
 
 /**
  * The Active sessions page (`REQUIREMENTS.md` FR-S1): the account's sessions, this device first, then new logins,

@@ -9,12 +9,12 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chat.ui.ChatPlayback
 import dev.purrsi.gram.feature.chat.ui.player.NowPlaying
 import dev.purrsi.gram.feature.chat.ui.player.lines
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /**
  * What the player pill shows (NA-01): [title] over [subtitle] (a voice message's sender over its chat, a song's title

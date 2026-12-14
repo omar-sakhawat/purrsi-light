@@ -22,11 +22,11 @@ import dev.purrsi.gram.core.domain.model.ShareResult
 import dev.purrsi.gram.core.domain.model.SharedContent
 import dev.purrsi.gram.core.domain.repository.ShareRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [ShareRepository] on TDLib: the shared files are prepared once ([AttachmentPreparer], into `UploadFiles`' cache, on

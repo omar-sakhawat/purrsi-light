@@ -15,7 +15,6 @@ import dev.purrsi.gram.core.ui.component.DeleteKind
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures
 import dev.purrsi.gram.feature.chat.ui.FakeChatRepository
-import java.lang.reflect.Proxy
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +32,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.lang.reflect.Proxy
 
 /** The end of the conversation's "More options" ([ChatMenuViewModel], `docs/DESIGN_SYSTEM.md` §13.5). */
 @OptIn(ExperimentalCoroutinesApi::class)

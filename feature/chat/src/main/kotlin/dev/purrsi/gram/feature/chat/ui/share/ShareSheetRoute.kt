@@ -15,10 +15,10 @@ import dev.purrsi.gram.core.domain.model.ShareResult
 import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.feature.chat.R
-import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The share destination (`ShareRoute` of `:core:navigation`): the share sheet ([ShareBottomSheet]) for its

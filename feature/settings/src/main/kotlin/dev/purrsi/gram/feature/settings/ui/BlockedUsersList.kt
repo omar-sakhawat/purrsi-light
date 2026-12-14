@@ -43,9 +43,9 @@ import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
-import java.text.NumberFormat
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import java.text.NumberFormat
 
 // The list of the Blocked users page: its rows, one segmented group, and loading more as its end comes near.
 

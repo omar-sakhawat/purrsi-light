@@ -7,8 +7,8 @@ import dev.purrsi.gram.core.data.mapper.toNetworkUsage
 import dev.purrsi.gram.core.domain.model.NetworkUsage
 import dev.purrsi.gram.core.domain.repository.NetworkUsageRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [NetworkUsageRepository] on TDLib's `getNetworkStatistics` (every session since the last reset, not only this one)

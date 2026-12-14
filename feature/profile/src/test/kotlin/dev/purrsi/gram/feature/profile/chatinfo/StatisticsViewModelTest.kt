@@ -22,7 +22,6 @@ import dev.purrsi.gram.feature.profile.chatinfo.stats.StatisticsEvent
 import dev.purrsi.gram.feature.profile.chatinfo.stats.StatisticsUiState
 import dev.purrsi.gram.feature.profile.chatinfo.stats.StatisticsViewModel
 import dev.purrsi.gram.feature.profile.chatinfo.stats.Trend
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -33,6 +32,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /**
  * The statistics page on a fake [ChatStatisticsRepository] (Telegram's chart JSON is parsed by the real repository,

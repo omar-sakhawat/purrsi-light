@@ -9,7 +9,6 @@ import dev.purrsi.gram.core.domain.model.ChatNote
 import dev.purrsi.gram.core.domain.model.KeywordHit
 import dev.purrsi.gram.core.domain.model.MessageReminder
 import dev.purrsi.gram.core.domain.model.Snippet
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -17,6 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.Instant
 
 /** A backup body's sections in JSON and back. On Robolectric for Android's `org.json`. */
 @RunWith(RobolectricTestRunner::class)

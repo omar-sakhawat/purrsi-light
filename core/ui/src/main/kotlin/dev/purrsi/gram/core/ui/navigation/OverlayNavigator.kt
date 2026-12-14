@@ -50,12 +50,12 @@ import androidx.navigation.compose.LocalOwnersProvider
 import androidx.navigation.get
 import dev.purrsi.gram.core.ui.trace.OverlayTrace
 import dev.purrsi.gram.core.ui.transition.LocalAnimationsPaused
-import kotlin.reflect.KClass
-import kotlin.reflect.KType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.reflect.KClass
+import kotlin.reflect.KType
 
 /**
  * Overlay destinations: full-window screens that Navigation shows above the screen below without leaving it, as it

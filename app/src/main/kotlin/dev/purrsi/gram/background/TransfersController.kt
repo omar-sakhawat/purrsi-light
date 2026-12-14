@@ -7,8 +7,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.repository.TransferRepository
 import dev.purrsi.gram.core.notifications.TransfersWorker
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -16,6 +14,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Starts [TransfersWorker], which keeps the app running while the files the user sends and downloads are on their way

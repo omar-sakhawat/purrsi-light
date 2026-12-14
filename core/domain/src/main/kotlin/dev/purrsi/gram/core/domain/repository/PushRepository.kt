@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.domain.repository
 
 import dev.purrsi.gram.core.common.result.Outcome
-import kotlin.time.Duration
 import kotlinx.coroutines.flow.StateFlow
+import kotlin.time.Duration
 
 /**
  * Push notifications for one account (`REQUIREMENTS.md` FR-N3, `docs/adr/0004-push-delivery.md`): the device's push

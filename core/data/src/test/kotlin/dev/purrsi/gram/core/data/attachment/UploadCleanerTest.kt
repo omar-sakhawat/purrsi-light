@@ -11,10 +11,6 @@ import dev.purrsi.gram.core.testing.TdApiFixtures.updateDeleteMessages
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateMessageSendFailed
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateMessageSendSucceeded
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateNewMessage
-import java.io.File
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -26,6 +22,10 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.milliseconds
 
 /** When [UploadCleaner] deletes the copies of files being sent, and when it keeps them. */
 @OptIn(ExperimentalCoroutinesApi::class)

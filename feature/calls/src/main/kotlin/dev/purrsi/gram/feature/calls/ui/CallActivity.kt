@@ -45,10 +45,10 @@ import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.engine.ScreenCaptureConsent
 import dev.purrsi.gram.feature.calls.service.CallActionReceiver
 import dev.purrsi.gram.feature.calls.ui.invite.InvitePeopleSheet
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /**
  * The call screen as an activity of its own (`docs/adr/0018-calls-and-telecom.md`): it shows over the lock screen and

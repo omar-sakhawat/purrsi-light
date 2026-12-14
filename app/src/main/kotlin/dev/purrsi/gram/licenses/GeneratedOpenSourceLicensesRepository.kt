@@ -11,9 +11,6 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.OpenSourceLibrary
 import dev.purrsi.gram.core.domain.model.OpenSourceLicense
 import dev.purrsi.gram.core.domain.repository.OpenSourceLicensesRepository
-import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -23,6 +20,9 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [OpenSourceLicensesRepository] on the list the build generates (`docs/adr/0002-open-source-licenses.md`):

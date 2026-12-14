@@ -20,8 +20,6 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.message
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.user
 import dev.purrsi.gram.feature.chat.ui.forward.ForwardResults
 import dev.purrsi.gram.feature.chat.ui.forward.ForwardViewModel
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -34,6 +32,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 
 /**
  * The forward destination's view model (`ForwardRoute`, the media viewer's Forward): it opens the conversation's sheet

@@ -9,10 +9,10 @@ import dev.purrsi.gram.core.data.updates.updateRouter
 import dev.purrsi.gram.core.domain.model.Animation
 import dev.purrsi.gram.core.domain.repository.SavedGifRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [SavedGifRepository] on TDLib: `getSavedAnimations`, read again on `updateSavedAnimations` (which carries only file

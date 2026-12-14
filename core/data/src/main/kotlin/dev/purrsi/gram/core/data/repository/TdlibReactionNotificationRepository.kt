@@ -8,14 +8,14 @@ import dev.purrsi.gram.core.domain.model.ReactionNotificationSettings
 import dev.purrsi.gram.core.domain.model.ReactionNotificationSource
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [ReactionNotificationRepository] on TDLib: the settings from `updateReactionNotificationSettings` (a

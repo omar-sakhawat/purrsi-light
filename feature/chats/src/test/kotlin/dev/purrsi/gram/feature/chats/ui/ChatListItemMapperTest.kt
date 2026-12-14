@@ -8,12 +8,12 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.NOW
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.message
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.user
-import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.collections.immutable.persistentMapOf
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import java.time.ZoneOffset
+import java.util.Locale
 
 /** Rows made again only when what they show changed (`docs/PERFORMANCE.md` §4), muted words matched once a message. */
 class ChatListItemMapperTest {

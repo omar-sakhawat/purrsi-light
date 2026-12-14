@@ -9,10 +9,6 @@ import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
 import dev.purrsi.gram.core.testing.FakeFocusRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
-import java.time.DayOfWeek
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableSet
@@ -34,6 +30,10 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 
 /** The chat list's Focus pill and switcher (board 31), on the clock's minute in UTC. */
 @OptIn(ExperimentalCoroutinesApi::class)

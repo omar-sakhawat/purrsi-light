@@ -14,8 +14,6 @@ import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.feature.calls.ui.CameraAccess
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -24,6 +22,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import java.util.Locale
+import javax.inject.Inject
 
 /** What "Start a call" shows (`docs/DESIGN_SYSTEM.md` §6 "Recent calls"). */
 @Immutable

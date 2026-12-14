@@ -16,9 +16,6 @@ import androidx.compose.ui.unit.Density
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.navigation.TopLevelDestination
-import java.lang.reflect.Proxy
-import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.concurrent.thread
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -27,6 +24,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.lang.reflect.Proxy
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 
 /**
  * [NavigationLabelWidths.warmUp] on its background thread racing the first frame, whose [PurrsiNavigationBar]

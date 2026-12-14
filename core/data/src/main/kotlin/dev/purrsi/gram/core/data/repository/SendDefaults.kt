@@ -2,8 +2,8 @@ package dev.purrsi.gram.core.data.repository
 
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.repository.ComposerSettingsRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
+import javax.inject.Inject
 
 /**
  * What a message's [SendOptions] leave to the user's settings, filled in as it is sent: the notification sound, from

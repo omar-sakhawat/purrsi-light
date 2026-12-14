@@ -4,8 +4,6 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
-import java.io.File
-import java.io.InputStream
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -16,6 +14,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.io.InputStream
 
 /** How [AttachmentPreparer] copies and prepares picked files, and that it leaves nothing behind when it fails. */
 class AttachmentPreparerTest {

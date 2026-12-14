@@ -3,7 +3,6 @@ package dev.purrsi.gram.core.ui.image
 import android.graphics.Bitmap
 import android.graphics.Color
 import dev.purrsi.gram.core.domain.model.Minithumbnail
-import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
@@ -13,6 +12,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
+import java.io.ByteArrayOutputStream
 
 /**
  * [blurredMinithumbnail]: a minithumbnail decoded and blurred once at its own size, then the same bitmap for every

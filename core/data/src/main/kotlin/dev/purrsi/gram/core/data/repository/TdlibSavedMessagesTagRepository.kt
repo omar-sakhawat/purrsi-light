@@ -15,12 +15,12 @@ import dev.purrsi.gram.core.domain.model.SavedMessagesTag
 import dev.purrsi.gram.core.domain.model.TaggedMessages
 import dev.purrsi.gram.core.domain.repository.SavedMessagesTagRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [SavedMessagesTagRepository] on TDLib: `getSavedMessagesTags` of all of Saved Messages (topic 0), read again on its

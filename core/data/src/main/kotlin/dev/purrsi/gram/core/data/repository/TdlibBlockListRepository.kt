@@ -9,9 +9,9 @@ import dev.purrsi.gram.core.domain.model.BlockedSendersPage
 import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.repository.BlockListRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [BlockListRepository] on TDLib's main block list (`blockListMain`): `getBlockedMessageSenders` and

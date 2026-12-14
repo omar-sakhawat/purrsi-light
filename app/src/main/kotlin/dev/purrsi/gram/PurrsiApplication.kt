@@ -39,11 +39,11 @@ import dev.purrsi.gram.startup.asyncTraceSection
 import dev.purrsi.gram.ui.NavigationLabelWidths
 import dev.purrsi.gram.widget.ConversationWidgetUpdater
 import dev.purrsi.gram.widget.RecentChatsWidgetUpdater
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltAndroidApp
 class PurrsiApplication :

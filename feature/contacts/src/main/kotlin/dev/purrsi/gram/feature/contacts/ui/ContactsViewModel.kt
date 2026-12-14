@@ -16,9 +16,6 @@ import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.core.domain.repository.ContactSyncRepository
 import dev.purrsi.gram.core.ui.contactsync.ContactSyncController
 import dev.purrsi.gram.core.ui.time.TimePatterns
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -39,6 +36,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The Contacts tab (`REQUIREMENTS.md` FR-P1) as [uiState]. Events come in through [onEvent]; opening a chat, the

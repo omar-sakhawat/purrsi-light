@@ -5,7 +5,6 @@ import dev.purrsi.gram.core.domain.model.ConnectionStatus.Connecting
 import dev.purrsi.gram.core.domain.model.ConnectionStatus.Ready
 import dev.purrsi.gram.core.domain.model.ConnectionStatus.Updating
 import dev.purrsi.gram.core.domain.model.ConnectionStatus.WaitingForNetwork
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -16,6 +15,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 /** The header's connection state ([pacedForPill]): a state that is not Ready shows once it lasted a second. */
 @OptIn(ExperimentalCoroutinesApi::class)

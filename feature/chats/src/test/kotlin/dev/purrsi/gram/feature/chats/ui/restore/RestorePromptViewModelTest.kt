@@ -5,7 +5,6 @@ import dev.purrsi.gram.core.domain.model.BackupFolder
 import dev.purrsi.gram.core.testing.FakeBackupFolderRepository
 import dev.purrsi.gram.core.testing.FakeBackupSettingsRepository
 import dev.purrsi.gram.core.testing.FakeDemoRepository
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +21,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 /**
  * The chat list's restore card: the kept folder's newest backup, or after a sign-in the offer to restore from a file

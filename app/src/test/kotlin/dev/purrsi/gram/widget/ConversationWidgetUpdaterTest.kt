@@ -30,7 +30,6 @@ import dev.purrsi.gram.core.testing.TdApiFixtures.messages
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateNewChat
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateUser
 import dev.purrsi.gram.core.testing.TdApiFixtures.user
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +48,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The Conversation widget's content ([ConversationWidgetUpdater]): the real repositories on a [FakeTdlibClient], the

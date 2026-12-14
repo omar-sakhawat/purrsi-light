@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.ui.sticker
 
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.File
 
 /** [VideoStickerDecoder] on the test stickers of [WebmReaderTest], with decoders that are never opened. */
 class VideoStickerDecoderTest {

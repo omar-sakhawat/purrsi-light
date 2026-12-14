@@ -27,11 +27,11 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
+import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Restoring a backup (`docs/DESIGN_SYSTEM.md` §6 "Backup & restore"): its password ([RestoreStep.Password], "Wrong

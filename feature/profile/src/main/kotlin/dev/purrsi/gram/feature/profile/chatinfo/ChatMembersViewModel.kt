@@ -31,11 +31,6 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.core.ui.time.UserStatusFormatter
 import dev.purrsi.gram.feature.profile.R
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.mutate
@@ -61,6 +56,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

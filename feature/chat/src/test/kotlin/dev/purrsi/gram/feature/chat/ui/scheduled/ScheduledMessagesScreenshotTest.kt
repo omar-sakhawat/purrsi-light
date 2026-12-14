@@ -16,8 +16,6 @@ import dev.purrsi.gram.feature.chat.ui.ScreenshotVariant
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.goldenPath
 import dev.purrsi.gram.feature.chat.ui.preview.ScheduledPreviewData
-import java.time.Instant
-import java.util.TimeZone
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.After
 import org.junit.Before
@@ -26,6 +24,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.Instant
+import java.util.TimeZone
 
 /**
  * Goldens of the scheduled messages (`docs/DESIGN_SYSTEM.md` §6 "Scheduled messages", "Scheduled messages bar") on a

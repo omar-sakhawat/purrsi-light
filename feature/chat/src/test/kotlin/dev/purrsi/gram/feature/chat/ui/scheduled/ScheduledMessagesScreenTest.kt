@@ -18,7 +18,6 @@ import dev.purrsi.gram.feature.chat.ui.ChatScreen
 import dev.purrsi.gram.feature.chat.ui.ComponentActivityRegistration
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.preview.ScheduledPreviewData
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -27,6 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.time.Instant
 
 /**
  * The scheduled messages in use (`REQUIREMENTS.md` FR-C5): the conversation's bar opens them, a bubble's tap and long

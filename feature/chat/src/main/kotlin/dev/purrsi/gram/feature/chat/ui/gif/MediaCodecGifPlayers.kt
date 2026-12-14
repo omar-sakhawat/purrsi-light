@@ -4,13 +4,13 @@ import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.view.Surface
-import java.io.IOException
-import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.io.IOException
+import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * [GifPlayers] on one hardware decoder ([decoderName]) per GIF, in a `MediaCodec` loop on [dispatcher], never the main

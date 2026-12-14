@@ -16,9 +16,9 @@ import dev.purrsi.gram.core.domain.model.OwnershipTransferCheck
 import dev.purrsi.gram.core.domain.model.SlowModeDelays
 import dev.purrsi.gram.core.domain.repository.GroupAdministrationRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [GroupAdministrationRepository] on TDLib: `setChatTitle`, `setChatDescription`, `setChatPhoto` (a static photo

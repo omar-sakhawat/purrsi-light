@@ -7,11 +7,11 @@ import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.model.AccentColorOption
 import dev.purrsi.gram.core.domain.repository.AccentColorRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [AccentColorRepository] on TDLib: a [TdlibUpdateCache] of `updateAccentColors`, which TDLib sends once per start and

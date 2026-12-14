@@ -13,9 +13,6 @@ import dev.purrsi.gram.core.domain.model.ConferenceVerification
 import dev.purrsi.gram.core.domain.repository.ConferenceCallRepository
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
@@ -27,6 +24,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * [ConferenceCallRepository] on TDLib's group calls outside chats. TDLib announces the verification

@@ -27,9 +27,9 @@ import dev.purrsi.gram.core.ui.text.bidiIsolated
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.messagePreviewText
 import dev.purrsi.gram.core.ui.text.resolve
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Rings a message reminder ([ReminderAlarms]): once TDLib is ready, if the reminder still stands as it was scheduled

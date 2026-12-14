@@ -51,8 +51,8 @@ import dev.purrsi.gram.feature.profile.ui.IdRow
 import dev.purrsi.gram.feature.profile.ui.ProfileGroup
 import dev.purrsi.gram.feature.profile.ui.ProfileRow
 import dev.purrsi.gram.feature.profile.ui.profileRowColors
-import java.text.NumberFormat
 import kotlinx.coroutines.flow.flowOf
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

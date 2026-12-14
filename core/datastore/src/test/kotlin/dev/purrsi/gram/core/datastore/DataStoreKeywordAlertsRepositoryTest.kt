@@ -3,7 +3,6 @@ package dev.purrsi.gram.core.datastore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import dev.purrsi.gram.core.domain.model.KeywordAlertSettings
 import dev.purrsi.gram.core.domain.model.KeywordScope
-import java.io.File
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
@@ -13,6 +12,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** [DataStoreKeywordAlertsRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreKeywordAlertsRepositoryTest {

@@ -1,7 +1,6 @@
 package dev.purrsi.gram.core.data.repository
 
 import dev.purrsi.gram.core.data.di.AccountScoped
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -11,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
 /**
  * The chats whose conversation is on screen: opened with `openChat` and not closed yet, counted per chat as TDLib

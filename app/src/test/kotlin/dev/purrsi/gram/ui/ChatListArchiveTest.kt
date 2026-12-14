@@ -30,8 +30,6 @@ import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicBoolean
 import org.drinkless.tdlib.TdApi
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -40,6 +38,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import dev.purrsi.gram.feature.chats.R as ChatsR
 
 /**

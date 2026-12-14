@@ -11,15 +11,15 @@ import dev.purrsi.gram.feature.chat.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chat.ui.GroupPosition
 import dev.purrsi.gram.feature.chat.ui.MessageState
 import dev.purrsi.gram.feature.chat.ui.assertUniqueKeys
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneOffset
-import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotSame
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.util.Locale
 
 /**
  * [PinnedItemMapper] (`docs/DESIGN_SYSTEM.md` §13.5 "Pinned messages page"): the pins as the conversation's bubbles,

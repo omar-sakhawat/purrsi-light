@@ -13,7 +13,6 @@ import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.repository.ChatFolderRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.navigation.ChatFolderInviteRoute
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The sheet of shared folder link [inviteLink] (`t.me/addlist/…`, `REQUIREMENTS.md` FR-L3): asks Telegram what the

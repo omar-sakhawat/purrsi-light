@@ -51,8 +51,8 @@ import dev.purrsi.gram.feature.chat.ui.ChatEvent
 import dev.purrsi.gram.feature.chat.ui.checklist.ChecklistSheet
 import dev.purrsi.gram.feature.chat.ui.composer.ScheduleDialog
 import dev.purrsi.gram.feature.chat.ui.composer.SendButton
-import java.time.Instant
 import kotlinx.coroutines.launch
+import java.time.Instant
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

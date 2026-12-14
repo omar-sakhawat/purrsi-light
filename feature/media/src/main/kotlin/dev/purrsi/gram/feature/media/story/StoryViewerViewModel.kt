@@ -33,8 +33,6 @@ import dev.purrsi.gram.core.domain.repository.StoryRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.StoryViewerRoute
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
-import javax.inject.Inject
-import kotlin.time.TimeSource
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
@@ -60,6 +58,8 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.time.TimeSource
 
 /**
  * The stories viewer, read only (`docs/ROADMAP.md` M6; `docs/DESIGN_SYSTEM.md` §6, Story viewer): the chats of the

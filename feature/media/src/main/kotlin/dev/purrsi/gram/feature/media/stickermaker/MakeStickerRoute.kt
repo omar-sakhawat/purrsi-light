@@ -31,11 +31,11 @@ import dev.purrsi.gram.core.ui.image.TdlibFileImage
 import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.feature.media.R
-import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 
 /**
  * Making a sticker from a photo, full screen (boards 14a, 14b): hoists its [MakeStickerViewModel], draws the photo

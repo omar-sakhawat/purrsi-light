@@ -12,14 +12,14 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.domain.repository.DirectShareRepository
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * The long-lived conversation shortcuts of chats (Android 11+): of chats with notifications, which make Android show

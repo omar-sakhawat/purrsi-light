@@ -60,8 +60,8 @@ import dev.purrsi.gram.core.ui.transition.rememberSeekableSteps
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.account.StepText
-import java.text.NumberFormat
 import kotlinx.collections.immutable.ImmutableList
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

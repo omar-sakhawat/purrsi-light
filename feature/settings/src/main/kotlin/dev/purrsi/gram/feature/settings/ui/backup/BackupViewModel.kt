@@ -9,7 +9,6 @@ import dev.purrsi.gram.core.domain.repository.AutomaticBackupRepository
 import dev.purrsi.gram.core.domain.repository.BackupFolderRepository
 import dev.purrsi.gram.core.domain.repository.BackupRepository
 import dev.purrsi.gram.core.domain.repository.DeviceAccountsRepository
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The Backup & restore page (`docs/adr/0039-local-backup-and-restore.md`): the kept folder and its newest backup from

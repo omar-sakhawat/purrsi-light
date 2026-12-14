@@ -12,7 +12,6 @@ import dev.purrsi.gram.core.domain.model.BubbleCorners
 import dev.purrsi.gram.core.domain.model.ChatAppearance
 import dev.purrsi.gram.core.domain.repository.AppearanceRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the Chat appearance page shows: nothing until the settings are read, then the settings. */
 @Immutable

@@ -7,8 +7,6 @@ import dev.purrsi.gram.core.domain.model.DeviceAccount
 import dev.purrsi.gram.core.domain.model.DeviceAccountLimits
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.domain.repository.DeviceAccountsRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -19,6 +17,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [DeviceAccountsRepository] over [Accounts]: each signed-in account's user and unread chats, without its locked chats,

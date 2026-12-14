@@ -49,7 +49,6 @@ import dev.purrsi.gram.ui.ChatsScript.ADA
 import dev.purrsi.gram.ui.ChatsScript.ADA_TITLE
 import dev.purrsi.gram.ui.ChatsScript.GRACE
 import dev.purrsi.gram.ui.ChatsScript.GRACE_TITLE
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -59,6 +58,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import javax.inject.Inject
 
 /**
  * The ways into a chat from outside the app (`docs/adr/0049-chat-list-under-the-conversation.md` §2): a notification,

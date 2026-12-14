@@ -26,7 +26,6 @@ import dev.purrsi.gram.feature.chat.ui.OverlayCopies
 import dev.purrsi.gram.feature.chat.ui.PollEffect
 import dev.purrsi.gram.feature.chat.ui.PollEvent
 import dev.purrsi.gram.feature.chat.ui.findById
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
@@ -49,6 +48,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The polls of chat [chatId]'s messages (`REQUIREMENTS.md` FR-C4), for `ChatViewModel`: voting, taking a vote back,

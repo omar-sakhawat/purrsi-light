@@ -10,7 +10,6 @@ import dev.purrsi.gram.core.domain.model.FoundMessage
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.MentionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.async
@@ -19,6 +18,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [MentionRepository] on TDLib, without a cache. td_api.tl's `searchMessages`, the search across chats, does not take

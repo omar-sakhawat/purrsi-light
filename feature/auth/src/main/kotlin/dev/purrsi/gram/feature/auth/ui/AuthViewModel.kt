@@ -24,10 +24,6 @@ import dev.purrsi.gram.core.ui.phone.PhoneNumberForm
 import dev.purrsi.gram.core.ui.text.isPlausibleEmailAddress
 import dev.purrsi.gram.core.ui.time.timeLeft
 import dev.purrsi.gram.core.ui.time.wholeSecondsRoundedUp
-import javax.inject.Inject
-import kotlin.time.ComparableTimeMark
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -37,6 +33,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.time.ComparableTimeMark
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * The login flow (`REQUIREMENTS.md` §5.1, `docs/TDLIB.md` authorization state machine): one [uiState] for every step,
@@ -820,7 +820,7 @@ class AuthViewModel internal constructor(
          * Purrsi's own privacy policy, the website's page made from `PRIVACY.md` (`docs/PLAY_STORE.md` §8: the same
          * URL as Play Console's and About's).
          */
-        const val PURRSI_PRIVACY_POLICY_URL = "https://purrsi.sakhavat.dev/privacy/"
+        const val PURRSI_PRIVACY_POLICY_URL = "https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md"
 
         /** Telegram's limit for first and last names (td/telegram/AuthManager.h). */
         const val MAX_NAME_LENGTH = 64

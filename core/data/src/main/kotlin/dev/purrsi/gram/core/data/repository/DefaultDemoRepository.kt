@@ -3,9 +3,9 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.data.di.Accounts
 import dev.purrsi.gram.core.demo.DemoIncomingCall
 import dev.purrsi.gram.core.domain.repository.DemoRepository
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.flow.StateFlow
 
 /** [DemoRepository] over [Accounts], which keeps the demo's graph beside the accounts. */
 @Singleton

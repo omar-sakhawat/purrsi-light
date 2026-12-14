@@ -2,7 +2,6 @@ package dev.purrsi.gram.feature.settings.ui.notifications
 
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettings
 import dev.purrsi.gram.core.testing.FakeDailyDigestSettingsRepository
-import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -18,6 +17,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.LocalTime
 
 /** The Daily digest's settings (`REQUIREMENTS.md` FR-X23): what is saved shows, and what cannot be saved says so. */
 @OptIn(ExperimentalCoroutinesApi::class)

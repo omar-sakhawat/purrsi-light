@@ -7,8 +7,6 @@ import dev.purrsi.gram.feature.media.storyalbum.FakeStoryAlbumRepository.Compani
 import dev.purrsi.gram.feature.media.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.media.ui.FakeUserRepository
 import dev.purrsi.gram.feature.media.ui.FakeWallClock
-import java.time.Instant
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,6 +22,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.util.Locale
 
 /**
  * A profile's Stories tab (owner decision 2026-11-20): its albums with their counts above its stories with their days,

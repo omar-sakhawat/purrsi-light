@@ -12,7 +12,6 @@ import dev.purrsi.gram.core.domain.repository.MiniAppSettingsRepository
 import dev.purrsi.gram.core.domain.repository.OauthLoginRepository
 import dev.purrsi.gram.core.domain.repository.WebViewSupportRepository
 import dev.purrsi.gram.feature.chat.ui.bot.BotStartInbox
-import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +21,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Opens Telegram links: from another app (`MainActivity`'s intents, through `OpenLinkEffect`) and tapped in the app

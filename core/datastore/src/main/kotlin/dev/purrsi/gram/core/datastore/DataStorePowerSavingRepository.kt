@@ -14,13 +14,13 @@ import dev.purrsi.gram.core.domain.model.PowerSavingMode
 import dev.purrsi.gram.core.domain.model.PowerSavingPart
 import dev.purrsi.gram.core.domain.model.PowerSavingSettings
 import dev.purrsi.gram.core.domain.repository.PowerSavingRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [PowerSavingRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). The mode is stored by

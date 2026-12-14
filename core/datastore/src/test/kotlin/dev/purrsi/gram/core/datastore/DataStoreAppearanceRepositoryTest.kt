@@ -23,8 +23,6 @@ import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.GroupBubbles
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.model.ThemePalette
-import java.io.File
-import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -38,6 +36,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.io.IOException
 
 /** [DataStoreAppearanceRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreAppearanceRepositoryTest {

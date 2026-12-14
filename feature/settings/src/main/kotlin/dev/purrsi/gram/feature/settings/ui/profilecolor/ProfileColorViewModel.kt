@@ -11,7 +11,6 @@ import dev.purrsi.gram.core.domain.model.AccentColorOption
 import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.repository.AccentColorRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
@@ -23,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the "Your color" page shows (`docs/DESIGN_SYSTEM.md` §6 "Your color"). */
 @Immutable

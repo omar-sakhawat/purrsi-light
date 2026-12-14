@@ -5,12 +5,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.ThemePalette
-import kotlin.math.max
-import kotlin.math.min
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * The contrast every color theme keeps, at every contrast level, light, dark and AMOLED black (`REQUIREMENTS.md` §6.3,

@@ -13,7 +13,6 @@ import dev.purrsi.gram.core.domain.model.InviteLink
 import dev.purrsi.gram.core.domain.model.InviteLinkSettings
 import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.navigation.EditInviteLinkRoute
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -26,6 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the page that creates or edits an invite link shows (`REQUIREMENTS.md` FR-P3). */
 @Immutable

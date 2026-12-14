@@ -21,8 +21,6 @@ import dev.purrsi.gram.core.domain.model.StoryList
 import dev.purrsi.gram.core.domain.model.StoryViewersPage
 import dev.purrsi.gram.core.domain.repository.StoryRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
@@ -39,6 +37,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [StoryRepository] on TDLib's stories. TDLib announces each chat's active stories only with `updateChatActiveStories`

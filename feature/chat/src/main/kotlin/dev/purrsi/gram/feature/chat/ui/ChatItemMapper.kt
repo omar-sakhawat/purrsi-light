@@ -12,11 +12,11 @@ import dev.purrsi.gram.core.domain.model.ReplyTo
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chat.ui.giveaway.chatIdsOf
-import java.time.Instant
-import java.time.LocalDate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import java.time.Instant
+import java.time.LocalDate
 
 /** The name and photo of a chat that messages refer to: a sender, a forward's origin, a replied message's sender. */
 internal data class ChatRef(

@@ -16,10 +16,10 @@ import dev.purrsi.gram.core.domain.model.DeviceLocation
 import dev.purrsi.gram.core.domain.model.Location
 import dev.purrsi.gram.core.domain.model.LocationAccess
 import dev.purrsi.gram.core.domain.repository.DeviceLocationRepository
-import javax.inject.Inject
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import javax.inject.Inject
 import android.location.Location as AndroidLocation
 
 /**

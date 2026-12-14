@@ -2,8 +2,8 @@ package dev.purrsi.gram.core.domain.repository
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
-import kotlin.time.Duration
 import kotlinx.coroutines.flow.StateFlow
+import kotlin.time.Duration
 
 /**
  * Whether the app is locked right now (`REQUIREMENTS.md` FR-S1, §6.2): the passcode lock's state, which the app follows

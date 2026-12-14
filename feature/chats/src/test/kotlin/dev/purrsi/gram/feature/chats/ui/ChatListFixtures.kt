@@ -21,10 +21,10 @@ import dev.purrsi.gram.core.domain.model.Supergroup
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
+import java.time.Instant
 
 /** Domain models for the chat list's tests, with defaults for everything a test does not care about. */
 object ChatListFixtures {

@@ -9,7 +9,6 @@ import dev.purrsi.gram.feature.chat.ui.attach.MessageUpload
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerMode
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.voice.VoiceRecordingUiState
-import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -24,6 +23,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * Tells the chat what the user is doing in it (`REQUIREMENTS.md` FR-X17): typing while they write, recording a voice or

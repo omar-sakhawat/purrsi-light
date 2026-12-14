@@ -1,9 +1,9 @@
 package dev.purrsi.gram.feature.settings.ui
 
-import java.time.Instant
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 class SettingsTimeFormatterTest {
     private fun lastActive(

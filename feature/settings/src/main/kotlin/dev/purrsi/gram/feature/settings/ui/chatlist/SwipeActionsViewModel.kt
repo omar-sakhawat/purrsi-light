@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
 import dev.purrsi.gram.core.domain.repository.SwipeAction
-import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,6 +17,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * What the Swipe actions page shows: nothing until the settings are read, then whether swiping changes the folder and

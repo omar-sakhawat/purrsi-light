@@ -21,12 +21,12 @@ import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [MessageActionRepository] on TDLib's message functions. Each call is one request; what it changes reaches the

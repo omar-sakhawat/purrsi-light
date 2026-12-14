@@ -3,9 +3,9 @@ package dev.purrsi.gram.core.domain.repository
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.Proxy
 import dev.purrsi.gram.core.domain.model.SavedProxy
-import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.Flow
+import kotlin.time.Duration
 
 /**
  * The proxies Purrsi reaches Telegram through (`docs/adr/0027-proxies.md`, Settings → Data and storage → Proxy).

@@ -24,9 +24,6 @@ import dev.purrsi.gram.feature.calls.CallManager
 import dev.purrsi.gram.feature.calls.CallPhase
 import dev.purrsi.gram.feature.calls.GroupCallManager
 import dev.purrsi.gram.feature.calls.engine.RemoteVideo
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -39,6 +36,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the app running while the user's call rings or goes on, or the user is in a voice chat

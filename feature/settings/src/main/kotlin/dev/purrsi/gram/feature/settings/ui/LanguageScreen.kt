@@ -33,9 +33,9 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.feature.settings.R
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /**
  * The Language page: hoists [LanguageViewModel], shows in snackbars a language that could not be saved, and tells the

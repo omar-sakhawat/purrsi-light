@@ -13,7 +13,6 @@ import dev.purrsi.gram.core.domain.model.StoryViewer
 import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.repository.StoryRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Who saw the user's own story (board 26), for its list's sheet: [StoryViewersViewModel.show] it for a story, then

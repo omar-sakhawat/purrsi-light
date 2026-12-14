@@ -18,9 +18,6 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chat.ui.ChatTimeFormatter
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -40,6 +37,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The Bookmarks page (`docs/DESIGN_SYSTEM.md` §6 "Bookmarks", the owner's board 34b), kept on this phone

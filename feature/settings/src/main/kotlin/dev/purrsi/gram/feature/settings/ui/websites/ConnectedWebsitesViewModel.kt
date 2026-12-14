@@ -15,7 +15,6 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsTimeFormats
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
@@ -28,6 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Privacy and security → Websites (`docs/audit/feature-gaps-octogram.md`, P2): the websites logged in with the account

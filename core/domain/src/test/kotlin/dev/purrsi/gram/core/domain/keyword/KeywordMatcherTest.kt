@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.domain.keyword
 
-import java.time.Duration
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Duration
 
 /** Keyword alerts' matching (board 30): whole words, any case, accents ignored, where in the text. */
 class KeywordMatcherTest {

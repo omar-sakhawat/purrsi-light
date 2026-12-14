@@ -5,15 +5,15 @@ import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.tdlib.TdError
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.reflect.KClass
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import org.drinkless.tdlib.TdApi
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.reflect.KClass
 
 /**
  * [TdlibClient] for JVM tests of repositories and ViewModels (`docs/TESTING.md`: never mock TDLib's `Client`).

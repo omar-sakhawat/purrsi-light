@@ -5,14 +5,14 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.data.di.Accounts
 import dev.purrsi.gram.core.domain.repository.DevicePushRepository
 import dev.purrsi.gram.core.domain.repository.PushRepository
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [DevicePushRepository] over [Accounts] (`docs/adr/0031-multiple-accounts.md`): starts each account's

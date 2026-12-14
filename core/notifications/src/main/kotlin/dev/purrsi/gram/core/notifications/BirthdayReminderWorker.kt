@@ -20,10 +20,10 @@ import dev.purrsi.gram.core.domain.repository.BirthdayReminderRepository
 import dev.purrsi.gram.core.domain.repository.awaitLoggedIn
 import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.resolve
-import java.time.Instant
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Rings a birthday reminder (`REQUIREMENTS.md` FR-X18, scheduled by [WorkManagerBirthdayReminderWork]): if the reminder

@@ -5,14 +5,14 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
 import dev.purrsi.gram.core.domain.model.AttachmentThumbnail
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.util.Locale
 import kotlin.math.roundToInt
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 
 /**
  * Prepares picked files for TDLib (`REQUIREMENTS.md` FR-C5, §6.2), in a new directory of [files] each, through the

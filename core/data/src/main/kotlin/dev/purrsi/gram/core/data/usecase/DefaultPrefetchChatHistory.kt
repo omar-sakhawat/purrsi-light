@@ -4,14 +4,14 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.usecase.PrefetchChatHistory
-import javax.inject.Inject
-import javax.inject.Provider
-import javax.inject.Singleton
-import kotlin.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import javax.inject.Provider
+import javax.inject.Singleton
+import kotlin.time.Duration
 
 /**
  * [PrefetchChatHistory] on the active account's [MessageRepository.prefetchOpening], one chat at a time: the reading

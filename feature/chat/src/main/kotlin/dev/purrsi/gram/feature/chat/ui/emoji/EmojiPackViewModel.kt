@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
 import dev.purrsi.gram.core.domain.repository.StickerSetRepository
 import dev.purrsi.gram.core.domain.repository.StickerSettingsRepository
-import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * A custom emoji tapped in a message opens its pack (`REQUIREMENTS.md` FR-X29), while Settings → Stickers and emoji

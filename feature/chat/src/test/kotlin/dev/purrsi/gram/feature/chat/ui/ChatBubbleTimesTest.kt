@@ -11,14 +11,14 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.history
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.message
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.outgoing
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.text
-import java.time.Duration
-import java.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Duration
+import java.time.Instant
 
 /**
  * What the bubbles of [ChatViewModel] say about time and sending: the time on the last bubble of a group and on a

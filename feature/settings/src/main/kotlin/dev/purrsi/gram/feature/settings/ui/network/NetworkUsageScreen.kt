@@ -38,12 +38,12 @@ import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.SettingsSegment
 import dev.purrsi.gram.feature.settings.ui.destructiveItemColors
 import dev.purrsi.gram.feature.settings.ui.titleRes
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.launch
 
 /** Network usage: hoists [NetworkUsageViewModel] and shows a reset and errors in snackbars. */
 @Composable

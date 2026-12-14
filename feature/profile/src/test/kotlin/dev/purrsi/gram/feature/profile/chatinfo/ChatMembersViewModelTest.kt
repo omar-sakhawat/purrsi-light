@@ -14,8 +14,6 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.profile.R
-import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
@@ -32,6 +30,8 @@ import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * [ChatMembersViewModel] on the real TDLib repositories: filters by the user's rights, pages, searching after a pause,

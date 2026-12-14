@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.domain.repository.SwipeAction
-import java.io.File
-import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -28,6 +26,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.io.IOException
 
 /** [DataStoreChatListSettingsRepository] on a real Preferences DataStore in a temporary file. */
 class DataStoreChatListSettingsRepositoryTest {

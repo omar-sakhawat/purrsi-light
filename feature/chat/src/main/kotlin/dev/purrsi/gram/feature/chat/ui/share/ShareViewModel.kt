@@ -22,7 +22,6 @@ import dev.purrsi.gram.core.navigation.ShareRoute
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.forward.ChatTargets
 import dev.purrsi.gram.feature.chat.ui.forward.TargetPreferences
-import javax.inject.Inject
 import kotlinx.collections.immutable.PersistentSet
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -39,6 +38,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The share sheet ([ShareRoute], `REQUIREMENTS.md` FR-N2, direct share): what another app shared, or a `t.me/share`

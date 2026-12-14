@@ -14,7 +14,6 @@ import coil3.serviceLoaderEnabled
 import coil3.size.Precision
 import coil3.size.Scale
 import coil3.toBitmap
-import java.io.File
 import kotlinx.coroutines.test.runTest
 import okio.Buffer
 import okio.FileSystem
@@ -26,6 +25,7 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.io.File
 
 /**
  * What [WallpaperPhotoDecoder] keeps of a sharp photo: Coil's own decode, cut to the centre columns the widest box can

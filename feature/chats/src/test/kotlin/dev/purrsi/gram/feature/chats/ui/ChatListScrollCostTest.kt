@@ -32,7 +32,6 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
 import dev.purrsi.gram.feature.chats.ui.stories.StoryRingsPreviewData
 import dev.purrsi.gram.feature.chats.ui.stories.StoryRingsRow
-import java.lang.management.ManagementFactory
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.junit.After
@@ -43,6 +42,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.lang.management.ManagementFactory
 
 /**
  * What the chat list's scroll frames cost on the JVM (`docs/PERFORMANCE.md` §9): the main thread's CPU time per frame

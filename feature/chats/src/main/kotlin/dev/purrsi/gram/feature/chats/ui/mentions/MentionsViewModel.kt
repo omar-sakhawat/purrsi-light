@@ -18,8 +18,6 @@ import dev.purrsi.gram.feature.chats.ui.ChatListTimeFormatter
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
 import dev.purrsi.gram.feature.chats.ui.SearchRowSources
 import dev.purrsi.gram.feature.chats.ui.toSearchItem
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -34,6 +32,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The Mentions & replies page (`REQUIREMENTS.md` FR-X1) as [uiState]: the messages that mention the user or reply to

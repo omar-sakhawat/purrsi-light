@@ -10,8 +10,6 @@ import dev.purrsi.gram.core.data.mapper.toMessageSender
 import dev.purrsi.gram.core.domain.model.DirectMessagesTopic
 import dev.purrsi.gram.core.domain.repository.DirectMessagesTopicRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -21,6 +19,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [DirectMessagesTopicRepository] on TDLib's direct messages chat topics. TDLib announces each topic only with

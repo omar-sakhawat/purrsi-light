@@ -18,10 +18,6 @@ import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.TdlibClientFactory
 import dev.purrsi.gram.core.tdlib.TdlibDirectories
-import javax.inject.Inject
-import javax.inject.Provider
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +37,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import javax.inject.Provider
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The accounts on the device and the one the screens show (`docs/adr/0031-multiple-accounts.md`). Each account has

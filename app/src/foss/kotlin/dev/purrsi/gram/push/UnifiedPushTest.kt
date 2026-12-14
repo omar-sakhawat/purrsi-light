@@ -7,6 +7,8 @@ import dev.purrsi.gram.core.domain.model.UnifiedPushRegistration
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.UnifiedPushRepository
 import dev.purrsi.gram.core.domain.repository.UnifiedPushTester
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 import java.security.PrivateKey
 import java.security.SecureRandom
 import java.time.Instant
@@ -17,8 +19,6 @@ import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * The test push (owner, 2026-11-30): one Web Push to the active account's own address, encrypted with its own key as

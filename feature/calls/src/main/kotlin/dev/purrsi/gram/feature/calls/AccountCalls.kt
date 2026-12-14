@@ -10,11 +10,6 @@ import dev.purrsi.gram.core.domain.repository.AccountGraphs
 import dev.purrsi.gram.core.domain.repository.CallRepository
 import dev.purrsi.gram.core.domain.repository.DemoRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import javax.inject.Inject
-import javax.inject.Provider
-import javax.inject.Qualifier
-import javax.inject.Singleton
-import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableMap
@@ -27,6 +22,11 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import javax.inject.Inject
+import javax.inject.Provider
+import javax.inject.Qualifier
+import javax.inject.Singleton
+import kotlin.time.Duration
 
 /**
  * The call ids of [AllAccountsCallRepository] (`docs/adr/0031-multiple-accounts.md`): each account's TDLib counts its

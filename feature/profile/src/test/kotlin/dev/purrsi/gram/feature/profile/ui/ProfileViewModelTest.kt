@@ -25,10 +25,6 @@ import dev.purrsi.gram.core.ui.text.MentionTarget
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.profile.R
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -52,6 +48,10 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

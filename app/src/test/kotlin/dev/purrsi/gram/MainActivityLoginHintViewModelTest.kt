@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.testing.FakePasscodeRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.startup.SplashStateTrace
-import kotlin.time.TestTimeSource
-import kotlin.time.TimeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +24,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.time.TestTimeSource
+import kotlin.time.TimeSource
 
 /** The start from the shown account's sign-in hint (`docs/adr/0050-start-from-the-last-known-sign-in-state.md`). */
 @OptIn(ExperimentalCoroutinesApi::class)

@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.testing.FakeKeywordAlertsRepository
 import dev.purrsi.gram.core.testing.FakeLinkPreviewSettingsRepository
 import dev.purrsi.gram.core.testing.FakePasscodeRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import java.lang.reflect.Proxy
-import java.util.Optional
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +28,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.lang.reflect.Proxy
+import java.util.Optional
 
 /**
  * The guard of `docs/PERFORMANCE.md` §3, "Updates fan-out": an account's whole graph, as the app makes it (every cache

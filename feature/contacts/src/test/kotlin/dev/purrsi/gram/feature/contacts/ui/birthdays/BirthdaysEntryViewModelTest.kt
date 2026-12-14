@@ -8,7 +8,6 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.contacts.ui.FakeUserRepository
 import dev.purrsi.gram.feature.contacts.ui.FakeWallClock
 import dev.purrsi.gram.feature.contacts.ui.contact
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +25,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 /**
  * [BirthdaysEntryViewModel] (`REQUIREMENTS.md` FR-X18): the Contacts tab's Birthdays row, its names nearest first and

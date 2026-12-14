@@ -4,10 +4,10 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
-import java.io.File
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import java.io.File
+import javax.inject.Inject
 
 /**
  * Makes the demo's client and keeps what the demo leaves on the phone (`docs/adr/0034-demo-mode-for-store-review.md`):

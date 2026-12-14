@@ -17,7 +17,6 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.NOW
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.message
 import dev.purrsi.gram.feature.chats.ui.SearchViewModel.Companion.DEBOUNCE_MILLIS
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +37,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /**
  * Global search's Posts chip ([SearchFilter.Posts]): Telegram's limits read as the query is typed, the search only on

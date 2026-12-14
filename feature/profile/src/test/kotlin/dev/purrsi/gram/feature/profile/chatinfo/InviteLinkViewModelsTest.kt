@@ -9,7 +9,6 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.profile.R
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.toList
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /**
  * [InviteLinksViewModel] (the user's links by kind, revoking and deleting after a confirmation, errors) and

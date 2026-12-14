@@ -17,8 +17,8 @@ import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.model.Video
-import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
+import java.time.Instant
 
 /**
  * Domain models for the viewer's tests. File ids follow the message id, so each item's files differ: a photo's full

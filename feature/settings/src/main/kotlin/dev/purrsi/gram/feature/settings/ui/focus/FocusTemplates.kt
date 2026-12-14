@@ -5,10 +5,10 @@ import dev.purrsi.gram.core.domain.model.FocusIcon
 import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.feature.settings.R
-import java.time.DayOfWeek
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toPersistentSet
+import java.time.DayOfWeek
 
 // The profiles the Focus page offers to start from (board 31): Work hours, Sleep, Weekend, or from scratch. The editor
 // opens filled in with them; nothing is saved before "Save".

@@ -3,10 +3,10 @@ package dev.purrsi.gram.feature.chats.ui
 import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import java.time.Instant
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.time.Instant
+import javax.inject.Inject
 
 /**
  * What search's rows name besides their chats, for the pages that show them as search does (Drafts, Mentions &

@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
 import dev.purrsi.gram.core.domain.repository.ConnectionRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /**
  * TDLib's connection for the conversation's top bar, which says "Waiting for network", "Connecting…" or "Updating…"

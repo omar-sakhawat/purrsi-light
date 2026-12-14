@@ -13,8 +13,6 @@ import dev.purrsi.gram.core.domain.repository.ChatCreationRepository
 import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.AddMembersRoute
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -25,6 +23,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * Adding people to group or channel [chatId] once it exists (`REQUIREMENTS.md` FR-P3), from its info page or members:

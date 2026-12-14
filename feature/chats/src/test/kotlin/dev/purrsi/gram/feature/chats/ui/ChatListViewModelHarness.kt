@@ -26,8 +26,6 @@ import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.message
 import dev.purrsi.gram.feature.chats.ui.catchup.CatchUpChats
 import dev.purrsi.gram.feature.chats.ui.keyword.KeywordAlertChats
 import dev.purrsi.gram.feature.chats.ui.unanswered.UnansweredChats
-import java.time.Instant
-import java.util.Locale
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -42,6 +40,8 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
+import java.time.Instant
+import java.util.Locale
 
 /**
  * The fakes and helpers [ChatListViewModelTest] and [ChatListRowsTest] share: a [ChatListViewModel] on fakes of the

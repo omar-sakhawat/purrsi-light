@@ -6,14 +6,14 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettings
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettingsRepository
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps the Daily digest scheduled (`REQUIREMENTS.md` FR-X23) as its settings say: while it is on, one-time work at

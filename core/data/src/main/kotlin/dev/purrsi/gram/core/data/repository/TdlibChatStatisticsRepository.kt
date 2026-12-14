@@ -9,8 +9,8 @@ import dev.purrsi.gram.core.domain.model.ChatStatistics
 import dev.purrsi.gram.core.domain.model.StatisticGraph
 import dev.purrsi.gram.core.domain.repository.ChatStatisticsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [ChatStatisticsRepository] on TDLib's `getChatStatistics`, `getPollVoteStatistics` (a poll's votes over time) and

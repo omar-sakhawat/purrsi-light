@@ -7,7 +7,6 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.ChatNote
 import dev.purrsi.gram.core.domain.repository.ChatNoteRepository
 import dev.purrsi.gram.core.domain.repository.NotesAndNamesRepository
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,6 +19,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The name and note on this phone (`REQUIREMENTS.md` FR-X20) of the chat its page [open]s: what is kept, whether the

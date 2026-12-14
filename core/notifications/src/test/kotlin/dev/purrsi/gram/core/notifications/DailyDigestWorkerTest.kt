@@ -15,10 +15,6 @@ import dev.purrsi.gram.core.domain.model.ChatPermissions
 import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.repository.DailyDigestSettings
 import dev.purrsi.gram.core.testing.FakeDailyDigestSettingsRepository
-import java.time.Instant
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +27,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 /** The Daily digest's work (`REQUIREMENTS.md` FR-X23): it posts the digest and schedules the next day's while on. */
 @RunWith(RobolectricTestRunner::class)

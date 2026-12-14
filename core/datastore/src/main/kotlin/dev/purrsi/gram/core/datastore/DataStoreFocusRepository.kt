@@ -17,10 +17,6 @@ import dev.purrsi.gram.core.domain.model.FocusSchedule
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
 import dev.purrsi.gram.core.domain.repository.FocusRepository
-import java.time.DayOfWeek
-import java.util.Base64
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
@@ -28,6 +24,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import java.time.DayOfWeek
+import java.util.Base64
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [FocusRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]), on this phone only (board

@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.testing
 
 import dev.purrsi.gram.core.tdlib.TdError
-import java.lang.reflect.Modifier
-import kotlin.time.Duration.Companion.seconds
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.lang.reflect.Modifier
+import kotlin.time.Duration.Companion.seconds
 
 class TdApiFixturesTest {
     /** Guards TDLib bumps: a new state needs a fixture here and a mirror in core:tdlib's AuthState. */

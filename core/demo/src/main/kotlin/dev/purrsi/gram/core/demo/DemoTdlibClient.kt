@@ -4,9 +4,6 @@ import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import java.io.File
-import java.util.UUID
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +19,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
+import java.io.File
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The demo's [TdlibClient] (`docs/adr/0034-demo-mode-for-store-review.md`): it answers TDLib's functions from the

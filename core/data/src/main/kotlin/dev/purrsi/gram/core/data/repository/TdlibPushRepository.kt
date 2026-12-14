@@ -15,12 +15,6 @@ import dev.purrsi.gram.core.tdlib.AccountSlot
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import java.util.Optional
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import kotlin.jvm.optionals.getOrNull
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -36,6 +30,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
+import java.util.Optional
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import kotlin.jvm.optionals.getOrNull
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * [PushRepository] on TDLib (`docs/adr/0004-push-delivery.md`), with the push service of the flavor, if it has one

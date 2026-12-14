@@ -59,8 +59,8 @@ import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.composer.ScheduleDialog
 import dev.purrsi.gram.feature.chat.ui.composer.SendButton
-import java.time.Instant
 import kotlinx.coroutines.launch
+import java.time.Instant
 
 /**
  * The "Location" sheet of the attach menu (`REQUIREMENTS.md` FR-C5; `docs/DESIGN_SYSTEM.md` §6 "Share location"): a

@@ -33,7 +33,6 @@ import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
 import dev.purrsi.gram.core.testing.TdApiFixtures.message
 import dev.purrsi.gram.core.testing.TdApiFixtures.messages
-import java.io.File
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -48,6 +47,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** What [TdlibAttachmentRepository] sends for the attach menu: the exact contents, albums, replies and options. */
 @OptIn(ExperimentalCoroutinesApi::class)

@@ -17,12 +17,12 @@ import coil3.decode.ImageSource
 import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.size.pxOrElse
+import org.xmlpull.v1.XmlPullParser
 import java.io.BufferedInputStream
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 import kotlin.math.max
 import kotlin.math.roundToInt
-import org.xmlpull.v1.XmlPullParser
 
 /**
  * Decodes a vector wallpaper pattern (`docs/TDLIB.md` "Backgrounds": MIME type `application/x-tgwallpattern`, a

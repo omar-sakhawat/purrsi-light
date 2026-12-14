@@ -12,8 +12,8 @@ import dev.purrsi.gram.core.domain.model.NewChatKind
 import dev.purrsi.gram.core.domain.model.SettingsPage
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [LinkRepository] on TDLib's `getInternalLinkType`, which knows every form of Telegram's links (`tg://resolve`,

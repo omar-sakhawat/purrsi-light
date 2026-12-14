@@ -16,7 +16,6 @@ import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.repository.ChatFolderRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.navigation.ChatFolderEditRoute
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
@@ -33,6 +32,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The folder editor (`REQUIREMENTS.md` FR-L3): a folder's name, icon, and the chats and kinds of chats it includes

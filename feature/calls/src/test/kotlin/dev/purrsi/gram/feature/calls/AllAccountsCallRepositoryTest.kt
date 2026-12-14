@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.domain.repository.AccountGraph
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
 import dev.purrsi.gram.core.testing.FakeAccountGraphs
 import dev.purrsi.gram.core.testing.FakeDemoRepository
-import java.lang.reflect.Proxy
-import kotlin.time.Duration
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -20,6 +18,8 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.lang.reflect.Proxy
+import kotlin.time.Duration
 
 /** Every account's calls as one repository (`docs/adr/0031-multiple-accounts.md`), each id carrying its account. */
 @OptIn(ExperimentalCoroutinesApi::class)

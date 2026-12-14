@@ -13,7 +13,6 @@ import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.core.ui.theme.SenderHues
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
-import java.lang.management.ManagementFactory
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assume.assumeTrue
@@ -23,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.lang.management.ManagementFactory
 
 /**
  * What the conversation's scroll frames cost on the JVM (`docs/PERFORMANCE.md` §9): the main thread's CPU time per

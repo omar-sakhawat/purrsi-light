@@ -1,7 +1,6 @@
 package dev.purrsi.gram.core.ui.time
 
 import android.provider.Settings
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,6 +8,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import java.util.Locale
 
 /** The platform's time patterns: the 12/24-hour system setting, and the best pattern for a skeleton by language. */
 @RunWith(RobolectricTestRunner::class)

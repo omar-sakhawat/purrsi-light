@@ -28,12 +28,12 @@ import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.core.ui.text.messagePreviewText
 import dev.purrsi.gram.core.ui.text.shortName
 import dev.purrsi.gram.core.ui.text.stateText
-import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
+import java.time.Instant
 
 /**
  * What rows show besides their chats, as of one emission: the users, supergroups, secret chats and actions of every

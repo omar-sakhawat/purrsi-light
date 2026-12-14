@@ -5,10 +5,10 @@ import android.os.Looper
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.repository.PlaybackSettingsRepository
 import dev.purrsi.gram.core.domain.repository.RaiseToListenSettings
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Raise to listen (`docs/audit/feature-gaps-octogram.md`, [RaiseToListenSettings]): while a voice message plays, the

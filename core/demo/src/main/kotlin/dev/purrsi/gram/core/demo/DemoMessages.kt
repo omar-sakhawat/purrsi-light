@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.demo
 
+import org.drinkless.tdlib.TdApi
 import java.io.File
 import java.net.URLConnection
-import org.drinkless.tdlib.TdApi
 
 /**
  * The demo's messages (`docs/adr/0034-demo-mode-for-store-review.md`): history, sending every kind of content the

@@ -33,9 +33,6 @@ import dev.purrsi.gram.feature.chat.ui.OutgoingStatus
 import dev.purrsi.gram.feature.chat.ui.assertUniqueKeys
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerBar
 import dev.purrsi.gram.feature.chat.ui.composer.ComposerUiState
-import java.time.Duration
-import java.time.Instant
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -53,6 +50,9 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Duration
+import java.time.Instant
+import java.util.Locale
 
 /**
  * The list of scheduled messages of [ScheduledMessagesViewModel] (`REQUIREMENTS.md` FR-C5): the bubbles under their

@@ -29,9 +29,6 @@ import dev.purrsi.gram.feature.calls.system.CallSystem
 import dev.purrsi.gram.feature.calls.system.SystemCall
 import dev.purrsi.gram.feature.calls.system.SystemCallListener
 import dev.purrsi.gram.feature.calls.system.SystemCallRequest
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +48,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Runs the voice chat or live stream the user is in (`docs/adr/0023-group-voice-chats-and-live-streams.md`): TDLib's

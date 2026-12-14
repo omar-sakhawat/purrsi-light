@@ -17,7 +17,6 @@ import dev.purrsi.gram.feature.calls.ui.comments.FLOATING_REACTIONS
 import dev.purrsi.gram.feature.calls.ui.comments.FloatingReaction
 import dev.purrsi.gram.feature.calls.ui.comments.GroupCallCommentsHost
 import dev.purrsi.gram.feature.calls.ui.comments.GroupCallCommentsUiState
-import java.lang.management.ManagementFactory
 import kotlinx.collections.immutable.toPersistentList
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,6 +29,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.lang.management.ManagementFactory
 
 /**
  * The voice chat screen's recompositions and frame cost on the JVM (`docs/PERFORMANCE.md` §4, §9): a connected voice

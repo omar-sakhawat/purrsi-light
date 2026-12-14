@@ -35,7 +35,6 @@ import dev.purrsi.gram.feature.calls.GroupCallManager
 import dev.purrsi.gram.feature.calls.engine.CallMediaState
 import dev.purrsi.gram.feature.calls.engine.VideoFrameSink
 import dev.purrsi.gram.feature.calls.groupCall
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -60,6 +59,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.seconds
 
 /** The call screen: calling or answering after the microphone permission, the call's stages, its timer. */
 @OptIn(ExperimentalCoroutinesApi::class)

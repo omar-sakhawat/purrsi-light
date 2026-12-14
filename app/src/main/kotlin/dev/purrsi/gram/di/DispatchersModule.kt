@@ -8,11 +8,11 @@ import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.Default
 import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import javax.inject.Singleton
 
 /**
  * The `@Dispatcher` and `@ApplicationScope` bindings (`docs/ARCHITECTURE.md`, Threading). Here rather than next to

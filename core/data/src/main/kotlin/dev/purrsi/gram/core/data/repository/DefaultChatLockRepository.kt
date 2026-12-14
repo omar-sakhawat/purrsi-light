@@ -12,10 +12,6 @@ import dev.purrsi.gram.core.domain.repository.LockState
 import dev.purrsi.gram.core.domain.repository.LockedChatIdsRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeCheck
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.TimeMark
-import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +26,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * [ChatLockRepository] over the stored ids ([LockedChatIdsRepository]), the passcode ([PasscodeRepository]) and the

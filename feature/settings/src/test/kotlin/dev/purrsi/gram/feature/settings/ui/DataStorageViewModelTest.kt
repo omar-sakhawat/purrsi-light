@@ -16,7 +16,6 @@ import dev.purrsi.gram.core.testing.FakeAutoDownloadRepository
 import dev.purrsi.gram.core.testing.FakeComposerSettingsRepository
 import dev.purrsi.gram.core.testing.FakeNetworkRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,6 +36,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DataStorageViewModelTest {

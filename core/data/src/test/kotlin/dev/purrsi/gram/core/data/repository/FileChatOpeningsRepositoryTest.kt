@@ -5,10 +5,6 @@ import dev.purrsi.gram.core.domain.repository.ChatOpenings
 import dev.purrsi.gram.core.testing.FakeChatLockRepository
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import java.io.File
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -20,6 +16,10 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 /** When chats were last opened (`REQUIREMENTS.md` FR-X24), kept in a file of their own, begun anew at logout only. */
 class FileChatOpeningsRepositoryTest {

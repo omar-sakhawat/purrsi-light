@@ -6,11 +6,11 @@ import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.repository.ContactJoinedRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [ContactJoinedRepository] on TDLib's option `disable_contact_registered_notifications` (true: no notices), read with

@@ -17,10 +17,10 @@ import dev.purrsi.gram.core.domain.model.Wallpaper
 import dev.purrsi.gram.core.domain.model.WallpaperImage
 import dev.purrsi.gram.core.ui.image.TdlibFileImage
 import dev.purrsi.gram.core.ui.theme.wallpaperSeed
-import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /** Loads a downscaled copy of a photo wallpaper's pixels (ARGB) for its seed; null if it cannot be loaded. */
 fun interface WallpaperSeedPixels {

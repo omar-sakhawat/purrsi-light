@@ -17,13 +17,13 @@ import dev.purrsi.gram.core.data.attachment.durationSeconds
 import dev.purrsi.gram.core.domain.model.AttachmentKind
 import dev.purrsi.gram.core.domain.model.NewProfileTrack
 import dev.purrsi.gram.core.domain.repository.PickedSongRepository
-import java.io.File
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [PickedSongRepository] on the app's upload cache ([UploadFiles]). A picked file is copied as files are for sending

@@ -44,8 +44,8 @@ import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.profile.R
 import dev.purrsi.gram.feature.profile.ui.ProfileSectionHeader
 import dev.purrsi.gram.feature.profile.ui.profileRowColors
-import java.text.NumberFormat
 import kotlinx.collections.immutable.ImmutableList
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

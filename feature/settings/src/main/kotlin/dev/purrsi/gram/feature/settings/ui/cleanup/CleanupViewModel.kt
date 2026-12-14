@@ -10,7 +10,6 @@ import dev.purrsi.gram.core.domain.repository.ChatOpenings
 import dev.purrsi.gram.core.domain.repository.ChatOpeningsRepository
 import dev.purrsi.gram.core.domain.repository.CleanupSettingsRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Settings → Chats → Cleanup suggestions (`REQUIREMENTS.md` FR-X24, owner decisions 2026-11-25): its settings, and the

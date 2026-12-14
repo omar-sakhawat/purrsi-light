@@ -15,13 +15,13 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.CleanupSettings
 import dev.purrsi.gram.core.domain.repository.CleanupSettingsRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
 /**
  * The chats Cleanup suggestions offer (`REQUIREMENTS.md` FR-X24), as [CleanupRule] picks them from the main list, the

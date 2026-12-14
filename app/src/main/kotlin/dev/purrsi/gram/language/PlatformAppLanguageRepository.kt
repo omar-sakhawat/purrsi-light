@@ -15,8 +15,6 @@ import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.datastore.DataStoreLanguagePreference
 import dev.purrsi.gram.core.domain.repository.AppLanguageRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -29,6 +27,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParser
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [AppLanguageRepository] on Android's per-app language from Android 13 ([LocaleManager], which Android's settings

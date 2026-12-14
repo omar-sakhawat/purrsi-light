@@ -17,7 +17,6 @@ import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
 import dev.purrsi.gram.core.domain.repository.PickedPhotoRepository
 import dev.purrsi.gram.core.navigation.EditChatInfoRoute
 import dev.purrsi.gram.core.ui.component.PhotoTask
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
@@ -31,6 +30,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the page that edits a group's or channel's photo, title and description shows (`REQUIREMENTS.md` FR-P3). */
 @Immutable

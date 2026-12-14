@@ -5,10 +5,10 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.domain.repository.FrequentContactsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 /**
  * [FrequentContactsRepository] on TDLib's option `disable_top_chats` (true: no suggestions, and TDLib clears the top

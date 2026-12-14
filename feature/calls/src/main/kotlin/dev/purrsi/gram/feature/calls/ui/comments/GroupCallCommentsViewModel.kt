@@ -18,7 +18,6 @@ import dev.purrsi.gram.feature.calls.GroupCallManager
 import dev.purrsi.gram.feature.calls.GroupCallPhase
 import dev.purrsi.gram.feature.calls.ui.GroupCallChat
 import dev.purrsi.gram.feature.calls.ui.GroupCallChats
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -41,6 +40,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The comments of the voice chat or conference call the user is in (`docs/DESIGN_SYSTEM.md` §6, "Voice chat

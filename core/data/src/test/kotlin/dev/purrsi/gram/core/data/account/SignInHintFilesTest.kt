@@ -2,12 +2,12 @@ package dev.purrsi.gram.core.data.account
 
 import dev.purrsi.gram.core.domain.model.AuthStep
 import dev.purrsi.gram.core.tdlib.AccountSlot
-import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 /** The sign-in hint each account slot keeps for the next start (ADR 0050). */
 class SignInHintFilesTest {

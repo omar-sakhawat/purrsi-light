@@ -52,10 +52,10 @@ import dev.purrsi.gram.core.domain.repository.TranscriptionSettingsRepository
 import dev.purrsi.gram.core.domain.repository.UnifiedPushRepository
 import dev.purrsi.gram.core.domain.repository.ViewerHintsRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperSeedRepository
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import javax.inject.Singleton
 
 /**
  * The app's settings file, a Preferences DataStore in `filesDir/datastore/settings.preferences_pb` (never backed up:

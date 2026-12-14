@@ -1,8 +1,6 @@
 package dev.purrsi.gram.feature.media.pip
 
 import dev.purrsi.gram.feature.media.ui.player.PlaySource
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,6 +8,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Hands a viewer's video to picture-in-picture and back (`docs/DESIGN_SYSTEM.md` §6, media viewer): the viewer gives

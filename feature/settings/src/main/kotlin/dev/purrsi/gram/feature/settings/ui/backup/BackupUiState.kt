@@ -4,8 +4,8 @@ import androidx.compose.runtime.Immutable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.BackupFileInfo
 import dev.purrsi.gram.core.domain.model.BackupFrequency
-import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
+import java.time.Instant
 
 /** What the Backup & restore page shows (`docs/adr/0039-local-backup-and-restore.md`). */
 @Immutable

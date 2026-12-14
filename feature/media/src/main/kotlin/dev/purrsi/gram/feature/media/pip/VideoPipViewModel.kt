@@ -5,10 +5,10 @@ import androidx.media3.common.Player
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.feature.media.ui.player.VideoKind
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
 
 /**
  * The video [VideoPipActivity] plays in picture-in-picture, on a player of its own: taken from [videos] once, played

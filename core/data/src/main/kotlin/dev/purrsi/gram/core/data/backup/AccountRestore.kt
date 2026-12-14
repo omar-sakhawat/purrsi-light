@@ -5,9 +5,9 @@ import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.domain.model.AccountBackup
 import dev.purrsi.gram.core.domain.model.Snippet
 import dev.purrsi.gram.core.domain.repository.AccountRepositories
-import java.time.Instant
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.first
+import java.time.Instant
 
 /**
  * Merges an account section of a backup into the account of [repositories]

@@ -10,14 +10,14 @@ import dev.purrsi.gram.core.data.mapper.toTdReactionType
 import dev.purrsi.gram.core.domain.model.ReactionType
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [QuickReactionRepository] on TDLib: the reaction of `updateDefaultReactionType` (a [TdlibUpdateCache], as TDLib

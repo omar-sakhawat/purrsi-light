@@ -63,8 +63,6 @@ import dev.purrsi.gram.feature.chat.ui.PollEvent
 import dev.purrsi.gram.feature.chat.ui.ReactionLabel
 import dev.purrsi.gram.feature.chat.ui.ReplyEvent
 import dev.purrsi.gram.feature.chat.ui.content.ContentPreviewData
-import java.time.Duration
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +83,8 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.time.Duration
+import java.util.Locale
 
 /**
  * The pinned messages page of [PinnedMessagesViewModel] (`docs/DESIGN_SYSTEM.md` §13.5 "Pinned messages page"): the

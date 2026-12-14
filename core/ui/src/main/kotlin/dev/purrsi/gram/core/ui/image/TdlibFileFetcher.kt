@@ -11,13 +11,13 @@ import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.model.DownloadPriority
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.repository.FileRepository
-import java.io.IOException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path.Companion.toPath
+import java.io.IOException
 
 /**
  * Loads a [TdlibFileImage] from TDLib's files (`docs/ARCHITECTURE.md`, Files and media). It follows the file through

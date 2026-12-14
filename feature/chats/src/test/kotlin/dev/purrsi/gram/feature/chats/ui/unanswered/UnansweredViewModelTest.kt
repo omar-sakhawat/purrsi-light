@@ -20,10 +20,6 @@ import dev.purrsi.gram.feature.chats.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
-import java.util.Locale
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
-import kotlin.time.toJavaDuration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -39,6 +35,10 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Locale
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.toJavaDuration
 
 /**
  * [UnansweredViewModel] (`REQUIREMENTS.md` FR-X22): the unanswered chats as rows (who counts is

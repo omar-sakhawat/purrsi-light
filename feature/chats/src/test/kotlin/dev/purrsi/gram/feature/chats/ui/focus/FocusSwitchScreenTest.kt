@@ -33,7 +33,6 @@ import dev.purrsi.gram.feature.chats.ui.ScreenshotTheme
 import dev.purrsi.gram.feature.chats.ui.ScreenshotVariant
 import dev.purrsi.gram.feature.chats.ui.goldenPath
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
-import java.util.TimeZone
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -43,6 +42,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.TimeZone
 
 /**
  * The chat list's Focus (board 31): the pill under the header's status line, which opens the switcher, and the

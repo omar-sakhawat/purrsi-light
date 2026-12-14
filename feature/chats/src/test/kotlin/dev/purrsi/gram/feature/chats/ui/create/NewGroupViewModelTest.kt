@@ -15,7 +15,6 @@ import dev.purrsi.gram.feature.chats.ui.FakeUserRepository
 import dev.purrsi.gram.feature.chats.ui.FakeWallClock
 import dev.purrsi.gram.feature.chats.ui.create.FakeChatCreationRepository.Companion.GROUP_ID
 import dev.purrsi.gram.feature.chats.ui.create.FakeChatCreationRepository.Companion.LINK
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +36,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /**
  * [NewGroupViewModel] (`REQUIREMENTS.md` FR-P4) on fakes: picking people from the contacts (search, picks, the limit,

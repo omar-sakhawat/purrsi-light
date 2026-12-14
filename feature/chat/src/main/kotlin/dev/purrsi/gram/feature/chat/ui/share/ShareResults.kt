@@ -1,12 +1,12 @@
 package dev.purrsi.gram.feature.chat.ui.share
 
 import dev.purrsi.gram.core.domain.model.ShareResult
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * What came of sending shares to several chats ([ShareViewModel]), for the app shell's snackbars (`ShareNotices`): the

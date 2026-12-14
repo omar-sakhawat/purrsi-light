@@ -11,7 +11,6 @@ import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import dev.purrsi.gram.core.domain.model.Transfers
 import dev.purrsi.gram.core.testing.FakeTransferRepository
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.TestScope
@@ -28,6 +27,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import kotlin.time.Duration.Companion.milliseconds
 
 /** How long [TransfersWorker] runs: while the user's transfers do, and [TransfersWorker.LINGER] beyond. */
 @OptIn(ExperimentalCoroutinesApi::class)

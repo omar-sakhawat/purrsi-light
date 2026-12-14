@@ -30,8 +30,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.toSize
 import dev.purrsi.gram.feature.media.ui.zoom.ZoomState
-import kotlin.math.pow
 import kotlinx.coroutines.launch
+import kotlin.math.pow
 
 // The media viewer with a hardware keyboard and a mouse (`docs/DESIGN_SYSTEM.md` §9 "Keyboard & mouse",
 // `docs/audit/accessibility.md` A3): the keys wherever the focus is in the viewer, the pages' keys and the wheel.

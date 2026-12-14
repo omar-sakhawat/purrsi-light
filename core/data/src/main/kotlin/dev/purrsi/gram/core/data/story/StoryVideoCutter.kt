@@ -5,11 +5,11 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import dev.purrsi.gram.core.data.attachment.UploadFiles
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 
 /** A part of a cut video: its file and its length in seconds. */
 internal data class VideoPart(

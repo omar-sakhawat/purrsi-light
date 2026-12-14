@@ -16,8 +16,6 @@ import dev.purrsi.gram.core.domain.repository.ChatCreationRepository
 import dev.purrsi.gram.core.domain.repository.ContactRepository
 import dev.purrsi.gram.core.domain.repository.PickedPhotoRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -30,6 +28,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * Creating a group (`REQUIREMENTS.md` FR-P4), one view model for both steps of the flow's nested graph

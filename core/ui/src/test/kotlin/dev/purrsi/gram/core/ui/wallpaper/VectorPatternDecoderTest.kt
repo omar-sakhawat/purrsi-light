@@ -10,8 +10,6 @@ import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import coil3.size.Size
 import coil3.toBitmap
-import java.io.ByteArrayOutputStream
-import java.util.zip.GZIPOutputStream
 import kotlinx.coroutines.test.runTest
 import okio.Buffer
 import okio.FileSystem
@@ -20,6 +18,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.ByteArrayOutputStream
+import java.util.zip.GZIPOutputStream
 
 /** Vector wallpaper patterns: their shapes, transforms and view box, and the mask they decode to. */
 @RunWith(RobolectricTestRunner::class)

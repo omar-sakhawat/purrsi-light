@@ -13,11 +13,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.purrsi.gram.core.domain.model.NetworkStatus
 import dev.purrsi.gram.core.domain.model.NetworkType
 import dev.purrsi.gram.core.domain.repository.NetworkRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [NetworkRepository] on Android's `ConnectivityManager` (`ACCESS_NETWORK_STATE`): the device's default network, which

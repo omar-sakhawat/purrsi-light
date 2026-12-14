@@ -6,13 +6,13 @@ import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.feature.chats.ui.shownDraft
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
 /**
  * The chats of the Drafts page (`REQUIREMENTS.md` FR-X16): every main or archived chat whose draft the chat list

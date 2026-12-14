@@ -8,11 +8,11 @@ import dev.purrsi.gram.core.domain.model.Photo
 import dev.purrsi.gram.core.domain.model.PhotoSize
 import dev.purrsi.gram.core.domain.model.ServiceAction
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import java.lang.reflect.Modifier
 import kotlinx.collections.immutable.persistentListOf
 import org.drinkless.tdlib.TdApi
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.lang.reflect.Modifier
 
 class ServiceActionMappersTest {
     @Test

@@ -4,9 +4,9 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ChatOpenings
 import dev.purrsi.gram.core.domain.repository.ChatOpeningsRepository
-import java.time.Instant
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.flow.MutableStateFlow
+import java.time.Instant
 
 /** [ChatOpeningsRepository] in memory, from [initial], "now" being [now]; saves fail while [fails]. */
 class FakeChatOpeningsRepository(

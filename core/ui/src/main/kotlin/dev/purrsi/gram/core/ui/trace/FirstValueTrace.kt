@@ -2,9 +2,9 @@ package dev.purrsi.gram.core.ui.trace
 
 import android.os.Build
 import android.os.Trace
-import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * This flow, with each collection of it traced as [name] from its start to its first value: an async section, as the

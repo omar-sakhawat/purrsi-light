@@ -13,12 +13,12 @@ import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.repository.ChatBoostRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.navigation.ChatBoostRoute
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What the boosts page of a channel or supergroup shows (`REQUIREMENTS.md` FR-P5, read only). */
 @Immutable

@@ -44,10 +44,6 @@ import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
 import dev.purrsi.gram.feature.chat.ui.transcription.TranscriptionRepositories
 import dev.purrsi.gram.feature.chat.ui.translation.TranslationRepositories
 import dev.purrsi.gram.feature.chat.ui.videonote.VideoNoteRecording
-import java.time.LocalDate
-import java.util.Locale
-import kotlin.reflect.KClass
-import kotlin.reflect.cast
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +59,10 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
+import java.time.LocalDate
+import java.util.Locale
+import kotlin.reflect.KClass
+import kotlin.reflect.cast
 
 /**
  * The fakes and helpers the tests of [ChatViewModel] share: the view model on fakes of the domain repositories, of

@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.model.WelcomeLimits
 import dev.purrsi.gram.core.domain.model.WelcomeMessage
 import dev.purrsi.gram.core.domain.repository.WelcomeMessageRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
@@ -24,6 +23,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [WelcomeMessageRepository] on TDLib's welcome messages, without a cache: TDLib keeps them and announces them with

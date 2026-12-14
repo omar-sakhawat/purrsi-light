@@ -26,9 +26,6 @@ import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.domain.repository.shownName
 import dev.purrsi.gram.core.navigation.WidgetChatPickerRoute
 import dev.purrsi.gram.core.ui.component.AvatarShape
-import java.text.Normalizer
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -45,6 +42,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.Normalizer
+import java.util.Locale
+import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

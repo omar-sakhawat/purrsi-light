@@ -18,7 +18,6 @@ import dev.purrsi.gram.feature.chat.ui.ChatFixtures.history
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.message
 import dev.purrsi.gram.feature.chat.ui.ChatFixtures.text
 import dev.purrsi.gram.feature.chat.ui.content.ContentPreviewData
-import java.time.Duration
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,6 +27,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Duration
 
 /**
  * Media in [ChatViewModel]: the files it follows, what tapping media does, and albums as one bubble. Playback is in

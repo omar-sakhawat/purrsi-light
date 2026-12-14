@@ -34,7 +34,6 @@ import dev.purrsi.gram.core.testing.TdApiFixtures.messageText
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateNewChat
 import dev.purrsi.gram.core.testing.TdApiFixtures.updateUser
 import dev.purrsi.gram.core.testing.TdApiFixtures.user
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -54,6 +53,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The home screen widget's content ([RecentChatsWidgetUpdater]): the real repositories on a [FakeTdlibClient] per

@@ -22,14 +22,14 @@ import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.slot
 import dev.purrsi.gram.feature.calls.ui.CallActivity
 import dev.purrsi.gram.feature.calls.ui.GroupCallActivity
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Posts the notification of the user's call (`core:notifications`' [CallNotificationBuilder]) as [CallManager.call]

@@ -7,11 +7,11 @@ import dev.purrsi.gram.core.domain.repository.DeviceLocationRepository
 import dev.purrsi.gram.core.domain.repository.MiniAppConsentRepository
 import dev.purrsi.gram.feature.miniapp.bridge.MiniAppEvent
 import dev.purrsi.gram.feature.miniapp.bridge.RequestAnswers
-import javax.inject.Inject
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** What a Mini App's location comes from: the user's answer per bot ([consents]) and the device's [location]. */
 internal class MiniAppAccess

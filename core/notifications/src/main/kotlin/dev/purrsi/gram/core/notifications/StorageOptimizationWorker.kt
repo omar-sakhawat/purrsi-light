@@ -14,9 +14,9 @@ import dev.purrsi.gram.core.domain.repository.AuthRepository
 import dev.purrsi.gram.core.domain.repository.StorageRepository
 import dev.purrsi.gram.core.domain.repository.TransferRepository
 import dev.purrsi.gram.core.domain.repository.awaitLoggedIn
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * An account's weekly clean-up of TDLib's files ([StorageRepository.optimizeStorage], `docs/PERFORMANCE.md` §3), as

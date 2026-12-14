@@ -6,9 +6,9 @@ import dev.purrsi.gram.core.domain.repository.CompactChatListRepository
 import dev.purrsi.gram.core.domain.repository.NotesAndNamesRepository
 import dev.purrsi.gram.core.domain.repository.UnansweredSettings
 import dev.purrsi.gram.core.domain.repository.UnansweredSettingsRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import javax.inject.Inject
 
 /**
  * The Chats page's chat list settings, kept in four repositories: the chat list's own ([settings]), whether its rows

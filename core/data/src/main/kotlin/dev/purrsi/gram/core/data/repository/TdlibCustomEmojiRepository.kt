@@ -8,8 +8,6 @@ import dev.purrsi.gram.core.data.mapper.toCustomEmoji
 import dev.purrsi.gram.core.domain.model.CustomEmoji
 import dev.purrsi.gram.core.domain.repository.CustomEmojiRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.PersistentSet
@@ -21,6 +19,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.drinkless.tdlib.TdApi
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
 
 /**
  * [CustomEmojiRepository] on TDLib's `getCustomEmojiStickers`, which answers from memory or its database where it can,

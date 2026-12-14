@@ -19,7 +19,6 @@ import dev.purrsi.gram.feature.media.ui.MediaFixtures.photoContent
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.photos
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.user
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.videoContent
-import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -34,6 +33,7 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MediaViewerViewModelTest : MediaViewerViewModelHarness() {

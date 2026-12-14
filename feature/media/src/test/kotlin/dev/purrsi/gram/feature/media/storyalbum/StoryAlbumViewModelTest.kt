@@ -11,8 +11,6 @@ import dev.purrsi.gram.feature.media.ui.FakeTimePatterns
 import dev.purrsi.gram.feature.media.ui.FakeUserRepository
 import dev.purrsi.gram.feature.media.ui.FakeWallClock
 import dev.purrsi.gram.feature.media.ui.MediaFixtures.chat
-import java.time.Instant
-import java.util.Locale
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -25,6 +23,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.util.Locale
 
 /** An opened story album: its name, poster and count, its stories with their days, paging, and failures. */
 @OptIn(ExperimentalCoroutinesApi::class)

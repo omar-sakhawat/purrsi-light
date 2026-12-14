@@ -7,10 +7,10 @@ import dev.purrsi.gram.core.domain.model.ContactSyncStatus
 import dev.purrsi.gram.core.domain.repository.ContactSyncRepository
 import dev.purrsi.gram.core.ui.contactsync.ContactSyncController
 import dev.purrsi.gram.core.ui.contactsync.ContactSyncEvent
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /**
  * "Sync contacts" on the Privacy and security page (`docs/adr/0011-contacts-sync.md`): where contacts sync is

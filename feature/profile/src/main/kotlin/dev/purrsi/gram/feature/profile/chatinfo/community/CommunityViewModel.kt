@@ -34,7 +34,6 @@ import dev.purrsi.gram.core.ui.text.fullName
 import dev.purrsi.gram.core.ui.text.isDeleted
 import dev.purrsi.gram.feature.profile.R
 import dev.purrsi.gram.feature.profile.ui.limitedToCodePoints
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -57,6 +56,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

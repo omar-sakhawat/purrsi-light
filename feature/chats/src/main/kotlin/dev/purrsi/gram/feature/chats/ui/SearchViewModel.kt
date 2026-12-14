@@ -22,9 +22,6 @@ import dev.purrsi.gram.core.ui.text.MatchHighlight
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chats.R
-import java.time.ZoneId
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -53,6 +50,9 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.ZoneId
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * Global search (`REQUIREMENTS.md` FR-L6) as [uiState]: suggestions for an empty query, the results of the query

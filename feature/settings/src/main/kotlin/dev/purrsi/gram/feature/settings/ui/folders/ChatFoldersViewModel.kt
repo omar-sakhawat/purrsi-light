@@ -12,7 +12,6 @@ import dev.purrsi.gram.core.domain.repository.ChatFolderRepository
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.async
@@ -30,6 +29,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The Chat folders page (`REQUIREMENTS.md` FR-L3): the user's folders in their order, from `ChatRepository.folders`,

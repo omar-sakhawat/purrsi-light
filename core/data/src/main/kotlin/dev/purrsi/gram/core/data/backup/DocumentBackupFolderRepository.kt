@@ -12,11 +12,6 @@ import dev.purrsi.gram.core.domain.model.BackupOpening
 import dev.purrsi.gram.core.domain.repository.BackupFolderRepository
 import dev.purrsi.gram.core.domain.repository.BackupRepository
 import dev.purrsi.gram.core.domain.repository.BackupSettingsRepository
-import java.io.IOException
-import java.io.OutputStream
-import java.time.Instant
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -27,6 +22,11 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.io.OutputStream
+import java.time.Instant
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [BackupFolderRepository] on [documents], the Storage Access Framework: the folder's tree URI kept in [settings], its

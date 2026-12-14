@@ -14,8 +14,6 @@ import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chats.ui.ChatListTimeFormatter
 import dev.purrsi.gram.feature.chats.ui.SearchRowInputs
 import dev.purrsi.gram.feature.chats.ui.SearchRowSources
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
@@ -26,6 +24,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * The Drafts page (`REQUIREMENTS.md` FR-X16) as [uiState]: every main or archived chat whose draft the chat list

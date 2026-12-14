@@ -6,12 +6,12 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.ThemePalette
-import kotlin.math.max
-import kotlin.math.min
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * A conversation's top bar over its wallpaper (`docs/DESIGN_SYSTEM.md` §13.5, owner decision 2026-11-22): it follows

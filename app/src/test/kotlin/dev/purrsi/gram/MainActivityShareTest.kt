@@ -26,7 +26,6 @@ import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.drinkless.tdlib.TdApi
 import org.junit.Assert.assertTrue
@@ -37,6 +36,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import javax.inject.Inject
 import dev.purrsi.gram.feature.auth.R as AuthR
 import dev.purrsi.gram.feature.chat.R as ChatR
 import dev.purrsi.gram.feature.settings.R as SettingsR

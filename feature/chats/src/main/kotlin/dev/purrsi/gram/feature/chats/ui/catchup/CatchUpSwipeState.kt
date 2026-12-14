@@ -23,11 +23,11 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import dev.purrsi.gram.core.ui.transition.isReducedMotion
-import kotlin.math.abs
-import kotlin.math.sign
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlin.math.abs
+import kotlin.math.sign
 
 /**
  * A card's swipe (`docs/DESIGN_SYSTEM.md` §6 "Catch-up", owner decision 2026-11-15): toward the end (right; left in

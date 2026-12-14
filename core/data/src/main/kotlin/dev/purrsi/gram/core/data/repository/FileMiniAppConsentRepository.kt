@@ -13,9 +13,6 @@ import dev.purrsi.gram.core.domain.repository.MiniAppConsentRepository
 import dev.purrsi.gram.core.tdlib.AccountSlot
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.TdlibDirectories
-import java.io.File
-import java.io.IOException
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -23,6 +20,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
+import java.io.File
+import java.io.IOException
+import javax.inject.Inject
 
 /**
  * [MiniAppConsentRepository] in two small files of the account's TDLib directory, which the account leaving the device

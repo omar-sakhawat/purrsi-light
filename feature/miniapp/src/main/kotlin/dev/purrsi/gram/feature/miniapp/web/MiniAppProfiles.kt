@@ -8,11 +8,11 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import dev.purrsi.gram.core.common.ApplicationScope
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * One WebView profile per account (`docs/adr/0044-mini-apps.md` point 7), so accounts never share a bot's cookies or

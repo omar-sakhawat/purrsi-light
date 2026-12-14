@@ -2,7 +2,6 @@ package dev.purrsi.gram.core.tdlib
 
 import app.cash.turbine.test
 import dev.purrsi.gram.core.testing.TdApiFixtures
-import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -15,6 +14,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.io.File
 
 // runCurrent() is still marked experimental.
 @OptIn(ExperimentalCoroutinesApi::class)

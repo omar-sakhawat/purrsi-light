@@ -23,7 +23,6 @@ import dev.purrsi.gram.core.domain.model.ScopeNotificationSettings
 import dev.purrsi.gram.core.domain.model.ScopeNotificationSettingsChange
 import dev.purrsi.gram.core.domain.repository.NotificationSettingsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [NotificationSettingsRepository] on TDLib's `getScopeNotificationSettings`, `setScopeNotificationSettings`,

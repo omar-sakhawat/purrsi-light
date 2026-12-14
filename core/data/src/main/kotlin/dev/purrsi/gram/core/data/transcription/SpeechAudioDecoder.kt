@@ -4,11 +4,11 @@ import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.IOException
 import java.io.OutputStream
 import java.nio.ByteOrder
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 
 /**
  * Writes the audio of a voice or round video message as the speech recognizer reads it ([SpeechPcm]): a seam, so the

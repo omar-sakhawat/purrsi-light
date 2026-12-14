@@ -15,8 +15,6 @@ import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.model.SenderAction
 import dev.purrsi.gram.core.domain.repository.ChatActionRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.reflect.KClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentList
@@ -29,6 +27,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.reflect.KClass
 
 /**
  * [ChatActionRepository] on TDLib's `updateChatAction`: the last action of each sender in each chat, and in each forum

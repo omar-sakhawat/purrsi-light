@@ -11,7 +11,6 @@ import dev.purrsi.gram.feature.profile.chatinfo.requests.JoinRequestsEffect
 import dev.purrsi.gram.feature.profile.chatinfo.requests.JoinRequestsEvent
 import dev.purrsi.gram.feature.profile.chatinfo.requests.JoinRequestsUiState
 import dev.purrsi.gram.feature.profile.chatinfo.requests.JoinRequestsViewModel
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.Locale
 
 /** The join requests page on the real TDLib repositories. */
 @OptIn(ExperimentalCoroutinesApi::class)

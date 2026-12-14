@@ -5,12 +5,12 @@ import dev.purrsi.gram.core.domain.model.ExportMediaType
 import dev.purrsi.gram.core.domain.model.ExportSkipReason
 import dev.purrsi.gram.core.domain.model.TextEntity
 import dev.purrsi.gram.core.domain.model.TextEntityType
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
 
 /** The temporary pages of an export read back as they were written. */
 class ExportRecordsTest {

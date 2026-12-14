@@ -17,9 +17,6 @@ import dev.purrsi.gram.core.domain.model.User
 import dev.purrsi.gram.core.domain.model.WriteAccess
 import dev.purrsi.gram.core.domain.model.writeAccess
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -42,6 +39,9 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.math.roundToInt
 
 /** The chat a Conversation widget keeps, and the account it is in (`docs/adr/0031-multiple-accounts.md`). */
 data class ConversationKey(

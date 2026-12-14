@@ -14,9 +14,6 @@ import dev.purrsi.gram.core.domain.model.PasskeyAssertion
 import dev.purrsi.gram.core.domain.repository.AuthRepository
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
-import kotlin.time.ComparableTimeMark
-import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -25,6 +22,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
+import kotlin.time.ComparableTimeMark
+import kotlin.time.TimeSource
 
 /**
  * [AuthRepository] on TDLib's authentication API (`docs/TDLIB.md`). It never logs: phone numbers, codes and passwords

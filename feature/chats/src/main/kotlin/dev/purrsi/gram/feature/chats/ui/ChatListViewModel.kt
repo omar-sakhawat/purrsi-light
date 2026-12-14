@@ -45,9 +45,6 @@ import dev.purrsi.gram.core.ui.trace.tracedUntilFirstValue
 import dev.purrsi.gram.feature.chats.ui.catchup.CatchUpChats
 import dev.purrsi.gram.feature.chats.ui.keyword.KeywordAlertChats
 import dev.purrsi.gram.feature.chats.ui.unanswered.UnansweredChats
-import java.time.Instant
-import java.time.ZoneId
-import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
@@ -75,6 +72,9 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
 
 /**
  * A chat list (`REQUIREMENTS.md` FR-L1–L5, FR-L8, FR-L9): the Chats tab or the archive ([kind]), as [uiState]. Events

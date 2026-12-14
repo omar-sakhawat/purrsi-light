@@ -2,12 +2,12 @@ package dev.purrsi.gram.feature.chat.ui.pinned
 
 import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.feature.chat.ui.ChatEvent
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * "Jump to message" of the pinned messages page, handed to the conversation below it, in memory: the page asks for a

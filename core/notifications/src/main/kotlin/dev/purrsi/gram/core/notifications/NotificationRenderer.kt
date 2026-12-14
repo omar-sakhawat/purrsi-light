@@ -36,10 +36,6 @@ import dev.purrsi.gram.core.domain.repository.NotesAndNamesRepository
 import dev.purrsi.gram.core.domain.repository.NotesLocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.NotificationRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -62,6 +58,10 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Shows TDLib's notifications (`docs/ARCHITECTURE.md`, Notifications) of every account on the device

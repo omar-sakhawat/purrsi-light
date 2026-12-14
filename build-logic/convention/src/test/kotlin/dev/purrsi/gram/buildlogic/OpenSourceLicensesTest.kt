@@ -1,11 +1,11 @@
 package dev.purrsi.gram.buildlogic
 
 import groovy.json.JsonSlurper
-import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.io.File
 
 class OpenSourceLicensesTest {
     private val apache =

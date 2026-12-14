@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.ui.theme.mcu
 
-import java.util.Random
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.util.Random
 
 /**
  * The geometry Wu's quantizer cuts with: once [computeMoments] ran, a box's [volume], and a cut's [bottom] plus [top],

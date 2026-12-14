@@ -12,10 +12,10 @@ import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.TextEntity
 import dev.purrsi.gram.core.domain.repository.ExportLabels
 import dev.purrsi.gram.core.domain.repository.ExportTexts
-import java.time.Instant
-import java.time.ZoneOffset
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import java.time.Instant
+import java.time.ZoneOffset
 
 /** Plain English words with UTC dates, as the export's words come from resources in the app. */
 internal object TestExportTexts : ExportTexts {

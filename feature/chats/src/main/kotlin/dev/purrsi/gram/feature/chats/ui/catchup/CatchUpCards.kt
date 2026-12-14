@@ -24,12 +24,12 @@ import dev.purrsi.gram.core.ui.time.TimePatterns
 import dev.purrsi.gram.feature.chats.ui.ChatListTimeFormatter
 import dev.purrsi.gram.feature.chats.ui.isChannel
 import dev.purrsi.gram.feature.chats.ui.isGroup
-import java.time.Instant
-import java.util.Locale
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.time.Instant
+import java.util.Locale
+import javax.inject.Inject
 
 /**
  * What Catch-up's cards are made of: a chat, its history (`MessageRepository.history`, which Catch-up loads with

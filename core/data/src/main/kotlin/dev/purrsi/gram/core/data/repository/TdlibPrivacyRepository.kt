@@ -20,11 +20,11 @@ import dev.purrsi.gram.core.domain.model.PrivacyRulesChange
 import dev.purrsi.gram.core.domain.model.PrivacySetting
 import dev.purrsi.gram.core.domain.repository.PrivacyRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [PrivacyRepository] on TDLib's `getUserPrivacySettingRules`, `setUserPrivacySettingRules` and

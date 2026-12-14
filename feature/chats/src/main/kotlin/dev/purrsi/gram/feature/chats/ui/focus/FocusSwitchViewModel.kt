@@ -12,8 +12,6 @@ import dev.purrsi.gram.core.domain.model.FocusProfile
 import dev.purrsi.gram.core.domain.model.FocusUntil
 import dev.purrsi.gram.core.domain.model.ManualFocus
 import dev.purrsi.gram.core.domain.repository.FocusRepository
-import java.time.Instant
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -24,6 +22,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Instant
+import javax.inject.Inject
 
 /**
  * The chat list's Focus (`docs/DESIGN_SYSTEM.md` §13.13, board 31), apart from [dev.purrsi.gram.feature.chats

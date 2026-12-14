@@ -46,11 +46,11 @@ import dev.purrsi.gram.feature.calls.ui.comments.CommentEffect
 import dev.purrsi.gram.feature.calls.ui.comments.GroupCallCommentsHost
 import dev.purrsi.gram.feature.calls.ui.comments.GroupCallCommentsViewModel
 import dev.purrsi.gram.feature.calls.ui.invite.InvitePeopleSheet
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * The voice chat's screen as an activity of its own (`docs/adr/0023-group-voice-chats-and-live-streams.md`), in the

@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.ui.sticker
 
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.File
 
 /** [StickerFileDecoder] sends each file to the decoder of its format. */
 class StickerFileDecoderTest {

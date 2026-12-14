@@ -3,10 +3,10 @@ package dev.purrsi.gram.feature.chat.ui.forward
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatsShownFirstRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOf
+import javax.inject.Inject
 
 /**
  * What the sheets that pick chats ([ChatTargets]) take from the user's settings: the chats they leave out, locked

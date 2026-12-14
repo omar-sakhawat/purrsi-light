@@ -1,9 +1,9 @@
 package dev.purrsi.gram.core.datastore
 
-import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.io.File
 
 /**
  * Every key of the settings file is either backed up or named as left out (`docs/adr/0039-local-backup-and-restore.md`,

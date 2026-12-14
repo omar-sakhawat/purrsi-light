@@ -1,11 +1,11 @@
 package dev.purrsi.gram.core.tdlib
 
-import java.io.File
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.io.File
 
 class TdlibParametersTest {
     private val filesDir = File("/data/user/0/dev.purrsi.gram/files")

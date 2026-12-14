@@ -6,10 +6,10 @@ import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.model.Supergroup
 import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
 import dev.purrsi.gram.core.domain.repository.GroupRepository
+import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
-import kotlinx.coroutines.flow.Flow
 
 /**
  * When the user joined a group or channel, or created it (`REQUIREMENTS.md` FR-X24): Cleanup never suggests one joined

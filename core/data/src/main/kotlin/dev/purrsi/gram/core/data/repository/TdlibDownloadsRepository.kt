@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.model.DownloadsFilter
 import dev.purrsi.gram.core.domain.model.DownloadsPage
 import dev.purrsi.gram.core.domain.repository.DownloadsRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
@@ -23,6 +22,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [DownloadsRepository] on TDLib's downloads list: `searchFileDownloads` (newest first, paged by TDLib's offset, with

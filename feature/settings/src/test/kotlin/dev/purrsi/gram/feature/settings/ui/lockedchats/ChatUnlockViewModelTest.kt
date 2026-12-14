@@ -6,8 +6,6 @@ import dev.purrsi.gram.core.testing.FakeAppLockRepository
 import dev.purrsi.gram.core.testing.FakeChatLockRepository
 import dev.purrsi.gram.core.testing.FakePasscodeRepository
 import dev.purrsi.gram.feature.settings.ui.passcode.PasscodeMessage
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -26,6 +24,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ChatUnlockViewModelTest {

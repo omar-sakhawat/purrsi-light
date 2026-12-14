@@ -92,10 +92,10 @@ import dev.purrsi.gram.core.ui.transition.isReducedMotion
 import dev.purrsi.gram.feature.calls.R
 import dev.purrsi.gram.feature.calls.ui.LocalStillCallAnimations
 import dev.purrsi.gram.feature.calls.ui.callMotionScheme
-import java.text.NumberFormat
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

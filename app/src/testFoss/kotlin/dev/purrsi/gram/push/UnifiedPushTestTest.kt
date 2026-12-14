@@ -3,9 +3,6 @@ package dev.purrsi.gram.push
 import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.model.PushTestResult
 import dev.purrsi.gram.core.testing.FakeUnifiedPushRepository
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -15,6 +12,9 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 /** [UnifiedPushTest]: one push to the account's own address, and what each answer from the push server means. */
 @OptIn(ExperimentalCoroutinesApi::class)

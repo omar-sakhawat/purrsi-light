@@ -9,13 +9,13 @@ import dev.purrsi.gram.core.data.updates.updatesOf
 import dev.purrsi.gram.core.domain.model.OauthLoginRequest
 import dev.purrsi.gram.core.domain.repository.OauthLoginRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [OauthLoginRepository] on TDLib, no cache: `getOauthLinkInfo`, `checkOauthRequestMatchCode`, `acceptOauthRequest`

@@ -48,8 +48,8 @@ import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import dev.purrsi.gram.feature.settings.ui.SettingsStatusCard
 import dev.purrsi.gram.feature.settings.ui.settingsRowColors
-import java.text.NumberFormat
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**

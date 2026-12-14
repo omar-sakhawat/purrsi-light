@@ -24,7 +24,6 @@ import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationStep.NewPa
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationStep.RecoveryCode
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationStep.RecoveryEmail
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationStep.Reset
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -35,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * A flow of 2-step verification (`REQUIREMENTS.md` FR-S1), one [TwoStepVerificationFlow] in steps on one page:

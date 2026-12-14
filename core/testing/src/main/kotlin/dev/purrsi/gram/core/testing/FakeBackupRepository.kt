@@ -7,9 +7,9 @@ import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.model.BackupOpening
 import dev.purrsi.gram.core.domain.model.BackupRestored
 import dev.purrsi.gram.core.domain.repository.BackupRepository
+import kotlinx.collections.immutable.persistentListOf
 import java.io.InputStream
 import java.io.OutputStream
-import kotlinx.collections.immutable.persistentListOf
 
 /**
  * [BackupRepository] for tests: [restored] are the backups restored, in order; [restoring] what restoring answers, or

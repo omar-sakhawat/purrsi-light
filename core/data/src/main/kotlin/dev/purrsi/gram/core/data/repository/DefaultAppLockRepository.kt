@@ -12,13 +12,6 @@ import dev.purrsi.gram.core.domain.repository.AppLockRepository
 import dev.purrsi.gram.core.domain.repository.LockState
 import dev.purrsi.gram.core.domain.repository.PasscodeCheck
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeMark
-import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +19,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * [AppLockRepository] as a small state machine over the passcode settings ([PasscodeRepository]) and the login steps

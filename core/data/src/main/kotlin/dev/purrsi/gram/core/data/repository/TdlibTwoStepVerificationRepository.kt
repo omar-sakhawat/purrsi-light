@@ -8,8 +8,8 @@ import dev.purrsi.gram.core.domain.model.PasswordResetResult
 import dev.purrsi.gram.core.domain.model.TwoStepVerificationState
 import dev.purrsi.gram.core.domain.repository.TwoStepVerificationRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [TwoStepVerificationRepository] on TDLib's password requests, which ask Telegram each time (no cache, no updates).

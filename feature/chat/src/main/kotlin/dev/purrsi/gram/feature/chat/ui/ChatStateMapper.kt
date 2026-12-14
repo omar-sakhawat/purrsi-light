@@ -14,11 +14,11 @@ import dev.purrsi.gram.feature.chat.ui.composer.ComposerUiState
 import dev.purrsi.gram.feature.chat.ui.composer.composerState
 import dev.purrsi.gram.feature.chat.ui.thread.composer
 import dev.purrsi.gram.feature.chat.ui.thread.header
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Maps what the conversation is made from (the chat, its messages, its people, the time and what shows over the

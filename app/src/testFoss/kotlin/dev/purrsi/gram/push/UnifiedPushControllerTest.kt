@@ -13,7 +13,6 @@ import dev.purrsi.gram.push.UnifiedPushProtocol.ACTION_UNREGISTER
 import dev.purrsi.gram.push.UnifiedPushProtocol.ACTION_UNREGISTERED
 import dev.purrsi.gram.push.UnifiedPushProtocol.EXTRA_ENDPOINT
 import dev.purrsi.gram.push.UnifiedPushProtocol.EXTRA_TOKEN
-import kotlin.time.Duration
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.time.Duration
 
 /** [UnifiedPushController] following the switch and the accounts, with broadcasts as the distributor sends them. */
 @RunWith(RobolectricTestRunner::class)

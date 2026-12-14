@@ -1,7 +1,7 @@
 package dev.purrsi.gram.core.domain.model
 
-import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
+import java.time.Instant
 
 /**
  * The folder the user picked for backups (`docs/adr/0039-local-backup-and-restore.md`): its tree URI ([treeUri]), the

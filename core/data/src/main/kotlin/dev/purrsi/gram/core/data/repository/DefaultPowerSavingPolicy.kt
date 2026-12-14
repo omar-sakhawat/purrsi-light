@@ -4,10 +4,10 @@ import dev.purrsi.gram.core.domain.model.PowerSaving
 import dev.purrsi.gram.core.domain.repository.BatterySaverRepository
 import dev.purrsi.gram.core.domain.repository.PowerSavingPolicy
 import dev.purrsi.gram.core.domain.repository.PowerSavingRepository
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import javax.inject.Inject
 
 /** [PowerSavingPolicy] from the settings and Battery Saver (`PowerSavingSettings.inEffect`). */
 class DefaultPowerSavingPolicy

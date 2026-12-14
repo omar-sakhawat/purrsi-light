@@ -23,7 +23,6 @@ import dev.purrsi.gram.core.domain.repository.StoryPostRepository
 import dev.purrsi.gram.core.domain.repository.StoryPostRepository.Companion.MAX_VIDEO_SECONDS
 import dev.purrsi.gram.core.tdlib.TdError
 import dev.purrsi.gram.core.tdlib.TdlibClient
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -32,6 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
+import javax.inject.Inject
 
 /**
  * [StoryPostRepository] on TDLib's `postStory` (`docs/adr/0036-posting-stories.md`). Stories go out as the user's own,

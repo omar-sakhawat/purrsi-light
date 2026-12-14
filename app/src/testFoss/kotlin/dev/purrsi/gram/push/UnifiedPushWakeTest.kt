@@ -5,7 +5,6 @@ import android.content.Intent
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.UnifiedPushRegistration
 import dev.purrsi.gram.core.domain.repository.PushRepository
-import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
@@ -14,6 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.time.Duration
 
 /** [UnifiedPushWake]: a push wakes its account within the receiver's time, and a lost registration tells the user. */
 @RunWith(RobolectricTestRunner::class)

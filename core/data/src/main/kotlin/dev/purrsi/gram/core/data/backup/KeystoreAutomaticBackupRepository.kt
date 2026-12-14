@@ -9,15 +9,15 @@ import dev.purrsi.gram.core.domain.model.BackupFrequency
 import dev.purrsi.gram.core.domain.model.BackupHeader
 import dev.purrsi.gram.core.domain.repository.AutomaticBackupRepository
 import dev.purrsi.gram.core.domain.repository.BackupSettingsRepository
-import java.io.OutputStream
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
+import java.io.OutputStream
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * [AutomaticBackupRepository] with the key [keys] keeps (from the last backup the user wrote with a password): a dated

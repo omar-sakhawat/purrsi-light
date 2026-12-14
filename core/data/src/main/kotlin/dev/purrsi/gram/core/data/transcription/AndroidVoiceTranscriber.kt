@@ -22,11 +22,6 @@ import dev.purrsi.gram.core.common.PurrsiDispatchers.IO
 import dev.purrsi.gram.core.domain.model.TranscriptionLanguages
 import dev.purrsi.gram.core.domain.model.TranscriptionResult
 import dev.purrsi.gram.core.domain.repository.VoiceTranscriber
-import java.util.Locale
-import java.util.concurrent.Executor
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.coroutines.resume
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +30,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.Locale
+import java.util.concurrent.Executor
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.coroutines.resume
 
 /**
  * [VoiceTranscriber] on Android's own on-device speech recognizer (`SpeechRecognizer.createOnDeviceSpeechRecognizer`,

@@ -4,10 +4,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.ThemePalette
-import kotlin.math.cbrt
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.math.cbrt
 
 /**
  * The category colors' tones (`docs/DESIGN_SYSTEM.md` §2.2, owner decision 2026-11-19): containers at tone 90 in light
