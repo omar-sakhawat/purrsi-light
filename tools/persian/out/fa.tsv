@@ -3122,3 +3122,1567 @@ feature/profile	chat_note_title	نام و یادداشت
 feature/profile	chat_note_text	فقط این گوشی و پشتیبان‌هایتان نگهشان می‌دارند. تلگرام هرگز نمی‌بیندشان.
 feature/profile	chat_note_failed	ذخیره نشد. دوباره تلاش کنید.
 feature/profile	chat_note_counter	%1$d / %2$d
+feature/settings	settings_title	تنظیمات
+feature/settings	settings_frozen_title	حساب شما منجمد شده
+feature/settings	settings_frozen_text	تلگرام حساب شما را برای نقض شرایط استفاده‌اش منجمد کرد. می‌توانید گفتگوهایتان را بخوانید، اما نمی‌توانید پیام بفرستید. اگر اعتراضی پذیرفته نشود، تلگرام حساب را در %1$s حذف می‌کند.
+feature/settings	settings_frozen_text_no_date	تلگرام حساب شما را برای نقض شرایط استفاده‌اش منجمد کرد. می‌توانید گفتگوهایتان را بخوانید، اما تا وقتی اعتراضی پذیرفته شود نمی‌توانید پیام بفرستید.
+feature/settings	settings_frozen_appeal	اعتراض
+feature/settings	settings_back	بازگشت
+feature/settings	settings_no_page_selected_title	یک تنظیم برگزینید
+feature/settings	settings_no_page_selected_body	صفحه‌ای که باز کنید اینجا، کنار تنظیماتتان نمایش داده می‌شود.
+feature/settings	settings_retry	تلاش دوباره
+feature/settings	settings_dialog_dismiss	لغو
+feature/settings	settings_account_username	\@%1$s
+feature/settings	settings_account_demo	نمایش
+feature/settings	settings_account_premium	پرمیوم
+feature/settings	settings_add_account	افزودن حساب
+feature/settings	settings_edit_profile_button	ویرایش نمایه
+feature/settings	settings_profile_saved	نمایه ذخیره شد
+feature/settings	settings_appearance	ظاهر
+feature/settings	settings_appearance_summary	پوسته، رنگ‌ها و کنتراست
+feature/settings	settings_chats	گفتگوها
+feature/settings	settings_chats_summary	فرستادن، پیام‌های صوتی و کشیدن
+feature/settings	settings_section_voice_messages	پیام‌های صوتی
+feature/settings	settings_language	زبان
+feature/settings	settings_language_summary	زبان خود پِرسی گرام
+feature/settings	settings_data_storage	داده و حافظه
+feature/settings	settings_data_storage_summary	بارگیری خودکار، استفاده از حافظه
+feature/settings	settings_about	درباره
+feature/settings	settings_about_summary	نسخه، کد منبع، پروانه
+feature/settings	settings_privacy_security	حریم خصوصی و امنیت
+feature/settings	settings_privacy_security_summary	چه کسی شما را می‌بیند، کاربران مسدود، دستگاه‌ها
+feature/settings	settings_notifications	اعلان‌ها
+feature/settings	settings_notifications_summary	پیام‌ها، گروه‌ها، کانال‌ها، استثناها
+feature/settings	settings_log_out	خروج از حساب
+feature/settings	settings_log_out_summary	برداشتن این حساب از پِرسی گرام روی این دستگاه
+feature/settings	settings_logging_out	خروج از حساب
+feature/settings	settings_log_out_dialog_title	از حساب خارج می‌شوید؟
+feature/settings	settings_log_out_dialog_text	پِرسی گرام داده‌های این حساب را از این دستگاه حذف می‌کند، از جمله گفتگوهای محرمانه که فقط اینجا وجود دارند. دیگر گفتگوهایتان در حساب تلگرامتان می‌مانند و هر زمان می‌توانید دوباره وارد شوید.
+feature/settings	settings_log_out_dialog_confirm	خروج
+feature/settings	settings_appearance_loading	بارگیری تنظیمات ظاهر
+feature/settings	settings_section_light_dark	روشن و تیره
+feature/settings	settings_theme_system	سیستم
+feature/settings	settings_theme_light	روشن
+feature/settings	settings_theme_dark	تیره
+feature/settings	settings_amoled	سیاه AMOLED
+feature/settings	settings_amoled_summary	پس‌زمینه‌های کاملاً سیاه در پوستهٔ تیره
+feature/settings	settings_section_colors	رنگ‌ها
+feature/settings	settings_chat_appearance	ظاهر گفتگو
+feature/settings	settings_section_chats	گفتگوها
+feature/settings	settings_chat_appearance_summary	متن %1$s · %2$s
+feature/settings	settings_chat_wallpaper_row	تصویر پس‌زمینهٔ گفتگو
+feature/settings	settings_chat_section_messages	پیام‌ها
+feature/settings	settings_group_bubbles	حباب‌های گروه
+feature/settings	settings_shouts	فریادها
+feature/settings	settings_shouts_summary	واژهٔ کوتاه با حروف بزرگ در گروه، بزرگ و بی‌حباب نشان داده می‌شود
+feature/settings	settings_shouts_sample	بله!
+feature/settings	settings_appearance_reset	بازنشانی
+feature/settings	settings_appearance_reset_done	ظاهر بازنشانی شد
+feature/settings	settings_appearance_reset_undo	بازگرداندن
+feature/settings	settings_color_theme_status	" · %1$s"
+feature/settings	settings_wallpaper_colors_on	رنگ‌های پس‌زمینه روشن است
+feature/settings	settings_wallpaper_colors_off	رنگ‌های پس‌زمینه خاموش است
+feature/settings	settings_color_theme_all	همهٔ پوسته‌ها
+feature/settings	settings_group_bubbles_default	پیش‌فرض
+feature/settings	settings_group_bubbles_default_summary	همان حباب‌های گفتگوهای خصوصی، نام‌ها با رنگ
+feature/settings	settings_group_bubbles_vivid	زنده
+feature/settings	settings_group_bubbles_vivid_summary	حباب هر کس با رنگ خودش، نامش بالای آن
+feature/settings	settings_group_bubbles_tinted	رنگ‌آمیخته
+feature/settings	settings_group_bubbles_tinted_summary	حباب‌ها کم‌رنگ، نام‌ها با رنگ هر کس
+feature/settings	settings_chat_header	سرصفحهٔ گفتگو
+feature/settings	settings_chat_header_compact	فشرده
+feature/settings	settings_chat_header_compact_summary	نام گفتگو در آغاز، کارهایش زیر «گزینه‌های بیشتر»
+feature/settings	settings_chat_header_detailed	تفصیلی
+feature/settings	settings_chat_header_detailed_summary	سرصفحه‌ای بلندتر با افراد گروه و دکمه‌های گفتگو
+feature/settings	settings_chat_preview	پیش‌نمایش گفتگویی با این تنظیمات
+feature/settings	settings_chat_sample_first	یکشنبه به دیوار صعود می‌آیی؟
+feature/settings	settings_chat_sample_second	ساعت نه شروع می‌کنیم 🧗
+feature/settings	settings_chat_sample_reply	هستم! خوراکی هم می‌آورم.
+feature/settings	settings_chat_text_size	اندازهٔ متن پیام
+feature/settings	settings_chat_bubble_corners	گوشه‌های حباب
+feature/settings	settings_chat_corners_medium	کمی گرد
+feature/settings	settings_chat_corners_large	گرد
+feature/settings	settings_chat_corners_large_increased	گردتر
+feature/settings	settings_chat_corners_extra_large	خیلی گرد
+feature/settings	settings_chat_corners_extra_large_increased	گردترین
+feature/settings	settings_chat_wallpaper_none	بی‌پس‌زمینه
+feature/settings	settings_chat_wallpaper_neutral	خاکستری
+feature/settings	settings_chat_wallpaper_primary	رنگ اصلی
+feature/settings	settings_chat_wallpaper_secondary	رنگ دوم
+feature/settings	settings_chat_wallpaper_tertiary	رنگ سوم
+feature/settings	settings_chat_wallpaper_primary_tertiary	رنگ اصلی تا سوم
+feature/settings	settings_chat_wallpaper_secondary_primary	رنگ دوم تا اصلی
+feature/settings	settings_chat_wallpaper_tertiary_secondary	رنگ سوم تا دوم
+feature/settings	settings_chat_wallpaper_neutral_primary	خاکستری تا رنگ اصلی
+feature/settings	settings_chat_wallpaper_light	پوستهٔ روشن
+feature/settings	settings_chat_wallpaper_dark	پوستهٔ تیره
+feature/settings	settings_chat_wallpaper_photo_number	تصویر پس‌زمینهٔ %1$d
+feature/settings	settings_chat_wallpaper_pattern	نقش %1$d
+feature/settings	settings_chat_wallpaper_installed_failed	تصاویر پس‌زمینهٔ تلگرام بارگیری نشد. دوباره تلاش کنید
+feature/settings	settings_chat_wallpaper_upload_note	عکس شما در تلگرام بارگذاری می‌شود، پس در دیگر برنامه‌های تلگرامتان هم پس‌زمینه‌تان است.
+feature/settings	settings_chat_wallpaper_apply	اعمال
+feature/settings	settings_chat_wallpaper_blur	تاری
+feature/settings	settings_chat_wallpaper_blur_summary	عکس پشت پیام‌هایتان را نرم می‌کند
+feature/settings	settings_chat_wallpaper_dimming	تیره‌کردن در پوستهٔ تیره
+feature/settings	settings_chat_wallpaper_title	تصویر پس‌زمینه برای این گفتگو
+feature/settings	settings_chat_wallpaper_footer	تصاویر پس‌زمینهٔ تلگرام و عکس‌های شما در حساب تلگرامتان ذخیره می‌شوند، جدا برای پوستهٔ روشن و تیره، و در دیگر برنامه‌های تلگرامتان هم نشان داده می‌شوند. رنگ‌ها روی این گوشی می‌مانند.
+feature/settings	settings_wallpaper_title	تصویر پس‌زمینه
+feature/settings	settings_wallpaper_title_chat	تصویر پس‌زمینه برای %1$s
+feature/settings	settings_wallpaper_reset	بازنشانی به پیش‌فرض
+feature/settings	settings_wallpaper_choose_photo	برگزیدن عکس
+feature/settings	settings_wallpaper_summary_photo	عکس
+feature/settings	settings_wallpaper_summary_pattern	نقش
+feature/settings	settings_wallpaper_summary_fill	رنگ‌ها
+feature/settings	settings_wallpaper_apply_title	اعمال تصویر پس‌زمینه
+feature/settings	settings_wallpaper_apply_for_me	اعمال برای من
+feature/settings	settings_wallpaper_apply_for_both	اعمال برای من و %1$s
+feature/settings	settings_wallpaper_apply_for_both_unnamed	اعمال برای هر دویتان
+feature/settings	settings_wallpaper_requires_premium	تلگرام پرمیوم می‌خواهد
+feature/settings	settings_wallpaper_preview_name	میرا
+feature/settings	settings_wallpaper_preview_date	امروز
+feature/settings	settings_wallpaper_preview_composer	پیام
+feature/settings	settings_color_theme	پوسته
+feature/settings	settings_color_theme_section_wallpaper	رنگ‌های پس‌زمینه
+feature/settings	settings_color_theme_section_basic	رنگ‌های پایه
+feature/settings	settings_color_theme_wallpaper	رنگ‌های پس‌زمینهٔ گوشی
+feature/settings	settings_color_theme_chat_wallpaper	رنگ‌های پس‌زمینهٔ گفتگو
+feature/settings	settings_color_theme_chat_wallpaper_none	پس‌زمینهٔ گفتگویتان هنوز رنگی برای گرفتن ندارد، پس آخرین رنگ پایه نشان داده می‌شود.
+feature/settings	settings_color_theme_purrsi	پِرسی
+feature/settings	settings_color_theme_blue	آبی
+feature/settings	settings_color_theme_teal	سبزآبی
+feature/settings	settings_color_theme_green	سبز
+feature/settings	settings_color_theme_lime	لیمویی
+feature/settings	settings_color_theme_yellow	زرد
+feature/settings	settings_color_theme_orange	نارنجی
+feature/settings	settings_color_theme_red	سرخ
+feature/settings	settings_color_theme_pink	صورتی
+feature/settings	settings_color_theme_purple	بنفش
+feature/settings	settings_color_theme_indigo	نیلی
+feature/settings	settings_color_theme_brown	قهوه‌ای
+feature/settings	settings_color_theme_coral	مرجانی
+feature/settings	settings_color_theme_monochrome	تک‌رنگ
+feature/settings	settings_color_theme_preview	پیش‌نمایش پوستهٔ %1$s: یک گفتگو، دو پیام و یک دکمه
+feature/settings	settings_color_theme_sample_name	آدا لاولیس
+feature/settings	settings_color_theme_sample_preview	در اسکله می‌بینمت؟
+feature/settings	settings_color_theme_sample_incoming	ده دقیقه دیر می‌رسم
+feature/settings	settings_color_theme_sample_outgoing	عجله نکن، جایت را نگه داشتم
+feature/settings	settings_color_theme_sample_button	فرستادن
+feature/settings	settings_contrast	کنتراست
+feature/settings	settings_contrast_standard	استاندارد
+feature/settings	settings_contrast_medium	متوسط
+feature/settings	settings_contrast_high	بالا
+feature/settings	settings_contrast_follows_system	از تنظیم کنتراست دستگاه شما پیروی می‌کند
+feature/settings	settings_contrast_fallback_theme	کنتراست متوسط و بالا به‌جای رنگ‌های پس‌زمینهٔ شما از پوستهٔ %1$s استفاده می‌کنند
+feature/settings	settings_language_loading	بارگیری زبان‌ها
+feature/settings	settings_section_app_language	زبان برنامه
+feature/settings	settings_language_system	پیش‌فرض سیستم
+feature/settings	settings_language_footer	متنی که پِرسی گرام هنوز ترجمه‌ای برایش ندارد به انگلیسی نشان داده می‌شود.
+feature/settings	settings_section_android	اندروید
+feature/settings	settings_language_android_settings	زبان برنامه در تنظیمات اندروید
+feature/settings	settings_language_android_settings_summary	همان برگزینش، جایی که اندروید زبان همهٔ برنامه‌ها را فهرست می‌کند
+feature/settings	settings_section_downloads	بارگیری‌ها
+feature/settings	settings_downloads_page	بارگیری‌ها
+feature/settings	settings_downloads_counts	%1$s · %2$s
+feature/settings	settings_downloads_downloading	one=%d در حال بارگیری	other=%d در حال بارگیری
+feature/settings	settings_downloads_downloaded	one=%d بارگیری‌شده	other=%d بارگیری‌شده
+feature/settings	settings_downloads_none	هنوز بارگیری‌ای نیست
+feature/settings	settings_downloads_folder	ذخیره در پوشهٔ Downloads
+feature/settings	settings_downloads_default_folder	Download/Purrsi
+feature/settings	settings_downloads_folder_unreachable	به این پوشه دسترسی نیست
+feature/settings	settings_downloads_use_default	استفاده از Download/Purrsi
+feature/settings	settings_downloads_keep_out_of_gallery	دور از گالری نگه دار
+feature/settings	settings_downloads_keep_out_of_gallery_summary	عکس‌ها و ویدیوهای ذخیره‌شده در این پوشه در برنامه‌های گالری نشان داده نمی‌شوند
+feature/settings	settings_downloads_choose_folder_first	اول پوشه‌ای برگزینید
+feature/settings	settings_section_auto_download	بارگیری خودکار
+feature/settings	settings_auto_download_mobile	دادهٔ همراه
+feature/settings	settings_auto_download_wifi	Wi-Fi
+feature/settings	settings_auto_download_roaming	رومینگ
+feature/settings	settings_auto_download_nothing	هیچ
+feature/settings	settings_auto_download_list_photos	عکس‌ها
+feature/settings	settings_auto_download_list_videos	ویدیوها تا %1$s
+feature/settings	settings_auto_download_list_files	فایل‌ها تا %1$s
+feature/settings	settings_auto_download_list_voice	پیام‌های صوتی و ویدیویی
+feature/settings	settings_auto_download_data_saver_footer	صرفه‌جویی داده روشن است: روی دادهٔ همراه، رسانه فقط با زدن شما بارگیری می‌شود
+feature/settings	settings_auto_download_reset	بازنشانی بارگیری خودکار
+feature/settings	settings_auto_download_reset_summary	بازگشت به آنچه در آغاز خودبه‌خود بارگیری می‌شد، روی هر شبکه
+feature/settings	settings_auto_download_reset_done	بارگیری خودکار بازنشانی شد
+feature/settings	settings_auto_download_section	بارگیری خودکار
+feature/settings	settings_auto_download_photos	عکس‌ها
+feature/settings	settings_auto_download_photos_summary	با همان اندازه‌ای که در گفتگوها نشان داده می‌شوند
+feature/settings	settings_auto_download_videos	ویدیوها و GIF‌ها
+feature/settings	settings_auto_download_videos_summary	تا بی‌درنگ پخش شوند
+feature/settings	settings_auto_download_video_limit	بزرگ‌ترین ویدیو
+feature/settings	settings_auto_download_files	فایل‌ها
+feature/settings	settings_auto_download_files_summary	سندها و موسیقی
+feature/settings	settings_auto_download_file_limit	بزرگ‌ترین فایل
+feature/settings	settings_auto_download_voice	پیام‌های صوتی و ویدیویی
+feature/settings	settings_auto_download_voice_summary	تا بی‌درنگ پخش شوند
+feature/settings	settings_size_megabytes	%1$s مگابایت
+feature/settings	settings_size_gigabytes	%1$s گیگابایت
+feature/settings	settings_auto_download_up_to	تا %1$s
+feature/settings	settings_auto_download_footer	استیکرها، عکس‌های نمایه و پیش‌نمایش‌ها همیشه بارگیری می‌شوند. بقیه با زدن شما بارگیری می‌شوند.
+feature/settings	settings_auto_download_data_saver	صرفه‌جویی داده روشن است
+feature/settings	settings_auto_download_data_saver_summary	رسانه فقط با زدن شما بارگیری می‌شود، تا وقتی صرفه‌جویی داده را خاموش کنید یا در تنظیمات اندروید به پِرسی گرام اجازهٔ استفادهٔ آزاد از داده بدهید
+feature/settings	settings_section_sending	فرستادن
+feature/settings	settings_section_calls	تماس‌ها
+feature/settings	settings_call_data_saving	دادهٔ کمتر برای تماس‌ها
+feature/settings	settings_call_data_saving_summary	ویدیویی که در تماس می‌فرستید حداکثر ۳۶۰p می‌رود. صدا همان‌گونه می‌ماند.
+feature/settings	settings_call_data_saving_never	هرگز
+feature/settings	settings_call_data_saving_mobile	دادهٔ همراه
+feature/settings	settings_call_data_saving_always	همیشه
+feature/settings	settings_photos_original	فرستادن عکس‌ها با کیفیت اصلی
+feature/settings	settings_photos_original_summary	عکس‌ها و ویدیوهای گالری به‌صورت فایل، با اندازه و کیفیت کامل و بدون جزئیات موقعیت و دوربین فرستاده می‌شوند. هنگام فرستادن می‌توانید تغییرش دهید.
+feature/settings	settings_power_saving	صرفه‌جویی انرژی
+feature/settings	settings_power_saving_summary	پویانمایی‌ها و ویدیوهایی که خودبه‌خود پخش می‌شوند
+feature/settings	settings_power_saving_section_mode	روشن‌کردن
+feature/settings	settings_power_saving_off	خاموش
+feature/settings	settings_power_saving_with_battery_saver	با ذخیره‌ساز باتری
+feature/settings	settings_power_saving_always	همیشه
+feature/settings	settings_power_saving_mode_footer	صرفه‌جویی انرژی چیزهایی را که خودبه‌خود پخش می‌شوند متوقف می‌کند، تا باتری بیشتر بماند.
+feature/settings	settings_power_saving_section_parts	در حالت روشن
+feature/settings	settings_power_saving_stickers	توقف استیکرها و ایموجی‌های پویا
+feature/settings	settings_power_saving_stickers_summary	به‌صورت ثابت، با اولین فریمشان نشان داده می‌شوند
+feature/settings	settings_power_saving_autoplay	توقف پخش خودکار
+feature/settings	settings_power_saving_autoplay_summary	ویدیوها و GIF‌ها منتظر زدن پخش توسط شما می‌مانند
+feature/settings	settings_power_saving_calls	توقف پویانمایی صفحهٔ تماس
+feature/settings	settings_power_saving_calls_summary	تصویر نمایهٔ تماس در حال زنگ و حلقه‌های صحبت بی‌حرکت می‌مانند
+feature/settings	settings_power_saving_now	همین حالا
+feature/settings	settings_power_saving_card_battery_saver_on	ذخیره‌ساز باتری روشن است
+feature/settings	settings_power_saving_card_battery_saver_off	ذخیره‌ساز باتری خاموش است
+feature/settings	settings_power_saving_card_off	صرفه‌جویی انرژی خاموش است
+feature/settings	settings_power_saving_card_with_battery_saver	صرفه‌جویی انرژی از ذخیره‌ساز باتری پیروی می‌کند
+feature/settings	settings_power_saving_card_always	صرفه‌جویی انرژی همیشه روشن است
+feature/settings	settings_power_saving_card_saving	در حال صرفه‌جویی انرژی
+feature/settings	settings_power_saving_card_normal	همه‌چیز عادی پخش می‌شود
+feature/settings	settings_privacy_checkup	بررسی حریم خصوصی
+feature/settings	settings_privacy_checkup_what	one=%1$d چیز که هر کسی در تلگرام می‌تواند ببیند	other=%1$d چیز که هر کسی در تلگرام می‌تواند ببیند
+feature/settings	settings_privacy_checkup_review	بررسی
+feature/settings	settings_privacy_checkup_not_now	بعداً
+feature/settings	settings_storage_used_on_device	روی این دستگاه استفاده شده
+feature/settings	settings_about_whats_new	تازه‌ها
+feature/settings	settings_about_check_updates	بررسی به‌روزرسانی
+feature/settings	settings_power_saving_parts_footer	تنظیم «حذف پویانمایی‌ها» در اندروید هم خودش کار می‌کند، هر چه اینجا تنظیم شده باشد.
+feature/settings	settings_storage_usage_loading	بارگیری استفاده از حافظه
+feature/settings	settings_storage_files	فایل‌های بارگیری‌شده
+feature/settings	settings_storage_database	پایگاه داده
+feature/settings	settings_section_cache	حافظهٔ موقت
+feature/settings	settings_clear_cache	پاک‌کردن حافظهٔ موقت
+feature/settings	settings_clearing_cache	پاک‌کردن حافظهٔ موقت
+feature/settings	settings_clear_cache_dialog_title	حافظهٔ موقت پاک شود؟
+feature/settings	settings_clear_cache_dialog_text	عکس‌ها، ویدیوها، پیام‌های صوتی، موسیقی و فایل‌های بارگیری‌شده از این دستگاه برداشته می‌شوند. در گفتگوهایتان می‌مانند و وقتی بازشان کنید دوباره بارگیری می‌شوند. گفتگوهای محرمانه اثری نمی‌گیرند.
+feature/settings	settings_clear_cache_dialog_confirm	پاک‌کردن حافظهٔ موقت
+feature/settings	settings_delete_drafts	حذف پیش‌نویس‌های ابری
+feature/settings	settings_delete_drafts_summary	پیام‌های نافرستاده‌ای که در گفتگوهایتان ذخیره شده‌اند، روی همهٔ دستگاه‌هایتان
+feature/settings	settings_delete_drafts_running	حذف پیش‌نویس‌های ابری
+feature/settings	settings_delete_drafts_dialog_title	همهٔ پیش‌نویس‌های ابری حذف شوند؟
+feature/settings	settings_delete_drafts_dialog_text	پیام‌هایی که آغاز کردید و نفرستادید از همهٔ گفتگوهایتان، روی همهٔ دستگاه‌هایتان حذف می‌شوند. پیش‌نویس‌های گفتگوهای محرمانه روی این دستگاه می‌مانند.
+feature/settings	settings_delete_drafts_dialog_confirm	حذف
+feature/settings	settings_delete_drafts_done	پیش‌نویس‌های ابری حذف شدند
+feature/settings	settings_clear_cache_done	%1$s پاک شد
+feature/settings	settings_clear_cache_nothing	چیزی برای پاک‌کردن نبود
+feature/settings	settings_privacy_setting_loading	بارگیری تنظیم حریم خصوصی
+feature/settings	settings_privacy_setting_saving	ذخیره
+feature/settings	settings_privacy_phone_number_question	چه کسی شمارهٔ تلفن من را می‌بیند
+feature/settings	settings_privacy_last_seen_question	چه کسی می‌بیند آخرین بار کِی آنلاین بودم
+feature/settings	settings_privacy_profile_photo_question	چه کسی عکس‌های نمایهٔ من را می‌بیند
+feature/settings	settings_privacy_bio_question	چه کسی بیوگرافی من را می‌بیند
+feature/settings	settings_privacy_birthdate_question	چه کسی زادروز من را می‌بیند
+feature/settings	settings_section_privacy_read_time	زمان خواندن
+feature/settings	settings_privacy_exceptions_loading	بارگیری استثناها
+feature/settings	settings_privacy_exceptions_add	افزودن کاربر یا گروه
+feature/settings	settings_privacy_exceptions_search	جستجوی گفتگوها
+feature/settings	settings_privacy_exceptions_group	گروه
+feature/settings	settings_privacy_exceptions_remove	برداشتن
+feature/settings	settings_privacy_exceptions_remove_label	برداشتن %1$s
+feature/settings	settings_privacy_exceptions_always_note	این افراد و اعضای این گروه‌ها همیشه مجازند، هر چه برگزیده باشید.
+feature/settings	settings_privacy_exceptions_never_note	این افراد و اعضای این گروه‌ها هرگز مجاز نیستند، هر چه برگزیده باشید.
+feature/settings	settings_privacy_exceptions_none	افزودن کاربر یا گروه
+feature/settings	settings_privacy_new_chats	پیام‌ها
+feature/settings	settings_privacy_new_chats_loading	بارگیری اینکه چه کسی می‌تواند به شما پیام بدهد
+feature/settings	settings_privacy_new_chats_question	چه کسی می‌تواند به من پیام بدهد
+feature/settings	settings_privacy_new_chats_contacts	مخاطبان من و کاربران تلگرام پرمیوم
+feature/settings	settings_privacy_new_chats_premium	تلگرام فقط به مشترکان تلگرام پرمیوم اجازه می‌دهد این را برگزینند
+feature/settings	settings_privacy_new_chats_note	کسانی که در مخاطبان شما نیستند فقط اگر اجازه دهید می‌توانند گفتگویی با شما آغاز کنند. مشترکان تلگرام پرمیوم همیشه می‌توانند اول بنویسند. گفتگوهای موجودتان در هر حال ادامه می‌یابند.
+feature/settings	settings_privacy_new_chats_paid	one=غیرمخاطبان برای هر پیام %1$s ستارهٔ تلگرام می‌پردازند، به‌اندازه‌ای که در برنامهٔ دیگری تنظیم شده.	other=غیرمخاطبان برای هر پیام %1$s ستارهٔ تلگرام می‌پردازند، به‌اندازه‌ای که در برنامهٔ دیگری تنظیم شده.
+feature/settings	settings_privacy_read_time	نمایش زمان خواندن من
+feature/settings	settings_privacy_read_time_summary	وقتی پیام‌ها را در گفتگوهای خصوصی می‌خوانید
+feature/settings	settings_privacy_read_time_note	کسانی که می‌توانند ببینند آخرین بار کِی آنلاین بودید همیشه زمان خواندن شما را می‌بینند. اگر پنهانش کنید، زمان خواندن دیگران را هم نمی‌بینید، مگر اینکه تلگرام پرمیوم داشته باشید.
+feature/settings	settings_privacy_forwarded_messages_question	بازفرست پیام‌های من از چه کسی به حسابم پیوند می‌خورد
+feature/settings	settings_privacy_calls_question	چه کسی می‌تواند با من تماس بگیرد
+feature/settings	settings_privacy_chat_invites_question	چه کسی می‌تواند مرا به گروه‌ها و کانال‌ها بیفزاید
+feature/settings	settings_privacy_voice_messages_question	چه کسی می‌تواند به من پیام صوتی و ویدیویی بفرستد
+feature/settings	settings_privacy_premium_note	فقط مشترکان تلگرام پرمیوم می‌توانند محدود کنند چه کسی به آن‌ها پیام صوتی و ویدیویی بفرستد.
+feature/settings	settings_section_privacy_exceptions	استثناها
+feature/settings	settings_privacy_always_allowed	همیشه مجاز
+feature/settings	settings_privacy_never_allowed	هرگز مجاز
+feature/settings	settings_privacy_user_count	one=%1$s کاربر	other=%1$s کاربر
+feature/settings	settings_privacy_group_count	one=اعضای %1$s گروه	other=اعضای %1$s گروه
+feature/settings	settings_privacy_premium_users	مشترکان تلگرام پرمیوم
+feature/settings	settings_privacy_exceptions_note	وقتی برگزینش بالا را تغییر دهید استثناها همان‌گونه می‌مانند.
+feature/settings	settings_blocked_users_loading	بارگیری کاربران مسدود
+feature/settings	settings_blocked_users_empty_title	هیچ‌کس مسدود نیست
+feature/settings	settings_blocked_users_empty_body	کاربران و گفتگوهای مسدود نمی‌توانند به شما پیام بدهند یا ببینند آنلاین هستید.
+feature/settings	settings_blocked_users_header	one=%1$s کاربر یا گفتگوی مسدود	other=%1$s کاربر و گفتگوی مسدود
+feature/settings	settings_unblock	برداشتن مسدودی %1$s
+feature/settings	settings_unblock_button	برداشتن مسدودی
+feature/settings	settings_unblocking	برداشتن مسدودی %1$s
+feature/settings	settings_unblocked	مسدودی %1$s برداشته شد
+feature/settings	settings_unblock_undo	بازگرداندن
+feature/settings	settings_blocked_username	\@%1$s
+feature/settings	settings_sessions_loading	بارگیری نشست‌های فعال
+feature/settings	settings_section_this_device	این دستگاه
+feature/settings	settings_section_new_logins	ورودهای تازه
+feature/settings	settings_section_other_sessions	نشست‌های دیگر
+feature/settings	settings_session_unknown_device	دستگاه ناشناس
+feature/settings	settings_session_parts	%1$s · %2$s
+feature/settings	settings_session_online	آنلاین
+feature/settings	settings_session_new_login	ورود تازه
+feature/settings	settings_session_password_pending	منتظر گذرواژهٔ تأیید دومرحله‌ای
+feature/settings	settings_session_confirm	بله، خودم هستم
+feature/settings	settings_session_not_me	نه، پایانش بده
+feature/settings	settings_session_terminate	پایان‌دادن
+feature/settings	settings_session_busy	در حال کار روی این نشست
+feature/settings	settings_new_logins_note	ورودی را فقط اگر مال شماست تأیید کنید. اگر نیست، پایانش دهید.
+feature/settings	settings_terminate_all	پایان‌دادن به همهٔ نشست‌های دیگر
+feature/settings	settings_terminate_all_summary	خروج از همهٔ دستگاه‌ها جز این یکی
+feature/settings	settings_terminating_all	پایان‌دادن به همهٔ نشست‌های دیگر
+feature/settings	settings_sessions_ttl_section	پایان خودکار نشست‌های بی‌کار
+feature/settings	settings_sessions_ttl_footer	تلگرام نشستی را پس از این‌قدر بی‌استفاده‌ماندن پایان می‌دهد.
+feature/settings	settings_sessions_swipe_footer	روی نشستی بزنید، یا آن را به‌سوی آغاز بکشید، تا پایان یابد.
+feature/settings	settings_session_swipe_end	پایان نشست
+feature/settings	settings_sessions_ttl_days	one=%1$d روز	other=%1$d روز
+feature/settings	settings_sessions_ttl_months	one=%1$d ماه	other=%1$d ماه
+feature/settings	settings_sessions_ttl_weeks	one=%1$d هفته	other=%1$d هفته
+feature/settings	settings_sessions_ttl_years	one=%1$d سال	other=%1$d سال
+feature/settings	settings_terminate_session_dialog_title	این نشست پایان یابد؟
+feature/settings	settings_terminate_session_dialog_text	%1$s از حساب تلگرام شما خارج می‌شود.
+feature/settings	settings_terminate_session_dialog_confirm	پایان‌دادن
+feature/settings	settings_terminate_all_dialog_title	به همهٔ نشست‌های دیگر پایان داده شود؟
+feature/settings	settings_terminate_all_dialog_text	همهٔ دستگاه‌ها جز این یکی از حساب تلگرام شما خارج می‌شوند.
+feature/settings	settings_terminate_all_dialog_confirm	پایان‌دادن به همه
+feature/settings	settings_session_terminated	نشست پایان یافت
+feature/settings	settings_other_sessions_terminated	به همهٔ نشست‌های دیگر پایان داده شد
+feature/settings	settings_session_confirmed	ورود تأیید شد
+feature/settings	settings_terminate_refused	تلگرام اجازه نداد. دستگاهی که تازه وارد شده ممکن است باید صبر کند تا بتواند به نشست‌های دیگر پایان دهد.
+feature/settings	settings_section_app	برنامه
+feature/settings	settings_about_app_name	پِرسی گرام
+feature/settings	settings_about_version	نسخهٔ %1$s
+feature/settings	settings_about_source_code	کد منبع
+feature/settings	settings_about_source_code_summary	github.com/kyra-labs/purrsi-android
+feature/settings	settings_about_privacy_policy	سیاست حریم خصوصی
+feature/settings	settings_about_privacy_policy_summary	پِرسی گرام با داده‌های شما چه می‌کند
+feature/settings	settings_about_license	پروانه
+feature/settings	settings_about_license_summary	پروانهٔ عمومی همگانی گنو نسخهٔ ۳.۰ یا بالاتر
+feature/settings	settings_about_unofficial	پِرسی گرام یک کارخواه غیررسمی تلگرام است که بر TDLib ساخته شده. وابسته به تلگرام نیست.
+feature/settings	settings_about_licenses	پروانه‌های متن‌باز
+feature/settings	settings_about_licenses_summary	کتابخانه‌ها، قلم‌ها و نمادها
+feature/settings	settings_about_open_links	بازکردن پیوندهای تلگرام
+feature/settings	settings_about_open_links_summary	بگذارید پِرسی گرام پیوندهای t.me را باز کند: در تنظیمات اندروید «بازکردن پیوندهای پشتیبانی‌شده» را روشن کنید
+feature/settings	settings_about_feedback	فرستادن بازخورد یا گزارش اشکال
+feature/settings	settings_about_feedback_summary	گزارشی آماده می‌کند که خودتان می‌خوانید و به اشتراک می‌گذارید
+feature/settings	settings_licenses_loading	بارگیری پروانه‌ها
+feature/settings	settings_licenses_header	one=%1$s کتابخانه	other=%1$s کتابخانه
+feature/settings	settings_licenses_library_summary	%1$s · %2$s
+feature/settings	settings_licenses_intro	پِرسی گرام با این کتابخانه‌ها، قلم‌ها و نمادهای متن‌باز ساخته شده. برای خواندن پروانه‌اش روی هر یک بزنید.
+feature/settings	settings_license_loading	بارگیری پروانه
+feature/settings	settings_license_version	نسخه
+feature/settings	settings_license_artifact	اثر
+feature/settings	settings_license_developers	توسعه‌دهندگان
+feature/settings	settings_license_website	وب‌سایت
+feature/settings	settings_license_online	خواندن برخط
+feature/settings	settings_license_text_missing	متن این پروانه برخط منتشر شده است.
+feature/settings	settings_edit_profile	ویرایش نمایه
+feature/settings	settings_edit_profile_loading	بارگیری نمایهٔ شما
+feature/settings	settings_edit_profile_save	ذخیره
+feature/settings	settings_edit_profile_saving	ذخیره
+feature/settings	settings_profile_photo	عکس نمایهٔ شما
+feature/settings	settings_remove_photo_dialog_title	عکس نمایه برداشته شود؟
+feature/settings	settings_remove_photo_dialog_text	عکس نمایهٔ کنونی شما حذف می‌شود. اگر عکس پیشینی داشتید، دوباره عکس نمایهٔ شما می‌شود.
+feature/settings	settings_remove_photo_dialog_confirm	برداشتن
+feature/settings	settings_section_profile_name	نام
+feature/settings	settings_profile_first_name	نام
+feature/settings	settings_profile_last_name	نام خانوادگی (اختیاری)
+feature/settings	settings_profile_first_name_required	نام خود را وارد کنید.
+feature/settings	settings_profile_counter	%1$d/%2$d
+feature/settings	settings_profile_counter_description	one=%1$d از %2$d نویسه	other=%1$d از %2$d نویسه
+feature/settings	settings_profile_too_long	one=حداکثر %d نویسه به‌کار ببرید.	other=حداکثر %d نویسه به‌کار ببرید.
+feature/settings	settings_network_usage_videos	ویدیوها و GIF‌ها
+feature/settings	settings_network_usage_voice	پیام‌های صوتی و ویدیویی
+feature/settings	settings_network_usage_music	موسیقی
+feature/settings	settings_network_usage_files	فایل‌ها
+feature/settings	settings_network_usage_other	استیکرها، عکس‌های نمایه و بندانگشتی‌ها
+feature/settings	settings_network_usage_calls	تماس‌ها
+feature/settings	settings_network_usage_reset	بازنشانی آمار
+feature/settings	settings_network_usage_reset_title	استفاده از شبکه بازنشانی شود؟
+feature/settings	settings_network_usage_reset_text	شمارش هر شبکه از صفر آغاز می‌شود.
+feature/settings	settings_network_usage_reset_confirm	بازنشانی
+feature/settings	settings_network_usage_resetting	بازنشانی استفاده از شبکه
+feature/settings	settings_network_usage_reset_done	استفاده از شبکه بازنشانی شد
+feature/settings	settings_raise_to_listen	بلندکردن برای شنیدن
+feature/settings	settings_raise_to_listen_summary	گوشی را به گوشتان بگیرید تا پیام‌های صوتی از گوشی شنیده شوند
+feature/settings	settings_raise_to_listen_use	استفاده از بلندکردن برای شنیدن
+feature/settings	settings_raise_to_listen_info	وقتی پیام صوتی پخش می‌شود، گوشی را به گوشتان بگیرید تا به‌جای بلندگو از گوشی شنیده شود. از حسگر مجاورت گوشی استفاده می‌کند، پس فقط روی گوشی‌هایی کار می‌کند که آن را دارند، و نه با هدفون یا در طول تماس.
+feature/settings	settings_split_row_open	بازکردن %1$s
+feature/settings	settings_pause_when_lowered	توقف با پایین‌آوردن
+feature/settings	settings_pause_when_lowered_summary	پایین‌آوردن گوشی پیام صوتی را متوقف می‌کند به‌جای پخش بلند
+feature/settings	settings_skip_silence	پرش از سکوت
+feature/settings	settings_skip_silence_summary	پیام‌های صوتی از مکث‌هایشان می‌گذرند
+feature/settings	settings_reactions	واکنش‌ها
+feature/settings	settings_reactions_summary	واکنش به پیام‌ها و استوری‌های شما، رأی‌ها در نظرسنجی‌هایتان
+feature/settings	settings_reactions_loading	بارگیری تنظیمات واکنش
+feature/settings	settings_reactions_messages	واکنش به پیام‌های من
+feature/settings	settings_reactions_stories	واکنش به استوری‌های من
+feature/settings	settings_reactions_poll_votes	رأی‌ها در نظرسنجی‌های من
+feature/settings	settings_reactions_everyone	همه
+feature/settings	settings_reactions_contacts	مخاطبان من
+feature/settings	settings_reactions_nobody	هیچ‌کس
+feature/settings	settings_reactions_preview	نمایش واکنش
+feature/settings	settings_reactions_preview_summary	اعلان‌ها می‌گویند چه کسی با چه ایموجی واکنش داد
+feature/settings	settings_reactions_footer	این تنظیمات به حساب تلگرام شما تعلق دارند، پس دیگر برنامه‌هایتان از آن‌ها پیروی می‌کنند. پِرسی گرام هنوز نمی‌تواند اعلان واکنش نشان دهد: کتابخانه‌ای که بر آن ساخته شده آن‌ها را دریافت نمی‌کند.
+feature/settings	settings_double_tap	دوبار زدن برای واکنش
+feature/settings	settings_double_tap_summary	واکنش سریع شما، و کارِ دوبار زدن روی پیام
+feature/settings	settings_double_tap_loading	بارگیری واکنش‌ها
+feature/settings	settings_quick_reaction	واکنش سریع
+feature/settings	settings_quick_reaction_footer	واکنش سریع شما به حساب تلگرامتان تعلق دارد، پس برنامه‌های دیگرتان هم از آن استفاده می‌کنند.
+feature/settings	settings_quick_reaction_custom	واکنش سریع شما ایموجی سفارشی است که در برنامهٔ دیگری برگزیده شده. برای استفاده از این‌ها ایموجی‌ای برگزینید.
+feature/settings	settings_double_tap_section	دوبار زدن
+feature/settings	settings_double_tap_incoming	روی پیام‌های دیگران
+feature/settings	settings_double_tap_incoming_summary	دوبار زدن روی پیامی که دریافت کرده‌اید چه می‌کند
+feature/settings	settings_double_tap_outgoing	روی پیام‌های شما
+feature/settings	settings_double_tap_outgoing_summary	دوبار زدن روی پیامی که فرستاده‌اید چه می‌کند
+feature/settings	settings_double_tap_react	واکنش
+feature/settings	settings_double_tap_reply	پاسخ
+feature/settings	settings_double_tap_nothing	هیچ
+feature/settings	settings_double_tap_footer	دوبار زدن روی پیامی که با واکنش سریعتان واکنش داده‌اید آن را پس می‌گیرد. یک بار زدن همان کار پیشین را بی‌درنگ می‌کند.
+feature/settings	settings_websites	وب‌سایت‌ها
+feature/settings	settings_websites_summary	سایت‌هایی که با تلگرام واردشان شده‌اید
+feature/settings	settings_websites_loading	بارگیری وب‌سایت‌ها
+feature/settings	settings_section_websites	ورود با تلگرام
+feature/settings	settings_websites_footer	این وب‌سایت‌ها از «ورود با تلگرام» استفاده کردند. خروج از یکی دسترسی‌اش به حساب شما را پایان می‌دهد؛ آنچه پیش‌تر گرفته نزد خودش می‌ماند.
+feature/settings	settings_websites_none	با تلگرام به هیچ وب‌سایتی وارد نشده‌اید. سایت‌هایی که در آن‌ها «ورود با تلگرام» را به‌کار می‌برید اینجا نمایش داده می‌شوند.
+feature/settings	settings_websites_disconnect_all	خروج از همهٔ وب‌سایت‌ها
+feature/settings	settings_websites_disconnecting_all	خروج از همهٔ وب‌سایت‌ها
+feature/settings	settings_websites_all_disconnected	از همهٔ وب‌سایت‌ها خارج شدید
+feature/settings	settings_websites_dialog_title	از همهٔ وب‌سایت‌ها خارج می‌شوید؟
+feature/settings	settings_websites_dialog_text	هر وب‌سایتی که با تلگرام واردش شده‌اید دسترسی‌اش به حساب شما را از دست می‌دهد.
+feature/settings	settings_websites_dialog_confirm	خروج از همه
+feature/settings	settings_website_disconnect_button	خروج
+feature/settings	settings_website_disconnect	خروج از %1$s
+feature/settings	settings_website_disconnecting	خروج از %1$s
+feature/settings	settings_website_disconnected	از %1$s خارج شدید
+feature/settings	settings_website_dialog_title	از این وب‌سایت خارج می‌شوید؟
+feature/settings	settings_website_dialog_text	%1$s دسترسی‌اش به حساب تلگرام شما را از دست می‌دهد.
+feature/settings	settings_website_parts	%1$s · %2$s
+feature/settings	settings_passkeys	کلیدهای عبور
+feature/settings	settings_passkeys_summary	ورود با اثر انگشت، چهره یا قفل صفحه
+feature/settings	settings_passkeys_loading	بارگیری کلیدهای عبور
+feature/settings	settings_passkeys_card_title	ورود بدون کد پیامکی
+feature/settings	settings_passkeys_card_summary	از اثر انگشت، چهره یا قفل صفحه روی دستگاهی که به آن اعتماد دارید استفاده کنید.
+feature/settings	settings_passkeys_off	خاموش
+feature/settings	settings_passkeys_on	one=روشن · %1$s کلید عبور	other=روشن · %1$s کلید عبور
+feature/settings	settings_section_passkeys	کلیدهای عبور شما
+feature/settings	settings_passkeys_none	هنوز کلید عبوری ندارید.
+feature/settings	settings_passkeys_footer	کلیدهای عبور را مدیر گذرواژهٔ شما نگه می‌دارد، نه پِرسی گرام. برداشتن یکی در اینجا جلوی ورودش به این حساب را می‌گیرد.
+feature/settings	settings_passkeys_footer_old_android	کلیدهای عبور را مدیر گذرواژهٔ شما نگه می‌دارد، نه پِرسی گرام. برداشتن یکی در اینجا جلوی ورودش به این حساب را می‌گیرد. افزودن کلید عبور به اندروید ۱۴ یا بالاتر نیاز دارد.
+feature/settings	settings_passkey_add	افزودن کلید عبور
+feature/settings	settings_passkey_adding	افزودن کلید عبور
+feature/settings	settings_passkey_added_on	افزوده‌شده %1$s
+feature/settings	settings_passkey_used_on	استفاده‌شده %1$s
+feature/settings	settings_passkey_never_used	هرگز استفاده نشده
+feature/settings	settings_passkey_dates	%1$s · %2$s
+feature/settings	settings_passkey_remove_button	برداشتن
+feature/settings	settings_passkey_remove	برداشتن %1$s
+feature/settings	settings_passkey_removing	برداشتن %1$s
+feature/settings	settings_passkey_dialog_title	این کلید عبور برداشته شود؟
+feature/settings	settings_passkey_dialog_text	کلید عبور در %1$s دیگر نمی‌تواند به حساب شما وارد شود. مدیر گذرواژهٔ شما تا وقتی آنجا حذفش نکنید نگهش می‌دارد.
+feature/settings	settings_passkey_added	کلید عبور به %1$s افزوده شد
+feature/settings	settings_passkey_removed	%1$s برداشته شد
+feature/settings	settings_passkey_unavailable	کلیدهای عبور هنوز برای پِرسی گرام در دسترس نیستند
+feature/settings	settings_passkey_failed	کلید عبور افزوده نشد. دوباره تلاش کنید.
+feature/settings	settings_section_passkeys_also	همچنین محافظت از این حساب
+feature/settings	settings_passkeys_two_step_on	روشن
+feature/settings	settings_passkeys_two_step_off	خاموش
+feature/settings	settings_contact_joined	مخاطب به تلگرام پیوست
+feature/settings	settings_contact_joined_summary	پیامی وقتی یکی از مخاطبان شما می‌پیوندد. برنامه‌های دیگرتان هم از این پیروی می‌کنند.
+feature/settings	settings_personal_channel	کانال شخصی
+feature/settings	settings_personal_channel_summary	نمایش یکی از کانال‌هایتان روی نمایه‌تان
+feature/settings	settings_personal_channel_loading	بارگیری کانال‌های شما
+feature/settings	settings_section_personal_channel	نمایش روی نمایهٔ شما
+feature/settings	settings_personal_channel_off	هیچ
+feature/settings	settings_personal_channel_saving	ذخیرهٔ کانال شخصی شما
+feature/settings	settings_personal_channel_footer	هر کسی که نمایهٔ شما را می‌بیند این کانال را آنجا می‌بیند.
+feature/settings	settings_personal_channel_none_owned	فقط کانال‌های عمومی که مالکشان هستید روی نمایه‌تان نشان داده می‌شوند، و هیچ‌کدام را ندارید.
+feature/settings	settings_section_secret_chats	گفتگوهای محرمانه
+feature/settings	settings_secret_chat_previews	پیش‌نمایش پیوند در گفتگوهای محرمانه
+feature/settings	settings_secret_chat_previews_summary	سرورهای تلگرام پیش‌نمایش‌ها را می‌سازند، پس پیوندهایی که می‌فرستید را می‌بینند
+feature/settings	settings_section_on_screen	روی صفحه
+feature/settings	settings_privacy_screen	صفحهٔ حریم خصوصی
+feature/settings	settings_privacy_screen_summary	متن پیام‌ها و عکس‌ها را در گفتگوها تار می‌کند تا روی یکی بزنید، برای خواندن در مکان عمومی
+feature/settings	settings_hide_phone_numbers	پنهان‌کردن شماره‌های تلفن
+feature/settings	settings_hide_phone_numbers_summary	همه‌جا در پِرسی گرام فقط کد کشورشان را نشان می‌دهد، برای به اشتراک گذاشتن صفحه یا پخش زنده
+feature/settings	settings_share_phone_number	اشتراک‌گذاری شمارهٔ تلفن من با مخاطبان تازه
+feature/settings	settings_share_phone_number_summary	وقتی کسی را می‌افزایید، شماره‌تان را می‌بیند. هنوز می‌توانید این را در فرم هر مخاطب تغییر دهید.
+feature/settings	settings_birthdays_row	زادروزها
+feature/settings	settings_birthdays_row_summary	این روزها زادروز مخاطبانتان را بالای مخاطبان نشان می‌دهد. یادآورهایی که می‌گذارید همچنان زنگ می‌زنند.
+feature/settings	settings_clean_links	حذف ردیابی از پیوندها
+feature/settings	settings_clean_links_summary	پیوندهایی که می‌فرستید و باز می‌کنید بخش‌هایی را که فقط به سایت‌ها می‌گویند از کجا آمده‌اید، مثل utm_source، از دست می‌دهند
+feature/settings	settings_send_typing_status	فرستادن وضعیت نوشتن
+feature/settings	settings_send_typing_status_summary	دیگران در گفتگو می‌بینند که می‌نویسید، پیام صوتی یا ویدیویی گرد ضبط می‌کنید، یا عکس یا فایلی می‌فرستید
+feature/settings	settings_incognito_keyboard	صفحه‌کلید ناشناس
+feature/settings	settings_incognito_keyboard_summary	از صفحه‌کلیدتان می‌خواهد از آنچه در پِرسی گرام می‌نویسید یاد نگیرد. گفتگوهای محرمانه همیشه می‌خواهند.
+feature/settings	settings_show_ids	نمایش شناسه‌ها
+feature/settings	settings_show_ids_summary	نمایه‌ها و صفحه‌های اطلاعات شناسه‌ای را نشان می‌دهند که ربات‌ها و برنامه‌های دیگر با آن شخص یا گفتگو را می‌شناسند
+feature/settings	settings_direct_share	گفتگوها در برگهٔ اشتراک‌گذاری
+feature/settings	settings_direct_share_summary	برگهٔ اشتراک‌گذاری اندروید گفتگوهای اخیر شما را با نام و عکسشان نشان می‌دهد. با خاموش‌بودنش فقط پِرسی گرام را نشان می‌دهد و شما گفتگو را اینجا برمی‌گزینید
+feature/settings	settings_section_chat_list	فهرست گفتگوها
+feature/settings	settings_drafts_button	دکمهٔ پیش‌نویس‌ها
+feature/settings	settings_drafts_button_summary	بالای گفتگوها دکمه‌ای برای پیام‌های نافرستاده‌تان نشان می‌دهد
+feature/settings	settings_catch_up	رسیدگی
+feature/settings	settings_catch_up_summary	بالای گفتگوها پیشنهاد می‌دهد یک‌به‌یک گفتگوهای خوانده‌نشده را ببینید
+feature/settings	settings_unanswered_button	دکمهٔ بی‌پاسخ
+feature/settings	settings_cleanup	پیشنهادهای پاک‌سازی
+feature/settings	settings_cleanup_summary	گفتگوهایی که مدتی بازشان نکرده‌اید، یکی‌یکی
+feature/settings	settings_cleanup_switch	پیشنهاد گفتگو برای پاک‌سازی
+feature/settings	settings_cleanup_switch_summary	گفتگوهایی که مدتی روی این گوشی بازشان نکرده‌اید، برای بی‌صداکردن، بایگانی یا خروج. کاری نمی‌شود مگر خودتان برگزینید
+feature/settings	settings_cleanup_months	باز نشده برای
+feature/settings	settings_cleanup_months_choice	one=%d ماه	other=%d ماه
+feature/settings	settings_cleanup_suggestion	پیشنهادی
+feature/settings	settings_cleanup_last_opened	آخرین بار %1$s باز شده
+feature/settings	settings_cleanup_not_opened_since	از %1$s باز نشده
+feature/settings	settings_cleanup_remaining	one=%d مورد بعد از این	other=%d مورد بعد از این
+feature/settings	settings_cleanup_mute	بی‌صدا
+feature/settings	settings_cleanup_archive	بایگانی
+feature/settings	settings_cleanup_leave	خروج
+feature/settings	settings_cleanup_not_now	بعداً
+feature/settings	settings_cleanup_leave_title	از %1$s خارج می‌شوید؟
+feature/settings	settings_cleanup_leave_group	از گروه خارج می‌شوید و از فهرست گفتگوهایتان برداشته می‌شود.
+feature/settings	settings_cleanup_leave_channel	از کانال خارج می‌شوید و از فهرست گفتگوهایتان برداشته می‌شود.
+feature/settings	settings_cleanup_muted	بی‌صدا شد
+feature/settings	settings_cleanup_archived	بایگانی شد
+feature/settings	settings_cleanup_left	خارج شدید
+feature/settings	settings_cleanup_none	چیزی برای پاک‌سازی نیست
+feature/settings	settings_cleanup_none_body	گفتگوها وقتی اینجا نمایش داده می‌شوند که به‌اندازهٔ زمان برگزیده‌شده روی این گوشی بازشان نکرده باشید.
+feature/settings	settings_daily_digest	خلاصهٔ روزانه
+feature/settings	settings_daily_digest_summary	هر صبح یک اعلان آرام با گفتگوهای خوانده‌نشده، اشاره‌ها و یادآورهای روز
+feature/settings	settings_daily_digest_time	زمان
+feature/settings	settings_unanswered_button_summary	بالای گفتگوها دکمه‌ای برای کسانی که هنوز منتظر پاسخ شما هستند نشان می‌دهد
+feature/settings	settings_unanswered_after	بی‌پاسخ پس از
+feature/settings	settings_unanswered_after_summary	چه‌قدر گفتگوی خصوصی منتظر پاسخ شما بماند تا آنجا نشان داده شود
+feature/settings	settings_unanswered_days	one=%d روز	other=%d روز
+feature/settings	settings_compact_chat_list	فهرست فشردهٔ گفتگوها
+feature/settings	settings_compact_chat_list_summary	تصویرهای کوچک‌تر و ردیف‌های کوتاه‌تر، تا گفتگوی بیشتری جا شود
+feature/settings	settings_notes_and_names	یادداشت‌ها و نام‌ها روی این گوشی
+feature/settings	settings_notes_and_names_summary	نام‌ها و یادداشت‌های خصوصی خودتان برای گروه‌ها، کانال‌ها، ربات‌ها و کسانی که در مخاطبانتان نیستند. تلگرام هرگز نمی‌بیندشان
+feature/settings	settings_muted_words	واژه‌های بی‌صدا
+feature/settings	settings_muted_words_summary	جمع‌کردن پیام‌های گروهی با واژه‌هایی که برمی‌گزینید
+feature/settings	settings_muted_words_switch	جمع‌کردن پیام‌های دارای واژه‌های بی‌صدا
+feature/settings	settings_muted_words_switch_summary	فقط در گروه‌ها. هرگز پیام‌های خودتان، پیام‌هایی که به شما اشاره یا پاسخ می‌دهند، کانال‌ها یا آگهی‌ها
+feature/settings	settings_muted_words_matching	واژه‌های کامل را تطبیق می‌دهد، با هر بزرگی و کوچکی حروف، با یا بدون اعراب، و درون متن در چینی، ژاپنی، تایلندی و دیگر خطوطی که بی‌فاصله نوشته می‌شوند. زدن روی پیام جمع‌شده نشانش می‌دهد. فقط این گوشی این واژه‌ها و پشتیبان‌هایتان را نگه می‌دارد.
+feature/settings	settings_show_stories	نمایش استوری‌ها
+feature/settings	settings_show_stories_summary	حلقه‌های استوری بالای گفتگوهایتان. با خاموش‌بودنش، پِرسی گرام هیچ استوری‌ای آنجا بارگیری نمی‌کند
+feature/settings	settings_edit_folders_button	دکمهٔ ویرایش پوشه‌ها
+feature/settings	settings_edit_folders_button_summary	در پایان زبانه‌های پوشه دکمه‌ای نشان می‌دهد
+feature/settings	settings_folder_tab_counters	شمارنده‌های خوانده‌نشده
+feature/settings	settings_folder_tab_counters_summary	روی هر زبانهٔ پوشه نشان می‌دهد چند گفتگو خوانده‌نشده است
+feature/settings	settings_chat_type_icons	نمادهای نوع گفتگو
+feature/settings	settings_chat_type_icons_summary	پیش از نام گروه‌ها و کانال‌ها نمادی نشان می‌دهد
+feature/settings	settings_folder_tabs	زبانه‌های پوشه
+feature/settings	settings_folder_tabs_summary	هر زبانهٔ پوشه چه نشان می‌دهد. با فقط نمادها، پوشهٔ باز همچنان نامش را نشان می‌دهد.
+feature/settings	settings_folder_tabs_text	نام‌ها
+feature/settings	settings_folder_tabs_icon_and_text	نمادها و نام‌ها
+feature/settings	settings_folder_tabs_icon	نمادها
+feature/settings	settings_swipe_actions	کارهای کشیدن
+feature/settings	settings_swipe_actions_loading	بارگیری کارهای کشیدن
+feature/settings	settings_swipe_actions_summary	به‌راست: %1$s · به‌چپ: %2$s
+feature/settings	settings_swipe_actions_summary_rtl	به‌چپ: %1$s · به‌راست: %2$s
+feature/settings	settings_swipe_right	کشیدن به راست
+feature/settings	settings_swipe_left	کشیدن به چپ
+feature/settings	settings_swipe_folders	پوشه‌ها
+feature/settings	settings_swipe_changes_folder	کشیدن برای تغییر پوشه
+feature/settings	settings_swipe_changes_folder_summary	فهرست گفتگوها را کنار بکشید تا پوشهٔ بعدی نشان داده شود
+feature/settings	settings_swipe_changes_folder_footer	کشیدن به راست زبانهٔ پوشهٔ چپ و کشیدن به چپ زبانهٔ راست را نشان می‌دهد. با روشن‌بودن این، گفتگوها نمی‌کشند؛ کارهایشان در نوار برگزینش می‌مانند.
+feature/settings	settings_swipe_actions_summary_folders	تغییر پوشه‌ها
+feature/settings	settings_swipe_actions_footer	صفحه‌خوان‌ها هر کاری را روی گفتگو پیشنهاد می‌دهند، هر چه کشیدن‌ها بکنند. حذف همیشه اول می‌پرسد.
+feature/settings	settings_swipe_action_read	علامت‌زدن به‌عنوان خوانده‌شده یا خوانده‌نشده
+feature/settings	settings_swipe_action_archive	بایگانی یا بیرون‌آوردن از بایگانی
+feature/settings	settings_swipe_action_pin	سنجاق یا برداشتن سنجاق
+feature/settings	settings_swipe_action_mute	بی‌صدا یا باصدا
+feature/settings	settings_swipe_action_delete	حذف
+feature/settings	settings_swipe_action_none	هیچ
+feature/settings	settings_swipe_short_read	خوانده شد
+feature/settings	settings_swipe_short_archive	بایگانی
+feature/settings	settings_swipe_short_pin	سنجاق
+feature/settings	settings_swipe_short_mute	بی‌صدا
+feature/settings	settings_swipe_short_delete	حذف
+feature/settings	settings_swipe_short_none	هیچ
+feature/settings	settings_snippets	قطعه‌متن‌ها
+feature/settings	settings_snippets_summary	متن‌هایی که با نوشتن / و نامشان می‌گنجانید
+feature/settings	settings_snippets_new	قطعه‌متن تازه
+feature/settings	settings_snippets_edit	ویرایش قطعه‌متن
+feature/settings	settings_snippets_name_label	نام
+feature/settings	settings_snippets_name_hint	یک واژه: حروف، رقم و _
+feature/settings	settings_snippets_name_not_one_word	یک واژه از حروف، رقم و _، بی‌فاصله به‌کار ببرید.
+feature/settings	settings_snippets_name_taken	قطعه‌متن دیگری این نام را دارد.
+feature/settings	settings_snippets_text_label	متن
+feature/settings	settings_snippets_save	ذخیره
+feature/settings	settings_snippets_delete	حذف
+feature/settings	settings_snippets_delete_title	/%1$s حذف شود؟
+feature/settings	settings_snippets_delete_text	متنش از این دستگاه حذف می‌شود. پیام‌هایی که پیش‌تر فرستاده‌اید نگهش می‌دارند.
+feature/settings	settings_snippets_loading	بارگیری قطعه‌متن‌ها
+feature/settings	settings_snippets_empty_title	هنوز قطعه‌متنی نیست
+feature/settings	settings_snippets_empty_body	متنی را که زیاد می‌نویسید ذخیره کنید، سپس در گفتگو / و نامش را بنویسید تا گنجانده شود.
+feature/settings	settings_snippets_name	/%1$s
+feature/settings	settings_snippets_move_up	بالا بردن
+feature/settings	settings_snippets_move_down	پایین بردن
+feature/settings	settings_snippets_footer	one=در کادر پیام / و یک نام بنویسید تا متنش گنجانده شود؛ تا «فرستادن» را نزنید چیزی فرستاده نمی‌شود. تا %1$d قطعه‌متن روی این دستگاه می‌ماند.	other=در کادر پیام / و یک نام بنویسید تا متنش گنجانده شود؛ تا «فرستادن» را نزنید چیزی فرستاده نمی‌شود. تا %1$d قطعه‌متن روی این دستگاه می‌مانند.
+feature/settings	shown_first_title	گفتگوهای اول نشان‌داده‌شده
+feature/settings	shown_first_summary	نخست هنگام بازفرستادن یا اشتراک‌گذاری، بعد از پیام‌های ذخیره‌شده
+feature/settings	shown_first_loading	بارگیری گفتگوها
+feature/settings	shown_first_add	افزودن گفتگو
+feature/settings	shown_first_remove	برداشتن
+feature/settings	shown_first_remove_label	برداشتن %1$s
+feature/settings	shown_first_footer	one=تا %1$d گفتگو هنگام بازفرستادن یا اشتراک‌گذاری، بی‌درنگ بعد از پیام‌های ذخیره‌شده، با این ترتیب نشان داده می‌شود. روی این دستگاه می‌مانند.	other=تا %1$d گفتگو هنگام بازفرستادن یا اشتراک‌گذاری، بی‌درنگ بعد از پیام‌های ذخیره‌شده، با این ترتیب نشان داده می‌شوند. روی این دستگاه می‌مانند.
+feature/settings	shown_first_picker_title	one=تا %1$d گفتگو برگزینید	other=تا %1$d گفتگو برگزینید
+feature/settings	settings_leave_demo	خروج از نمایش
+feature/settings	settings_leave_demo_summary	آنچه در آن کردید حذف می‌کند و به آغاز برمی‌گردد
+feature/settings	settings_leave_demo_dialog_title	از نمایش خارج می‌شوید؟
+feature/settings	settings_leave_demo_dialog_text	آنچه در نمایش کردید حذف می‌شود و پِرسی گرام به صفحهٔ نخستش برمی‌گردد.
+feature/settings	settings_leave_demo_dialog_confirm	خروج
+feature/settings	settings_home_make_it_yours	آن را از خودتان کنید
+feature/settings	settings_home_alerts_privacy	هشدارها و حریم خصوصی
+feature/settings	settings_home_on_this_phone	روی این گوشی
+feature/settings	settings_home_on_this_phone_footer	فقط روی این گوشی نگه داشته می‌شود. هرگز به تلگرام فرستاده نمی‌شود.
+feature/settings	settings_bookmarks	نشانک‌ها
+feature/settings	settings_bookmarks_summary	پیام‌هایی که با برچسب و یادداشت ذخیره کرده‌اید
+feature/settings	settings_reminders	یادآورها
+feature/settings	settings_reminders_summary	پیام‌هایی برای بازگشت دوباره
+feature/settings	settings_reminders_upcoming	one=%1$s پیش‌رو	other=%1$s پیش‌رو
+feature/settings	reminders_title	یادآورها
+feature/settings	reminders_loading	بارگیری یادآورها
+feature/settings	reminders_on_this_phone	فقط روی این گوشی نگه داشته می‌شود
+feature/settings	reminders_upcoming	پیش‌رو · %1$d
+feature/settings	reminders_done	انجام‌شده
+feature/settings	reminders_unknown_chat	گفتگو
+feature/settings	reminders_preview_sender	%1$s: %2$s
+feature/settings	reminders_note	یادداشت: %1$s
+feature/settings	reminders_mark_done	علامت‌زدن به‌عنوان انجام‌شده
+feature/settings	reminders_mark_not_done	علامت‌زدن به‌عنوان انجام‌نشده
+feature/settings	reminders_delete	حذف
+feature/settings	reminders_deleted	یادآور حذف شد
+feature/settings	reminders_undo	بازگرداندن
+feature/settings	reminders_sort	مرتب‌سازی یادآورها
+feature/settings	reminders_sort_time	بر پایهٔ زمان
+feature/settings	reminders_sort_chat	بر پایهٔ گفتگو
+feature/settings	reminders_empty_title	هنوز یادآوری نیست
+feature/settings	reminders_empty_body	هر پیامی را نگه دارید و «یادآوری» را برگزینید. هر وقت لازمش داشتید باز می‌گردد، حتی اگر گفتگو بی‌صدا باشد. روی این گوشی می‌ماند. به تلگرام فرستاده نمی‌شود.
+feature/settings	settings_home_app	برنامه
+feature/settings	settings_home_stickers_emoji	استیکرها و ایموجی
+feature/settings	settings_home_devices	دستگاه‌ها
+feature/settings	settings_home_devices_summary	نشست‌های واردشده به حساب شما
+feature/settings	settings_home_devices_count	one=%1$s نشست فعال	other=%1$s نشست فعال
+feature/settings	settings_home_qr_code	کد QR
+feature/settings	settings_home_edit_profile_summary	عکس، نام، نام کاربری و بیوگرافی شما
+feature/settings	settings_home_qr_summary	اشتراک‌گذاری نمایه‌تان به‌صورت کد QR
+feature/settings	settings_home_show_phone	نمایش شمارهٔ تلفن
+feature/settings	settings_home_hide_phone	پنهان‌کردن شمارهٔ تلفن
+feature/settings	settings_home_switch_account	تعویض یا افزودن حساب
+feature/settings	settings_home_search	جستجوی تنظیمات
+feature/settings	settings_home_search_close	بستن جستجو
+feature/settings	settings_home_search_clear	پاک‌کردن جستجو
+feature/settings	settings_home_no_results	تنظیمی یافت نشد
+feature/settings	settings_home_auto_download_mobile	بارگیری خودکار روی دادهٔ همراه
+feature/settings	settings_home_auto_download_wifi	بارگیری خودکار روی Wi-Fi
+feature/settings	settings_home_auto_download_roaming	بارگیری خودکار در رومینگ
+feature/settings	settings_new_sticker_set	مجموعهٔ استیکر تازه
+feature/settings	settings_new_sticker_set_summary	از عکس‌هایتان مجموعهٔ خودتان را بسازید
+feature/settings	settings_new_sticker_set_step_name	گام ۱ از ۲
+feature/settings	settings_new_sticker_set_name_text	نامی و پیوندی به آن بدهید که دیگران باز کنند تا بیفزایندش.
+feature/settings	settings_new_sticker_set_title_label	نام
+feature/settings	settings_new_sticker_set_link_label	پیوند
+feature/settings	settings_new_sticker_set_link_prefix	t.me/addstickers/
+feature/settings	settings_new_sticker_set_checking	بررسی…
+feature/settings	settings_new_sticker_set_available	%1$s در دسترس است
+feature/settings	settings_new_sticker_set_occupied	مجموعهٔ دیگری این پیوند را دارد
+feature/settings	settings_new_sticker_set_invalid	تلگرام این پیوند را نمی‌پذیرد
+feature/settings	settings_new_sticker_set_link_rules	حروف، رقم و زیرخط، با حرف آغاز شود، ۵ تا ۶۴ نویسه.
+feature/settings	settings_new_sticker_set_next	بعدی
+feature/settings	settings_new_sticker_set_step_stickers	one=گام ۲ از ۲ · %1$s استیکر	other=گام ۲ از ۲ · %1$s استیکر
+feature/settings	settings_new_sticker_set_stickers_text	برای تغییر ایموجی روی استیکری بزنید. برای جابه‌جایی یا برداشتنش نگهش دارید.
+feature/settings	settings_new_sticker_set_sticker	استیکر %1$d، ایموجی %2$s
+feature/settings	settings_new_sticker_set_preparing	ساختن استیکر
+feature/settings	settings_new_sticker_set_add	افزودن استیکر
+feature/settings	settings_new_sticker_set_move_earlier	جابه‌جایی به پیش‌تر
+feature/settings	settings_new_sticker_set_move_later	جابه‌جایی به پس‌تر
+feature/settings	settings_new_sticker_set_remove	برداشتن
+feature/settings	settings_new_sticker_set_footer	«افزودن استیکر» عکسی برمی‌گزیند که همان‌گونه استیکر می‌شود، بدون بریده‌شدن. تا ۱۲۰ استیکر در یک مجموعه؛ هر کسی با پیوند می‌تواند بیفزایدش.
+feature/settings	settings_new_sticker_set_publish	انتشار مجموعه
+feature/settings	settings_new_sticker_set_publishing	انتشار مجموعه
+feature/settings	settings_new_sticker_set_published_title	%1$s منتشر شد
+feature/settings	settings_new_sticker_set_published_text	one=%1$s استیکر · %2$s	other=%1$s استیکر · %2$s
+feature/settings	settings_new_sticker_set_share	اشتراک‌گذاری پیوند
+feature/settings	settings_new_sticker_set_open	بازکردن مجموعه
+feature/settings	settings_new_sticker_set_done	تمام
+feature/settings	settings_new_sticker_set_emoji_title	ایموجی برای استیکر %1$d
+feature/settings	settings_new_sticker_set_emoji_loading	بارگیری ایموجی
+feature/settings	settings_new_sticker_set_emoji_smileys	شکلک‌ها و احساس‌ها
+feature/settings	settings_new_sticker_set_emoji_people	افراد و بدن
+feature/settings	settings_new_sticker_set_emoji_animals	جانوران و طبیعت
+feature/settings	settings_new_sticker_set_emoji_food	خوراک و نوشیدنی
+feature/settings	settings_new_sticker_set_emoji_travel	سفر و مکان‌ها
+feature/settings	settings_new_sticker_set_emoji_activities	فعالیت‌ها
+feature/settings	settings_new_sticker_set_emoji_objects	اشیاء
+feature/settings	settings_new_sticker_set_emoji_symbols	نمادها
+feature/settings	settings_new_sticker_set_emoji_flags	پرچم‌ها
+feature/settings	settings_profile_color	رنگ شما
+feature/settings	settings_profile_color_summary	رنگ نام شما در گفتگوها
+feature/settings	settings_profile_color_save	ذخیره
+feature/settings	settings_profile_color_loading	بارگیری رنگ شما
+feature/settings	settings_profile_color_preview	پیش‌نمایش: %1$s، با رنگ برگزیده
+feature/settings	settings_profile_color_sample	نام شما در گروه‌ها این‌گونه دیده می‌شود
+feature/settings	settings_profile_color_name	رنگ نام
+feature/settings	settings_profile_color_footer	افراد نام شما را با این رنگ در گروه‌ها و روی نمایه‌تان می‌بینند.
+feature/settings	settings_profile_color_premium	رنگ‌های پرمیوم
+feature/settings	settings_profile_color_premium_one	رنگ پرمیوم
+feature/settings	settings_profile_color_premium_footer	این رنگ‌ها با حساب تلگرام پرمیوم می‌آیند. دارندگان پرمیوم می‌توانند بگذارندشان؛ شما آن‌ها را روی نمایه‌شان می‌بینید.
+feature/settings	settings_profile_color_red	سرخ
+feature/settings	settings_profile_color_orange	نارنجی
+feature/settings	settings_profile_color_violet	بنفش
+feature/settings	settings_profile_color_green	سبز
+feature/settings	settings_profile_color_cyan	فیروزه‌ای
+feature/settings	settings_profile_color_blue	آبی
+feature/settings	settings_profile_color_pink	صورتی
+feature/settings	settings_transcription	رونویسی پیام‌های صوتی
+feature/settings	settings_transcription_summary	متن پیام‌های صوتی و ویدیویی گرد، ساخته‌شده روی این گوشی
+feature/settings	settings_transcription_loading	بارگیری تنظیمات رونویسی
+feature/settings	settings_transcription_automatic	رونویسی خودکار
+feature/settings	settings_transcription_automatic_summary	متن زیر هر پیام صوتی و ویدیویی گردی که دریافت می‌کنید ظاهر می‌شود
+feature/settings	settings_transcription_privacy_title	از تشخیص گفتار خود اندروید، روی این گوشی استفاده می‌کند
+feature/settings	settings_transcription_privacy	پِرسی گرام هیچ مدلی همراه ندارد، هیچ دسترسی تازه‌ای نمی‌خواهد و چیزی جایی نمی‌فرستد. برون‌خط کار می‌کند.
+feature/settings	settings_transcription_section_languages	زبان‌های روی این گوشی
+feature/settings	settings_transcription_language_ready	آماده
+feature/settings	settings_transcription_language_downloading	در حال بارگیری
+feature/settings	settings_transcription_language_not_on_device	روی این دستگاه در دسترس نیست
+feature/settings	settings_transcription_no_languages	اندروید هنوز هیچ زبان گفتاری فهرست نکرده
+feature/settings	settings_transcription_language_settings	تنظیمات زبان اندروید
+feature/settings	settings_transcription_language_settings_summary	اندروید زبان‌های گفتار را بارگیری و مدیریت می‌کند
+feature/settings	settings_transcription_footer	به اندروید ۱۳ یا بالاتر نیاز دارد؛ در نسخه‌های قدیمی‌تر دکمهٔ رونویسی نشان داده نمی‌شود. تلگرام هم برای حساب‌های پرمیوم رونویسی روی سرورهایش ارائه می‌دهد. آن جداست.
+feature/settings	settings_transcription_unavailable	این گوشی نمی‌تواند رونویسی کند
+feature/settings	settings_transcription_unavailable_summary	رونویسی به اندروید ۱۳ یا بالاتر با تشخیص گفتار خود اندروید نیاز دارد.
+feature/settings	settings_transcription_no_page	این گوشی صفحه‌ای برای زبان‌های گفتار ندارد
+feature/settings	settings_focus	تمرکز
+feature/settings	settings_focus_summary	گفتگوهایی که می‌توانند صبر کنند را آرام کن
+feature/settings	settings_focus_profiles	نمایه‌ها
+feature/settings	settings_focus_profiles_footer	تمرکز فقط اعلان‌ها را تغییر می‌دهد. گفتگوهایی که نگه می‌دارد همچنان بی‌صدا اعلان می‌دهند و جایشان را در فهرست گفتگوها نگه می‌دارند.
+feature/settings	settings_focus_new_profile	نمایهٔ تازه
+feature/settings	settings_focus_edit	ویرایش نمایهٔ تمرکز
+feature/settings	settings_focus_new_title	نمایهٔ تمرکز تازه
+feature/settings	settings_focus_on_now	اکنون روشن
+feature/settings	settings_focus_state_on	روشن
+feature/settings	settings_focus_state_off	خاموش
+feature/settings	settings_focus_turn_on	روشن‌کردن
+feature/settings	settings_focus_turn_off	خاموش‌کردن
+feature/settings	settings_focus_by_hand	با دست روشن شده
+feature/settings	settings_focus_on_schedule	طبق زمان‌بندی
+feature/settings	settings_focus_by_hand_choice	با دست
+feature/settings	settings_focus_schedule	%1$s · %2$s
+feature/settings	settings_focus_range	%1$s–%2$s
+feature/settings	settings_focus_range_next_day	%1$s–%2$s، روز بعد
+feature/settings	settings_focus_next_day	%1$s، روز بعد
+feature/settings	settings_focus_every_day	هر روز
+feature/settings	settings_focus_weekdays	روزهای کاری
+feature/settings	settings_focus_weekends	آخر هفته
+feature/settings	settings_focus_folders	one=%d پوشه	other=%d پوشه
+feature/settings	settings_focus_chats	one=%d گفتگو	other=%d گفتگو
+feature/settings	settings_focus_calls_from_contacts	تماس‌های مخاطبان
+feature/settings	settings_focus_allows	اجازهٔ عبور به %1$s
+feature/settings	settings_focus_allows_nothing	همهٔ گفتگوها را نگه می‌دارد
+feature/settings	settings_focus_empty_title	هنوز نمایهٔ تمرکزی نیست
+feature/settings	settings_focus_empty_body	یک نمایه گفتگوهایی را که می‌توانند صبر کنند آرام می‌کند، طبق زمان‌بندی یا وقتی روشنش کنید. روی این گوشی می‌ماند.
+feature/settings	settings_focus_templates	آغاز با
+feature/settings	settings_focus_template_work	ساعات کار
+feature/settings	settings_focus_template_work_summary	روزهای کاری، ۹ تا ۶
+feature/settings	settings_focus_template_sleep	خواب
+feature/settings	settings_focus_template_sleep_summary	هر شب، ۱۰:۳۰ تا ۷
+feature/settings	settings_focus_template_weekend	آخر هفته
+feature/settings	settings_focus_template_weekend_summary	با دست · تماس‌های مخاطبان همچنان زنگ می‌زنند
+feature/settings	settings_focus_template_blank	آغاز از صفر
+feature/settings	settings_focus_template_blank_summary	همه‌چیز را خودتان برگزینید
+feature/settings	settings_focus_while_on	تا وقتی تمرکز روشن است
+feature/settings	settings_focus_in_chat_list	نمایش تمرکز در سرصفحهٔ فهرست گفتگوها
+feature/settings	settings_focus_in_chat_list_summary	برای تعویض یا خاموش‌کردن رویش بزنید
+feature/settings	settings_focus_status_footer	تلگرام وضعیتی ندارد که به افراد بگوید در حال تمرکز هستید، پس تمرکز روی این گوشی می‌ماند.
+feature/settings	settings_focus_name	نام
+feature/settings	settings_focus_name_required	به نمایه نامی بدهید.
+feature/settings	settings_focus_icon	نماد
+feature/settings	settings_focus_icon_work	کار
+feature/settings	settings_focus_icon_sleep	خواب
+feature/settings	settings_focus_icon_weekend	آخر هفته
+feature/settings	settings_focus_icon_reading	خواندن
+feature/settings	settings_focus_icon_fitness	تناسب اندام
+feature/settings	settings_focus_icon_driving	رانندگی
+feature/settings	settings_focus_allow_folders	اجازهٔ پوشه‌ها
+feature/settings	settings_focus_allow_folders_footer	گفتگوهای این پوشه‌ها تا وقتی نمایه روشن است همچنان اعلان می‌دهند.
+feature/settings	settings_focus_also_allow	همچنین اجازهٔ
+feature/settings	settings_focus_also_allow_footer	این گفتگوها همچنان اعلان می‌دهند، در هر پوشه‌ای که باشند.
+feature/settings	settings_focus_add_chats	افزودن گفتگو
+feature/settings	settings_focus_remove_chat	برداشتن %1$s
+feature/settings	settings_focus_chat_picker_title	اجازهٔ گفتگوها
+feature/settings	settings_focus_no_folders	پوشهٔ گفتگویی ندارید. تا وقتی نمایه روشن است، هر گفتگویی بی‌صدا اعلان می‌دهد.
+feature/settings	settings_focus_turns_on	روشن می‌شود
+feature/settings	settings_focus_from	از
+feature/settings	settings_focus_to	تا
+feature/settings	settings_focus_time_done	تمام
+feature/settings	settings_focus_calls	اجازهٔ تماس مخاطبان
+feature/settings	settings_focus_calls_summary	تماس‌های مخاطبان شما همچنان زنگ می‌زنند
+feature/settings	settings_focus_save	ذخیره
+feature/settings	settings_focus_delete	حذف نمایه
+feature/settings	settings_focus_delete_title	این نمایه حذف شود؟
+feature/settings	settings_focus_delete_text	اگر روشن باشد، تمرکز خاموش می‌شود.
+feature/settings	settings_focus_delete_confirm	حذف
+feature/settings	settings_keyword_alerts	هشدارهای کلیدواژه
+feature/settings	settings_keyword_alerts_summary	واژه‌هایی که هشدار می‌دهند، بررسی‌شده روی این گوشی
+feature/settings	settings_keyword_alerts_intro	وقتی پیامی یکی از این واژه‌ها را دارد اعلان بگیرید، حتی در گفتگوهای پرمشغله یا بی‌صدا.
+feature/settings	settings_keyword_alerts_add_word	افزودن واژه
+feature/settings	settings_keyword_alerts_add_word_hint	یک واژه یا عبارت
+feature/settings	settings_keyword_alerts_add	افزودن
+feature/settings	settings_keyword_alerts_full	one=تا %1$d واژه می‌توانید نگه دارید. برای افزودن دیگری برداریدش.	other=تا %1$d واژه می‌توانید نگه دارید. برای افزودن دیگری یکی را بردارید.
+feature/settings	settings_keyword_alerts_remove	%1$s، برداشتن
+feature/settings	settings_keyword_alerts_remove_matches	one=%1$s، %2$d تطبیق، برداشتن	other=%1$s، %2$d تطبیق، برداشتن
+feature/settings	settings_keyword_alerts_matching	واژه‌های کامل را تطبیق می‌دهد، با هر بزرگی و کوچکی حروف، با یا بدون اعراب. اعداد تطبیق‌های خوانده‌نشدهٔ این هفته‌اند که روی این گوشی شمرده می‌شوند.
+feature/settings	settings_keyword_alerts_empty_title	هنوز واژهٔ هشداری نیست
+feature/settings	settings_keyword_alerts_empty_body	واژه‌ای بیفزایید و پِرسی گرام وقتی کسی به آن اشاره کند به شما می‌گوید. روی این گوشی بررسی می‌شود. واژه‌هایتان جایی فرستاده نمی‌شوند.
+feature/settings	settings_keyword_alerts_try	امتحان
+feature/settings	settings_keyword_alerts_suggest_urgent	فوری
+feature/settings	settings_keyword_alerts_suggest_meeting	جلسه
+feature/settings	settings_keyword_alerts_add_name	افزودن نام شما
+feature/settings	settings_keyword_alerts_add_username	افزودن نام کاربری شما
+feature/settings	settings_keyword_alerts_add_named	افزودن %1$s
+feature/settings	settings_keyword_alerts_where	کجا جستجو شود
+feature/settings	settings_keyword_alerts_where_all	همهٔ گفتگوها
+feature/settings	settings_keyword_alerts_where_folders	پوشه‌های برگزیده
+feature/settings	settings_keyword_alerts_where_folders_summary	پوشه‌های جستجو را برگزینید
+feature/settings	settings_keyword_alerts_no_folders	پوشهٔ گفتگویی ندارید
+feature/settings	settings_keyword_alerts_edit_folders	ویرایش
+feature/settings	settings_keyword_alerts_where_muted	فقط گفتگوهای بی‌صدا
+feature/settings	settings_keyword_alerts_where_muted_summary	گفتگوهایی که بی‌صدا کرده‌اید اما هنوز برایتان مهم‌اند
+feature/settings	settings_keyword_alerts_alert	هشدار
+feature/settings	settings_keyword_alerts_when_muted	هشدار حتی وقتی گفتگو بی‌صدا است
+feature/settings	settings_keyword_alerts_when_muted_summary	برای پیام‌های منطبق، بی‌صدایی را نادیده می‌گیرد
+feature/settings	settings_keyword_alerts_in_chat_list	نمایش «هشدارهای کلیدواژه» در فهرست گفتگوها
+feature/settings	settings_keyword_alerts_in_chat_list_summary	زبانه‌ای فقط از گفتگوهای دارای تطبیق
+feature/settings	settings_keyword_alerts_muted_note	گفتگوهای بی‌صدا از تلگرام هیچ اعلانی نمی‌گیرند، پس هشدارهایشان تا وقتی پِرسی گرام متصل است می‌رسند. در دیگر گفتگوها، اعلان خود گفتگو به شما خبر می‌دهد.
+feature/settings	settings_keyword_alerts_folders_title	در این پوشه‌ها جستجو شود
+feature/settings	settings_backup	پشتیبان‌گیری و بازگردانی
+feature/settings	settings_backup_summary	تنظیمات، نشانک‌ها و یادآورها در یک فایل
+feature/settings	backup_title	پشتیبان‌گیری و بازگردانی
+feature/settings	backup_section_folder	پوشهٔ پشتیبان
+feature/settings	backup_folder	پوشهٔ پشتیبان
+feature/settings	backup_folder_none	برنگزیده
+feature/settings	backup_folder_choose	برگزیدن
+feature/settings	backup_folder_change	تغییر
+feature/settings	backup_section_back_up	پشتیبان‌گیری
+feature/settings	backup_now	همین حالا پشتیبان بگیر
+feature/settings	backup_last	%1$s · %2$s
+feature/settings	backup_none_yet	هنوز پشتیبانی نیست
+feature/settings	backup_automatic	پشتیبان‌گیری خودکار
+feature/settings	backup_automatic_off	خاموش
+feature/settings	backup_automatic_daily	روزانه
+feature/settings	backup_automatic_weekly	هفتگی
+feature/settings	backup_automatic_summary	هنگام شارژ یا وقتی باتری کم نیست، با گذرواژهٔ پشتیبان شما. ۳ تای تازه‌تر را نگه می‌دارد.
+feature/settings	backup_automatic_summary_off	فقط وقتی «همین حالا پشتیبان بگیر» را بزنید
+feature/settings	backup_automatic_waiting	پس از «همین حالا پشتیبان بگیر» بعدی آغاز می‌شود، که گذرواژه‌اش را می‌گذارد
+feature/settings	backup_automatic_no_folder	اول پوشهٔ پشتیبان را برگزینید
+feature/settings	backup_footer	تنظیمات، و نشانک‌ها، یادآورها، هشدارهای کلیدواژه و قطعه‌متن‌های هر حساب. پیام‌ها و گفتگوها هنگام ورود از تلگرام بازمی‌گردند.
+feature/settings	backup_done	در %1$s پشتیبان گرفته شد
+feature/settings	backup_password_new	گذاشتن گذرواژهٔ پشتیبان
+feature/settings	backup_password_new_body	برای بازگردانی لازمش دارید. پِرسی گرام نگهش نمی‌دارد و نمی‌تواند بازیابی‌اش کند.
+feature/settings	backup_password	گذرواژهٔ پشتیبان
+feature/settings	backup_password_field	گذرواژه
+feature/settings	backup_password_repeat	تکرار گذرواژه
+feature/settings	backup_password_mismatch	گذرواژه‌ها یکسان نیستند
+feature/settings	backup_password_confirm	پشتیبان‌گیری
+feature/settings	backup_section_restore	بازگردانی
+feature/settings	backup_restore_file	بازگردانی از فایل
+feature/settings	backup_restore_file_summary	پشتیبانی روی این گوشی، در Drive یا روی حافظهٔ USB
+feature/settings	backup_restore_password_title	گذرواژهٔ پشتیبان
+feature/settings	backup_restore_password_body	گذرواژه‌ای که هنگام ساخت این پشتیبان گذاشته شد.
+feature/settings	backup_restore_wrong_password	گذرواژه اشتباه است، یا فایل تغییر کرده
+feature/settings	backup_restore_open	بازکردن
+feature/settings	backup_restore_summary_title	پشتیبان %1$s بازگردانده شود؟
+feature/settings	backup_restore_settings	تنظیمات، به‌جای تنظیمات این گوشی (رمز عبور می‌ماند)
+feature/settings	backup_restore_account	%1$s: %2$s
+feature/settings	backup_restore_other_account	حساب دیگر (در پشتیبان می‌ماند): %1$s
+feature/settings	backup_restore_confirm	بازگردانی
+feature/settings	backup_restore_bookmarks	one=%d نشانک	other=%d نشانک
+feature/settings	backup_restore_reminders	one=%d یادآور	other=%d یادآور
+feature/settings	backup_restore_keyword_hits	one=%d هشدار کلیدواژه	other=%d هشدار کلیدواژه
+feature/settings	backup_restore_snippets	one=%d قطعه‌متن	other=%d قطعه‌متن
+feature/settings	backup_restored	بازگردانده شد
+feature/settings	backup_restored_other_account	بازگردانده شد. دادهٔ حساب دیگر در پشتیبان می‌ماند.
+feature/settings	backup_restore_newer	این پشتیبان از پِرسی گرام تازه‌تری است. برای بازگردانی‌اش برنامه را به‌روزرسانی کنید.
+feature/settings	backup_restore_not_backup	این فایل پشتیبان پِرسی گرام نیست، یا آسیب دیده.
+feature/settings	settings_privacy_security_loading	بارگیری تنظیمات حریم خصوصی و امنیت
+feature/settings	settings_section_privacy	حریم خصوصی
+feature/settings	settings_section_security	امنیت
+feature/settings	settings_section_contacts	مخاطبان
+feature/settings	settings_contact_sync	همگام‌سازی مخاطبان
+feature/settings	settings_contact_sync_off	مخاطبان گوشی‌تان را به تلگرام بفرستید تا بیابید چه کسی از آن استفاده می‌کند. خاموش
+feature/settings	settings_contact_sync_on	روشن. نام‌ها و شماره‌های گوشی‌تان وقتی مخاطبان را باز کنید و وقتی همگام‌سازی کنید به تلگرام می‌روند
+feature/settings	settings_frequent_contacts	پیشنهاد مخاطبان پرتکرار
+feature/settings	settings_frequent_contacts_summary	جستجو کسانی را که بیشتر به آن‌ها می‌نویسید نشان می‌دهد. خاموش‌کردنش آن‌ها را پاک می‌کند.
+feature/settings	settings_contact_sync_paused	متوقف: پِرسی گرام دیگر نمی‌تواند مخاطبانتان را بخواند. در زبانهٔ مخاطبان یا تنظیمات اندروید اجازه دهید
+feature/settings	settings_privacy_phone_number	شمارهٔ تلفن
+feature/settings	settings_privacy_last_seen	آخرین بازدید و آنلاین
+feature/settings	settings_privacy_profile_photo	عکس‌های نمایه
+feature/settings	settings_privacy_bio	بیوگرافی
+feature/settings	settings_privacy_birthdate	زادروز
+feature/settings	settings_privacy_forwarded_messages	پیام‌های بازفرست‌شده
+feature/settings	settings_privacy_calls	تماس‌ها
+feature/settings	settings_privacy_chat_invites	دعوت به گروه‌ها و کانال‌ها
+feature/settings	settings_privacy_voice_messages	پیام‌های صوتی و ویدیویی
+feature/settings	settings_privacy_everybody	همه
+feature/settings	settings_privacy_contacts	مخاطبان من
+feature/settings	settings_privacy_nobody	هیچ‌کس
+feature/settings	settings_privacy_with_exceptions	%1$s + استثناها
+feature/settings	settings_blocked_users	کاربران مسدود
+feature/settings	settings_blocked_users_none	هیچ‌کس مسدود نیست
+feature/settings	settings_blocked_users_count	one=%1$s مسدود	other=%1$s مسدود
+feature/settings	settings_active_sessions	دستگاه‌ها
+feature/settings	settings_active_sessions_count	one=%1$s نشست، این دستگاه	other=%1$s نشست، شامل این دستگاه
+feature/settings	settings_two_step_verification	تأیید دومرحله‌ای
+feature/settings	settings_two_step_verification_off	خاموش. ورود روی دستگاه تازه فقط کد می‌خواهد.
+feature/settings	settings_two_step_verification_on_recovery_email	روشن، با ایمیل بازیابی
+feature/settings	settings_two_step_verification_on_no_recovery_email	روشن، بدون ایمیل بازیابی
+feature/settings	settings_two_step_verification_pending_email	روشن. منتظر کدی که به %1$s فرستادیم تا آن را ایمیل بازیابی تأیید کنیم.
+feature/settings	settings_two_step_verification_pending_reset	بازنشانی گذرواژه درخواست شد. گذرواژه پس از %1$s بازنشانی می‌شود.
+feature/settings	settings_two_step_loading	بارگیری تأیید دومرحله‌ای
+feature/settings	settings_two_step_about	تلگرام هر بار که حساب شما روی دستگاه تازه‌ای وارد شود، این گذرواژه را در کنار کد می‌خواهد.
+feature/settings	settings_two_step_about_pending	گذرواژه وقتی ایمیل بازیابی‌اش تأیید شود اثر می‌کند.
+feature/settings	settings_two_step_set_password	گذاشتن گذرواژه
+feature/settings	settings_two_step_change_password	تغییر گذرواژه
+feature/settings	settings_two_step_turn_off	خاموش‌کردن
+feature/settings	settings_two_step_section_password	گذرواژه
+feature/settings	settings_two_step_section_recovery_email	ایمیل بازیابی
+feature/settings	settings_two_step_recovery_email	ایمیل بازیابی
+feature/settings	settings_two_step_change_recovery_email	تغییر ایمیل بازیابی
+feature/settings	settings_two_step_add_recovery_email	افزودن ایمیل بازیابی
+feature/settings	settings_two_step_recovery_email_set	گذاشته شد. گذرواژهٔ فراموش‌شده با کدی که آنجا فرستاده می‌شود بازنشانی می‌شود.
+feature/settings	settings_two_step_recovery_email_not_set	گذاشته نشد. بدون آن، بازنشانی گذرواژهٔ فراموش‌شده روزها طول می‌کشد.
+feature/settings	settings_two_step_enter_email_code	کد را وارد کنید
+feature/settings	settings_two_step_email_code_sent_to	برای تأیید به %1$s فرستاده شد
+feature/settings	settings_two_step_cancel_email	از این نشانی استفاده نکن
+feature/settings	settings_two_step_section_reset	بازنشانی گذرواژه
+feature/settings	settings_two_step_reset_requested	بازنشانی درخواست شد
+feature/settings	settings_two_step_reset_after	گذرواژه پس از %1$s بازنشانی می‌شود.
+feature/settings	settings_two_step_reset_ready	دورهٔ انتظار تمام شد: گذرواژه همین حالا بازنشانی می‌شود.
+feature/settings	settings_two_step_reset_now	بازنشانی گذرواژه همین حالا
+feature/settings	settings_two_step_cancel_reset	لغو بازنشانی
+feature/settings	settings_two_step_turn_off_title_short	خاموش‌کردن گذرواژه
+feature/settings	settings_two_step_turn_off_title	تأیید دومرحله‌ای خاموش شود؟
+feature/settings	settings_two_step_turn_off_text	ورود روی دستگاه تازه فقط کد می‌خواهد. ایمیل بازیابی هم برداشته می‌شود.
+feature/settings	settings_two_step_reset_title	گذرواژه بازنشانی شود؟
+feature/settings	settings_two_step_reset_text	تلگرام گذرواژه و ایمیل بازیابی را پس از دورهٔ انتظار چندروزه برمی‌دارد و تأیید دومرحله‌ای خاموش می‌شود. گفتگوهایتان می‌مانند و تا آن موقع می‌توانید بازنشانی را لغو کنید.
+feature/settings	settings_two_step_reset_now_text	گذرواژه و ایمیل بازیابی برداشته می‌شوند و تأیید دومرحله‌ای خاموش می‌شود.
+feature/settings	settings_two_step_reset_confirm	بازنشانی
+feature/settings	settings_two_step_done_password_set	تأیید دومرحله‌ای روشن است
+feature/settings	settings_two_step_done_password_changed	گذرواژه تغییر کرد
+feature/settings	settings_two_step_done_password_removed	تأیید دومرحله‌ای خاموش است
+feature/settings	settings_two_step_done_email_confirmed	ایمیل بازیابی تأیید شد
+feature/settings	settings_two_step_done_password_recovered	گذرواژهٔ تازه گذاشته شد
+feature/settings	settings_two_step_done_reset_requested	بازنشانی درخواست شد. گذرواژه پس از دورهٔ انتظار بازنشانی می‌شود.
+feature/settings	settings_two_step_email_cancelled	نشانی‌ای که منتظر کدش بودیم دیگر استفاده نمی‌شود
+feature/settings	settings_two_step_reset_cancelled	بازنشانی لغو شد
+feature/settings	settings_two_step_reset_declined	تلگرام بازنشانی را رد کرد. پس از %1$s دوباره تلاش کنید.
+feature/settings	settings_two_step_code_resent	کد دوباره فرستاده شد
+feature/settings	settings_two_step_title_forgot	فراموشی گذرواژه
+feature/settings	settings_two_step_current_password_text	گذرواژهٔ کنونی خود را وارد کنید.
+feature/settings	settings_two_step_hint_is	راهنما: %1$s
+feature/settings	settings_two_step_new_password_text	گذرواژه‌ای برگزینید که تلگرام هر بار حساب شما روی دستگاه تازه‌ای وارد شود می‌پرسد.
+feature/settings	settings_two_step_hint_text	راهنما کمکتان می‌کند گذرواژه را به یاد آورید. به هر کسی که با شمارهٔ شما بخواهد وارد شود نشان داده می‌شود، پس گذرواژه را لو ندهید.
+feature/settings	settings_two_step_recovery_email_text	اگر گذرواژه را فراموش کنید، کدی که به این نشانی فرستاده می‌شود بازنشانی‌اش می‌کند. تلگرام همین حالا برای تأیید کدی به آن می‌فرستد.
+feature/settings	settings_two_step_email_code_text	کدی را که تلگرام به %1$s فرستاده وارد کنید.
+feature/settings	settings_two_step_email_code_text_unknown	کدی را که تلگرام به ایمیل بازیابی شما فرستاده وارد کنید.
+feature/settings	settings_two_step_recovery_code_text	کدی را که تلگرام برای بازنشانی گذرواژه به %1$s فرستاده وارد کنید.
+feature/settings	settings_two_step_reset_step_text	بدون ایمیلی بازیابی که به آن دسترسی داشته باشید، تلگرام می‌تواند گذرواژه را پس از دورهٔ انتظار چندروزه بازنشانی کند. گفتگوهایتان می‌مانند و تا آن موقع می‌توانید بازنشانی را در صفحهٔ تأیید دومرحله‌ای لغو کنید.
+feature/settings	settings_two_step_label_password	گذرواژه
+feature/settings	settings_two_step_label_new_password	گذرواژهٔ تازه
+feature/settings	settings_two_step_label_repeat_password	تکرار گذرواژه
+feature/settings	settings_two_step_label_hint	راهنما (اختیاری)
+feature/settings	settings_two_step_label_email	نشانی ایمیل
+feature/settings	settings_two_step_label_code	کد
+feature/settings	settings_two_step_next	بعدی
+feature/settings	settings_two_step_save	ذخیره
+feature/settings	settings_two_step_skip	ردکردن
+feature/settings	settings_two_step_forgot_password	گذرواژه را فراموش کرده‌اید؟
+feature/settings	settings_two_step_resend_code	فرستادن دوبارهٔ کد
+feature/settings	settings_two_step_no_access	دسترسی ندارید؟
+feature/settings	settings_two_step_reset_password	بازنشانی گذرواژه
+feature/settings	settings_two_step_error_passwords_differ	گذرواژه‌ها یکسان نیستند
+feature/settings	settings_two_step_error_hint_is_password	راهنما نمی‌تواند خود گذرواژه باشد
+feature/settings	settings_two_step_flood_wait	تلاش‌های بیش از حد. %1$s دیگر دوباره تلاش کنید.
+feature/settings	settings_section_profile_username	نام کاربری
+feature/settings	settings_profile_username	نام کاربری
+feature/settings	settings_profile_username_note	افراد با نام کاربری شما پیدایتان می‌کنند و بی‌آنکه شماره‌تان را بدانند به شما پیام می‌دهند.
+feature/settings	settings_profile_username_checking	بررسی…
+feature/settings	settings_profile_username_available	\@%1$s در دسترس است.
+feature/settings	settings_profile_username_taken	این نام کاربری قبلاً گرفته شده.
+feature/settings	settings_profile_username_for_sale	این نام کاربری در Fragment برای فروش است.
+feature/settings	settings_profile_username_invalid	تلگرام این نام کاربری را نمی‌پذیرد.
+feature/settings	settings_profile_username_unavailable	از این نام کاربری نمی‌توان استفاده کرد.
+feature/settings	settings_profile_username_check_failed	این نام کاربری بررسی نشد. هنوز می‌توانید ذخیره‌اش کنید.
+feature/settings	settings_profile_username_removed	نام کاربری شما برداشته می‌شود.
+feature/settings	settings_profile_username_too_short	one=نام کاربری دست‌کم %d نویسه می‌خواهد.	other=نام کاربری دست‌کم %d نویسه می‌خواهد.
+feature/settings	settings_profile_username_too_long	one=نام کاربری حداکثر %d نویسه می‌تواند باشد.	other=نام کاربری حداکثر %d نویسه می‌تواند باشد.
+feature/settings	settings_profile_username_invalid_character	فقط a–z، ۰–۹ و زیرخط به‌کار ببرید.
+feature/settings	settings_profile_username_starts_with_non_letter	نام کاربری باید با حرف آغاز شود.
+feature/settings	settings_profile_username_ends_with_underscore	نام کاربری نمی‌تواند با زیرخط تمام شود.
+feature/settings	settings_profile_username_consecutive_underscores	نام کاربری نمی‌تواند دو زیرخط پشت‌سرهم داشته باشد.
+feature/settings	settings_remove_username_dialog_title	نام کاربری برداشته شود؟
+feature/settings	settings_remove_username_dialog_text	افراد دیگر با \@%1$s پیدایتان نمی‌کنند و کس دیگری ممکن است برش دارد.
+feature/settings	settings_remove_username_dialog_confirm	برداشتن
+feature/settings	settings_section_profile_bio	بیوگرافی
+feature/settings	settings_profile_bio	بیوگرافی
+feature/settings	settings_profile_bio_note	چند واژه دربارهٔ خودتان، که روی نمایه‌تان نشان داده می‌شود.
+feature/settings	settings_discard_profile_dialog_title	تغییرات دور ریخته شود؟
+feature/settings	settings_discard_profile_dialog_text	تغییرات نام، نام کاربری و بیوگرافی شما ذخیره نشده است.
+feature/settings	settings_discard_profile_dialog_confirm	دور ریختن
+feature/settings	settings_notifications_loading	بارگیری تنظیمات اعلان
+feature/settings	settings_notifications_off	اعلان‌ها خاموش است
+feature/settings	settings_notifications_off_banner	پِرسی گرام نمی‌تواند از پیام‌های تازه به شما خبر دهد.
+feature/settings	settings_notifications_turn_on	روشن‌کردن
+feature/settings	settings_notifications_show_for	نمایش تنظیمات برای
+feature/settings	settings_notifications_scope_private	خصوصی
+feature/settings	settings_notifications_scope_groups	گروه‌ها
+feature/settings	settings_notifications_scope_channels	کانال‌ها
+feature/settings	settings_notifications_private_chats	گفتگوهای خصوصی
+feature/settings	settings_notifications_groups	گروه‌ها
+feature/settings	settings_notifications_channels	کانال‌ها
+feature/settings	settings_notifications_notify	اعلان‌ها
+feature/settings	settings_notifications_notify_private_chats	پیام‌های تازه در گفتگوهای یک‌به‌یک و محرمانه
+feature/settings	settings_notifications_notify_groups	پیام‌های تازه در گروه‌ها
+feature/settings	settings_notifications_notify_channels	نوشته‌های تازه در کانال‌ها
+feature/settings	settings_notifications_preview	پیش‌نمایش پیام
+feature/settings	settings_notifications_preview_summary	نمایش متن پیام‌ها در اعلان‌ها
+feature/settings	settings_notifications_stories	استوری‌های تازه
+feature/settings	settings_notifications_stories_automatic	خودکار
+feature/settings	settings_notifications_stories_all	همه
+feature/settings	settings_notifications_stories_none	هیچ
+feature/settings	settings_notifications_stories_automatic_summary	استوری ۵ نفری که بیشتر به آن‌ها می‌نویسید اعلان می‌دهد
+feature/settings	settings_notifications_stories_all_summary	هر استوری تازه به شما اعلان می‌دهد
+feature/settings	settings_notifications_stories_none_summary	استوری‌های تازه اعلان نمی‌دهند
+feature/settings	settings_notifications_story_poster	نام کسی که منتشر کرد
+feature/settings	settings_notifications_story_poster_summary	اعلان استوری می‌گوید استوری چه کسی است
+feature/settings	settings_notifications_mentions	اشاره‌ها و پاسخ‌ها
+feature/settings	settings_notifications_mentions_summary	اعلان دربارهٔ پیام‌های به شما، حتی در گروه‌های بی‌صدا
+feature/settings	settings_notifications_pinned	پیام‌های سنجاق‌شده
+feature/settings	settings_notifications_pinned_summary	اعلان وقتی پیامی سنجاق می‌شود
+feature/settings	settings_notifications_sound	صدا و لرزش
+feature/settings	settings_notifications_sound_summary	در تنظیمات اعلان اندروید تنظیم می‌شود
+feature/settings	settings_notifications_sound_blocked	در تنظیمات اعلان اندروید خاموش شده
+feature/settings	settings_notifications_exceptions	استثناها
+feature/settings	settings_notifications_exceptions_summary	گفتگوهایی با تنظیمات خودشان
+feature/settings	settings_notifications_section_background	پس‌زمینه
+feature/settings	settings_notifications_section_other_alerts	هشدارهای دیگر
+feature/settings	settings_notifications_section_accounts	حساب‌ها
+feature/settings	settings_notifications_all_accounts	اعلان‌ها از همهٔ حساب‌ها
+feature/settings	settings_notifications_all_accounts_summary	خاموشش کنید تا فقط از حسابی که به‌کار می‌برید اعلان بگیرید. تماس‌های همهٔ حساب‌ها همچنان زنگ می‌زنند.
+feature/settings	settings_keep_connected	اتصال پایدار
+feature/settings	settings_keep_connected_summary	در پس‌زمینه متصل بمانید تا پیام‌های تازه بی‌درنگ برسند. باتری بیشتری می‌گیرد و تا روشن است اعلانی نشان می‌دهد.
+feature/settings	settings_keep_connected_not_needed	تا وقتی اعلان با UnifiedPush کار می‌کند نیاز نیست
+feature/settings	settings_unified_push	اعلان با UnifiedPush
+feature/settings	settings_unified_push_summary	یک برنامهٔ اعلان پِرسی گرام را برای پیام‌های تازه بیدار می‌کند، بدون گوگل و با باتری کم
+feature/settings	settings_unified_push_through	از طریق %1$s
+feature/settings	settings_unified_push_needs_distributor	به برنامهٔ توزیع‌کنندهٔ UnifiedPush نیاز دارد، مثل ntfy
+feature/settings	settings_unified_push_get_ntfy	گرفتن ntfy از F-Droid
+feature/settings	settings_unified_push_daily_limit_title	روزی حدود ۲۵۰ روی ntfy.sh
+feature/settings	settings_unified_push_daily_limit	ntfy.sh، سروری که برنامهٔ اعلانتان استفاده می‌کند، روزی حدود ۲۵۰ اعلان را رایگان می‌رساند؛ گفتگوهای بی‌صدا شمرده نمی‌شوند. سرور ntfy خودمیزبان، طرح پرداختی ntfy.sh یا «اتصال پایدار» از این محدودیت می‌گذرند.
+feature/settings	settings_unified_push_footer	بدون سرویس‌های گوگل، پِرسی گرام به برنامهٔ اعلانی مثل ntfy نیاز دارد تا اتصالی را نگه دارد که برای پیام‌های تازه بیدارش می‌کند. یک بار نصبش کنید و سرور پیش‌فرضش را نگه دارید؛ چیز دیگری تنظیم نمی‌شود. بدون آن، به‌جایش از «اتصال پایدار» استفاده کنید. سرور پیش‌فرضش، ntfy.sh، روزی حدود ۲۵۰ اعلان را رایگان می‌رساند.
+feature/settings	settings_unified_push_test	فرستادن اعلان آزمایشی
+feature/settings	settings_unified_push_test_summary	یک اعلان به سرور اعلانتان می‌فرستد و بررسی می‌کند که برگردد. برای این کار، پِرسی گرام خودش با آن سرور تماس می‌گیرد.
+feature/settings	settings_unified_push_test_sending	فرستادن اعلان آزمایشی…
+feature/settings	settings_unified_push_test_works_title	اعلان‌ها کار می‌کنند
+feature/settings	settings_unified_push_test_works_text	اعلان آزمایشی در ۱۰ ثانیه از طریق برنامهٔ اعلانتان برگشت.
+feature/settings	settings_unified_push_test_limit_title	محدودیت روزانه رسیده
+feature/settings	settings_unified_push_test_limit_text	محدودیت روزانهٔ سرور اعلانتان تمام شده: پیام‌های تازه تا بازنشانی در %1$s پِرسی گرام را بیدار نمی‌کنند. سرور ntfy خودمیزبان، طرح پرداختی ntfy.sh یا «اتصال پایدار» از این محدودیت می‌گذرند.
+feature/settings	settings_unified_push_test_limit_text_unknown	محدودیت روزانهٔ سرور اعلانتان تمام شده: پیام‌های تازه تا بازنشانی، پِرسی گرام را بیدار نمی‌کنند. سرور ntfy خودمیزبان، طرح پرداختی ntfy.sh یا «اتصال پایدار» از این محدودیت می‌گذرند.
+feature/settings	settings_unified_push_test_gone_title	اعلان‌ها باید دوباره تنظیم شوند
+feature/settings	settings_unified_push_test_gone_text	سرور اعلانتان دیگر نشانی پِرسی گرام را نمی‌شناسد. برای گرفتن نشانی تازه، اعلان‌ها را دوباره تنظیم کنید.
+feature/settings	settings_unified_push_test_failed_title	برنامهٔ اعلانتان تحویل نمی‌دهد
+feature/settings	settings_unified_push_test_failed_text	اعلان آزمایشی در ۱۰ ثانیه برنگشت. بررسی کنید برنامهٔ اعلانتان در حال اجرا و متصل است، یا از «اتصال پایدار» استفاده کنید.
+feature/settings	settings_unified_push_test_network	این برای شبکه‌ای است که گوشی الان روی آن است؛ در شبکه‌ای دیگر نتیجه می‌تواند فرق کند.
+feature/settings	settings_unified_push_test_set_up_again	تنظیم دوباره
+feature/settings	settings_unified_push_test_done	باشه
+feature/settings	settings_unified_push_choose	برگزیدن برنامهٔ اعلان
+feature/settings	settings_unified_push_choose_cancel	لغو
+feature/settings	settings_notifications_reset	بازنشانی همهٔ تنظیمات اعلان
+feature/settings	settings_notifications_reset_summary	باصداکردن همهٔ گفتگوها و بازگردانی پیش‌فرض‌ها
+feature/settings	settings_notifications_resetting	بازنشانی تنظیمات اعلان
+feature/settings	settings_notifications_reset_dialog_title	تنظیمات اعلان بازنشانی شود؟
+feature/settings	settings_notifications_reset_dialog_text	هر گفتگو دوباره تنظیمات پیش‌فرض اعلان را به‌کار می‌برد و پیش‌فرض‌های گفتگوهای خصوصی، گروه‌ها و کانال‌ها بازگردانده می‌شود. این برای حساب تلگرامتان روی همهٔ دستگاه‌هایتان اعمال می‌شود.
+feature/settings	settings_notifications_reset_dialog_confirm	بازنشانی
+feature/settings	settings_notifications_reset_done	تنظیمات اعلان بازنشانی شد
+feature/settings	settings_exceptions_private_chats	استثناهای گفتگوی خصوصی
+feature/settings	settings_exceptions_groups	استثناهای گروه
+feature/settings	settings_exceptions_channels	استثناهای کانال
+feature/settings	settings_exceptions_loading	بارگیری استثناها
+feature/settings	settings_exceptions_header	one=%1$s گفتگو	other=%1$s گفتگو
+feature/settings	settings_exceptions_empty_title	استثنایی نیست
+feature/settings	settings_exceptions_empty_body	گفتگوهایی که خودشان بی‌صدا یا باصدا می‌کنید اینجا نمایش داده می‌شوند.
+feature/settings	settings_exception_muted	بی‌صدا
+feature/settings	settings_exception_muted_until	بی‌صدا تا %1$s
+feature/settings	settings_exception_unmuted	اعلان‌ها روشن
+feature/settings	settings_exception_default	از پیش‌فرض استفاده می‌کند
+feature/settings	settings_exception_remove	برداشتن استثنای %1$s
+feature/settings	settings_exception_changing	تغییر اعلان‌های %1$s
+feature/settings	settings_mute_for_hours	one=بی‌صدا برای %d ساعت	other=بی‌صدا برای %d ساعت
+feature/settings	settings_mute_for_days	one=بی‌صدا برای %d روز	other=بی‌صدا برای %d روز
+feature/settings	settings_mute_forever	بی‌صدا برای همیشه
+feature/settings	settings_unmute	باصدا
+feature/settings	settings_mute_use_default	استفاده از پیش‌فرض
+feature/settings	settings_passcode_lock	قفل رمز عبور
+feature/settings	settings_passcode_lock_on	روشن
+feature/settings	settings_passcode_lock_off	خاموش
+feature/settings	settings_passcode_lock_loading	بارگیری تنظیمات قفل رمز عبور
+feature/settings	settings_passcode_turn_on	روشن‌کردن رمز عبور
+feature/settings	settings_passcode_off_footer	هر بار که به پِرسی گرام بازگردید رمز عبور بخواهید، تا هیچ کس دیگری که از این دستگاه استفاده می‌کند گفتگوهایتان را نخواند. اگر فراموشش کنید، باید خارج و دوباره وارد شوید و گفتگوهای محرمانه از دست می‌روند.
+feature/settings	settings_passcode_section_passcode	رمز عبور
+feature/settings	settings_passcode_change	تغییر رمز عبور
+feature/settings	settings_passcode_turn_off	خاموش‌کردن رمز عبور
+feature/settings	settings_passcode_on_footer	اگر رمز عبورتان را فراموش کنید، باید خارج و دوباره وارد شوید. گفتگوهای محرمانه از دست می‌روند.
+feature/settings	settings_passcode_section_auto_lock	قفل خودکار
+feature/settings	settings_passcode_auto_lock_immediately	بی‌درنگ
+feature/settings	settings_passcode_auto_lock_one_minute	پس از ۱ دقیقه
+feature/settings	settings_passcode_auto_lock_five_minutes	پس از ۵ دقیقه
+feature/settings	settings_passcode_auto_lock_one_hour	پس از ۱ ساعت
+feature/settings	settings_passcode_auto_lock_footer	چه‌قدر پِرسی گرام می‌تواند در پس‌زمینه بماند تا دوباره رمز عبور بخواهد. پس از راه‌اندازی دوباره همیشه می‌خواهد.
+feature/settings	settings_passcode_section_unlock	بازکردن و حریم خصوصی
+feature/settings	settings_passcode_biometric	بازکردن با اثر انگشت یا چهره
+feature/settings	settings_passcode_biometric_summary	به‌جای رمز عبور از زیست‌سنجه‌های تنظیم‌شده روی این دستگاه استفاده کنید
+feature/settings	settings_passcode_screen_lock	بازکردن با قفل صفحه
+feature/settings	settings_passcode_screen_lock_summary	پین، الگو یا گذرواژهٔ گوشی‌تان پِرسی گرام را هم باز می‌کند. هر کسی که آن را بداند گفتگوهایتان را باز می‌کند.
+feature/settings	settings_passcode_hide_content	پنهان‌کردن محتوا در برنامه‌های اخیر
+feature/settings	settings_passcode_hide_content_summary	برنامه‌های اخیر پِرسی گرام را بدون گفتگوهایتان نشان می‌دهند
+feature/settings	settings_passcode_hide_content_summary_secure	برنامه‌های اخیر پِرسی گرام را بدون گفتگوهایتان نشان می‌دهند. این تصویر صفحه گرفتن در پِرسی گرام را هم مسدود می‌کند.
+feature/settings	settings_passcode_turn_off_dialog_title	رمز عبور خاموش شود؟
+feature/settings	settings_passcode_turn_off_dialog_text	هر کسی که از این دستگاه استفاده می‌کند می‌تواند پِرسی گرام را باز کند و گفتگوهایتان را بخواند.
+feature/settings	settings_passcode_turn_off_dialog_confirm	خاموش‌کردن
+feature/settings	settings_passcode_set_title	گذاشتن رمز عبور
+feature/settings	settings_passcode_create_pin	یک پین برگزینید
+feature/settings	settings_passcode_create_password	یک گذرواژه برگزینید
+feature/settings	settings_passcode_confirm_pin	پین را دوباره وارد کنید
+feature/settings	settings_passcode_confirm_password	گذرواژه را دوباره وارد کنید
+feature/settings	settings_passcode_create_pin_hint	۴ تا ۸ رقم
+feature/settings	settings_passcode_create_password_hint	دست‌کم ۴ نویسه
+feature/settings	settings_passcode_confirm_hint	برای اطمینان از درستی
+feature/settings	settings_passcode_use_password	استفاده از گذرواژه
+feature/settings	settings_passcode_use_pin	استفاده از پین
+feature/settings	settings_passcode_too_short_pin	پین ۴ تا ۸ رقم می‌خواهد
+feature/settings	settings_passcode_too_short_password	گذرواژه دست‌کم ۴ نویسه می‌خواهد
+feature/settings	settings_passcode_mismatch	یکسان نبودند. دوباره برگزینیدش.
+feature/settings	settings_passcode_next	بعدی
+feature/settings	settings_passcode_save	ذخیره
+feature/settings	settings_passcode_verify_title	رمز عبور خود را وارد کنید
+feature/settings	settings_passcode_verify_hint	برای تغییر قفل رمز عبور
+feature/settings	settings_passcode_label	رمز عبور
+feature/settings	settings_passcode_wrong	رمز عبور اشتباه است
+feature/settings	settings_passcode_wait	تلاش‌های بیش از حد. %1$s دیگر دوباره تلاش کنید.
+feature/settings	settings_passcode_digits_entered	one=%1$d رقم وارد شد	other=%1$d رقم وارد شد
+feature/settings	settings_passcode_no_digits	رقمی وارد نشده
+feature/settings	settings_passcode_delete	حذف
+feature/settings	lock_title	پِرسی گرام قفل است
+feature/settings	lock_hint_pin	پین خود را وارد کنید
+feature/settings	lock_hint_password	گذرواژهٔ خود را وارد کنید
+feature/settings	lock_unlock	بازکردن
+feature/settings	locked_chats_title	گفتگوهای قفل‌شده
+feature/settings	locked_chat_title	این گفتگو قفل است
+feature/settings	locked_chats_hint_pin	برای بازکردن گفتگوهای قفل‌شده پین خود را وارد کنید
+feature/settings	locked_chats_hint_password	برای بازکردن گفتگوهای قفل‌شده گذرواژهٔ خود را وارد کنید
+feature/settings	locked_chats_cancel	لغو
+feature/settings	locked_chats_loading	بارگیری گفتگوهای قفل‌شده
+feature/settings	locked_chats_needs_passcode	گفتگوهای قفل‌شده با رمز عبور برنامه باز می‌شوند. اول قفل رمز عبور را روشن کنید.
+feature/settings	locked_chats_footer	گفتگوهای قفل‌شده روی این دستگاه از فهرست گفتگوها، پوشه‌ها، جستجو، اشتراک‌گذاری و ویجت پنهان‌اند و اعلانشان فقط «پیام جدید» می‌گوید. دستگاه‌های دیگرتان به‌طور معمول نشانشان می‌دهند.
+feature/settings	locked_chats_add	قفل‌کردن یک گفتگو
+feature/settings	locked_chats_unlock	بازکردن
+feature/settings	locked_chats_unlock_label	بازکردن %1$s
+feature/settings	locked_chats_unread	one=%d پیام خوانده‌نشده	other=%d پیام خوانده‌نشده
+feature/settings	settings_locked_chats_summary	گفتگوها را پشت رمز عبورتان نگه دارید
+feature/settings	lock_forgot	رمز عبور را فراموش کرده‌اید؟
+feature/settings	lock_biometric	بازکردن با اثر انگشت یا چهره
+feature/settings	lock_screen_lock	بازکردن با قفل صفحه
+feature/settings	lock_biometric_prompt_title	بازکردن پِرسی گرام
+feature/settings	lock_biometric_prompt_cancel	استفاده از رمز عبور
+feature/settings	lock_forgot_dialog_title	برای برداشتن رمز عبور خارج می‌شوید؟
+feature/settings	lock_forgot_dialog_text	رمز عبور فراموش‌شده بازیابی نمی‌شود. خروج آن را برمی‌دارد و داده‌های این حساب را از این دستگاه حذف می‌کند، از جمله گفتگوهای محرمانه که فقط اینجا وجود دارند. دیگر گفتگوهایتان در حساب تلگرامتان می‌مانند و می‌توانید دوباره وارد شوید.
+feature/settings	lock_forgot_dialog_confirm	خروج
+feature/settings	lock_logging_out	خروج از حساب
+feature/settings	settings_link_device	پیوند دستگاه رومیزی
+feature/settings	settings_link_device_summary	کد QR را که تلگرام روی کامپیوترتان نشان می‌دهد اسکن کنید
+feature/settings	settings_qr_login_title	پیوند یک دستگاه
+feature/settings	settings_qr_login_question	روی دستگاه دیگری وارد می‌شوید؟
+feature/settings	settings_qr_login_warning	فقط کدهایی را اسکن کنید که تلگرام روی دستگاه‌های خودتان نشان می‌دهد. هر کسی که این کد را نشان دهد دسترسی کامل به حساب شما می‌گیرد.
+feature/settings	settings_qr_login_confirm	ورود
+feature/settings	settings_qr_login_cancel	لغو
+feature/settings	settings_qr_login_busy	ورود…
+feature/settings	settings_qr_login_done	دستگاه پیوند شد
+feature/settings	settings_qr_login_new_session	نشست تازه
+feature/settings	settings_qr_login_done_note	هر زمان می‌توانید در دستگاه‌ها خارجش کنید.
+feature/settings	settings_qr_login_finish	تمام
+feature/settings	settings_my_qr_title	کد QR شما
+feature/settings	settings_my_qr_loading	بارگیری کد QR شما
+feature/settings	settings_my_qr_description	کد QR نمایهٔ %1$s
+feature/settings	settings_my_qr_share	اشتراک‌گذاری
+feature/settings	settings_my_qr_scan	اسکن کد QR
+feature/settings	settings_my_qr_set_username	گذاشتن نام کاربری
+feature/settings	settings_my_qr_temporary_minutes	one=بدون نام کاربری، این کد %1$s دقیقهٔ دیگر کار می‌کند.	other=بدون نام کاربری، این کد %1$s دقیقهٔ دیگر کار می‌کند.
+feature/settings	settings_my_qr_temporary_hours	one=بدون نام کاربری، این کد %1$s ساعت دیگر کار می‌کند.	other=بدون نام کاربری، این کد %1$s ساعت دیگر کار می‌کند.
+feature/settings	settings_login_email	ایمیل ورود
+feature/settings	settings_login_email_loading	بارگیری ایمیل ورود
+feature/settings	settings_login_email_current	ایمیل ورود شما %1$s است.
+feature/settings	settings_login_email_none	این حساب ایمیل ورود ندارد. تلگرام اگر بخواهد هنگام ورود یکی می‌خواهد و پس از آن می‌توانید اینجا تغییرش دهید.
+feature/settings	settings_login_email_intro	تلگرام می‌تواند کدهای ورودتان را به‌جای پیامک به این نشانی بفرستد. برای تغییرش، تلگرام کدی به نشانی تازه می‌فرستد.
+feature/settings	settings_login_email_change	تغییر ایمیل
+feature/settings	settings_login_email_new	نشانی تازه را وارد کنید. تلگرام کدی به آن می‌فرستد.
+feature/settings	settings_login_email_label	نشانی ایمیل
+feature/settings	settings_login_email_code_sent	کدی به %1$s فرستادیم.
+feature/settings	settings_login_email_resend	فرستادن دوبارهٔ کد
+feature/settings	settings_login_email_resent	کد تازه در راه است
+feature/settings	settings_login_email_done_title	ایمیل ورود تغییر کرد
+feature/settings	settings_login_email_done_text	تلگرام از این پس کدهای ورود را به %1$s می‌فرستد.
+feature/settings	settings_auto_delete	حذف خودکار پیام‌ها
+feature/settings	settings_auto_delete_loading	بارگیری زمان‌سنج حذف خودکار
+feature/settings	settings_auto_delete_section	حذف پیام‌های گفتگوهای تازه پس از
+feature/settings	settings_auto_delete_footer	گفتگوهایی که از این پس آغاز می‌کنید این زمان‌سنج را می‌گیرند: پیام‌هایشان پس از پایان آن برای همه حذف می‌شوند. گفتگوهای موجودتان زمان‌سنج خودشان را نگه می‌دارند که در هر گفتگو می‌توانید تغییرش دهید.
+feature/settings	settings_auto_delete_off	خاموش
+feature/settings	settings_auto_delete_day	۱ روز
+feature/settings	settings_auto_delete_week	۱ هفته
+feature/settings	settings_auto_delete_month	۱ ماه
+feature/settings	settings_auto_delete_days	one=%s روز	other=%s روز
+feature/settings	settings_account_flow_busy	انتظار برای تلگرام
+feature/settings	settings_change_number_title	تغییر شماره
+feature/settings	settings_change_number_current	شمارهٔ شما %1$s است.
+feature/settings	settings_change_number_intro	حساب، گفتگوها، مخاطبان و رسانه‌هایتان همان‌گونه می‌مانند و به شمارهٔ تازه می‌روند. تلگرام برای بررسی اینکه شماره مال شماست کدی به آن می‌فرستد. اینکه چه کسی شماره‌تان را می‌بیند طبق تنظیمات حریم خصوصی‌تان می‌ماند.
+feature/settings	settings_change_number_start	تغییر شماره
+feature/settings	settings_change_number_new	شمارهٔ تازه‌تان را وارد کنید. تلگرام کدی به آن می‌فرستد.
+feature/settings	settings_account_flow_next	بعدی
+feature/settings	settings_change_number_wrong_number	شماره اشتباه است؟
+feature/settings	settings_change_number_done_title	شماره تغییر کرد
+feature/settings	settings_change_number_done_text	شمارهٔ شما اکنون %1$s است.
+feature/settings	settings_account_flow_done	تمام
+feature/settings	settings_section_profile_birthday	زادروز
+feature/settings	settings_edit_profile_birthday_none	بی‌زادروز
+feature/settings	settings_edit_profile_birthday_add	افزودن
+feature/settings	settings_edit_profile_birthday_change	تغییر
+feature/settings	settings_edit_profile_birthday_add_label	افزودن زادروز
+feature/settings	settings_edit_profile_birthday_change_label	تغییر زادروز %1$s
+feature/settings	settings_edit_profile_birthday_privacy	چه کسی ببیندش
+feature/settings	settings_section_profile_phone	شمارهٔ تلفن
+feature/settings	settings_edit_profile_change_number	تغییر
+feature/settings	settings_edit_profile_change_number_label	تغییر شماره %1$s
+feature/settings	settings_section_account	حساب
+feature/settings	settings_delete_account	حذف حساب
+feature/settings	settings_delete_account_summary	یا خودکار اگر %1$s دور باشید
+feature/settings	settings_delete_account_loading	بارگیری تنظیمات حساب
+feature/settings	settings_delete_account_section_ttl	حسابم حذف شود اگر دور باشم برای
+feature/settings	settings_delete_account_ttl_footer	اگر در این مدت حتی یک بار آنلاین نشوید، تلگرام حساب شما و هر چه در آن است را حذف می‌کند.
+feature/settings	settings_delete_account_ttl_months	one=%1$s ماه	other=%1$s ماه
+feature/settings	settings_delete_account_ttl_days	one=%1$s روز	other=%1$s روز
+feature/settings	settings_delete_account_section_now	حذف همین حالا
+feature/settings	settings_delete_account_what_is_lost	حساب شما از تلگرام روی هر دستگاه، برای همیشه حذف می‌شود: پیام‌ها و رسانه‌هایتان، مخاطبانتان، تنظیماتتان و گفتگوهای محرمانه‌تان. بازگشت‌پذیر نیست و چیزی بازگردانده نمی‌شود.
+feature/settings	settings_delete_account_what_stays	پیام‌هایی که فرستاده‌اید با افراد و گروه‌هایی که گرفتند می‌مانند، از یک حساب حذف‌شده. گروه‌ها و کانال‌هایی که ساختید بدون مالک می‌مانند؛ مدیرانشان حقوقشان را نگه می‌دارند.
+feature/settings	settings_delete_account_sign_up_again	می‌توانید بعداً با همین شمارهٔ تلفن به‌عنوان حسابی تازه دوباره ثبت‌نام کنید.
+feature/settings	settings_delete_account_reason	چرا می‌روید؟ (اختیاری)
+feature/settings	settings_delete_account_password_text	برای تأیید گذرواژهٔ تأیید دومرحله‌ای خود را وارد کنید.
+feature/settings	settings_delete_account_deleting	حذف حساب شما
+feature/settings	settings_delete_account_dialog_title	حساب شما حذف شود؟
+feature/settings	settings_delete_account_dialog_text	حساب شما و هر چه در آن است روی هر دستگاه، برای همیشه حذف می‌شود. بازگشت‌پذیر نیست.
+feature/settings	settings_delete_account_dialog_confirm	حذف حساب
+feature/settings	settings_chat_folders	پوشه‌های گفتگو
+feature/settings	settings_chat_folders_summary	گفتگوهایتان را در زبانه‌ها مرتب کنید
+feature/settings	settings_chat_folders_loading	بارگیری پوشه‌های شما
+feature/settings	settings_chat_folders_section_yours	پوشه‌های شما
+feature/settings	settings_chat_folders_footer	پوشه‌ها به‌صورت زبانه بالای گفتگوهایتان نشان داده می‌شوند. برای جابه‌جایی، پوشه‌ای را نگه دارید یا دسته‌اش را بکشید.
+feature/settings	settings_chat_folders_new	پوشهٔ تازه
+feature/settings	settings_chat_folders_none	هنوز پوشه‌ای نیست. یکی بسازید یا یکی از پیشنهادهای تلگرام را بیفزایید.
+feature/settings	settings_chat_folders_section_recommended	پوشه‌های پیشنهادی
+feature/settings	settings_chat_folders_section_tabs	زبانه‌های پوشه
+feature/settings	settings_chat_folders_add	افزودن
+feature/settings	settings_chat_folders_add_named	افزودن %1$s
+feature/settings	settings_chat_folders_adding	افزودن %1$s
+feature/settings	settings_chat_folders_move_up	بالا بردن
+feature/settings	settings_chat_folders_move_down	پایین بردن
+feature/settings	settings_chat_folders_chat_count	one=%1$s گفتگو	other=%1$s گفتگو
+feature/settings	settings_chat_folders_type_contacts	مخاطبان
+feature/settings	settings_chat_folders_type_non_contacts	غیرمخاطبان
+feature/settings	settings_chat_folders_type_groups	گروه‌ها
+feature/settings	settings_chat_folders_type_channels	کانال‌ها
+feature/settings	settings_chat_folders_type_bots	ربات‌ها
+feature/settings	settings_chat_folders_type_muted	بی‌صدا
+feature/settings	settings_chat_folders_type_read	خوانده‌شده
+feature/settings	settings_chat_folders_type_archived	بایگانی‌شده
+feature/settings	settings_chat_folders_shared	مشترک · %1$s
+feature/settings	settings_chat_folder_new_title	پوشهٔ تازه
+feature/settings	settings_chat_folder_edit_title	ویرایش پوشه
+feature/settings	settings_chat_folder_loading	بارگیری پوشه
+feature/settings	settings_chat_folder_name	نام پوشه
+feature/settings	settings_chat_folder_name_count	%1$s / %2$s
+feature/settings	settings_chat_folder_section_icon	نماد
+feature/settings	settings_chat_folder_icon_automatic	خودکار
+feature/settings	settings_chat_folder_section_included	گفتگوهای شمرده‌شده
+feature/settings	settings_chat_folder_add_chats	افزودن گفتگو
+feature/settings	settings_chat_folder_included_footer	گفتگوها یا نوع‌هایی از گفتگو را برگزینید که در این پوشه نشان داده شوند.
+feature/settings	settings_chat_folder_section_excluded	گفتگوهای کنارگذاشته‌شده
+feature/settings	settings_chat_folder_exclude_chats	کنارگذاشتن گفتگوها
+feature/settings	settings_chat_folder_excluded_footer	گفتگوها یا نوع‌هایی از گفتگو را برگزینید که هرگز در این پوشه نشان داده نشوند.
+feature/settings	settings_chat_folder_remove	برداشتن %1$s
+feature/settings	settings_chat_folder_save	ذخیره
+feature/settings	settings_chat_folder_create	ساختن
+feature/settings	settings_chat_folder_saving	ذخیرهٔ پوشه
+feature/settings	settings_chat_folder_deleting	حذف پوشه
+feature/settings	settings_chat_folder_delete	حذف پوشه
+feature/settings	settings_chat_folder_delete_dialog_title	این پوشه حذف شود؟
+feature/settings	settings_chat_folder_delete_dialog_text	پوشه از همهٔ دستگاه‌هایتان می‌رود. گفتگوهایش در فهرست گفتگوهایتان می‌مانند.
+feature/settings	settings_chat_folder_delete_dialog_confirm	حذف
+feature/settings	settings_chat_folder_name_required	به پوشه نامی بدهید.
+feature/settings	settings_chat_folder_no_chats	دست‌کم یک گفتگو یا یک نوع گفتگو بیفزایید.
+feature/settings	settings_chat_folder_picker_include	افزودن گفتگو
+feature/settings	settings_chat_folder_picker_exclude	کنارگذاشتن گفتگوها
+feature/settings	settings_chat_folder_picker_search	جستجوی گفتگوها
+feature/settings	settings_chat_folder_picker_clear	پاک‌کردن جستجو
+feature/settings	settings_chat_folder_picker_types	نوع‌های گفتگو
+feature/settings	settings_chat_folder_picker_chats	گفتگوها
+feature/settings	settings_chat_folder_picker_no_results	گفتگویی یافت نشد
+feature/settings	settings_chat_folder_picker_done	تمام
+feature/settings	folder_invite_title_add	پوشهٔ «%1$s» افزوده شود؟
+feature/settings	folder_invite_title_new_chats	گفتگوهای تازه در «%1$s»
+feature/settings	folder_invite_title_added	«%1$s» را از قبل دارید
+feature/settings	folder_invite_text_add	پوشه به‌صورت زبانه‌ای بالای گفتگوهایتان نشان داده می‌شود. به گفتگوهایی که برمی‌گزینید می‌پیوندید.
+feature/settings	folder_invite_text_new_chats	از وقتی این پوشه را افزودید، گفتگوهایی به آن افزوده شده. به گفتگوهایی که برمی‌گزینید می‌پیوندید.
+feature/settings	folder_invite_text_added	شما در همهٔ گفتگوهای این پوشه هستید.
+feature/settings	folder_invite_new_chats	one=%1$d گفتگو برای پیوستن	other=%1$d گفتگو برای پیوستن
+feature/settings	folder_invite_joined_chats	گفتگوهایی که در آن‌ها هستید
+feature/settings	folder_invite_group	گروه
+feature/settings	folder_invite_channel	کانال
+feature/settings	folder_invite_add	افزودن پوشه
+feature/settings	folder_invite_join_chats	پیوستن به گفتگوها
+feature/settings	folder_invite_cancel	لغو
+feature/settings	folder_invite_close	بستن
+feature/settings	folder_invite_try_again	تلاش دوباره
+feature/settings	folder_invite_failed_title	این پیوند باز نمی‌شود
+feature/settings	folder_invite_adding	افزودن پوشه
+feature/settings	settings_chat_folder_icon_all	همهٔ گفتگوها
+feature/settings	settings_chat_folder_icon_unread	خوانده‌نشده
+feature/settings	settings_chat_folder_icon_unmuted	باصدا
+feature/settings	settings_chat_folder_icon_channels	کانال‌ها
+feature/settings	settings_chat_folder_icon_groups	گروه‌ها
+feature/settings	settings_chat_folder_icon_private	گفتگوهای خصوصی
+feature/settings	settings_chat_folder_icon_custom	پوشه
+feature/settings	settings_chat_folder_icon_setup	تنظیمات
+feature/settings	settings_chat_folder_icon_favorite	محبوب‌ها
+feature/settings	settings_chat_folder_icon_flower	گل
+feature/settings	settings_chat_folder_icon_game	بازی‌ها
+feature/settings	settings_chat_folder_icon_sport	ورزش
+feature/settings	settings_chat_folder_icon_book	کتاب‌ها
+feature/settings	settings_chat_folder_icon_travel	سفر
+feature/settings	settings_chat_folder_icon_light	ایده‌ها
+feature/settings	settings_chat_folder_icon_palette	هنر
+feature/settings	settings_stickers_summary	مجموعه‌های استیکر شما، مجموعه‌های پرطرفدار و بایگانی‌شده
+feature/settings	settings_stickers_loading	بارگیری مجموعه‌های استیکر
+feature/settings	settings_stickers_trending	استیکرهای پرطرفدار
+feature/settings	settings_stickers_trending_summary	مجموعه‌های محبوب در تلگرام
+feature/settings	settings_stickers_trending_new	one=%1$s مجموعهٔ تازه	other=%1$s مجموعهٔ تازه
+feature/settings	settings_stickers_archived	استیکرهای بایگانی‌شده
+feature/settings	settings_stickers_archived_summary	مجموعهٔ بایگانی‌شده‌ای نیست
+feature/settings	settings_stickers_set_count	one=%1$s مجموعه	other=%1$s مجموعه
+feature/settings	settings_stickers_sticker_count	one=%1$s استیکر	other=%1$s استیکر
+feature/settings	settings_stickers_section_yours	مجموعه‌های استیکر شما
+feature/settings	settings_stickers_none	مجموعهٔ استیکری ندارید. از «استیکرهای پرطرفدار» چند تا بیفزایید.
+feature/settings	settings_stickers_footer	پنل استیکر مجموعه‌های شما را با این ترتیب روی همهٔ دستگاه‌هایتان نشان می‌دهد. برای جابه‌جایی مجموعه‌ای را بکشید.
+feature/settings	settings_stickers_move_up	بالا بردن
+feature/settings	settings_stickers_move_down	پایین بردن
+feature/settings	settings_stickers_share	اشتراک‌گذاری پیوند
+feature/settings	settings_stickers_archive	بایگانی
+feature/settings	settings_stickers_remove	برداشتن
+feature/settings	settings_stickers_cancel	لغو
+feature/settings	settings_stickers_undo	بازگرداندن
+feature/settings	settings_stickers_remove_title	«%1$s» برداشته شود؟
+feature/settings	settings_stickers_remove_text	مجموعه از پنل استیکر شما روی همهٔ دستگاه‌هایتان می‌رود. می‌توانید با یکی از استیکرهایش یا پیوندش دوباره بیفزاییدش.
+feature/settings	settings_stickers_archived_done	«%1$s» بایگانی شد
+feature/settings	settings_stickers_removed_done	«%1$s» برداشته شد
+feature/settings	settings_stickers_added_done	«%1$s» به استیکرهایتان افزوده شد
+feature/settings	settings_stickers_add	افزودن
+feature/settings	settings_stickers_add_named	افزودن %1$s
+feature/settings	settings_stickers_adding	افزودن %1$s
+feature/settings	settings_stickers_added_named	%1$s افزوده شد
+feature/settings	settings_stickers_trending_footer	مجموعه‌هایی که الان افراد زیادی در تلگرام می‌افزایند. مجموعه‌های افزوده‌شده به پنل استیکرتان می‌پیوندند.
+feature/settings	settings_stickers_archived_footer	مجموعه‌های بایگانی‌شده در حساب شما می‌مانند بی‌آنکه در پنل استیکر نشان داده شوند. برای بازگرداندن یکی بیفزاییدش.
+feature/settings	settings_stickers_trending_empty_title	چیزی پرطرفدار نیست
+feature/settings	settings_stickers_trending_empty_body	تلگرام الان مجموعهٔ استیکر پرطرفداری برای شما ندارد.
+feature/settings	settings_stickers_archived_empty_title	مجموعهٔ بایگانی‌شده‌ای نیست
+feature/settings	settings_stickers_archived_empty_body	مجموعه‌هایی که بایگانی می‌کنید از پنل استیکر می‌روند و اینجا می‌مانند تا دوباره بیفزاییدشان.
+feature/settings	settings_stickers_show	نمایش استیکرها
+feature/settings	settings_stickers_search	جستجوی مجموعه‌های استیکر
+feature/settings	settings_emoji_search	جستجوی مجموعه‌های ایموجی
+feature/settings	settings_stickers_search_yours	مجموعه‌های شما
+feature/settings	settings_stickers_search_telegram	در تلگرام
+feature/settings	settings_stickers_search_searching	جستجو در تلگرام
+feature/settings	settings_stickers_search_none	مجموعه‌ای یافت نشد
+feature/settings	settings_stickers_search_retry	تلاش دوباره
+feature/settings	settings_stickers_search_footer	مجموعه‌های شما روی این دستگاه تطبیق داده می‌شوند. آنچه می‌نویسید برای جستجوی مجموعه‌هایش به تلگرام فرستاده می‌شود.
+feature/settings	settings_stickers_section_settings	تنظیمات
+feature/settings	settings_stickers_suggest	پیشنهاد استیکر با ایموجی
+feature/settings	settings_stickers_suggest_all	همهٔ مجموعه‌ها
+feature/settings	settings_stickers_suggest_mine	مجموعه‌های من
+feature/settings	settings_stickers_suggest_off	خاموش
+feature/settings	settings_stickers_suggest_all_summary	ایموجی‌ای که تنها نوشته شود استیکرهای منطبق از مجموعه‌های شما و از مجموعه‌های تلگرام را نشان می‌دهد
+feature/settings	settings_stickers_suggest_mine_summary	ایموجی‌ای که تنها نوشته شود استیکرهای منطبق از مجموعه‌های شما را نشان می‌دهد
+feature/settings	settings_stickers_suggest_off_summary	هیچ استیکری برای ایموجی پیشنهاد نمی‌شود
+feature/settings	settings_stickers_loop	حلقهٔ استیکرهای پویا
+feature/settings	settings_stickers_loop_summary	با خاموش‌بودنش، استیکر پویا یک بار پخش می‌شود و می‌ایستد
+feature/settings	settings_stickers_open_packs	بازکردن بسته‌های ایموجی از پیام‌ها
+feature/settings	settings_stickers_open_packs_summary	برای دیدن بسته‌اش، روی ایموجی سفارشی در پیام بزنید
+feature/settings	settings_emoji	بسته‌های ایموجی
+feature/settings	settings_emoji_summary	مجموعه‌های ایموجی سفارشی شما، مجموعه‌های پرطرفدار و بایگانی‌شده
+feature/settings	settings_emoji_loading	بارگیری مجموعه‌های ایموجی
+feature/settings	settings_emoji_trending	ایموجی‌های پرطرفدار
+feature/settings	settings_emoji_archived	ایموجی‌های بایگانی‌شده
+feature/settings	settings_emoji_count	one=%1$s ایموجی	other=%1$s ایموجی
+feature/settings	settings_emoji_section_yours	مجموعه‌های ایموجی شما
+feature/settings	settings_emoji_none	مجموعهٔ ایموجی ندارید. از «ایموجی‌های پرطرفدار» چند تا بیفزایید.
+feature/settings	settings_emoji_footer	مجموعه‌های ایموجی شما این ترتیب را روی همهٔ دستگاه‌هایتان نگه می‌دارند. برای جابه‌جایی مجموعه‌ای را بکشید. با تلگرام پرمیوم، پنل ایموجی آن‌ها را برای فرستادن پیشنهاد می‌دهد.
+feature/settings	settings_emoji_show	نمایش ایموجی
+feature/settings	settings_emoji_remove_text	مجموعه از مجموعه‌های ایموجی شما روی همهٔ دستگاه‌هایتان می‌رود. می‌توانید از پیوندش دوباره بیفزاییدش.
+feature/settings	settings_emoji_added_done	«%1$s» به ایموجی‌هایتان افزوده شد
+feature/settings	settings_emoji_trending_footer	مجموعه‌های ایموجی‌ای که الان افراد زیادی در تلگرام می‌افزایند. مجموعه‌های افزوده‌شده به مجموعه‌های ایموجی‌تان می‌پیوندند.
+feature/settings	settings_emoji_archived_footer	مجموعه‌های ایموجی بایگانی‌شده در حساب شما می‌مانند بی‌آنکه با مجموعه‌های ایموجی‌تان نشان داده شوند. برای بازگرداندن یکی بیفزاییدش.
+feature/settings	settings_emoji_trending_empty_body	تلگرام الان مجموعهٔ ایموجی پرطرفداری برای شما ندارد.
+feature/settings	settings_emoji_archived_empty_body	مجموعه‌های ایموجی‌ای که بایگانی می‌کنید اینجا می‌مانند تا دوباره بیفزاییدشان.
+feature/settings	sticker_set_add	افزودن استیکرها
+feature/settings	sticker_set_remove	برداشتن
+feature/settings	sticker_set_share	اشتراک‌گذاری
+feature/settings	sticker_set_copy_link	رونوشت پیوند
+feature/settings	sticker_set_link_copied	پیوند رونوشت شد
+feature/settings	sticker_set_link_label	پیوند مجموعهٔ استیکر
+feature/settings	sticker_set_close	بستن
+feature/settings	sticker_set_try_again	تلاش دوباره
+feature/settings	sticker_set_adding	افزودن استیکرها
+feature/settings	sticker_set_removing	برداشتن استیکرها
+feature/settings	emoji_set_add	افزودن ایموجی
+feature/settings	emoji_set_adding	افزودن ایموجی
+feature/settings	emoji_set_removing	برداشتن ایموجی
+feature/settings	sticker_set_not_found_title	مجموعهٔ استیکر یافت نشد
+feature/settings	sticker_set_not_found_text	ممکن است پیوند اشتباه نوشته شده باشد، یا صاحبش مجموعه را حذف کرده باشد.
+feature/settings	sticker_set_failed_title	استیکرها باز نشدند
+feature/settings	settings_enter_sends_hardware	فرستادن با Enter روی صفحه‌کلید
+feature/settings	settings_enter_sends_hardware_on	Shift+Enter یا Ctrl+Enter خط تازه می‌آغازد
+feature/settings	settings_enter_sends_hardware_off	Ctrl+Enter می‌فرستد، Enter خط تازه می‌آغازد
+feature/settings	settings_enter_sends_on_screen	فرستادن با Enter روی صفحه‌کلید نمایشی
+feature/settings	settings_enter_sends_on_screen_summary	کلید Enter صفحه‌کلید نمایشی «فرستادن» می‌شود
+feature/settings	settings_send_silently	فرستادن بی‌صدا به‌طور پیش‌فرض
+feature/settings	settings_send_silently_summary	پیام‌ها بی‌صدا می‌رسند. برای فرستادن با صدا، «فرستادن» را نگه دارید.
+feature/settings	settings_confirm_bot_commands	تأیید فرمان‌های ربات
+feature/settings	settings_confirm_bot_commands_summary	پیش از فرستادن فرمانی که از منوی ربات برگزیده شده می‌پرسد
+feature/settings	settings_mini_apps	مینی‌اپ‌ها
+feature/settings	settings_mini_apps_summary	وب‌سایت‌های خود ربات‌ها از دکمه‌ها و پیوندهایشان باز می‌شوند، پس از پرسیدن از شما برای اولین بار در هر ربات
+feature/settings	settings_undo_redo	واگرد و ازنو
+feature/settings	settings_undo_redo_summary	در منوی کادر پیام، تا وقتی چیزی برای واگرد یا ازنو باشد
+feature/settings	settings_listen	شنیدن پیام‌ها
+feature/settings	settings_listen_summary	پیامی، یا نوشته‌های خوانده‌نشدهٔ کانالی، را با صدایی روی این گوشی بلند می‌خواند
+feature/settings	settings_section_network	شبکه
+feature/settings	settings_proxy	پیشکار
+feature/settings	settings_proxy_summary_off	خاموش · اتصال مستقیم
+feature/settings	settings_proxy_summary_on	متصل از طریق %1$s
+feature/settings	settings_proxy_loading	بارگیری پیشکارها
+feature/settings	settings_proxy_use	استفاده از پیشکار
+feature/settings	settings_proxy_use_summary	اتصال به تلگرام از طریق یک سرور پیشکار
+feature/settings	settings_proxy_add	افزودن پیشکار
+feature/settings	settings_proxy_paste	چسباندن پیشکارها
+feature/settings	settings_proxy_paste_summary	افزودن همهٔ پیوندهای پیشکاری که رونوشت کرده‌اید
+feature/settings	settings_proxy_paste_none	در بریده‌دان پیوند پیشکاری نیست
+feature/settings	settings_proxy_pasted	one=%1$d پیشکار افزوده شد	other=%1$d پیشکار افزوده شد
+feature/settings	settings_proxy_pasted_known	one=%1$d از قبل در فهرست شما بود	other=%1$d از قبل در فهرست شما بودند
+feature/settings	settings_proxy_pasted_both	%1$s · %2$s
+feature/settings	settings_proxy_section	پیشکارهای شما
+feature/settings	settings_proxy_footer	پِرسی گرام از طریق پیشکاری که برمی‌گزینید به تلگرام وصل می‌شود. صاحب پیشکار می‌تواند ببیند از تلگرام استفاده می‌کنید و از کدام نشانی، اما پیام‌هایتان را نه.
+feature/settings	settings_proxy_address	%1$s:%2$s
+feature/settings	settings_proxy_kind_socks5	SOCKS5
+feature/settings	settings_proxy_kind_http	HTTP
+feature/settings	settings_proxy_kind_mtproto	MTProto
+feature/settings	settings_proxy_checking	بررسی…
+feature/settings	settings_proxy_available	در دسترس · %1$s
+feature/settings	settings_proxy_ping_ms	%1$s میلی‌ثانیه
+feature/settings	settings_proxy_unavailable	در دسترس نیست
+feature/settings	settings_proxy_details	%1$s · %2$s
+feature/settings	settings_proxy_check_again	بررسی دوباره
+feature/settings	settings_proxy_test_all	آزمودن همه
+feature/settings	settings_proxy_auto_switch	تعویض به پیشکار کارآمد
+feature/settings	settings_proxy_auto_switch_summary	وقتی پیشکار در حال استفاده دیگر وصل نمی‌شود، از سریع‌ترین پیشکار دیگرتان استفاده کن، روی همهٔ حساب‌ها
+feature/settings	settings_proxy_options	گزینه‌های %1$s
+feature/settings	settings_proxy_edit	ویرایش
+feature/settings	settings_proxy_delete	حذف
+feature/settings	settings_proxy_delete_title	این پیشکار حذف شود؟
+feature/settings	settings_proxy_delete_text	%1$s از پِرسی گرام برداشته می‌شود. اگر همین حالا استفاده‌اش کنید، پِرسی گرام مستقیم وصل می‌شود.
+feature/settings	settings_proxy_delete_confirm	حذف
+feature/settings	settings_proxy_none_text	اگر تلگرام در جای شما مسدود یا کند است، پیشکاری بیفزایید.
+feature/settings	settings_proxy_new	پیشکار تازه
+feature/settings	settings_proxy_edit_title	ویرایش پیشکار
+feature/settings	settings_proxy_edit_loading	بارگیری پیشکار
+feature/settings	settings_proxy_protocol	پروتکل
+feature/settings	settings_proxy_server	سرور
+feature/settings	settings_proxy_server_error	نشانی سرور را بی‌فاصله وارد کنید.
+feature/settings	settings_proxy_port	درگاه
+feature/settings	settings_proxy_port_error	درگاهی از ۱ تا ۶۵۵۳۵ وارد کنید.
+feature/settings	settings_proxy_username	نام کاربری (اختیاری)
+feature/settings	settings_proxy_password	گذرواژه (اختیاری)
+feature/settings	settings_proxy_secret	رمز
+feature/settings	settings_proxy_secret_error	رمزی را که صاحب پیشکار به شما داده وارد کنید.
+feature/settings	settings_proxy_http_only	فقط درخواست‌های HTTP
+feature/settings	settings_proxy_http_only_summary	برای پیشکارهایی که اتصال دیگری را اجازه نمی‌دهند
+feature/settings	settings_proxy_name	نام (اختیاری)
+feature/settings	settings_proxy_check	بررسی
+feature/settings	settings_proxy_save	ذخیره
+feature/settings	settings_proxy_save_connect	ذخیره و اتصال
+feature/settings	settings_proxy_saving	ذخیرهٔ پیشکار
+feature/settings	settings_proxy_link_title	از این پیشکار وصل شوید؟
+feature/settings	settings_proxy_link_text	پِرسی گرام از طریق این سرور به تلگرام وصل می‌شود. صاحبش می‌تواند ببیند از تلگرام استفاده می‌کنید و از کدام نشانی، اما پیام‌هایتان را نه. فقط از پیشکارهایی استفاده کنید که به آن‌ها اعتماد دارید.
+feature/settings	settings_proxy_link_in_use	از قبل از این پیشکار استفاده می‌کنید.
+feature/settings	settings_proxy_link_connect	اتصال
+feature/settings	settings_proxy_link_cancel	لغو
+feature/settings	settings_proxy_link_connecting	اتصال از طریق پیشکار
+feature/settings	settings_proxy_link_connected	پیشکار روشن شد
+feature/settings	settings_proxy_link_connected_text	پِرسی گرام اکنون از طریق این پیشکار وصل می‌شود. می‌توانید در تنظیمات → داده و حافظه → پیشکار خاموشش کنید.
+feature/settings	settings_proxy_link_done	تمام
+feature/settings	settings_oauth_loading	خواندن درخواست ورود
+feature/settings	settings_oauth_title	با تلگرام به %1$s وارد می‌شوید؟
+feature/settings	settings_oauth_website	وب‌سایت
+feature/settings	settings_oauth_app	برنامه
+feature/settings	settings_oauth_unverified	برنامهٔ تأییدنشده
+feature/settings	settings_oauth_gets	%1$s می‌گیرد
+feature/settings	settings_oauth_gets_what	نام، نام کاربری و عکس شما
+feature/settings	settings_oauth_as	از حساب شما، %1$s
+feature/settings	settings_oauth_browser	مرورگر
+feature/settings	settings_oauth_location	موقعیت، با نشانی‌اش
+feature/settings	settings_oauth_messages_bot	اجازهٔ پیام دادن %1$s به من
+feature/settings	settings_oauth_messages	اجازهٔ پیام دادن رباتش به من
+feature/settings	settings_oauth_phone	اشتراک‌گذاری شمارهٔ تلفن من
+feature/settings	settings_oauth_ton	کیف پول TON شما را هم می‌خواهد که پِرسی گرام به اشتراک نمی‌گذارد.
+feature/settings	settings_oauth_code_title	%1$s کدام کد را نشان می‌دهد؟
+feature/settings	settings_oauth_code_text	کدی را که روی وب‌سایت می‌بینید برگزینید. کد اشتباه ورود را لغو می‌کند.
+feature/settings	settings_oauth_allow	اجازه دادن
+feature/settings	settings_oauth_decline	رد
+feature/settings	settings_oauth_working	پرسیدن از تلگرام
+feature/settings	settings_oauth_done	به %1$s وارد شده‌اید
+feature/settings	settings_oauth_done_text	پِرسی گرام برای ادامه در مرورگرتان بازش کرد. در حریم خصوصی و امنیت، وب‌سایت‌ها فهرست شده، جایی که می‌توانید خارجش شوید.
+feature/settings	settings_oauth_failed	وارد نشد
+feature/settings	settings_oauth_try_again	تلاش دوباره
+feature/settings	settings_oauth_close	بستن
+feature/settings	settings_network_usage	استفاده از شبکه
+feature/settings	settings_network_usage_summary	پِرسی گرام چه‌قدر داده فرستاده و گرفته
+feature/settings	settings_prefer_ipv6	ترجیح IPv6
+feature/settings	settings_prefer_ipv6_summary	جایی که شبکه و تلگرام اجازه دهند با IPv6 وصل شوید
+feature/settings	settings_network_usage_loading	بارگیری استفاده از شبکه
+feature/settings	settings_network_usage_since	از %1$s
+feature/settings	settings_network_usage_footer	روی این دستگاه شمرده شده. پِرسی گرام فقط ترافیک خودش را می‌شمارد، نه برنامه‌های دیگر را.
+feature/settings	settings_network_usage_total	کل
+feature/settings	settings_network_usage_amount	فرستاده %1$s · گرفته %2$s
+feature/settings	settings_network_usage_messages	پیام‌ها و دیگر داده‌ها
+feature/settings	settings_network_usage_photos	عکس‌ها
