@@ -59,7 +59,7 @@ class PlatformAppLanguageRepositoryTest {
     @Test
     fun `ships the languages of the locale config`() =
         runTest {
-            assertEquals(listOf("en"), repository().supportedLanguages())
+            assertEquals(listOf("en", "fa"), repository().supportedLanguages())
         }
 
     @Test

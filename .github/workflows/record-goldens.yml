@@ -4,6 +4,11 @@ name: Record screenshot goldens
 # as CI, and uploads them as one artifact. Used when the goldens must follow a change to the UI.
 on:
   workflow_dispatch:
+    inputs:
+      tasks:
+        description: "Gradle tasks to run (e.g. recordRoborazziDebug, or :app:recordRoborazziFossDebug)"
+        required: false
+        default: "recordRoborazziDebug"
 
 permissions:
   contents: read
@@ -42,8 +47,10 @@ jobs:
             > secrets.properties
 
       - name: Record goldens
+        env:
+          TASKS: ${{ inputs.tasks }}
         run: |
-          tools/ci/gradle-plugin-retry.sh -I tools/ci/maven-central-mirror.gradle recordRoborazziDebug --continue --stacktrace --no-daemon
+          tools/ci/gradle-plugin-retry.sh -I tools/ci/maven-central-mirror.gradle ${TASKS:-recordRoborazziDebug} --continue --stacktrace --no-daemon
 
       - name: Prune empty files and upload
         if: always()
