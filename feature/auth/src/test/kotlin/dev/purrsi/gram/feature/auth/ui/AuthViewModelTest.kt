@@ -238,7 +238,7 @@ class AuthViewModelTest {
 
                 send(viewModel, AuthEvent.OpenPurrsiPrivacyPolicy)
 
-                assertEquals(listOf(AuthEffect.OpenUrl("https://purrsi.sakhavat.dev/privacy/")), effects)
+                assertEquals(listOf(AuthEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md")), effects)
             }
 
         @Test

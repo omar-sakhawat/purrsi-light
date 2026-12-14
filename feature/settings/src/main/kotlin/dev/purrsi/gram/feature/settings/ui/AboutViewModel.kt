@@ -77,13 +77,13 @@ class AboutViewModel
 
         internal companion object {
             /** The repository Purrsi is developed and released in (`REQUIREMENTS.md` §2). */
-            const val SOURCE_CODE_URL = "https://github.com/kyra-labs/purrsi-android"
+            const val SOURCE_CODE_URL = "https://github.com/omar-sakhawat/purrsi-light"
 
             /**
              * Purrsi's own privacy policy, the website's page made from `PRIVACY.md` (`docs/PLAY_STORE.md` §8: the
              * same URL as Play Console's). Not Telegram's, which the Welcome screen links as what signing in accepts.
              */
-            const val PRIVACY_POLICY_URL = "https://purrsi.sakhavat.dev/privacy/"
+            const val PRIVACY_POLICY_URL = "https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md"
 
             /** The newest release on GitHub, where the APKs are (`docs/RELEASE.md`). */
             const val LATEST_RELEASE_URL = "$SOURCE_CODE_URL/releases/latest"

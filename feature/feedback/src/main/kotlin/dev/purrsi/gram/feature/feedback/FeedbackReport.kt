@@ -73,7 +73,7 @@ internal fun DiagnosticReport.issueUrl(description: String): String {
 
 private fun encode(value: String) = URLEncoder.encode(value, Charsets.UTF_8.name()).replace("+", "%20")
 
-private const val ISSUES_URL = "https://github.com/kyra-labs/purrsi-android/issues/new"
+private const val ISSUES_URL = "https://github.com/omar-sakhawat/purrsi-light/issues/new"
 
 /** The description's part of the address; the shared report holds all of it. */
 private const val MAX_DESCRIPTION_IN_URL = 1500

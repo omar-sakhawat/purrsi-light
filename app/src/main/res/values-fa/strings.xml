@@ -86,8 +86,8 @@
     <string name="link_mini_apps_settings">تنظیمات</string>
     <string name="link_mini_apps_webview_outdated">برای بازکردن مینی‌اپ‌ها، Android System WebView را به‌روز کنید</string>
     <string name="link_mini_apps_update_webview">به‌روزرسانی</string>
+    <string name="demo_banner_separator">" · "</string>
     <string name="demo_banner_label">نمایشی</string>
-    <string name="demo_banner_separator">« · »</string>
     <string name="demo_banner_text">گفتگوهای نمونه روی این دستگاه. متصل به تلگرام نیست.</string>
     <string name="tile_focus">تمرکز</string>
     <string name="tile_privacy_screen">صفحهٔ حریم خصوصی</string>

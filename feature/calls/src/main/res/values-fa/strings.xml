@@ -150,7 +150,7 @@
         <item quantity="other">افزودن %d</item>
     </plurals>
     <plurals name="call_invite_sent">
-        <item quantity="one">دعوت‌نامه ارسال شد</item>
+        <item quantity="one">%d دعوت‌نامه ارسال شد</item>
         <item quantity="other">%d دعوت‌نامه ارسال شد</item>
     </plurals>
     <plurals name="call_invite_refused">

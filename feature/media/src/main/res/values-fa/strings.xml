@@ -177,7 +177,7 @@
     <string name="new_story_a11y_video">ویدیو %1$d از %2$d، %3$s</string>
     <string name="new_story_a11y_preparing">افزودن عکس یا ویدیو</string>
     <plurals name="new_story_picker_note">
-        <item quantity="one">با انتخابگر عکس اندروید برگزیده شد. پِرسی گرام فقط همین مورد را می‌بیند.</item>
+        <item quantity="one">با انتخابگر عکس اندروید برگزیده شد. پِرسی گرام فقط همین %1$d مورد را می‌بیند.</item>
         <item quantity="other">با انتخابگر عکس اندروید برگزیده شد. پِرسی گرام فقط همین %1$d مورد را می‌بیند.</item>
     </plurals>
     <string name="new_story_not_postable">فقط عکس و ویدیو می‌تواند در استوری برود</string>
@@ -342,7 +342,6 @@
     <string name="make_sticker_remove">حذف</string>
     <string name="make_sticker_remove_text">حذف متن %1$s</string>
     <string name="make_sticker_remove_emoji">حذف ایموجی %1$s</string>
-    <string name="make_sticker_text_glyph">Aa</string>
     <string name="make_sticker_add_text">افزودن متن</string>
     <string name="make_sticker_add_emoji">افزودن ایموجی</string>
     <string name="make_sticker_outline">دورخط</string>
@@ -377,7 +376,6 @@
     <string name="make_sticker_new_set_about">استیکر شما آن را می‌سازد. تلگرام مجموعه را در پیوندش عمومی می‌کند، جایی که هر کسی می‌تواند بیفزایدش.</string>
     <string name="make_sticker_set_title">نام</string>
     <string name="make_sticker_set_link">پیوند</string>
-    <string name="make_sticker_link_prefix">t.me/addstickers/</string>
     <string name="make_sticker_link_checking">در حال بررسی…</string>
     <string name="make_sticker_link_free">آزاد است</string>
     <string name="make_sticker_link_taken">مجموعهٔ دیگری این پیوند را دارد</string>

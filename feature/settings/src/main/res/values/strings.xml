@@ -163,7 +163,7 @@
     <string name="settings_color_theme_chat_wallpaper">Chat wallpaper colors</string>
     <!-- Under the wallpaper colors while the chat wallpaper's are chosen but it has none to give. -->
     <string name="settings_color_theme_chat_wallpaper_none">Your chat wallpaper has no colors to take yet, so the last basic color shows.</string>
-    <string name="settings_color_theme_purrsi" translatable="false">Purrsi</string>
+    <string name="settings_color_theme_purrsi">Purrsi</string>
     <string name="settings_color_theme_blue">Blue</string>
     <string name="settings_color_theme_teal">Teal</string>
     <string name="settings_color_theme_green">Green</string>
@@ -607,7 +607,7 @@
 
     <!-- About -->
     <string name="settings_section_app">App</string>
-    <string name="settings_about_app_name" translatable="false">Purrsi</string>
+    <string name="settings_about_app_name">Purrsi</string>
     <!-- %1$s is the version, such as "0.3.0". -->
     <string name="settings_about_version">Version %1$s</string>
     <string name="settings_about_source_code">Source code</string>

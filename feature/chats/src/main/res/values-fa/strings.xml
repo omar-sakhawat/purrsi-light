@@ -171,7 +171,7 @@
     </plurals>
     <string name="search_posts_search">جستجوی نوشته‌ها</string>
     <plurals name="search_posts_exhausted_title">
-        <item quantity="one">جستجوی رایگان امروز را مصرف کردید</item>
+        <item quantity="one">%1$d جستجوی رایگان امروز را مصرف کردید</item>
         <item quantity="other">%1$d جستجوی رایگان امروز را مصرف کردید</item>
     </plurals>
     <string name="search_posts_exhausted_body">جستجوی رایگان بعدی شما %1$s است. تلگرام جستجوهای بیشتری برای استارز تلگرام می‌دهد که پِرسی گرام نمی‌تواند بپردازد.</string>
@@ -181,7 +181,6 @@
     </plurals>
     <string name="search_clear_recents">پاک‌کردن همه</string>
     <string name="search_remove_recent">حذف %1$s از جستجوهای اخیر</string>
-    <string name="search_username">\@%1$s</string>
     <plurals name="search_members">
         <item quantity="one">%1$s عضو</item>
         <item quantity="other">%1$s عضو</item>
@@ -366,7 +365,6 @@
     <string name="create_private_note">فقط کسانی که پیوند دعوت دارند می‌توانند بپیوندند.</string>
     <string name="create_public_note">هر کسی می‌تواند کانال را در جستجو بیابد و بپیوندد.</string>
     <string name="create_link">پیوند</string>
-    <string name="create_link_prefix">t.me/</string>
     <string name="create_link_note">مردم می‌توانند این پیوند را به اشتراک بگذارند و کانال شما را با آن بیابند.</string>
     <string name="create_link_checking">در حال بررسی…</string>
     <string name="create_link_check_failed">این پیوند بررسی نشد. با این حال می‌توانید بیازمایید.</string>
@@ -407,11 +405,11 @@
     <string name="stories_posting">در حال انتشار…</string>
     <string name="stories_not_posted">منتشر نشد</string>
     <plurals name="stories_upload_title">
-        <item quantity="one">انتشار استوری شما</item>
+        <item quantity="one">انتشار %1$d استوری</item>
         <item quantity="other">انتشار %1$d استوری</item>
     </plurals>
     <plurals name="stories_upload_failed_title">
-        <item quantity="one">استوری شما منتشر نشد</item>
+        <item quantity="one">%1$d استوری منتشر نشد</item>
         <item quantity="other">%1$d استوری منتشر نشد</item>
     </plurals>
     <string name="stories_upload_sent">%1$d%% ارسال شد</string>

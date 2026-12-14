@@ -122,7 +122,7 @@
     <string name="link_mini_apps_update_webview">Update</string>
     <!-- The banner above every screen of the demo for app store reviewers (sample chats on the phone, without a Telegram account). The label starts it, then the separator and the text. -->
     <string name="demo_banner_label">Demo</string>
-    <string name="demo_banner_separator" translatable="false">" · "</string>
+    <string name="demo_banner_separator">" · "</string>
     <string name="demo_banner_text">Sample chats on this device. Not connected to Telegram.</string>
 
     <!-- Quick Settings tiles (docs/DESIGN_SYSTEM.md §13.13, boards 31 and 33): their labels at most about 15 characters -->

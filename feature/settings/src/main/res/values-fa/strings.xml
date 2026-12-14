@@ -172,7 +172,6 @@
     </plurals>
     <string name="settings_downloads_none">هنوز بارگیری‌ای نیست</string>
     <string name="settings_downloads_folder">ذخیره در پوشهٔ Downloads</string>
-    <string name="settings_downloads_default_folder">Download/Purrsi</string>
     <string name="settings_downloads_folder_unreachable">به این پوشه دسترسی نیست</string>
     <string name="settings_downloads_use_default">استفاده از Download/Purrsi</string>
     <string name="settings_downloads_keep_out_of_gallery">دور از گالری نگه دار</string>
@@ -1647,7 +1646,6 @@
     <string name="settings_proxy_pasted_both">%1$s · %2$s</string>
     <string name="settings_proxy_section">پیشکارهای شما</string>
     <string name="settings_proxy_footer">پِرسی گرام از طریق پیشکاری که برمی‌گزینید به تلگرام وصل می‌شود. صاحب پیشکار می‌تواند ببیند از تلگرام استفاده می‌کنید و از کدام نشانی، اما پیام‌هایتان را نه.</string>
-    <string name="settings_proxy_address">%1$s:%2$s</string>
     <string name="settings_proxy_kind_socks5">SOCKS5</string>
     <string name="settings_proxy_kind_http">HTTP</string>
     <string name="settings_proxy_kind_mtproto">MTProto</string>

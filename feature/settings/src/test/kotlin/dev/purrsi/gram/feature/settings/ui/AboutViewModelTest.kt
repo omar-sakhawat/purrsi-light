@@ -22,7 +22,7 @@ class AboutViewModelTest {
             viewModel.effects.test {
                 viewModel.onEvent(AboutEvent.OpenSourceCode)
 
-                assertEquals(AboutEffect.OpenUrl("https://github.com/kyra-labs/purrsi-android"), awaitItem())
+                assertEquals(AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light"), awaitItem())
             }
         }
 
@@ -32,7 +32,7 @@ class AboutViewModelTest {
             viewModel.effects.test {
                 viewModel.onEvent(AboutEvent.OpenPrivacyPolicy)
 
-                assertEquals(AboutEffect.OpenUrl("https://purrsi.sakhavat.dev/privacy/"), awaitItem())
+                assertEquals(AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md"), awaitItem())
             }
         }
 
@@ -44,11 +44,11 @@ class AboutViewModelTest {
                 viewModel.onEvent(AboutEvent.OpenLatestRelease)
 
                 assertEquals(
-                    AboutEffect.OpenUrl("https://github.com/kyra-labs/purrsi-android/releases/tag/v1.2.3"),
+                    AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.2.3"),
                     awaitItem(),
                 )
                 assertEquals(
-                    AboutEffect.OpenUrl("https://github.com/kyra-labs/purrsi-android/releases/latest"),
+                    AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/releases/latest"),
                     awaitItem(),
                 )
             }

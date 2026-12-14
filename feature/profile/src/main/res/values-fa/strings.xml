@@ -34,7 +34,6 @@
     <string name="profile_birthday_suggest_confirm">پیشنهاد</string>
     <string name="profile_birthday_suggested">زادروز به %1$s پیشنهاد شد</string>
     <string name="profile_note">یادداشت</string>
-    <string name="profile_note_separator">·</string>
     <string name="profile_note_private">فقط شما این را می‌بینید</string>
     <string name="profile_note_add">افزودن یادداشت</string>
     <string name="profile_note_edit">ویرایش یادداشت</string>
@@ -260,7 +259,7 @@
         <item quantity="other">%1$d گفتگو به جامعه افزوده شد</item>
     </plurals>
     <plurals name="community_chats_suggested">
-        <item quantity="one">درخواست به مدیران جامعه فرستاده شد</item>
+        <item quantity="one">%1$d درخواست به مدیران جامعه فرستاده شد</item>
         <item quantity="other">%1$d درخواست به مدیران جامعه فرستاده شد</item>
     </plurals>
     <string name="chat_info_tag_title">گذاشتن برچسب</string>
@@ -369,11 +368,11 @@
         <item quantity="other">هر %1$d ثانیه</item>
     </plurals>
     <plurals name="chat_info_slow_mode_minutes">
-        <item quantity="one">هر دقیقه</item>
+        <item quantity="one">هر %1$d دقیقه</item>
         <item quantity="other">هر %1$d دقیقه</item>
     </plurals>
     <plurals name="chat_info_slow_mode_hours">
-        <item quantity="one">هر ساعت</item>
+        <item quantity="one">هر %1$d ساعت</item>
         <item quantity="other">هر %1$d ساعت</item>
     </plurals>
     <string name="chat_info_primary_link">پیوند اصلی</string>

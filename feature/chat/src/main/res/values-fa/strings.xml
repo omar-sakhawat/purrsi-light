@@ -33,7 +33,6 @@
         <item quantity="one">%d پیام خوانده‌نشده</item>
         <item quantity="other">%d پیام خوانده‌نشده</item>
     </plurals>
-    <string name="chat_mention_sign">\@</string>
     <plurals name="chat_unread_mentions">
         <item quantity="one">%d اشارهٔ خوانده‌نشده</item>
         <item quantity="other">%d اشارهٔ خوانده‌نشده</item>
@@ -613,7 +612,7 @@
     <string name="bot_phone_text">%1$s شمارهٔ تلفن شما، %2$s، و نامتان را به‌عنوان مخاطب در این گفتگو می‌گیرد.</string>
     <string name="bot_phone_share">اشتراک‌گذاری</string>
     <plurals name="bot_share_users_title">
-        <item quantity="one">یک نفر را برگزینید</item>
+        <item quantity="one">تا %1$d نفر را برگزینید</item>
         <item quantity="other">تا %1$d نفر را برگزینید</item>
     </plurals>
     <string name="bot_share_group_title">انتخاب گروه</string>
