@@ -32,7 +32,10 @@ class AboutViewModelTest {
             viewModel.effects.test {
                 viewModel.onEvent(AboutEvent.OpenPrivacyPolicy)
 
-                assertEquals(AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md"), awaitItem())
+                assertEquals(
+                    AboutEffect.OpenUrl("https://github.com/omar-sakhawat/purrsi-light/blob/main/PRIVACY.md"),
+                    awaitItem(),
+                )
             }
         }
 
