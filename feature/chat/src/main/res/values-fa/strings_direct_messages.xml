@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A channel's direct messages as its administrators see them: who wrote to the channel, one conversation each. -->
+<resources>
+    <plurals name="direct_subtitle_people">
+        <item quantity="one">%1$d نفر نوشتند</item>
+        <item quantity="other">%1$d نفر نوشتند</item>
+    </plurals>
+    <!-- %1$s: "12 people wrote"; %2$d: how many conversations are unread. -->
+    <plurals name="direct_subtitle_unread">
+        <item quantity="one">%1$s · %2$d خوانده‌نشده</item>
+        <item quantity="other">%1$s · %2$d خوانده‌نشده</item>
+    </plurals>
+    <string name="direct_search">جست‌وجوی نام‌ها</string>
+    <string name="direct_filter_all">همه</string>
+    <string name="direct_filter_unread">خوانده‌نشده</string>
+    <!-- People who pay Telegram Stars for each message they send to the channel. -->
+    <string name="direct_filter_paid">پولی</string>
+    <!-- A filter chip with its count: "All · 12". -->
+    <string name="direct_filter_count">%1$s · %2$d</string>
+    <string name="direct_sender_unknown">فرستندهٔ ناشناس</string>
+    <string name="direct_menu">باز کردن گزینه‌ها</string>
+    <string name="direct_mark_read">علامت‌گذاری به‌عنوان خوانده‌شده</string>
+    <string name="direct_mark_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
+    <string name="direct_paid">به ازای هر پیام پرداخت می‌کند</string>
+    <string name="direct_marked_unread">به‌عنوان خوانده‌نشده علامت خورد</string>
+    <plurals name="direct_unread">
+        <item quantity="one">%1$d پیام خوانده‌نشده</item>
+        <item quantity="other">%1$d پیام خوانده‌نشده</item>
+    </plurals>
+    <string name="direct_empty_title">هنوز پیامی نیست</string>
+    <string name="direct_empty_body">وقتی افراد برای کانال پیام می‌فرستند، گفتگوهایشان اینجا نمایش داده می‌شود.</string>
+    <string name="direct_empty_filtered_title">اینجا کسی نیست</string>
+    <string name="direct_empty_filtered_body">گفتگویی با این فیلتر یا جست‌وجو جور نیست.</string>
+    <string name="direct_error_title">بارگذاری پیام‌ها ممکن نشد</string>
+</resources>

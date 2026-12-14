@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A post a subscriber suggested to a channel through its direct messages. -->
+    <string name="suggested_post_title">پیشنهاد پست</string>
+    <!-- %1$s is when the post is to go out, e.g. "October 5, 2026, 9:41 AM". -->
+    <string name="suggested_post_publishes_at">در %1$s منتشر می‌شود.</string>
+    <string name="suggested_post_any_time">وقتی مدیران کانال انتخاب کنند منتشر می‌شود.</string>
+    <string name="suggested_post_approved">تأیید شد.</string>
+    <string name="suggested_post_declined">رد شد.</string>
+    <plurals name="suggested_post_offers_stars">
+        <item quantity="one">%1$d ستارهٔ تلگرام پیشنهاد می‌دهد.</item>
+        <item quantity="other">%1$d ستارهٔ تلگرام پیشنهاد می‌دهد.</item>
+    </plurals>
+    <!-- %1$s is an amount of Toncoin, e.g. "1.50". -->
+    <string name="suggested_post_offers_toncoin">%1$s TON پیشنهاد می‌دهد.</string>
+    <string name="suggested_post_answer_elsewhere">پرسی نمی‌تواند پرداختی بگیرد: در برنامهٔ دیگر تلگرام پاسخ دهید.</string>
+    <string name="suggested_post_approve">تأیید</string>
+    <string name="suggested_post_decline">رد</string>
+    <string name="suggested_post_approve_action">تأیید پست پیشنهادی</string>
+    <string name="suggested_post_decline_action">رد پست پیشنهادی</string>
+    <string name="suggested_post_approve_title">این پست منتشر شود؟</string>
+    <string name="suggested_post_approve_text">در زمانی که نویسنده خواسته — یا همین حالا — در کانال منتشر می‌شود.</string>
+    <string name="suggested_post_decline_title">این پست رد شود؟</string>
+    <string name="suggested_post_decline_text">به نویسنده گفته می‌شود. می‌توانید دلیلش را بگویید.</string>
+    <string name="suggested_post_comment">توضیح (اختیاری)</string>
+    <string name="suggested_post_publish">انتشار</string>
+    <string name="suggested_post_cancel">لغو</string>
+    <!-- The send button's menu, in a channel's direct messages. -->
+    <string name="composer_suggest_post">پیشنهاد به‌عنوان پست</string>
+</resources>

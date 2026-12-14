@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Replies and links in the message actions (REQUIREMENTS.md FR-C5, FR-C6): quote replies, replies in another chat,
+     message links, and replacing the media of a message being edited. -->
+<resources>
+    <!-- The message actions. -->
+    <string name="message_action_reply_elsewhere">پاسخ در گفتگوی دیگر</string>
+    <string name="message_action_copy_link">کپی لینک</string>
+    <string name="message_action_copy_thread_link">کپی لینک این بحث</string>
+    <!-- The message's own link, where a long press on a link of its text offers "Copy link" for that link too. -->
+    <string name="message_action_copy_message_link">کپی لینک پیام</string>
+    <!-- A long press on a link of a message's text: the link opens. ("Copy link" copies its address.) -->
+    <string name="message_action_open_link">باز کردن لینک</string>
+    <!-- A date or time found in the message's text: the calendar app's new event opens with it filled in. -->
+    <string name="message_action_add_to_calendar">افزودن به تقویم</string>
+    <!-- An address found in the message's text: it opens in a maps app. -->
+    <string name="message_action_open_in_maps">باز کردن در نقشه</string>
+    <string name="message_no_calendar_app">در این گوشی برنامهٔ تقویمی نیست</string>
+    <string name="message_no_maps_app">در این گوشی برنامهٔ نقشه‌ای نیست</string>
+    <!-- Before Android 13, which confirms copies itself. -->
+    <string name="message_link_copied">لینک کپی شد</string>
+
+    <!-- The item the lifted message's text selection offers beside Copy: replies quoting the selected text. -->
+    <string name="quote_action">نقل‌قول</string>
+    <string name="quote_unavailable">برای نقل‌قول، بخشی از متن پیام را انتخاب کنید</string>
+    <!-- For screen readers, the quote mark of a reply bar or reply quote that quotes part of the message. -->
+    <string name="quote_label">نقل‌قول</string>
+    <!-- A bubble's description for screen readers: %1$s is the quoted message's sender, %2$s the quoted text. -->
+    <string name="chat_bubble_quote">نقل‌قول از %1$s: %2$s</string>
+
+    <!-- The reply bar of a reply to a message of another chat: %1$s is its sender, %2$s that chat's title. -->
+    <string name="composer_reply_elsewhere">پاسخ به %1$s در %2$s</string>
+    <!-- The same for the user's own message: %1$s is the chat's title. -->
+    <string name="composer_reply_elsewhere_own">پاسخ به پیام خودتان در %1$s</string>
+    <!-- The same while the message loads: %1$s is the chat's title. -->
+    <string name="composer_reply_in">پاسخ در %1$s</string>
+
+    <!-- The sheet that picks the chat to reply in. %1$s is one line of the message replied to. -->
+    <string name="reply_chats_title">پاسخ در گفتگوی دیگر</string>
+    <string name="reply_chats_message">در پاسخ به: %1$s</string>
+    <string name="reply_chats_none">گفتگویی برای پاسخ نیست</string>
+
+    <!-- The edit bar's button that replaces the edited message's photo, video or GIF, or its file or song. -->
+    <string name="composer_replace_media">جایگزینی عکس یا ویدیو</string>
+    <string name="composer_replace_file">جایگزینی فایل</string>
+    <!-- The attach preview of the replacement. -->
+    <string name="attach_replace_title_media">جایگزینی با این</string>
+    <string name="attach_replace_title_file">جایگزینی با این فایل</string>
+    <string name="attach_replace_note">متن هنگام ویرایش پیام به همان شکل می‌ماند.</string>
+    <string name="attach_replace_choose">انتخاب مورد دیگر</string>
+    <string name="attach_replace_confirm">جایگزینی</string>
+</resources>

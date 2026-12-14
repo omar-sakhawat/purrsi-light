@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sponsored messages in channels and bots (feature:chat ui/Sponsored*). "Telegram" only names the service, never the app. -->
+    <!-- The label at the top of a sponsored message's card. -->
+    <string name="sponsored_label">تبلیغات</string>
+    <!-- The label of a sponsored message that recommends a channel. -->
+    <string name="sponsored_label_recommended">پیشنهادی</string>
+    <!-- The info button of a sponsored message's card, for screen readers, and the title of the sheet it opens. -->
+    <string name="sponsored_about">دربارهٔ این تبلیغ</string>
+    <string name="sponsored_about_recommended">دربارهٔ این پیشنهاد</string>
+    <string name="sponsored_about_text">تلگرام در برخی کانال‌ها و بات‌ها پیام‌های تبلیغاتی نشان می‌دهد. پرسی آن‌ها را همان‌طور که تلگرام می‌فرستد نشان می‌دهد: انتخاب یا تغییرشان نمی‌دهد.</string>
+    <!-- Above who placed the ad (legal information from Telegram). -->
+    <string name="sponsored_advertiser">آگهی‌دهنده</string>
+    <!-- Above more information Telegram gives about the ad. -->
+    <string name="sponsored_additional_info">اطلاعات بیشتر دربارهٔ این تبلیغ</string>
+    <string name="sponsored_report">گزارش تبلیغ</string>
+    <!-- The back button of the report step, for screen readers. -->
+    <string name="sponsored_report_back">بازگشت</string>
+    <string name="sponsored_reported">سپاس، تبلیغ گزارش شد</string>
+    <string name="sponsored_ads_hidden">پیام‌های تبلیغاتی پنهان شدند</string>
+    <string name="sponsored_premium_required">فقط مشترکان Telegram Premium می‌توانند تبلیغات را پنهان کنند</string>
+    <string name="sponsored_report_failed">گزارش تبلیغ ممکن نشد</string>
+    <!-- Information only: Purrsi never offers or links to Telegram Premium. -->
+    <string name="sponsored_premium_note">مشترکان Telegram Premium می‌توانند پیام‌های تبلیغاتی را خاموش کنند.</string>
+    <string name="sponsored_no_app">هیچ برنامه‌ای این لینک را باز نمی‌کند</string>
+</resources>

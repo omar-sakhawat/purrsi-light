@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The new poll form's parts since 2026 (docs/DESIGN_SYSTEM.md §6 "New poll"). -->
+    <string name="poll_description">توضیح (اختیاری)</string>
+    <string name="poll_add_media">افزودن رسانه</string>
+    <string name="poll_change_media">تعویض رسانه</string>
+    <string name="poll_remove_media">حذف عکس</string>
+    <string name="poll_media_photo">عکس</string>
+    <string name="poll_media_preparing">در حال آماده‌سازی عکس…</string>
+    <string name="poll_photo_only">نظرسنجی فقط عکس می‌پذیرد</string>
+    <!-- "4 of 12": how many options there are, of the most Telegram allows. -->
+    <string name="poll_option_count">%1$d از %2$d</string>
+    <string name="poll_option_link">لینک برای گزینهٔ %1$d</string>
+    <string name="poll_option_link_field">لینک</string>
+    <string name="poll_reorder_option">جابه‌جایی گزینهٔ %1$d</string>
+    <string name="poll_move_up">بالا</string>
+    <string name="poll_move_down">پایین</string>
+    <string name="poll_explanation_field">توضیح (اختیاری)</string>
+    <string name="poll_explanation_note">بعد از پاسخ دادن نمایش داده می‌شود</string>
+    <string name="poll_revoting">اجازهٔ تغییر رأی</string>
+    <string name="poll_hide_results">پنهان کردن نتایج</string>
+    <string name="poll_hide_results_note">رأی‌دهندگان نتایج را پس از بسته شدن نظرسنجی می‌بینند</string>
+    <string name="poll_shuffle">درهم‌ریختن گزینه‌ها</string>
+    <string name="poll_adding_options">اجازهٔ افزودن گزینه به اعضا</string>
+    <string name="poll_adding_options_note">فقط در نظرسنجی‌های عمومی خارج از کانال</string>
+    <string name="poll_closes">بسته می‌شود</string>
+    <string name="poll_closes_never">هرگز</string>
+    <string name="poll_closes_hour">۱ ساعت</string>
+    <string name="poll_closes_day">۱ روز</string>
+    <string name="poll_closes_custom">سفارشی</string>
+</resources>

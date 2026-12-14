@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Message translation (REQUIREMENTS.md FR-C3): a message's actions, its bubble's label, and the translate bar. -->
+<resources>
+    <!-- The message actions that show a bubble's translation, and its own text again. -->
+    <string name="message_action_translate">ترجمه</string>
+    <string name="message_action_show_original">نمایش متن اصلی</string>
+
+    <!-- The label in a translated bubble's meta, before its time. %1$s is the language it was translated from. -->
+    <string name="translation_from">ترجمه از %1$s</string>
+    <string name="translation_translated">ترجمه‌شده</string>
+    <string name="translation_translating">در حال ترجمه…</string>
+
+    <!-- The translate bar over the messages. %1$s is the language translations go into ("English"). -->
+    <string name="translation_bar_translate">ترجمه به %1$s</string>
+    <string name="translation_bar_show_original">متن اصلی</string>
+    <!-- Under it, the chat's language as the device detected it. %1$s is that language ("Spanish"). -->
+    <string name="translation_bar_from">گفتگو به %1$s</string>
+    <string name="translation_bar_translated">ترجمهٔ پیام‌ها با تلگرام</string>
+    <string name="translation_bar_close">بستن نوار ترجمه</string>
+
+    <!-- The snackbars. -->
+    <string name="translation_failed">تلگرام نتوانست این پیام را ترجمه کند</string>
+    <string name="translation_bar_hidden">نوار ترجمه بسته شد. هنوز می‌توانید پیامی را از منوی خودش ترجمه کنید.</string>
+
+    <!-- Telegram's summaries of long messages (ChatSummaries). -->
+    <string name="message_action_summarize">خلاصه</string>
+    <string name="message_action_show_full_text">نمایش متن کامل</string>
+    <string name="summary_by_telegram">خلاصه از تلگرام</string>
+    <string name="summary_summarizing">در حال خلاصه‌سازی…</string>
+    <string name="summary_failed">تلگرام نتوانست این پیام را خلاصه کند</string>
+</resources>

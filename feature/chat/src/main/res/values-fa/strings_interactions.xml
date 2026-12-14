@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Who saw a group message and who reacted to it: the rows in its actions and their sheet. -->
+<resources>
+    <!-- The rows of a group message's actions that open the sheet. -->
+    <string name="message_action_seen_by">دیده‌شده توسط</string>
+    <string name="message_action_reactions">واکنش‌ها</string>
+
+    <!-- The sheet's title: on the tab of the viewers, and on the tabs of the reactions. -->
+    <string name="interactions_title_seen">دیده‌شده توسط</string>
+    <string name="interactions_title_reactions">واکنش‌ها</string>
+
+    <!-- The tabs' labels, each followed by its count where it is known: the viewers, then every reaction. -->
+    <string name="interactions_tab_seen">دیده</string>
+    <string name="interactions_tab_all">همه</string>
+
+    <!-- Screen readers: the tabs. %1$d is how many people saw the message. -->
+    <plurals name="interactions_tab_seen_count">
+        <item quantity="one">دیده‌شده توسط %1$d نفر</item>
+        <item quantity="other">دیده‌شده توسط %1$d نفر</item>
+    </plurals>
+    <!-- Screen readers: %1$d is how many reactions the message has in all. -->
+    <plurals name="interactions_tab_all_count">
+        <item quantity="one">همهٔ واکنش‌ها، %1$d</item>
+        <item quantity="other">همهٔ واکنش‌ها، %1$d</item>
+    </plurals>
+    <!-- Screen readers: %1$s is the reaction's emoji, %2$d how often it was added. -->
+    <plurals name="interactions_tab_reaction_count">
+        <item quantity="one">%1$s، %2$d واکنش</item>
+        <item quantity="other">%1$s، %2$d واکنش</item>
+    </plurals>
+
+    <!-- When someone saw the message: %1$s is the time of day, %2$s the date ("Mar 17"). -->
+    <string name="interactions_seen_today">در %1$s دیده شد</string>
+    <string name="interactions_seen_yesterday">دیروز در %1$s دیده شد</string>
+    <string name="interactions_seen_on">در %1$s ساعت %2$s دیده شد</string>
+
+    <!-- When someone added their reaction: %1$s is the time of day, %2$s the date ("Mar 17"). -->
+    <string name="interactions_reacted_today">در %1$s واکنش داد</string>
+    <string name="interactions_reacted_yesterday">دیروز در %1$s واکنش داد</string>
+    <string name="interactions_reacted_on">در %1$s ساعت %2$s واکنش داد</string>
+
+    <!-- Screen readers, on the tab of every reaction: %1$s is the reaction's emoji. -->
+    <string name="interactions_reacted_with">واکنش %1$s</string>
+
+    <!-- A tab with nobody to show. -->
+    <string name="interactions_empty_seen_title">هنوز کسی ندیده</string>
+    <string name="interactions_empty_seen_body">اعضایی که پیام را خوانده‌اند، تا وقتی تلگرام نگهش می‌دارد، اینجا می‌آیند.</string>
+    <string name="interactions_empty_reactions_title">واکنشی نیست</string>
+    <string name="interactions_empty_reactions_body">واکنش‌هایی که پس گرفته شده‌اند اینجا نمایش داده نمی‌شوند.</string>
+
+    <!-- A tab whose list could not be loaded, and the next page that could not. -->
+    <string name="interactions_error_title">بارگذاری فهرست ممکن نشد</string>
+    <string name="interactions_retry">تلاش دوباره</string>
+
+    <!-- Screen readers: the list on its way. -->
+    <string name="interactions_loading">در حال بارگذاری</string>
+
+    <!-- Removing others' reactions, as a group's administrators may. %1$s: a person's or chat's name. -->
+    <string name="interactions_options_for">گزینه‌ها برای %1$s</string>
+    <string name="interactions_remove_one">حذف واکنش</string>
+    <string name="interactions_remove_all">حذف همهٔ واکنش‌های اخیر</string>
+    <string name="interactions_remove_one_title">واکنش %1$s حذف شود؟</string>
+    <string name="interactions_remove_all_title">همهٔ واکنش‌های اخیر %1$s حذف شود؟</string>
+    <string name="interactions_remove_one_text">برای همه از این پیام حذف می‌شود.</string>
+    <string name="interactions_remove_all_text">واکنش‌های اخیرشان از همهٔ پیام‌های این گفتگو برای همه حذف می‌شود.</string>
+    <string name="interactions_remove">حذف</string>
+    <string name="interactions_remove_cancel">لغو</string>
+    <string name="interactions_removed_one">واکنش حذف شد</string>
+    <string name="interactions_removed_all">واکنش‌های اخیر حذف شدند</string>
+</resources>

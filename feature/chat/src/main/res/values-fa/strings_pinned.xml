@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pinned messages bar over the conversation and the page that lists them (REQUIREMENTS.md FR-C9). -->
+<resources>
+    <!-- The bar's label over the pinned message. %1$d is its place counted from the newest, %2$d how many there are. -->
+    <!-- No-break spaces around "of": where the label wraps at large font sizes, "4 of 5" stays together. -->
+    <!-- The experimental look's pinned bar (docs/DESIGN_SYSTEM.md §13.5): "Pinned · 6 of 6". -->
+    <string name="pinned_short">سنجاق‌شده</string>
+    <string name="pinned_short_of">سنجاق‌شده · %1$d&#160;از&#160;%2$d</string>
+
+    <!-- What tapping the bar does, for screen readers. -->
+    <string name="pinned_show">نمایش در گفتگو</string>
+
+    <!-- The bar's buttons. -->
+    <string name="pinned_list">همهٔ پیام‌های سنجاق‌شده</string>
+    <string name="pinned_unpin">لغو سنجاق پیام</string>
+    <string name="pinned_hide">پنهان کردن پیام‌های سنجاق‌شده</string>
+
+    <!-- The snackbar once the bar was hidden by someone who may not unpin. -->
+    <string name="pinned_hidden">پیام‌های سنجاق‌شده پنهان شدند. با سنجاق شدن پیام جدید دوباره برمی‌گردند.</string>
+
+
+    <!-- The pinned messages page (docs/DESIGN_SYSTEM.md §13.5 "Pinned messages page"), which "All pinned messages" opens. -->
+    <string name="pinned_page_title">پیام‌های سنجاق‌شده</string>
+    <!-- Under the title in the top bar: how many messages are pinned in the chat, Telegram's total. -->
+    <plurals name="pinned_page_count">
+        <item quantity="one">%1$d پیام</item>
+        <item quantity="other">%1$d پیام</item>
+    </plurals>
+    <!-- The page's back button, for screen readers. -->
+    <string name="pinned_back">بازگشت به گفتگو</string>
+    <string name="pinned_search">جست‌وجو در پیام‌های سنجاق‌شده</string>
+    <string name="pinned_unpin_all">لغو سنجاق همه</string>
+    <!-- The button beside each message on the page, for screen readers: it goes to the message in the chat. -->
+    <string name="pinned_jump">پرش به پیام</string>
+    <!-- The states. -->
+    <string name="pinned_empty_title">پیام سنجاق‌شده‌ای نیست</string>
+    <string name="pinned_empty_body">پیام‌های سنجاق‌شده در این گفتگو اینجا نمایش داده می‌شوند.</string>
+    <string name="pinned_none_found_title">پیام سنجاق‌شده‌ای پیدا نشد</string>
+    <string name="pinned_none_found_body">کلمات دیگری را امتحان کنید.</string>
+    <string name="pinned_error_title">بارگذاری پیام‌های سنجاق‌شده ممکن نشد</string>
+    <!-- The question before unpinning them all. -->
+    <string name="pinned_unpin_all_title">همهٔ پیام‌ها لغو سنجاق شوند؟</string>
+    <string name="pinned_unpin_all_body">در گفتگو می‌مانند و برای همه لغو سنجاق می‌شوند.</string>
+    <string name="pinned_unpin_all_confirm">لغو سنجاق همه</string>
+    <string name="pinned_unpin_all_cancel">لغو</string>
+    <string name="pinned_unpinned_all">سنجاق همهٔ پیام‌ها لغو شد</string>
+</resources>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Selecting, reporting and saving messages (ui/ChatSelection, ChatReporting, ChatSaving and their screens). -->
+    <!-- Message actions: start selection mode with this message. -->
+    <string name="message_action_select">انتخاب</string>
+    <!-- Message actions and the selection toolbar: report to Telegram's moderators. -->
+    <string name="message_action_report">گزارش</string>
+    <!-- Message actions: copy the message's file into the phone's Downloads folder. -->
+    <string name="message_action_save_to_downloads">ذخیره در دانلودها</string>
+    <string name="message_action_save_to_gallery">ذخیره در گالری</string>
+    <!-- The selection toolbar's button that opens "Save to Downloads" and "Save to gallery". -->
+    <string name="selection_action_save">ذخیره</string>
+    <!-- The selection toolbar's copy button: the texts of the selected messages. -->
+    <string name="selection_action_copy">کپی متن</string>
+
+    <!-- The top bar in selection mode: %d is how many messages are selected. -->
+    <plurals name="selection_count">
+        <item quantity="one">%d مورد انتخاب شد</item>
+        <item quantity="other">%d مورد انتخاب شد</item>
+    </plurals>
+    <!-- The top bar's close button in selection mode, for screen readers. -->
+    <string name="selection_clear">لغو انتخاب</string>
+    <!-- Screen readers: what tapping a message does in selection mode. -->
+    <string name="selection_select">انتخاب</string>
+    <string name="selection_deselect">لغو انتخاب</string>
+    <!-- Screen readers: the custom action that starts selection mode with a message. -->
+    <string name="selection_start">انتخاب پیام</string>
+    <!-- The header of each message when several are copied: %1$s is the sender, %2$s when it was sent. -->
+    <string name="selection_copy_header">%1$s، [%2$s]</string>
+
+    <!-- The report sheet. Its reasons come from Telegram. -->
+    <string name="report_title">گزارش</string>
+    <!-- The report step that asks for a comment. -->
+    <string name="report_comment_title">بیشتر بگویید</string>
+    <string name="report_comment_body">مدیران اینجا را همراه خود پیام‌ها می‌بینند.</string>
+    <string name="report_comment_label">توضیح</string>
+    <string name="report_comment_label_optional">توضیح (اختیاری)</string>
+    <string name="report_send">ارسال گزارش</string>
+    <!-- A snackbar once the report is sent. -->
+    <string name="report_sent">سپاس، گزارش ارسال شد</string>
+
+    <!-- Snackbars of "Save to Downloads". -->
+    <string name="save_downloading">در حال دانلود برای ذخیره…</string>
+    <!-- One file was saved. -->
+    <string name="save_done">در دانلودها ذخیره شد</string>
+    <!-- Several files were saved: %d is how many. -->
+    <plurals name="save_done_many">
+        <item quantity="one">%d فایل در دانلودها ذخیره شد</item>
+        <item quantity="other">%d فایل در دانلودها ذخیره شد</item>
+    </plurals>
+    <!-- The action of the snackbar after one file was saved. -->
+    <string name="save_open">باز کردن</string>
+    <string name="save_failed">ذخیره در دانلودها ممکن نشد</string>
+    <!-- Some of the files could not be saved: %1$d were saved, of %2$d. -->
+    <plurals name="save_done_partial">
+        <item quantity="one">%1$d از %2$d فایل در دانلودها ذخیره شد</item>
+        <item quantity="other">%1$d از %2$d فایل در دانلودها ذخیره شد</item>
+    </plurals>
+    <!-- The folder chosen for Downloads could not be reached (deleted, or its access taken back), so the one file
+         went into Download/Purrsi instead: %1$s is the folder's name. -->
+    <string name="save_fell_back">به %1$s دسترسی نبود؛ در Download/Purrsi ذخیره شد</string>
+    <!-- As above, for several files: %1$s is the folder's name, %2$d how many were saved. -->
+    <plurals name="save_fell_back_many">
+        <item quantity="one">به %1$s دسترسی نبود؛ %2$d فایل در Download/Purrsi ذخیره شد</item>
+        <item quantity="other">به %1$s دسترسی نبود؛ %2$d فایل در Download/Purrsi ذخیره شد</item>
+    </plurals>
+    <!-- As above, where some could not be saved at all: %2$d were saved, of %3$d. -->
+    <plurals name="save_fell_back_partial">
+        <item quantity="one">به %1$s دسترسی نبود؛ %2$d از %3$d فایل در Download/Purrsi ذخیره شد</item>
+        <item quantity="other">به %1$s دسترسی نبود؛ %2$d از %3$d فایل در Download/Purrsi ذخیره شد</item>
+    </plurals>
+    <!-- Photos and videos of the selected messages were saved to the gallery: %d is how many. -->
+    <plurals name="save_gallery_done">
+        <item quantity="one">%d عکس یا ویدیو در گالری ذخیره شد</item>
+        <item quantity="other">%d عکس یا ویدیو در گالری ذخیره شد</item>
+    </plurals>
+    <!-- Some of them could not be saved: %1$d were saved, of %2$d. -->
+    <plurals name="save_gallery_partial">
+        <item quantity="one">%1$d از %2$d عکس یا ویدیو در گالری ذخیره شد</item>
+        <item quantity="other">%1$d از %2$d عکس یا ویدیو در گالری ذخیره شد</item>
+    </plurals>
+    <string name="save_gallery_failed">ذخیره در گالری ممکن نشد</string>
+    <!-- Android 8 and 9 only: why saving needs the storage permission, before the system asks for it. -->
+    <string name="save_storage_rationale">برای ذخیرهٔ فایل در دانلودها، پرسی به حافظهٔ گوشی دسترسی می‌خواهد</string>
+    <string name="save_storage_continue">ادامه</string>
+    <string name="save_storage_denied">ذخیره در دانلودها به حافظهٔ گوشی نیاز دارد</string>
+    <string name="save_storage_settings">تنظیمات</string>
+</resources>

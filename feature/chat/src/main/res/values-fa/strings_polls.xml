@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voting in polls, their results and who voted (REQUIREMENTS.md FR-C4). The poll's own labels are in
+     strings_message_content.xml. -->
+<resources>
+    <!-- The button under a poll with several answers that sends the checked ones; also what tapping an answer does,
+         for screen readers. -->
+    <string name="poll_vote">رأی دادن</string>
+    <!-- The button under a public poll's results that opens who voted for what. -->
+    <string name="poll_view_votes">مشاهدهٔ رأی‌ها</string>
+    <!-- Screen readers' actions on a poll. %1$s is an answer's text. -->
+    <string name="poll_vote_for">رأی به %1$s</string>
+    <string name="poll_check">انتخاب %1$s</string>
+    <string name="poll_uncheck">لغو انتخاب %1$s</string>
+    <!-- For screen readers: an answer with its share of the votes. %1$d is a percentage, %2$s the number of votes with
+         the digits of the user's language. -->
+    <plurals name="poll_option_share">
+        <item quantity="one">%1$d%%، %2$s رأی</item>
+        <item quantity="other">%1$d%%، %2$s رأی</item>
+    </plurals>
+    <!-- For screen readers: an answer checked before "Vote". -->
+    <string name="poll_option_checked">انتخاب شد</string>
+    <!-- For screen readers: an answer whose vote is on its way to Telegram. -->
+    <string name="poll_option_sending">ارسال رأی شما</string>
+    <!-- Why the user can't vote, under the answers. -->
+    <string name="poll_restricted_members">فقط اعضا و مشترکان می‌توانند رأی دهند</string>
+    <!-- "Country or region", never "country" alone: some places are regions. -->
+    <string name="poll_restricted_country">رأی دادن در کشور یا منطقهٔ شما در دسترس نیست</string>
+    <string name="poll_restricted_scheduled">رأی‌دهی با ارسال پیام شروع می‌شود</string>
+    <string name="poll_restricted_other">شما نمی‌توانید در این نظرسنجی رأی دهید</string>
+    <!-- Above a quiz's explanation, shown once the user answered it. -->
+    <string name="poll_explanation">توضیح</string>
+
+    <!-- The message actions of a poll. -->
+    <string name="message_action_retract_vote">پس‌گرفتن رأی</string>
+    <string name="message_action_stop_poll">پایان نظرسنجی</string>
+    <!-- A poll's message action, for the chat's administrators: its votes over time. -->
+    <string name="message_action_poll_statistics">آمار</string>
+    <!-- The question before a poll is stopped. -->
+    <string name="poll_stop_title">نظرسنجی تمام شود؟</string>
+    <string name="poll_stop_text">دیگر کسی نمی‌تواند رأی دهد و همه نتایج نهایی را می‌بینند. دوباره باز نمی‌شود.</string>
+    <string name="poll_stop_confirm">پایان نظرسنجی</string>
+    <string name="poll_stop_cancel">لغو</string>
+
+    <!-- The sheet of who voted for each answer of a public poll. -->
+    <string name="poll_voters_title">رأی‌ها</string>
+    <string name="poll_voters_more">نمایش بیشتر</string>
+    <string name="poll_voters_error">بارگذاری این رأی‌ها ممکن نشد</string>
+    <string name="poll_voters_retry">تلاش دوباره</string>
+
+    <!-- Polls since 2026 (board 4a, 4b): the kicker over the question, "Poll · Multiple answers". -->
+    <string name="content_poll_kicker">%1$s · %2$s</string>
+    <string name="content_poll_kind">نظرسنجی</string>
+    <string name="content_quiz_kind">آزمون</string>
+    <string name="content_poll_tag_closed">بسته</string>
+    <string name="content_poll_tag_multiple">چند پاسخی</string>
+    <string name="content_poll_tag_anonymous">ناشناس</string>
+    <string name="content_poll_tag_public">عمومی</string>
+    <plurals name="content_quiz_tag_correct">
+        <item quantity="one">%1$d پاسخ درست</item>
+        <item quantity="other">%1$d پاسخ درست</item>
+    </plurals>
+    <plurals name="poll_ends_in_minutes">
+        <item quantity="one">تا پایان %1$d دقیقه</item>
+        <item quantity="other">تا پایان %1$d دقیقه</item>
+    </plurals>
+    <plurals name="poll_ends_in_hours">
+        <item quantity="one">تا پایان %1$d ساعت</item>
+        <item quantity="other">تا پایان %1$d ساعت</item>
+    </plurals>
+    <plurals name="poll_ends_in_days">
+        <item quantity="one">تا پایان %1$d روز</item>
+        <item quantity="other">تا پایان %1$d روز</item>
+    </plurals>
+    <string name="poll_results_hidden">نتایج تا پایان پنهان است</string>
+    <string name="content_quiz_your_correct">پاسخ شما · درست</string>
+    <string name="content_quiz_your_wrong">پاسخ شما · نادرست</string>
+    <string name="content_quiz_missed">درست · جا افتاده</string>
+    <!-- "You got 1 of 2": correct answers chosen, of the quiz's correct answers. -->
+    <string name="content_quiz_score">از %2$d پاسخ درست، %1$d را زدید</string>
+    <string name="poll_open_photo">باز کردن عکس نظرسنجی</string>
+    <string name="poll_open_link">باز کردن لینک %1$s</string>
+    <string name="poll_link_named">لینک: %1$s</string>
+    <string name="poll_new_option">گزینهٔ جدید</string>
+    <string name="poll_add_option_confirm">افزودن گزینه</string>
+    <string name="poll_add_option_cancel">لغو افزودن گزینه</string>
+    <!-- Who may vote in a channel's poll. -->
+    <string name="poll_voters">چه کسانی می‌توانند رأی دهند</string>
+    <string name="poll_voters_everyone">همه</string>
+    <string name="poll_voters_subscribers">فقط مشترکان</string>
+    <string name="poll_voters_countries">فقط در برخی کشورها</string>
+    <string name="poll_country_add">افزودن کشور</string>
+    <!-- Screen readers: %1$s is a country ("Germany"). -->
+    <string name="poll_country_remove">حذف %1$s</string>
+    <string name="poll_country_none">دست‌کم یک کشور یا منطقه انتخاب کنید.</string>
+</resources>

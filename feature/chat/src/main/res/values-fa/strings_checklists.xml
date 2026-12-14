@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Checklists in messages (REQUIREMENTS.md FR-C4) and the form of a new one (FR-C5). -->
+<resources>
+    <!-- The small label over a checklist's title, shown in capitals. -->
+    <string name="checklist_kicker">چک‌لیست</string>
+    <!-- Under the tasks: %1$d tasks of %2$d are done; the quantity is the total. -->
+    <plurals name="checklist_progress">
+        <item quantity="one">از %2$d وظیفه، %1$d انجام شد</item>
+        <item quantity="other">از %2$d وظیفه، %1$d انجام شد</item>
+    </plurals>
+    <!-- The button under a checklist that opens the field for a new task; also "Checklist" in the attach menu. -->
+    <string name="checklist_add_task">افزودن وظیفه</string>
+    <string name="attach_checklist">چک‌لیست</string>
+    <!-- The inline field for a new task, and its buttons. -->
+    <string name="checklist_new_task">وظیفهٔ جدید</string>
+    <string name="checklist_add">افزودن</string>
+    <string name="checklist_cancel_add">لغو</string>
+    <!-- For screen readers: a task's state. %1$s is who ticked it. -->
+    <string name="checklist_task_done">انجام شد</string>
+    <string name="checklist_task_done_by">انجام‌شده توسط %1$s</string>
+    <string name="checklist_task_not_done">انجام نشده</string>
+    <string name="checklist_task_sending">در حال ذخیره</string>
+    <!-- Screen readers' actions on a task. %1$s is its text. -->
+    <string name="checklist_mark_done">علامت‌گذاری «%1$s» به‌عنوان انجام‌شده</string>
+    <string name="checklist_mark_not_done">علامت‌گذاری «%1$s» به‌عنوان انجام‌نشده</string>
+
+    <!-- The form of a new checklist. -->
+    <string name="checklist_form_title">چک‌لیست جدید</string>
+    <string name="checklist_form_name">عنوان</string>
+    <string name="checklist_form_tasks">وظایف</string>
+    <!-- %1$d is the task's number. -->
+    <string name="checklist_form_task">وظیفهٔ %1$d</string>
+    <string name="checklist_form_remove_task">حذف وظیفهٔ %1$d</string>
+    <string name="checklist_form_add_task">افزودن وظیفه</string>
+    <!-- A task that repeats one above it, which Telegram refuses. -->
+    <string name="checklist_form_task_repeated">این وظیفه با مورد بالا تکراری است</string>
+    <string name="checklist_form_settings">تنظیمات</string>
+    <string name="checklist_form_others_mark">دیگران می‌توانند وظایف را انجام‌شده علامت بزنند</string>
+    <string name="checklist_form_others_mark_note">هرکسی در گفتگو می‌تواند وظایف را بزند و بردارد</string>
+    <string name="checklist_form_others_add">دیگران می‌توانند وظیفه اضافه کنند</string>
+    <string name="checklist_form_others_add_note">هرکسی در گفتگو می‌تواند به فهرست وظیفه اضافه کند</string>
+</resources>

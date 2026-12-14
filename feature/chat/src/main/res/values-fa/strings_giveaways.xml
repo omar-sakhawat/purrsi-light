@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giveaways channels run (td_api.tl messageGiveaway, messageGiveawayWinners, giveawayInfo): Purrsi shows them
+     and never enters or buys anything (REQUIREMENTS.md §1.2). -->
+<resources>
+    <!-- The small label over the prize, shown in capitals. -->
+    <string name="giveaway_prize_kicker">جایزهٔ قرعه‌کشی</string>
+    <!-- How many prizes: the big number before the prize's name, e.g. "3 ×" before "Telegram Premium". -->
+    <string name="giveaway_prize_times">%1$d ×</string>
+    <string name="giveaway_prize_premium">Telegram Premium</string>
+    <string name="giveaway_prize_stars">Telegram Stars</string>
+    <!-- Under the prize: for how long each winner gets Telegram Premium. -->
+    <plurals name="giveaway_premium_months">
+        <item quantity="one">به مدت %1$d ماه</item>
+        <item quantity="other">به مدت %1$d ماه</item>
+    </plurals>
+    <!-- Under the prize of Telegram Stars: how many winners share them. -->
+    <plurals name="giveaway_stars_among">
+        <item quantity="one">میان %1$d برنده تقسیم شده</item>
+        <item quantity="other">میان %1$d برنده تقسیم شده</item>
+    </plurals>
+    <!-- The channels whose subscribers take part. -->
+    <string name="giveaway_channels">کانال‌های شرکت‌کننده</string>
+    <!-- A channel's name while TDLib has not told it yet. -->
+    <string name="giveaway_channel_unknown">کانال</string>
+    <!-- When the winners are picked, over the date. -->
+    <string name="giveaway_winners_date">برندگان انتخاب می‌شوند در</string>
+    <!-- Who takes part, under the date; the quantity is how many channels take part. -->
+    <plurals name="giveaway_who_all">
+        <item quantity="one">میان همهٔ مشترکان این کانال</item>
+        <item quantity="other">میان همهٔ مشترکان این کانال‌ها</item>
+    </plurals>
+    <plurals name="giveaway_who_new">
+        <item quantity="one">میان مشترکان جدید این کانال</item>
+        <item quantity="other">میان مشترکان جدید این کانال‌ها</item>
+    </plurals>
+    <!-- Which countries' users take part: %1$s is a list of country names. -->
+    <string name="giveaway_countries">از %1$s</string>
+    <!-- What else the channel gives away: %1$s is its own description of the prize. -->
+    <string name="giveaway_also">همچنین: %1$s</string>
+    <!-- The button under a giveaway that opens its details. -->
+    <string name="giveaway_learn_more">بیشتر بدانید</string>
+    <!-- The message that names the winners. -->
+    <string name="giveaway_winners_title">برندگان قرعه‌کشی</string>
+    <!-- Under the winners' title: %1$d is how many won, %2$s the prize ("Telegram Premium for 3 months",
+         "500 Telegram Stars"). -->
+    <plurals name="giveaway_winners_won">
+        <item quantity="one">%1$d نفر %2$s بردند</item>
+        <item quantity="other">%1$d نفر %2$s بردند</item>
+    </plurals>
+    <!-- The prize as a phrase: %1$s is "for 3 months". -->
+    <string name="giveaway_premium_for">Telegram Premium %1$s</string>
+    <!-- Telegram Stars as a phrase: %1$s is the number with the digits of the user's language. -->
+    <plurals name="giveaway_stars_amount">
+        <item quantity="one">%1$s ستارهٔ تلگرام</item>
+        <item quantity="other">%1$s ستارهٔ تلگرام</item>
+    </plurals>
+    <!-- The channel did not keep its part: nobody won. -->
+    <string name="giveaway_refunded">قرعه‌کشی لغو شد و بوست‌هایش بازگردانده شد.</string>
+    <!-- Prizes nobody took. -->
+    <plurals name="giveaway_unclaimed">
+        <item quantity="one">%1$d جایزه دریافت نشد.</item>
+        <item quantity="other">%1$d جایزه دریافت نشد.</item>
+    </plurals>
+    <!-- The winners are not named in the message. -->
+    <string name="giveaway_winners_private">برندگان را به‌خصوصی به خودشان اطلاع داده‌اند.</string>
+    <!-- A winner's name while TDLib has not told it yet. -->
+    <string name="giveaway_winner_unknown">برنده</string>
+    <!-- For screen readers: the actions of a giveaway's bubble. %1$s is a channel's or a person's name. -->
+    <string name="giveaway_open_channel">باز کردن %1$s</string>
+    <string name="giveaway_open_winner">باز کردن پروفایل %1$s</string>
+    <!-- The details sheet. -->
+    <string name="giveaway_info_title">دربارهٔ این قرعه‌کشی</string>
+    <string name="giveaway_info_ended">قرعه‌کشی تمام شد. تلگرام در حال انتخاب برندگان است.</string>
+    <string name="giveaway_info_eligible">برای شرکت، به کانال‌های شرکت‌کننده بپیوندید.</string>
+    <string name="giveaway_info_participating">شما شرکت دارید.</string>
+    <!-- %1$s is a date and time. -->
+    <string name="giveaway_info_was_member">شما پیش از شروع قرعه‌کشی در %1$s پیوسته‌اید، پس شرکت نمی‌کنید.</string>
+    <!-- %1$s is a channel's name. -->
+    <string name="giveaway_info_admin">مدیران %1$s شرکت نمی‌کنند.</string>
+    <!-- %1$s is a country's name. -->
+    <string name="giveaway_info_country">افراد ساکن %1$s شرکت نمی‌کنند.</string>
+    <!-- %1$s is a date and time. -->
+    <string name="giveaway_info_completed_date">برندگان در %1$s انتخاب شدند.</string>
+    <!-- %1$s is a gift code Telegram gave the user. -->
+    <string name="giveaway_info_won_premium">شما Telegram Premium بردید. کد هدیهٔ شما %1$s است؛ آن را در برنامهٔ دیگر تلگرام فعال کنید.</string>
+    <!-- %1$s is a number of Telegram Stars. -->
+    <string name="giveaway_info_won_stars">شما %1$s ستارهٔ تلگرام بردید.</string>
+    <string name="giveaway_info_lost">این بار نبردید.</string>
+    <!-- %1$d winners of %2$d took their prize. -->
+    <plurals name="giveaway_info_activated">
+        <item quantity="one">از %2$d برنده، %1$d نفر جایزهٔ خود را گرفتند.</item>
+        <item quantity="other">از %2$d برنده، %1$d نفر جایزهٔ خود را گرفتند.</item>
+    </plurals>
+    <string name="giveaway_info_note">پرسی قرعه‌کشی‌ها را نشان می‌دهد و هرگز به‌جای شما شرکت نمی‌کند یا چیزی نمی‌خرد.</string>
+    <string name="giveaway_info_error">تلگرام نتوانست دربارهٔ این قرعه‌کشی بگوید.</string>
+    <string name="giveaway_info_retry">تلاش دوباره</string>
+    <string name="giveaway_info_close">بستن</string>
+</resources>

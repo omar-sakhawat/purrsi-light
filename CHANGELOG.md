@@ -34,6 +34,13 @@ First release of **پِرسی گرام (Purrsi Gram)**, the Persian-first build 
 
 ### Added
 
+- Persian translations for the 594 strings that fell back to English in the fa UI: the pinned messages bar, message
+  selection/reporting/saving, translation and summaries, dates in messages, round video messages, message content
+  labels, polls and quizzes, forum topics, checklists, chat export, giveaways, message interactions, secret chats, a
+  channel's direct messages, Saved Messages' tabs and tags, rich messages, comment threads, suggested posts, paid
+  media, birthday privacy and sponsored-message labels (`feature:chat` split `strings_*.xml` files and
+  `core:ui/strings_sponsored.xml`). `FaTranslationCoverageTest` fails the build when `values-fa` and `values/` drift
+  apart again.
 - Calls in a private chat show as bubbles on the caller's side, with voice or video, how the call went or how long
   it lasted, and the time; tap one to call back.
 - Settings → Appearance → Chats → "Chat wallpaper" opens your wallpaper page directly, and settings search finds it

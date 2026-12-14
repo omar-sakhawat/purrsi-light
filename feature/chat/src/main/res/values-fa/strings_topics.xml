@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Forum topics (REQUIREMENTS.md FR-C9): the topic list of a forum and the conversation of a topic. -->
+<resources>
+    <!-- The topic list's top bar under the forum's name. -->
+    <plurals name="topics_subtitle">
+        <item quantity="one">%d تاپیک</item>
+        <item quantity="other">%d تاپیک</item>
+    </plurals>
+    <string name="topics_subtitle_forum">تاپیک‌ها</string>
+
+    <!-- The topic list's states. -->
+    <string name="topics_empty_title">هنوز تاپیکی نیست</string>
+    <string name="topics_empty_body">تاپیک‌ها وقتی کسی بسازد اینجا نمایش داده می‌شوند.</string>
+    <string name="topics_error_title">بارگذاری تاپیک‌ها ممکن نشد</string>
+    <string name="topics_more_error">بارگذاری تاپیک‌های بیشتر ممکن نشد</string>
+
+    <!-- A topic row's states, for screen readers. %1$d is a count. -->
+    <string name="topic_closed">بسته</string>
+    <string name="topic_pinned">سنجاق‌شده</string>
+    <!-- A topic whose notifications are muted, spoken by screen readers with its row. -->
+    <string name="topic_muted">بی‌صدا</string>
+    <plurals name="topic_unread">
+        <item quantity="one">%1$d پیام خوانده‌نشده</item>
+        <item quantity="other">%1$d پیام خوانده‌نشده</item>
+    </plurals>
+    <plurals name="topic_mentions">
+        <item quantity="one">%1$d اشاره</item>
+        <item quantity="other">%1$d اشاره</item>
+    </plurals>
+
+    <!-- In the composer's place in a closed topic, for members who are not administrators. -->
+    <string name="composer_topic_closed">فقط مدیران می‌توانند در این تاپیک بسته بنویسند</string>
+
+    <!-- Managing topics: the topic list's top bar, a topic's long press and the topic conversation's top bar. -->
+    <string name="topics_new">تاپیک جدید</string>
+    <string name="topic_manage">مدیریت تاپیک</string>
+    <!-- Screen readers' name for a topic row's long press, which opens its menu. -->
+    <string name="topic_menu">گزینه‌های تاپیک</string>
+    <string name="topic_edit">ویرایش نام</string>
+    <string name="topic_close">بستن تاپیک</string>
+    <string name="topic_reopen">باز کردن دوباره</string>
+    <string name="topic_pin">سنجاق</string>
+    <string name="topic_unpin">لغو سنجاق</string>
+    <string name="topic_hide_general">پنهان کردن عمومی</string>
+    <string name="topic_show_general">نمایش عمومی</string>
+    <string name="topic_delete">حذف تاپیک</string>
+    <!-- A General topic hidden from members, as its row says to the administrators who still see it. -->
+    <string name="topic_hidden">پنهان</string>
+    <!-- Screen readers move a pinned topic up or down in the list. -->
+    <string name="topic_move_up">بالا</string>
+    <string name="topic_move_down">پایین</string>
+
+    <!-- The editor of a new topic or of a topic's name. -->
+    <string name="topic_editor_new_title">تاپیک جدید</string>
+    <string name="topic_editor_edit_title">ویرایش تاپیک</string>
+    <string name="topic_editor_name">نام تاپیک</string>
+    <!-- Under the name field: %1$d characters of at most %2$d. -->
+    <string name="topic_editor_counter">%1$d / %2$d</string>
+    <string name="topic_editor_too_long">نام خیلی بلند است</string>
+    <string name="topic_editor_color">رنگ</string>
+    <!-- Under the colors: Telegram's six colors show in the theme's three tonal pairs, so the chips carry names. -->
+    <string name="topic_editor_color_note">رنگ تاپیک‌ها اینجا با رنگ‌های تم شما نمایش داده می‌شوند. برنامه‌های دیگر تلگرام رنگ‌های خود تلگرام را نشان می‌دهند.</string>
+    <!-- Under the name when renaming: the color cannot change. -->
+    <string name="topic_editor_color_fixed">تاپیک رنگی را که با آن ساخته شده نگه می‌دارد.</string>
+    <string name="topic_editor_create">ساخت</string>
+    <string name="topic_editor_save">ذخیره</string>
+    <string name="topic_editor_cancel">لغو</string>
+    <!-- Screen readers' name for the icon above the name field: the topic's icon in the color picked. %1$s is the color. -->
+    <string name="topic_editor_preview">آیکون تاپیک، %1$s</string>
+    <!-- Telegram's six topic colors, named under their chips and for screen readers. -->
+    <string name="topic_color_blue">آبی</string>
+    <string name="topic_color_yellow">زرد</string>
+    <string name="topic_color_violet">بنفش</string>
+    <string name="topic_color_green">سبز</string>
+    <string name="topic_color_rose">گلی</string>
+    <string name="topic_color_red">قرمز</string>
+
+    <!-- Before deleting a topic. %1$s is its name. -->
+    <string name="topic_delete_title">تاپیک حذف شود؟</string>
+    <string name="topic_delete_body">«%1$s» و همهٔ پیام‌هایش برای همهٔ اعضای گروه حذف می‌شود.</string>
+    <string name="topic_delete_confirm">حذف</string>
+    <string name="topic_deleted">تاپیک حذف شد</string>
+</resources>

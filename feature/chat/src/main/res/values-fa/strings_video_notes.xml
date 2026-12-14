@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round video messages (docs/adr/0032-round-video-messages.md): the composer's record button switched to the
+         camera, the round preview while it records, and the sheet that asks for the camera. -->
+    <!-- The record button while it records video messages, for screen readers and its tooltip. -->
+    <string name="video_note_record">ضبط پیام ویدیویی</string>
+    <!-- The record button's custom actions for screen readers: a tap switches what it records. -->
+    <string name="video_note_switch_to_video">تغییر به پیام ویدیویی</string>
+    <string name="video_note_switch_to_voice">تغییر به پیام صوتی</string>
+    <!-- The send button of a video message that records hands-free. -->
+    <string name="video_note_send">ارسال پیام ویدیویی</string>
+    <!-- The recording bar's button that records from the other camera. -->
+    <string name="video_note_flip">تعویض دوربین</string>
+    <!-- The recording bar once the recording ended as the user left the app: it can be sent or deleted. -->
+    <string name="video_note_stopped">ضبط متوقف شد</string>
+    <!-- The round preview of the camera, for screen readers, with how long it has recorded of the one minute allowed:
+         "Video message, 0:07 of 1:00". -->
+    <string name="video_note_preview">پیام ویدیویی، %1$s از %2$s</string>
+    <!-- The sheet before the system asks for the camera and the microphone. -->
+    <string name="video_note_permission_title">ضبط پیام ویدیویی</string>
+    <string name="video_note_permission_body">پیام‌های ویدیویی به دوربین و میکروفون شما نیاز دارند. پرسی فقط هنگام ضبط از آن‌ها استفاده می‌کند و ویدیو فقط به پیامی می‌رود که می‌فرستید.</string>
+    <string name="video_note_permission_denied_body">برای ضبط پیام ویدیویی، دوربین و میکروفون را در تنظیمات مجاز کنید.</string>
+    <string name="video_note_permission_not_now">الان نه</string>
+    <string name="video_note_permission_continue">ادامه</string>
+    <string name="video_note_permission_settings">باز کردن تنظیمات</string>
+    <!-- Snackbar when the camera or the microphone cannot be used, or the recording cannot be finished. -->
+    <string name="video_note_recording_failed">ضبط ممکن نشد. شاید برنامهٔ دیگری از دوربین یا میکروفون استفاده می‌کند.</string>
+    <!-- Snackbar when the other camera cannot be opened while recording. -->
+    <string name="video_note_flip_failed">تعویض دوربین ممکن نشد</string>
+</resources>
