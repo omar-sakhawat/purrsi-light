@@ -19,7 +19,7 @@
     <string name="auth_purrsi_privacy_policy">Purrsi\'s privacy policy</string>
 
     <!-- Welcome (FR-A1) -->
-    <string name="auth_welcome_title" translatable="false">Purrsi</string>
+    <string name="auth_welcome_title">Purrsi</string>
     <string name="auth_welcome_tagline">Your Telegram account, in Material 3 Expressive.</string>
     <string name="auth_welcome_disclaimer">An unofficial client, not made by Telegram.</string>
     <!-- Welcome's language button for screen readers; %1$s is the language the app shows, e.g. "English". -->
