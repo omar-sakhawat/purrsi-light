@@ -91,7 +91,7 @@ material3 = "1.5.0"
 media3 = "1.11.1"
 # pytgcalls/ntgcalls commit (NTgCalls 3.0.5), the call engine (docs/adr/0015-call-media-engine.md); keep in sync with
 # .github/workflows/ntgcalls.yml → NTGCALLS_COMMIT
-ntgcalls = "e8ab467185017827625f664d024824947b5c5d5f-purrsi2"
+ntgcalls = "e8ab467185017827625f664d024824947b5c5d5f-pingogram2"
 # SHA-256 of ntgcalls-<first 10 chars of the commit>.aar from SHA256SUMS.txt of that GitHub release, verified by
 # build-logic (purrsi.ntgcalls) like tdlibAarSha256; purrsi.ntgcalls.aar replaces it with a self-built AAR.
 ntgcallsAarSha256 = "a39e38fc92828f48d7978aa88592b384ed00257ca1d1922036e28f835a333a74"
