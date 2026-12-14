@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Giveaways channels run (td_api.tl messageGiveaway, messageGiveawayWinners, giveawayInfo): Purrsi shows them
      and never enters or buys anything (REQUIREMENTS.md §1.2). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The small label over the prize, shown in capitals. -->
     <string name="giveaway_prize_kicker">جایزهٔ قرعه‌کشی</string>
     <!-- How many prizes: the big number before the prize's name, e.g. "3 ×" before "Telegram Premium". -->
@@ -24,13 +24,15 @@
     <string name="giveaway_channel_unknown">کانال</string>
     <!-- When the winners are picked, over the date. -->
     <string name="giveaway_winners_date">برندگان انتخاب می‌شوند در</string>
-    <!-- Who takes part, under the date; the quantity is how many channels take part. -->
+    <!-- Who takes part, under the date; the quantity is how many channels take part. Callers pass that count as
+         the quantity only, never as a format argument (MessageGiveaway, GiveawaySemantics), so the items carry no
+         %d; ImpliedQuantity nevertheless demands one because fa's "one" covers 0 and 1. -->
     <plurals name="giveaway_who_all">
-        <item quantity="one">میان همهٔ مشترکان این کانال</item>
+        <item quantity="one" tools:ignore="ImpliedQuantity">میان همهٔ مشترکان این کانال</item>
         <item quantity="other">میان همهٔ مشترکان این کانال‌ها</item>
     </plurals>
     <plurals name="giveaway_who_new">
-        <item quantity="one">میان مشترکان جدید این کانال</item>
+        <item quantity="one" tools:ignore="ImpliedQuantity">میان مشترکان جدید این کانال</item>
         <item quantity="other">میان مشترکان جدید این کانال‌ها</item>
     </plurals>
     <!-- Which countries' users take part: %1$s is a list of country names. -->

@@ -1,82 +1,83 @@
 package dev.purrsi.gram
 
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
-import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.w3c.dom.Element
 
 /**
- * Persian (`values-fa`) is this fork's first-class language (`CHANGELOG.md` 1.0.0): every translatable string and
- * plural of the default `values/` files has a `values-fa` counterpart, and `values-fa` holds no name the default
- * locale lacks. The regression it guards: `feature:chat` splits its strings across `strings_*.xml` files whose
- * translations were missing until 2026-12-14, so the pinned bar, polls, topics, export and more fell back to
- * English in the Persian UI.
+ * A translation may only cover names the default `values` files declare, and only names that are translatable: a
+ * `values-fa` entry for a `translatable="false"` name fails the build with lint ExtraTranslation, while a name with
+ * no fa counterpart shows English instead of Persian (docs/TRANSLATING.md: fa ships at 100%).
+ *
+ * Walks every `res/values` and `res/values-fa` directory in the repo (skipping `build/` output), so new modules
+ * cannot silently ship untranslated or over-translated strings.
  */
 class FaTranslationCoverageTest {
+    private val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
+
     @Test
-    fun `every translatable string has a Persian translation, and no Persian string is extra`() {
-        val root = repoRoot()
-        val failures = mutableListOf<String>()
-        var checked = 0
-        for (values in defaultValuesDirs(root)) {
-            val default = stringNames(values)
-            val persian = stringNames(File(values.parentFile, "values-fa"))
-            val translatable = default.filterValues { it }.keys
-            checked += translatable.size
-            val missing = translatable - persian.keys
-            val extra = persian.keys - default.keys
-            val module = values.toRelativeString(root)
-            if (missing.isNotEmpty()) failures += "$module: no Persian for ${missing.sorted()}"
-            if (extra.isNotEmpty()) failures += "$module: Persian with no default for ${extra.sorted()}"
-        }
-        assertTrue(failures.isEmpty()) {
-            "values-fa must mirror values/ ($checked translatable names checked):\n" + failures.joinToString("\n")
-        }
+    fun `every translatable default string has a fa translation and fa adds nothing extra`() {
+        // canonicalFile: the Gradle test working directory is this module's directory, not the repository root.
+        val repoRoot = generateSequence(File(".").canonicalFile) { it.parentFile }
+            .firstOrNull { it.resolve(".git").exists() }
+            ?: error("repository root not found from ${File(".").canonicalPath}")
+
+        val default = mutableMapOf<String, MutableSet<String>>()
+        val fa = mutableMapOf<String, MutableSet<String>>()
+        repoRoot.walkTopDown()
+            .filter { it.isDirectory && it.name == "res" && !it.invariantSeparatorsPath.contains("/build/") }
+            .forEach { res ->
+                File(res, "values").takeIf { it.isDirectory }?.let { collect(it, default) }
+                File(res, "values-fa").takeIf { it.isDirectory }?.let { collect(it, fa) }
+            }
+        assertTrue("no values directory found under $repoRoot", default.isNotEmpty())
+
+        val translatable = default.filterValues { "translatable=false" !in it }.keys
+        val missing = translatable.filter { it !in fa }
+        assertEquals(
+            "names present in values but missing from values-fa (each shows English in the Persian UI)",
+            emptySet<String>(),
+            missing,
+        )
+
+        val extra = fa.keys - default.keys
+        assertEquals(
+            "names present in values-fa but absent from values — they resolve to nothing and fail lint ExtraTranslation",
+            emptySet<String>(),
+            extra,
+        )
     }
 
-    /** Every `src/main/res/values` directory of the repository, build and VCS directories skipped. */
-    private fun defaultValuesDirs(root: File): List<File> =
-        root
-            .walkTopDown()
-            .maxDepth(8)
-            .onEnter { it.name !in SKIP }
-            .filter {
-                it.isDirectory &&
-                    it.name == "values" &&
-                    it.parentFile?.name == "res" &&
-                    it.parentFile?.parentFile?.name == "main"
-            }.toList()
-
-    /** The `name` of each `<string>` and `<plurals>` in [dir]'s `strings*.xml`, and whether it is translatable. */
-    private fun stringNames(dir: File): Map<String, Boolean> {
-        if (!dir.isDirectory) return emptyMap()
-        val parser = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-        return dir
-            .listFiles { file -> file.name.startsWith("strings") && file.name.endsWith(".xml") }
-            .orEmpty()
-            .sortedBy { it.name }
-            .flatMap { file ->
-                val resources = parser.parse(file).documentElement
-                (0 until resources.length).mapNotNull { index ->
-                    val element = resources.item(index) as? Element ?: return@mapNotNull null
-                    if (element.tagName != "string" && element.tagName != "plurals") return@mapNotNull null
-                    val name = element.getAttribute("name")
-                    val translatable = element.getAttribute("translatable") != "false"
-                    name to translatable
+    private fun collect(dir: File, into: MutableMap<String, MutableSet<String>>) {
+        dir.listFiles { file -> file.isFile && file.extension == "xml" }
+            ?.sortedBy { it.name }
+            ?.forEach { file ->
+                val root = factory.newDocumentBuilder().parse(file).documentElement
+                var index = 0
+                while (index < root.childNodes.length) {
+                    val node = root.childNodes.item(index)
+                    index++
+                    if (node !is Element) continue
+                    when (node.localName) {
+                        "string", "plurals" ->
+                            if (node.isTranslatable()) {
+                                into.getOrPut(node.getAttribute("name")) { mutableSetOf() } += node.localName
+                            }
+                    }
                 }
-            }.toMap()
+            }
     }
 
-    /** The repository root: the closest ancestor of the working directory with `settings.gradle.kts`. */
-    private fun repoRoot(): File {
-        var dir = File("").absoluteFile
-        while (dir.parentFile != null && !File(dir, "settings.gradle.kts").exists()) dir = dir.parentFile
-        require(File(dir, "settings.gradle.kts").exists()) { "No settings.gradle.kts above ${File("").absolutePath}" }
-        return dir
-    }
-
-    private companion object {
-        val SKIP = setOf(".git", "build", ".gradle", ".idea", "node_modules", "snapshots")
+    private fun Element.isTranslatable(): Boolean {
+        var index = 0
+        while (index < attributes.length) {
+            val attribute = attributes.item(index)
+            index++
+            if (attribute.localName == "translatable") return attribute.nodeValue != "false"
+        }
+        return true
     }
 }
