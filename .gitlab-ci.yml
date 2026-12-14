@@ -1,0 +1,103 @@
+# GitLab CI for purrsi-light. Mirrors the GitHub workflows the upstream project ships:
+# this repository is the project's own, so the APK is built here.
+#
+# No TDLib / NTgCalls build: both AARs are already pinned by SHA-256 in
+# gradle/libs.versions.toml and published as release assets of the upstream
+# project, which `purrsi.tdlib` / `purrsi.ntgcalls` download and verify.
+
+stages:
+  - build
+  - release
+
+variables:
+  ANDROID_HOME: "$CI_PROJECT_DIR/.android-sdk"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-home"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.parallel=true"
+  # Cuts the build time of CI itself: no configuration cache in a cold container.
+  GRADLE_ARGS: "--no-configuration-cache --stacktrace"
+
+# Minimal image with a JDK and the SDK command line tools.
+default:
+  image: eclipse-temurin:21-jdk
+  cache:
+    key: "gradle-$CI_COMMIT_REF_SLUG"
+    paths:
+      - .gradle-home/caches
+      - .gradle-home/wrapper
+
+.build-base:
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq unzip curl git > /dev/null
+    - |
+      if [ ! -d "$ANDROID_HOME" ]; then
+        mkdir -p "$ANDROID_HOME/cmdline-tools"
+        curl -sSL -o /tmp/cli.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+        unzip -q /tmp/cli.zip -d "$ANDROID_HOME/cmdline-tools"
+        mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+        yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+          "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" > /dev/null
+      fi
+    - echo "sdk.dir=$ANDROID_HOME" > local.properties
+    - |
+      if [ ! -f secrets.properties ]; then
+        printf 'TELEGRAM_API_ID=%s\nTELEGRAM_API_HASH=%s\n' \
+          "${TELEGRAM_API_ID:-0}" "${TELEGRAM_API_HASH:-0123456789abcdef0123456789abcdef}" > secrets.properties
+      fi
+
+# Debug APK on every push: proves the tree compiles, no signing secrets needed.
+assemble-debug:
+  stage: build
+  extends: .build-base
+  timeout: 3h
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
+  script:
+    - ./gradlew $GRADLE_ARGS :app:assembleFossDebug
+  artifacts:
+    name: "purrsi-foss-debug-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - app/build/outputs/apk/foss/debug/*.apk
+      - app/build/outputs/mapping/foss/debug/
+    expire_in: 30 days
+
+# The Persian translation report, so a regression in coverage is visible in CI.
+translation-coverage:
+  stage: build
+  extends: .build-base
+  timeout: 1h
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"'
+  script:
+    - ./gradlew $GRADLE_ARGS translationCoverage | tee coverage.txt
+  artifacts:
+    paths: [coverage.txt]
+    expire_in: 30 days
+  allow_failure: true
+
+# Signed release, only from a tag, with the keystore in CI variables (masked, protected):
+# PURRSI_KEYSTORE_BASE64, PURRSI_KEYSTORE_PASSWORD, PURRSI_KEY_ALIAS, PURRSI_KEY_PASSWORD.
+assemble-release:
+  stage: release
+  extends: .build-base
+  timeout: 3h
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - |
+      if [ -z "$PURRSI_KEYSTORE_BASE64" ]; then
+        echo "No PURRSI_KEYSTORE_BASE64: debug-signed build instead of a release."; exit 0
+      fi
+      mkdir -p keystore && echo "$PURRSI_KEYSTORE_BASE64" | base64 -d > keystore/purrsi.keystore
+      cat > keystore.properties <<EOF
+      storeFile=keystore/purrsi.keystore
+      storePassword=$PURRSI_KEYSTORE_PASSWORD
+      keyAlias=$PURRSI_KEY_ALIAS
+      keyPassword=$PURRSI_KEY_PASSWORD
+      EOF
+      ./gradlew $GRADLE_ARGS :app:assembleFossRelease
+  artifacts:
+    name: "purrsi-foss-release-$CI_COMMIT_TAG"
+    paths:
+      - app/build/outputs/apk/foss/release/*.apk
+    expire_in: never
