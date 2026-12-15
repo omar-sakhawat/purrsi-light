@@ -148,7 +148,8 @@ class PurrsiNavigationBarTest {
         composeRule.waitForIdle()
         val window = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
         val chats = labeledTab(R.string.nav_chats).fetchSemanticsNode().boundsInRoot
-        val settings = labeledTab(R.string.nav_settings).fetchSemanticsNode().boundsInRoot
+        // The pill spans every tab; Profile is the last of the four.
+        val profile = labeledTab(R.string.nav_profile).fetchSemanticsNode().boundsInRoot
         val newChat =
             composeRule
                 .onNode(hasContentDescription(string(ChatsR.string.new_chat)) and hasClickAction())
@@ -156,13 +157,13 @@ class PurrsiNavigationBarTest {
                 .boundsInRoot
 
         // Centred, or as near the centre as leaves the button its room before the window's margin.
-        val pillCentre = (chats.left + settings.right) / 2
+        val pillCentre = (chats.left + profile.right) / 2
         val tolerance = with(composeRule.density) { PILL_PADDING_TOLERANCE.toPx() }
         val margin = with(composeRule.density) { FloatingToolbarDefaults.ScreenOffset.toPx() }
         val centred = abs(pillCentre - window.center.x) < tolerance
         val atTheMargin = abs(newChat.right - (window.right - margin)) < tolerance
         assertTrue("$pillCentre vs ${window.center.x}, ${newChat.right}", centred || atTheMargin)
-        assertTrue("${newChat.left} > ${settings.right}", newChat.left > settings.right)
+        assertTrue("${newChat.left} > ${profile.right}", newChat.left > profile.right)
         assertTrue("${newChat.right} <= ${window.right}", newChat.right <= window.right)
     }
 

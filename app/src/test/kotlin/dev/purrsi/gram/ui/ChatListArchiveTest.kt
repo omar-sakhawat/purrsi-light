@@ -185,7 +185,20 @@ class ChatListArchiveTest {
 
     private fun undo() {
         awaitText(ChatsR.string.chat_list_undo)
-        composeRule.onNode(hasText(string(ChatsR.string.chat_list_undo))).performClick()
+        val action = composeRule.onNode(hasText(string(ChatsR.string.chat_list_undo)))
+        val fab = composeRule.onNode(hasContentDescription(string(ChatsR.string.new_chat)))
+        val fabNodes = fab.fetchSemanticsNodes()
+        println(
+            "ARCHIVE-DIAG undo=${action.fetchSemanticsNode().boundsInRoot} " +
+                "fab=${if (fabNodes.isEmpty()) "absent" else fab.fetchSemanticsNode().boundsInRoot} " +
+                "action=${action.fetchSemanticsNode().contentDescription}",
+        )
+        action.performClick()
+        composeRule.waitForIdle()
+        println(
+            "ARCHIVE-DIAG after-click undoStillThere=${exists(hasText(string(ChatsR.string.chat_list_undo)))} " +
+                "fabStillThere=${fab.fetchSemanticsNodes().isNotEmpty()}",
+        )
     }
 
     /** `addChatToList` requests, in order: "102 → archive" archived chat 102. */

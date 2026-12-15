@@ -97,9 +97,10 @@ class PseudoLocaleScreenshotTest {
 
     private fun captureSettings() {
         showApp()
-        // The navigation's last tab, whatever its label reads in the pseudo-locale.
+        // Settings is the third tab of the four (Chats, Contacts, Settings, Profile), found by its place:
+        // the pseudo-locale rewrites every label, so the text cannot name it.
         composeRule.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).let { tabs ->
-            tabs[tabs.fetchSemanticsNodes().lastIndex].performClick()
+            tabs[SETTINGS_TAB_INDEX].performClick()
         }
         waitForText(SettingsR.string.settings_appearance)
         composeRule.onRoot().captureRoboImage()
@@ -113,6 +114,8 @@ class PseudoLocaleScreenshotTest {
     }
 
     private companion object {
+        /** Chats, Contacts, Settings, Profile. */
+        const val SETTINGS_TAB_INDEX = 2
         const val TIMEOUT_MILLIS = 5_000L
     }
 }
