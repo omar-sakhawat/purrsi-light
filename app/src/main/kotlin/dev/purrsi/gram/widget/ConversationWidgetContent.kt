@@ -40,6 +40,7 @@ import dev.purrsi.gram.MainActivity
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.notifications.NotificationIntents
 import dev.purrsi.gram.core.ui.text.spokenList
+import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
@@ -159,7 +160,7 @@ private fun Header(chat: ConversationContent.Chat) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = badgeCountOf(chat.unreadCount),
+                    text = badgeCountOf(context.resources.configuration.locales[0], chat.unreadCount),
                     style =
                         TextStyle(
                             color = if (chat.isMuted) colors.onSurfaceVariant else colors.onPrimary,
@@ -309,7 +310,8 @@ private fun openChat(
     NotificationIntents.openChat(context, chat.chatId, chat.slot)?.let { actionStartActivity(it) } ?: openApp(context)
 
 /** The count as the chat list shows it: "999+" past 999. */
-private fun badgeCountOf(count: Int): String = if (count > MAX_BADGE) "$MAX_BADGE+" else count.toString()
+private fun badgeCountOf(locale: Locale, count: Int): String =
+    if (count > MAX_BADGE) "$MAX_BADGE+" else String.format(locale, "%d", count)
 
 private const val MAX_BADGE = 999
 private const val MESSAGE_LINES = 2

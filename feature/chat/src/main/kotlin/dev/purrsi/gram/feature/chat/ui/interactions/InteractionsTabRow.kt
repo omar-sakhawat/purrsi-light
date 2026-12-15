@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import dev.purrsi.gram.core.ui.component.fadingEdges
 import dev.purrsi.gram.core.ui.component.rememberTabScroll
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
@@ -144,7 +145,9 @@ private fun TabLabel(
                 )
             }
         }
-        item.count?.let { Text(it.toString(), maxLines = 1, style = style.copy(fontFeatureSettings = TABULAR_FIGURES)) }
+        item.count?.let {
+            Text(localizedCount(it), maxLines = 1, style = style.copy(fontFeatureSettings = TABULAR_FIGURES))
+        }
     }
 }
 

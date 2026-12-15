@@ -69,6 +69,7 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.errorMessage
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -143,7 +144,7 @@ private fun TagLabel(tag: SavedTagChip) {
             else -> Icon(painterResource(UiR.drawable.ic_mood), contentDescription = null)
         }
         if (tag.label.isNotEmpty()) Text(tag.label, style = MaterialTheme.typography.labelLarge.userContent)
-        Text(tag.count.toString(), style = MaterialTheme.typography.labelMedium)
+        Text(localizedCount(tag.count), style = MaterialTheme.typography.labelMedium)
     }
 }
 

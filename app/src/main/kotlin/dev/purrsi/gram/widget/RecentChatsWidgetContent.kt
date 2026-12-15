@@ -40,6 +40,7 @@ import dev.purrsi.gram.MainActivity
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.notifications.NotificationIntents
 import dev.purrsi.gram.core.ui.text.spokenList
+import java.util.Locale
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
@@ -176,6 +177,7 @@ private fun ChatRow(chat: WidgetChat) {
  */
 @Composable
 private fun UnreadBadge(chat: WidgetChat) {
+    val locale = LocalContext.current.resources.configuration.locales[0]
     val colors = GlanceTheme.colors
     Box(
         modifier =
@@ -187,7 +189,7 @@ private fun UnreadBadge(chat: WidgetChat) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = if (chat.hasUnreadMention) "@" else badgeCount(chat.unreadCount),
+            text = if (chat.hasUnreadMention) "@" else badgeCount(locale, chat.unreadCount),
             style =
                 TextStyle(
                     color = if (chat.isMuted) colors.onSurfaceVariant else colors.onPrimary,
@@ -238,7 +240,8 @@ private fun rowDescription(
     )
 
 /** The count as the chat list shows it: "999+" past [MAX_BADGE_COUNT]. */
-private fun badgeCount(count: Int): String = if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else count.toString()
+private fun badgeCount(locale: Locale, count: Int): String =
+    if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else String.format(locale, "%d", count)
 
 private const val MAX_BADGE_COUNT = 999
 

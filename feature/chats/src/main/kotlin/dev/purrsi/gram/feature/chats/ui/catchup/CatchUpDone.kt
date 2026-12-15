@@ -44,6 +44,7 @@ import dev.purrsi.gram.core.ui.component.CheckSwitch
 import dev.purrsi.gram.core.ui.component.EmptyState
 import dev.purrsi.gram.core.ui.component.PurrsiBottomSheet
 import dev.purrsi.gram.core.ui.illustration.Illustrations
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.theme.experimentalTypography
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -146,7 +147,7 @@ private fun DoneStats(stage: CatchUpStage.Done) {
                         .semantics(mergeDescendants = true) {},
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(text = count.toString(), style = MaterialTheme.experimentalTypography.displaySmallCondensed)
+                Text(text = localizedCount(count), style = MaterialTheme.experimentalTypography.displaySmallCondensed)
                 Text(
                     text = label,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

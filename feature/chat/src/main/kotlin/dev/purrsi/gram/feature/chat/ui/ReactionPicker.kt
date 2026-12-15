@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
@@ -240,7 +241,7 @@ private fun MessageReactionChip(
             )
         }
         Text(
-            text = reaction.count.toString(),
+            text = localizedCount(reaction.count),
             color = content,
             style = MaterialTheme.typography.labelMedium,
         )

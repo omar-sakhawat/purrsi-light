@@ -40,6 +40,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.BubbleColors
@@ -230,7 +231,7 @@ private fun ReactionBadge(
         )
         if (reaction.count > 1) {
             BasicText(
-                text = reaction.count.toString(),
+                text = localizedCount(reaction.count),
                 style = LocalTextStyle.current.merge(MaterialTheme.typography.labelMedium),
                 color = content,
             )

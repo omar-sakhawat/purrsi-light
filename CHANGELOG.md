@@ -165,6 +165,9 @@ First release of **پِرسی گرام (Purrsi Gram)**, the Persian-first build 
 
 ### Fixed
 
+- Counts that showed Latin digits in the Persian UI now use the app language's digits like every other count: a
+  message's reaction badge counts, the reaction picker's, unread badges on direct messages and forum topics,
+  interaction counts, Saved Messages tags, the catch-up screen's totals and the home-screen widgets' unread badges.
 - Placing a video call now shows the other person's video once they answer instead of staying on your own camera.
 - Incoming audio in calls and voice chats now plays through the speaker or earpiece instead of staying silent.
 - A long sticker set, and any other sheet opened over a chat (forward, share, invite link), no longer stretches over

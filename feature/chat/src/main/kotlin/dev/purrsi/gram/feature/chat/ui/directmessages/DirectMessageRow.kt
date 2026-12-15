@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.spokenList
 import dev.purrsi.gram.core.ui.text.userContent
@@ -197,7 +198,7 @@ private fun RowMeta(row: DirectRow) {
         }
         when {
             row.unreadCount > 0 -> {
-                Badge(containerColor = MaterialTheme.colorScheme.primary) { Text(row.unreadCount.toString()) }
+                Badge(containerColor = MaterialTheme.colorScheme.primary) { Text(localizedCount(row.unreadCount)) }
             }
 
             row.isUnread -> {

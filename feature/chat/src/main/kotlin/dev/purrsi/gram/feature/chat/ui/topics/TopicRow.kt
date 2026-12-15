@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import dev.purrsi.gram.core.ui.text.localizedCount
 import dev.purrsi.gram.core.ui.text.spokenList
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
@@ -308,7 +309,7 @@ private fun TopicMeta(
                 Badge(containerColor = container, contentColor = content) { Text("@") }
             }
             if (topic.unreadCount > 0) {
-                Badge(containerColor = container, contentColor = content) { Text(topic.unreadCount.toString()) }
+                Badge(containerColor = container, contentColor = content) { Text(localizedCount(topic.unreadCount)) }
             }
         }
     }
