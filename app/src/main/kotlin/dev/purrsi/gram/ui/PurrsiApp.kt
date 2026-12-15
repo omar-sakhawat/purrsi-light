@@ -102,6 +102,7 @@ import dev.purrsi.gram.navigation.isFullScreen
 import dev.purrsi.gram.navigation.isInHierarchy
 import dev.purrsi.gram.navigation.isInMainGraph
 import dev.purrsi.gram.navigation.navigateToTopLevelDestination
+import dev.purrsi.gram.navigation.newChatFabShown
 import dev.purrsi.gram.navigation.openSettings
 import dev.purrsi.gram.navigation.screenEntryAsState
 import dev.purrsi.gram.navigation.topLevelDestination

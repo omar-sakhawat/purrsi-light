@@ -38,6 +38,15 @@ internal enum class TopLevelDestination(
     }
 }
 
+/** Whether the new-chat FAB floats above the bar right now: the snackbar then keeps clear of its end. */
+internal fun newChatFabShown(
+    floatingBar: Boolean,
+    showNavigation: Boolean,
+    hidden: Boolean,
+    tab: TopLevelDestination?,
+    newChatOpen: Boolean,
+): Boolean = floatingBar && showNavigation && !hidden && tab == TopLevelDestination.Chats && !newChatOpen
+
 /** The tab this destination is, or null for any other destination, e.g. one pushed on top of a tab. */
 internal fun NavDestination?.topLevelDestination(): TopLevelDestination? =
     TopLevelDestination.entries.firstOrNull { this?.hasRoute(it.route::class) == true }
