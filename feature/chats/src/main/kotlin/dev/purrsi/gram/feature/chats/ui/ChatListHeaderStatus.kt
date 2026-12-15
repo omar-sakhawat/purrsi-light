@@ -13,7 +13,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
@@ -24,8 +23,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
@@ -89,23 +86,20 @@ internal fun HeaderSubtitle(
 }
 
 /**
- * The status line (owner decision 2026-11-06): the main list's unread chats in `primary` and the emphasized weight,
- * then "· 3 mentions" in `onSurfaceVariant`, in `bodyMedium`; one text, so screen readers read it once. Nothing while
- * nothing is unread. From five chats to catch up on, the Catch-up chip ([CatchUpChip], owner decision 2026-11-15)
- * follows it, [onCatchUp] opening Catch-up, which grows out of the chip ([headerButtonTransform]).
+ * The Catch-up chip ([CatchUpChip], owner decision 2026-11-15) while there are chats to catch up on: [onCatchUp]
+ * opens Catch-up, which grows out of the chip ([headerButtonTransform]). Nothing while nothing offers it. The
+ * unread/mentions status line it used to sit beside is gone: Telegram's header has none.
  */
 @Composable
 private fun StatusLine(
     summary: ChatListSummary,
     onCatchUp: () -> Unit,
 ) {
-    if (!summary.hasStatus && !summary.offersCatchUp) return
+    if (!summary.offersCatchUp) return
     Row(
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The chip keeps its size; the counts give way to it at large font scales.
-        if (summary.hasStatus) StatusText(summary, Modifier.weight(1f, fill = false))
         if (summary.offersCatchUp) {
             CatchUpChip(
                 summary.catchUpChats,
@@ -114,54 +108,6 @@ private fun StatusLine(
             )
         }
     }
-}
-
-@Composable
-private fun StatusText(
-    summary: ChatListSummary,
-    modifier: Modifier = Modifier,
-) {
-    val resources = LocalResources.current
-    val colors = MaterialTheme.colorScheme
-    val emphasized = MaterialTheme.typography.bodyMediumEmphasized.fontWeight
-    val text =
-        remember(summary.unreadChats, summary.mentionChats, resources, colors.primary, emphasized) {
-            val unread =
-                summary.unreadChats.takeIf { it > 0 }?.let {
-                    resources.getQuantityString(R.plurals.chat_list_status_unread, it, it)
-                }
-            val mentions =
-                summary.mentionChats.takeIf { it > 0 }?.let {
-                    resources.getQuantityString(R.plurals.chat_list_status_mentions, it, it)
-                }
-            buildAnnotatedString {
-                val line =
-                    if (unread != null && mentions != null) {
-                        resources.getString(R.string.chat_list_status, unread, mentions)
-                    } else {
-                        unread ?: mentions.orEmpty()
-                    }
-                append(line)
-                if (unread != null) {
-                    val start = line.indexOf(unread)
-                    if (start >= 0) {
-                        addStyle(
-                            SpanStyle(color = colors.primary, fontWeight = emphasized),
-                            start,
-                            start + unread.length,
-                        )
-                    }
-                }
-            }
-        }
-    Text(
-        text = text,
-        modifier = modifier,
-        color = colors.onSurfaceVariant,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        style = MaterialTheme.typography.bodyMedium,
-    )
 }
 
 /**

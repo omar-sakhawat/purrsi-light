@@ -1,17 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <!-- Persian (fa) — Purrsi Gram -->
-    <string name="chat_list_title">گفتگوها</string>
-    <string name="chat_list_status">%1$s · %2$s</string>
-    <plurals name="chat_list_status_unread">
-        <item quantity="one">%d خوانده‌نشده</item>
-        <item quantity="other">%d خوانده‌نشده</item>
-    </plurals>
-    <plurals name="chat_list_status_mentions">
-        <item quantity="one">%d اشاره</item>
-        <item quantity="other">%d اشاره</item>
-    </plurals>
-    <string name="chat_list_pinned">سنجاق‌شده</string>
+
     <string name="chat_list_search">جستجو</string>
     <string name="chat_list_your_profile">نمایهٔ شما</string>
     <string name="chat_list_waiting_for_network">در انتظار شبکه…</string>

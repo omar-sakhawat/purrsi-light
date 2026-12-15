@@ -359,7 +359,7 @@ internal fun ChatList(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val archiveRow = archive?.let { ArchiveRowSlot(it, enabled = selection == null) }
-        leadingRows(stories, archiveRow, hasPinned = pinnedCount > 0, onEvent) {
+        leadingRows(stories, archiveRow, onEvent) {
             Modifier.listRow(this, maxWidth, rowMotion)
         }
         val row: @Composable LazyItemScope.(
@@ -402,7 +402,7 @@ internal fun ChatList(
     }
     KeepTopShown(
         listState,
-        firstKey = firstRowKey(stories != null, archive != null, pinnedCount, items, communities),
+        firstKey = firstRowKey(stories != null, archive != null, items, communities),
     )
     ReportNearEnd(listState, folderId, active, onEvent)
     ReportShownRows(listState, active, onEvent)

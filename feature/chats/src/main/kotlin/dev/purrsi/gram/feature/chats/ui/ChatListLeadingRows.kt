@@ -6,14 +6,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * The rows above the chats: the story rings, the [archive] row if there is one and, with [hasPinned], the "Pinned"
- * header above the pinned chats' group.
- * [rowModifier] places each as a row of the list.
+ * The rows above the chats: the story rings and the [archive] row if there is one. The pinned chats follow with no
+ * heading above them, as Telegram shows them. [rowModifier] places each as a row of the list.
  */
 internal fun LazyListScope.leadingRows(
     stories: (@Composable (Modifier) -> Unit)?,
     archive: ArchiveRowSlot?,
-    hasPinned: Boolean,
     onEvent: (ChatListEvent) -> Unit,
     rowModifier: LazyItemScope.() -> Modifier,
 ) {
@@ -33,9 +31,6 @@ internal fun LazyListScope.leadingRows(
             )
         }
     }
-    if (hasPinned) {
-        item(key = PINNED_HEADER, contentType = PINNED_HEADER) { PinnedHeader(rowModifier()) }
-    }
 }
 
 /**
@@ -51,14 +46,12 @@ internal class ArchiveRowSlot(
 internal fun firstRowKey(
     hasStories: Boolean,
     hasArchive: Boolean,
-    pinnedCount: Int,
     items: List<ChatListItemModel>,
     communities: List<CommunityEntry>,
 ): Any? =
     when {
         hasStories -> STORIES_ROW
         hasArchive -> ARCHIVE_ROW
-        pinnedCount > 0 -> PINNED_HEADER
         communities.firstOrNull()?.before == 0 -> communityKey(communities.first().id)
         else -> items.firstOrNull()?.id
     }

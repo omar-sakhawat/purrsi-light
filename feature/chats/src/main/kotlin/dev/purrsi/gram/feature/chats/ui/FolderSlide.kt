@@ -330,7 +330,8 @@ internal class FolderPositions private constructor(
 
     /**
      * Where the list of [state]'s folder was left, as its first visible row and the offset past it; its top for a
-     * folder not shown before. The story rings ([hasStories]), the archive row and the "Pinned" header come first.
+     * folder not shown before. The story rings ([hasStories]) and the archive row come first. A position saved as
+     * [PINNED_HEADER] by an older version maps to the first pinned chat, which now has no heading above it.
      */
     fun scrollOf(
         state: ChatListUiState,
@@ -341,7 +342,7 @@ internal class FolderPositions private constructor(
         val hasPinned = (content?.pinnedCount ?: 0) > 0
         val storyRows = if (hasStories) 1 else 0
         val headerRows = storyRows + if (state.archive != null) 1 else 0
-        val rowsAbove = headerRows + if (hasPinned) 1 else 0
+        val rowsAbove = headerRows
         val index =
             when (val key = position.key) {
                 STORIES_ROW -> 0.takeIf { hasStories }
