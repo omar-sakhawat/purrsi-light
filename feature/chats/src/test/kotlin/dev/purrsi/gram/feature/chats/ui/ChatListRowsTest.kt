@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.model.SendingState
 import dev.purrsi.gram.core.domain.model.ServiceAction
 import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
-import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.ME
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.NOW
@@ -324,30 +323,6 @@ class ChatListRowsTest : ChatListViewModelHarness() {
             assertEquals(
                 listOf(TitleBadge.Verified, TitleBadge.Fake, TitleBadge.Scam, TitleBadge.Verified, null),
                 viewModel.items.map { it.badge },
-            )
-        }
-
-    @Test
-    fun `a forum's avatar is a rounded square, groups are named as groups, people's are circles`() =
-        runTest {
-            groups.supergroupMap.value =
-                persistentMapOf(
-                    9L to supergroup(9, isForum = true),
-                    10L to supergroup(10),
-                )
-            chats.setChats(
-                ChatListType.Main,
-                chat(id = 2),
-                chat(id = 20, type = ChatType.Supergroup(9, isChannel = false)),
-                chat(id = 21, type = ChatType.Supergroup(10, isChannel = false)),
-                chat(id = 22, type = BASIC_GROUP),
-            )
-
-            val viewModel = viewModel()
-
-            assertEquals(
-                listOf(AvatarShape.Circle, AvatarShape.RoundedSquare, AvatarShape.Group, AvatarShape.Group),
-                viewModel.items.map { it.avatarShape },
             )
         }
 

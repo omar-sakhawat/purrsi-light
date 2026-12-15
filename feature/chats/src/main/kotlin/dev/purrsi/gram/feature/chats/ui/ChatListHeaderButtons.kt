@@ -106,6 +106,7 @@ internal fun HeaderSearchPill(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .testTag(CHAT_LIST_SEARCH_TEST_TAG)
                         .clickable { actions?.openSearch?.invoke() }
                         .padding(
                             horizontal = MaterialTheme.spacing.medium,

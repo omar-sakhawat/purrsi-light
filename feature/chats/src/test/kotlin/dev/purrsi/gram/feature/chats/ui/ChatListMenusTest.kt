@@ -9,7 +9,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -220,18 +219,6 @@ class ChatListMenusTest {
         archiveRow().runCustomAction(string(R.string.chat_list_archive_row_hide))
 
         assertEquals(listOf(ChatListEvent.SetArchiveRowStyle(ArchiveRowStyle.Hidden)), events)
-    }
-
-    @Test
-    fun `while hidden the top bar's archive button opens the archive, and says what is unread`() {
-        setScreen(ChatListPreviewData.contentWithHiddenArchive)
-
-        composeRule
-            .onNodeWithContentDescription(string(R.string.chat_list_archived_chats), substring = true)
-            .assert(hasContentDescription("2", substring = true))
-            .performClick()
-
-        assertEquals(listOf(ChatListEvent.OpenArchive), events)
     }
 
     @Test

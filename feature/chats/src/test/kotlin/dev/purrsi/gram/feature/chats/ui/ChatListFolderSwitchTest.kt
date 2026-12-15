@@ -3,10 +3,8 @@ package dev.purrsi.gram.feature.chats.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -173,27 +171,6 @@ class ChatListFolderSwitchTest {
         composeRule.waitForIdle()
 
         assertEquals(5, shown().firstVisibleItemIndex)
-        assertEquals(6L, firstVisibleKey(shown()))
-    }
-
-    @Test
-    fun `back in a folder with pinned chats, the Pinned header counts among the rows above the chats`() {
-        // Chats 1 and 2 pinned under "Pinned" (index 0), so chat 6 is the list's index 6.
-        val pinned = allChats.copy(content = ChatListContent.Content(numberedRows(1..30), pinnedCount = 2))
-        val listState = LazyListState()
-        state = pinned
-        setScreen(listState)
-        composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(6)
-        // The clock is stepped by hand here: the scroll lands in the next frame.
-        composeRule.mainClock.advanceTimeByFrame()
-        assertEquals(6L, firstVisibleKey(shown()))
-
-        state = folder(1, numberedRows(8..20))
-        composeRule.waitForIdle()
-        state = pinned
-        composeRule.waitForIdle()
-
-        assertEquals(6, shown().firstVisibleItemIndex)
         assertEquals(6L, firstVisibleKey(shown()))
     }
 

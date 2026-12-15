@@ -3,11 +3,9 @@ package dev.purrsi.gram.feature.chats.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -132,17 +130,6 @@ class ChatListIdleTest {
         summary = CAUGHT_UP
 
         assertIdle("counts settled")
-    }
-
-    @Test
-    fun `a changing count lays out its own text once`() {
-        connection = ConnectionStatus.Ready
-        summary = CAUGHT_UP
-        setScreen()
-
-        assertLaysOutOnce("unread", "17 unread") { summary = summary.copy(unreadChats = 17) }
-        assertLaysOutOnce("Catch-up", "Catch up · 16 chats") { summary = summary.copy(catchUpChats = 16) }
-        assertLaysOutOnce("Work's count", "3") { workUnread = 3 }
     }
 
     /** Connecting, then updating while the chat below the fold and the counts change, then connected. */

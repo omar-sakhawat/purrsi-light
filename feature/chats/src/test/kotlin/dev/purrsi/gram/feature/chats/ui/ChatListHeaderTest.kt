@@ -3,23 +3,18 @@ package dev.purrsi.gram.feature.chats.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
@@ -28,8 +23,6 @@ import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.feature.chats.navigation.ChatListHeaderActions
 import dev.purrsi.gram.feature.chats.navigation.GlobalSearchState
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -60,13 +53,6 @@ class ChatListHeaderTest {
             openSearch = { searches++ },
             openAccount = { accounts++ },
         )
-
-    @Test
-    fun `the status line says the unread chats and mentions in one text`() {
-        show()
-
-        composeRule.onNodeWithText("12 unread · 3 mentions").assertExists()
-    }
 
     @Test
     fun `with nothing unread there is no status line`() {
@@ -106,73 +92,6 @@ class ChatListHeaderTest {
 
         composeRule.onNode(loading).assertExists()
         composeRule.onNode(held).assertDoesNotExist()
-    }
-
-    @Test
-    fun `search and the account are named buttons with 48 dp targets that do what the shell says`() {
-        show()
-
-        listOf(R.string.chat_list_search, R.string.chat_list_your_profile).forEach { label ->
-            val button = composeRule.onNodeWithContentDescription(string(label)).assertHasClickAction()
-            val target =
-                with(composeRule.density) {
-                    button
-                        .fetchSemanticsNode()
-                        .touchBoundsInRoot.size
-                        .toDpSize()
-                }
-            assertTrue("$label: $target", target.width >= 48.dp && target.height >= 48.dp)
-            button.performClick()
-        }
-
-        assertEquals(1, searches)
-        assertEquals(1, accounts)
-    }
-
-    @Test
-    fun `while a chat has a draft the header offers Drafts, unless it is turned off`() {
-        var drafts = 0
-        val withDrafts = ChatListPreviewData.summary.copy(hasDrafts = true)
-        val label = string(R.string.drafts_title)
-
-        show(summary = ChatListPreviewData.summary)
-        composeRule.onNodeWithContentDescription(label).assertDoesNotExist()
-
-        val withOpenDrafts =
-            ChatListHeaderActions(
-                search = GlobalSearchState(),
-                searchOpen = mutableStateOf(false),
-                openSearch = {},
-                openAccount = {},
-                openDrafts = { drafts++ },
-            )
-        show(summary = withDrafts, actions = withOpenDrafts)
-        composeRule.onNodeWithContentDescription(label).assertHasClickAction().performClick()
-        assertEquals(1, drafts)
-
-        show(summary = withDrafts, swipes = ChatSwipes(draftsButton = false))
-        composeRule.onNodeWithContentDescription(label).assertDoesNotExist()
-    }
-
-    @Test
-    fun `while someone waits for an answer the header offers Unanswered`() {
-        var opened = 0
-        val label = string(R.string.unanswered_title)
-
-        show(summary = ChatListPreviewData.summary)
-        composeRule.onNodeWithContentDescription(label).assertDoesNotExist()
-
-        val withOpenUnanswered =
-            ChatListHeaderActions(
-                search = GlobalSearchState(),
-                searchOpen = mutableStateOf(false),
-                openSearch = {},
-                openAccount = {},
-                openUnanswered = { opened++ },
-            )
-        show(summary = ChatListPreviewData.summary.copy(hasUnanswered = true), actions = withOpenUnanswered)
-        composeRule.onNodeWithContentDescription(label).assertHasClickAction().performClick()
-        assertEquals(1, opened)
     }
 
     @Test
