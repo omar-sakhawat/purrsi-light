@@ -52,6 +52,7 @@ enum class AvatarShape {
          * The shape of a chat's avatar: always a [Circle] (owner decision 2026-12-15, matching Telegram 12.4).
          * The parameters stay for their callers, describing the chat; none of them changes the shape.
          */
+        @Suppress("UnusedParameter")
         fun ofChat(
             isForum: Boolean,
             isGroup: Boolean = false,

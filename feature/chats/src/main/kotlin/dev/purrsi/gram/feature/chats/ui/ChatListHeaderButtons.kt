@@ -88,7 +88,12 @@ internal fun HeaderSearchPill(
     shown: Boolean,
 ) {
     val label = stringResource(R.string.chat_list_search)
-    AnimatedVisibility(visible = shown, enter = fadeIn(), exit = fadeOut()) {
+    val motionScheme = MaterialTheme.motionScheme
+    AnimatedVisibility(
+        visible = shown,
+        enter = fadeIn(motionScheme.defaultEffectsSpec()),
+        exit = fadeOut(motionScheme.defaultEffectsSpec()),
+    ) {
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,

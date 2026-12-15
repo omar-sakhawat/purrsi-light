@@ -71,6 +71,7 @@ import dev.purrsi.gram.core.domain.model.ConnectionStatus
 import dev.purrsi.gram.core.ui.component.PausableLoadingIndicator
 import dev.purrsi.gram.core.ui.component.StateCrossfade
 import dev.purrsi.gram.core.ui.component.TabHeader
+import dev.purrsi.gram.core.ui.component.rememberTwoRowTitles
 import dev.purrsi.gram.core.ui.component.tabHeaderActionSize
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.theme.sizes
@@ -351,48 +352,61 @@ private fun HeaderOverflowMenu(
                     actions?.openMentions?.invoke()
                 },
             )
-            if (LocalChatSwipes.current.draftsButton && summary().hasDrafts) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.drafts_title)) },
-                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_description), contentDescription = null) },
-                    onClick = {
-                        expanded = false
-                        actions?.openDrafts?.invoke()
-                    },
-                )
-            }
-            if (summary().hasUnanswered) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.unanswered_title)) },
-                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_reply), contentDescription = null) },
-                    onClick = {
-                        expanded = false
-                        actions?.openUnanswered?.invoke()
-                    },
-                )
-            }
-            val downloads = LocalHeaderDownloads.current
-            if (downloads() != HeaderDownloads.Hidden) {
-                val resources = LocalResources.current
-                DropdownMenuItem(
-                    text = { Text(downloadsLabel(downloads(), resources)) },
-                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_download), contentDescription = null) },
-                    onClick = {
-                        expanded = false
-                        actions?.openDownloads?.invoke()
-                    },
-                )
-            }
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.chat_list_your_profile)) },
-                leadingIcon = { Icon(painterResource(UiR.drawable.ic_person_filled), contentDescription = null) },
-                onClick = {
-                    expanded = false
-                    actions?.openAccount?.invoke()
-                },
-            )
+            OverflowMenuTail(summary, actions) { expanded = false }
         }
     }
+}
+
+/**
+ * The overflow menu's items after Mentions — Drafts, Unanswered, Downloads and the signed-in user's profile —
+ * as menu rows; [close] dismisses the menu before an item opens its page.
+ */
+@Composable
+private fun OverflowMenuTail(
+    summary: () -> ChatListSummary,
+    actions: ChatListHeaderActions?,
+    close: () -> Unit,
+) {
+    if (LocalChatSwipes.current.draftsButton && summary().hasDrafts) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.drafts_title)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_description), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openDrafts?.invoke()
+            },
+        )
+    }
+    if (summary().hasUnanswered) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.unanswered_title)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_reply), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openUnanswered?.invoke()
+            },
+        )
+    }
+    val downloads = LocalHeaderDownloads.current
+    if (downloads() != HeaderDownloads.Hidden) {
+        val resources = LocalResources.current
+        DropdownMenuItem(
+            text = { Text(downloadsLabel(downloads(), resources)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_download), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openDownloads?.invoke()
+            },
+        )
+    }
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.chat_list_your_profile)) },
+        leadingIcon = { Icon(painterResource(UiR.drawable.ic_person_filled), contentDescription = null) },
+        onClick = {
+            close()
+            actions?.openAccount?.invoke()
+        },
+    )
 }
 
 /**
