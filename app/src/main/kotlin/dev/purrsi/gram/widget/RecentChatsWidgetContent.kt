@@ -240,8 +240,10 @@ private fun rowDescription(
     )
 
 /** The count as the chat list shows it: "999+" past [MAX_BADGE_COUNT]. */
-private fun badgeCount(locale: Locale, count: Int): String =
-    if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else String.format(locale, "%d", count)
+private fun badgeCount(
+    locale: Locale,
+    count: Int,
+): String = if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else String.format(locale, "%d", count)
 
 private const val MAX_BADGE_COUNT = 999
 

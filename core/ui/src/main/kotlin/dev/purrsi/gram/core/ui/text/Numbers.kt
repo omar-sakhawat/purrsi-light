@@ -9,5 +9,4 @@ import androidx.compose.ui.platform.LocalConfiguration
  * badge counted "15" beside the Persian "+۲".
  */
 @Composable
-fun localizedCount(count: Int): String =
-    String.format(LocalConfiguration.current.locales[0], "%d", count)
+fun localizedCount(count: Int): String = String.format(LocalConfiguration.current.locales[0], "%d", count)

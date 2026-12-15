@@ -310,8 +310,10 @@ private fun openChat(
     NotificationIntents.openChat(context, chat.chatId, chat.slot)?.let { actionStartActivity(it) } ?: openApp(context)
 
 /** The count as the chat list shows it: "999+" past 999. */
-private fun badgeCountOf(locale: Locale, count: Int): String =
-    if (count > MAX_BADGE) "$MAX_BADGE+" else String.format(locale, "%d", count)
+private fun badgeCountOf(
+    locale: Locale,
+    count: Int,
+): String = if (count > MAX_BADGE) "$MAX_BADGE+" else String.format(locale, "%d", count)
 
 private const val MAX_BADGE = 999
 private const val MESSAGE_LINES = 2
