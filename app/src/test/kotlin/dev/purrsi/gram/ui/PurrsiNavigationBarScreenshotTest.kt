@@ -92,7 +92,7 @@ class PurrsiNavigationBarScreenshotTest {
                     selected = selected,
                     onSelect = {},
                     newChat = {
-                        BarPrimaryActions(tab = selected, newChatOpen = false, onNewChat = {}, onNewContact = {})
+                        BarPrimaryActions(tab = selected, onNewContact = {})
                     },
                 )
             }

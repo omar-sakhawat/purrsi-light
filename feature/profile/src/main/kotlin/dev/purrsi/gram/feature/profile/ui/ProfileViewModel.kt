@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import androidx.navigation.toRouteOrNull
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.common.Dispatcher
 import dev.purrsi.gram.core.common.PurrsiDispatchers.Default
@@ -147,7 +146,11 @@ class ProfileViewModel internal constructor(
         @Dispatcher(Default) dispatcher: CoroutineDispatcher,
     ) : this(
         // The Profile tab (MyProfileRoute) has no ProfileRoute to read: the account's own profile resolves there.
-        (savedStateHandle.toRouteOrNull<ProfileRoute>()?.userId ?: userRepository.myUserId.value ?: -1L),
+        (
+            runCatching { savedStateHandle.toRoute<ProfileRoute>() }.getOrNull()?.userId
+                ?: userRepository.myUserId.value
+                ?: -1L
+        ),
         savedStateHandle,
         userRepository,
         profileRepository,

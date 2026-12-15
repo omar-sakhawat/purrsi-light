@@ -16,7 +16,7 @@
          default Appearance's: the system's theme mode with dynamic color (brand colors before Android 12). -->
     <style name="Theme.Purrsi.Starting" parent="Theme.SplashScreen.IconBackground">
         <item name="windowSplashScreenBackground">@color/splash_dynamic</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_plane</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
         <item name="postSplashScreenTheme">@style/Theme.Purrsi</item>
     </style>

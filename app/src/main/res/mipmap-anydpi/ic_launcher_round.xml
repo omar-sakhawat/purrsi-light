@@ -2,6 +2,6 @@
 <!-- Adaptive launcher icon (minSdk 26, so no bitmap fallbacks); the monochrome layer is the themed icon of Android 13+. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <foreground android:drawable="@drawable/ic_launcher_plane" />
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

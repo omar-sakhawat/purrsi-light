@@ -156,8 +156,6 @@ class ChatListIdleTest {
         summary = ChatListSummary(unreadChats = 3 + frame % COUNT_STEPS * 4, catchUpChats = 2 + frame % COUNT_STEPS * 5)
     }
 
-    /**
-
     /** Lets what [label] started settle, then asserts no frame is requested for [IDLE_FRAMES] frames. */
     private fun assertIdle(label: String) {
         repeat(SETTLE_FRAMES) { frame() }

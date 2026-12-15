@@ -731,10 +731,6 @@ class PurrsiAppTest {
 
     private fun setApp() = composeRule.setContent { App() }
 
-    /**
-
-    /** Opens search from the navigation bar and types [query]. */
-
     /** Waits for a node matching [matcher]: search answers from a background dispatcher, after its debounce. */
     private fun awaitNode(matcher: SemanticsMatcher) {
         composeRule.waitUntil(TIMEOUT_MILLIS) { composeRule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }

@@ -42,10 +42,10 @@ import dev.purrsi.gram.feature.chats.R as ChatsR
 import dev.purrsi.gram.feature.contacts.R as ContactsR
 
 /**
- * The Chats tab's "New chat" beside the floating navigation bar on compact windows (`REQUIREMENTS.md` FR-L7,
+ * The Chats tab's "New chat" above the floating navigation bar on compact windows (`REQUIREMENTS.md` FR-L7,
  * `docs/DESIGN_SYSTEM.md` §6.1, §13.2; owner decision 2026-11-13): a round [FloatingActionButton], a full circle as
- * tall as the pill (`sizes.floatingNavigationBar`), with the filled edit symbol, in the bar's `surfaceContainerHigh`
- * with an `onSurfaceVariant` icon, named "New chat" for screen readers. It shows while [shown] (on the Chats tab,
+ * tall as the pill (`sizes.floatingNavigationBar`), with the filled edit symbol, in `primaryContainer` with an
+ * `onPrimaryContainer` icon, named "New chat" for screen readers. It shows while [shown] (on the Chats tab,
  * until New chat opens) and grows into New chat from the circle ([NewChatButtonSlot]); [onClick] opens it.
  */
 @Composable
@@ -61,9 +61,9 @@ internal fun BarNewChatButton(
             onClick = onClick,
             modifier = transform.size(size),
             shape = shape,
-            // The bar's own color (`docs/DESIGN_SYSTEM.md` §6.1).
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            // Purrsi's own blue, the app accent, as the FAB above the bar.
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
             Icon(
                 painter = painterResource(UiR.drawable.ic_edit),
@@ -120,14 +120,9 @@ internal fun RailNewChatButton(
 @Composable
 internal fun BarPrimaryActions(
     tab: TopLevelDestination?,
-    newChatOpen: Boolean,
-    onNewChat: () -> Unit,
     onNewContact: () -> Unit,
 ) {
-    Box {
-        BarNewChatButton(shown = tab == TopLevelDestination.Chats && !newChatOpen, onClick = onNewChat)
-        BarAddContactButton(shown = tab == TopLevelDestination.Contacts, onClick = onNewContact)
-    }
+    BarAddContactButton(shown = tab == TopLevelDestination.Contacts, onClick = onNewContact)
 }
 
 /** The rail header's counterpart of [BarPrimaryActions]. */

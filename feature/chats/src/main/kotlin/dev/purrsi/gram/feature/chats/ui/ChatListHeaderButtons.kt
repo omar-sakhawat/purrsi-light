@@ -15,22 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,13 +29,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
-import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.component.windowMargin
-import dev.purrsi.gram.core.ui.text.resolve
-import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.transition.LocalNavAnimatedVisibilityScope
 import dev.purrsi.gram.core.ui.transition.ProvideNavAnimatedVisibilityScope
@@ -172,66 +156,6 @@ internal fun OverflowMenuTail(
             actions?.openAccount?.invoke()
         },
     )
-}
-
-/**
- * The signed-in user's avatar at the header's end ([summary]'s account, read here alone, so the counts changing
- * recompose nothing of it; the person symbol until TDLib named them), an icon
- * button named "Your profile" with its tooltip, which opens the Settings tab ([ChatListHeaderActions.openAccount]).
- * A long press opens the account menu where the app offers one ([ChatListHeaderActions.accountMenu]), as the Settings
- * tab's long press does. The avatar is decorative: the button says what it does.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun HeaderAccountButton(
-    summary: () -> ChatListSummary,
-    actions: ChatListHeaderActions?,
-) {
-    val account by remember(summary) { derivedStateOf { summary().account } }
-    val label = stringResource(R.string.chat_list_your_profile)
-    val menu = actions?.accountMenu ?: { content -> content(Modifier) }
-    menu { menuModifier ->
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
-            tooltip = { PlainTooltip { Text(label) } },
-            state = rememberTooltipState(),
-        ) {
-            // The avatar (docs/DESIGN_SYSTEM.md §13.3): a 48 dp square with `large` corners on `primary`, the
-            // placeholder colors of a selected row.
-            val avatarSize = MaterialTheme.sizes.headerAction
-            IconButton(
-                onClick = { actions?.openAccount?.invoke() },
-                modifier =
-                    menuModifier
-                        .size(avatarSize)
-                        .semantics { contentDescription = label }
-                        .testTag(CHAT_LIST_ACCOUNT_TEST_TAG),
-                shapes =
-                    IconButtonShapes(
-                        shape = MaterialTheme.shapes.large,
-                        pressedShape = MaterialTheme.shapes.medium,
-                    ),
-            ) {
-                val shown = account
-                if (shown != null) {
-                    Avatar(
-                        photo = shown.photo,
-                        name = shown.name.resolve(),
-                        id = shown.id,
-                        size = avatarSize,
-                        shape = AvatarShape.Circle,
-                        onSelection = true,
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(UiR.drawable.ic_person_filled),
-                        contentDescription = null,
-                        modifier = Modifier.size(MaterialTheme.sizes.avatarExtraSmall),
-                    )
-                }
-            }
-        }
-    }
 }
 
 /**

@@ -69,6 +69,7 @@ import dev.purrsi.gram.core.ui.component.LocalTabReselection
 import dev.purrsi.gram.core.ui.component.LocalWebViewUpdateLauncher
 import dev.purrsi.gram.core.ui.component.NavigationBarVisibility
 import dev.purrsi.gram.core.ui.component.TabReselection
+import dev.purrsi.gram.core.ui.component.floatingNavigationBarHeight
 import dev.purrsi.gram.core.ui.component.floatingNavigationBarInsets
 import dev.purrsi.gram.core.ui.component.isCompactWindow
 import dev.purrsi.gram.core.ui.component.windowMargin
@@ -286,15 +287,28 @@ fun PurrsiApp(
                             val barVisible = showNavigation && currentTab != null && !navigationBarVisibility.isHidden
                             // What plays (NA-01), above the bar while it shows; the tabs' content clears it.
                             nowPlaying.AboveBar(barVisible, Modifier.align(Alignment.BottomCenter))
+                            // Telegram's structure: the new-chat FAB floats above the bar's end, in Purrsi's blue.
+                            val fabBottom =
+                                FloatingToolbarDefaults.ScreenOffset +
+                                    floatingNavigationBarHeight() +
+                                    MaterialTheme.spacing.medium
+                            BarNewChatButton(
+                                shown = barVisible && barTab == TopLevelDestination.Chats && !newChatOpen,
+                                onClick = openNewChat,
+                                modifier =
+                                    Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .windowInsetsPadding(WindowInsets.navigationBars)
+                                        .padding(bottom = fabBottom)
+                                        .padding(end = FloatingToolbarDefaults.ScreenOffset),
+                            )
                             FloatingNavigationBar(
                                 visible = barVisible,
                                 selected = barTab,
                                 // The bar shows only on a tab itself.
                                 onSelect = { navController.selectTab(it, currentTab, tabReselection) },
                                 accountMenu = accountMenu,
-                                newChat = {
-                                    BarPrimaryActions(barTab, newChatOpen, openNewChat, openNewContact)
-                                },
+                                newChat = { BarPrimaryActions(barTab, openNewContact) },
                                 modifier =
                                     Modifier
                                         .align(Alignment.BottomCenter)
