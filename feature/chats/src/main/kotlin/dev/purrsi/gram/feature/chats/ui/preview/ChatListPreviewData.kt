@@ -94,7 +94,7 @@ internal object ChatListPreviewData {
             ).copy(
                 title = UiText.resource(R.string.chat_saved_messages),
                 placeholderIcon = R.drawable.ic_bookmark_filled,
-                avatarShape = AvatarShape.SavedMessages,
+                avatarShape = AvatarShape.Circle,
             ),
             row(
                 id = 2,
@@ -116,7 +116,7 @@ internal object ChatListPreviewData {
                     ),
                 time = "9:12 AM",
                 unreadCount = 12,
-                avatarShape = AvatarShape.Group,
+                avatarShape = AvatarShape.Circle,
             ).copy(hasUnreadMention = true),
             row(
                 id = 4,
@@ -132,7 +132,7 @@ internal object ChatListPreviewData {
                 unreadCount = 1_204,
                 isMuted = true,
                 badge = TitleBadge.Verified,
-                avatarShape = AvatarShape.Channel,
+                avatarShape = AvatarShape.Circle,
             ),
             row(
                 id = 6,
@@ -154,7 +154,7 @@ internal object ChatListPreviewData {
                 preview = message("Send 1 coin, get 2 back!", contentIcon = R.drawable.ic_link),
                 time = "Mar 17",
                 badge = TitleBadge.Scam,
-                avatarShape = AvatarShape.Channel,
+                avatarShape = AvatarShape.Circle,
             ),
             row(
                 id = 9,
@@ -163,7 +163,7 @@ internal object ChatListPreviewData {
                 time = "Mar 2",
                 isMarkedAsUnread = true,
                 // A forum: its avatar is a rounded square, and it names its newest topics above the preview.
-                avatarShape = AvatarShape.RoundedSquare,
+                avatarShape = AvatarShape.Circle,
             ).copy(
                 topics =
                     persistentListOf(
@@ -249,7 +249,7 @@ internal object ChatListPreviewData {
                         preview = message("Purrsi 1.2 beta is out"),
                         time = "9:30 AM",
                         unreadCount = 1,
-                        avatarShape = AvatarShape.Channel,
+                        avatarShape = AvatarShape.Circle,
                     ),
                     // A forum: its badge counts its topics with unread messages, not the messages.
                     row(
@@ -258,7 +258,7 @@ internal object ChatListPreviewData {
                         preview = message("Pager swipe feels great", UiText.Plain("Riya")),
                         time = "9:02 AM",
                         unreadCount = 57,
-                        avatarShape = AvatarShape.RoundedSquare,
+                        avatarShape = AvatarShape.Circle,
                     ).copy(
                         unreadTopicCount = 3,
                         topics =
@@ -274,7 +274,7 @@ internal object ChatListPreviewData {
                         title = "Moderators",
                         preview = message("Approved 3 join requests", UiText.Plain("Sahil")),
                         time = "Yesterday",
-                        avatarShape = AvatarShape.Group,
+                        avatarShape = AvatarShape.Circle,
                     ),
                 )
             val androidDevs =
@@ -287,7 +287,7 @@ internal object ChatListPreviewData {
                             time = "Mon",
                             unreadCount = 3,
                             isMuted = true,
-                            avatarShape = AvatarShape.Group,
+                            avatarShape = AvatarShape.Circle,
                         )
                     }.toImmutableList()
             val communities =
@@ -400,7 +400,7 @@ internal object ChatListPreviewData {
                             preview = message("Spenzia's public launch is moving to 1 December"),
                             time = "2:32 PM",
                             isMuted = true,
-                            avatarShape = AvatarShape.Channel,
+                            avatarShape = AvatarShape.Circle,
                         ).copy(keyword = "launch"),
                         row(
                             id = 42,
@@ -408,7 +408,7 @@ internal object ChatListPreviewData {
                             preview = message("0.9.4 rollout is at 50%", UiText.Plain("Arjun")),
                             time = "1:05 PM",
                             unreadCount = 3,
-                            avatarShape = AvatarShape.Group,
+                            avatarShape = AvatarShape.Circle,
                         ).copy(keyword = "0.9.4"),
                         row(
                             id = 43,
@@ -416,7 +416,7 @@ internal object ChatListPreviewData {
                             preview = message("Purrsi Pro lifetime deal is back"),
                             time = "11:40 AM",
                             isMuted = true,
-                            avatarShape = AvatarShape.Channel,
+                            avatarShape = AvatarShape.Circle,
                         ).copy(keyword = "Purrsi"),
                     ),
                 ),

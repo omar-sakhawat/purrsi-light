@@ -84,7 +84,7 @@ internal object SearchPreviewData {
     val chats =
         persistentListOf(
             chat(2, "Ada Lovelace", username("ada"), isOnline = true),
-            chat(-100_3, "Ada's Book Club", members(1_204, "1,204"), isMuted = true, shape = AvatarShape.Group),
+            chat(-100_3, "Ada's Book Club", members(1_204, "1,204"), isMuted = true, shape = AvatarShape.Circle),
         )
 
     private val contacts = persistentListOf(chat(4, "Adam Sedgwick", username("sedgwick")))
@@ -96,7 +96,7 @@ internal object SearchPreviewData {
                 "Ada Developers",
                 username("adadevs"),
                 badge = TitleBadge.Verified,
-                shape = AvatarShape.Channel,
+                shape = AvatarShape.Circle,
             ),
         )
 
@@ -116,7 +116,7 @@ internal object SearchPreviewData {
                 preview = UiText.Plain("…next month we read the letters Ada wrote to Babbage about the engine"),
                 date = "Mon",
                 sender = "Grace",
-                shape = AvatarShape.Group,
+                shape = AvatarShape.Circle,
             ),
             message(
                 chatId = -100_7,
@@ -130,7 +130,7 @@ internal object SearchPreviewData {
                     ),
                 date = "Mar 17",
                 badge = TitleBadge.Verified,
-                shape = AvatarShape.Channel,
+                shape = AvatarShape.Circle,
             ),
         )
 
@@ -143,7 +143,7 @@ internal object SearchPreviewData {
                 "Analytical Society",
                 username("analytical"),
                 badge = TitleBadge.Verified,
-                shape = AvatarShape.Channel,
+                shape = AvatarShape.Circle,
             ),
         )
 
@@ -288,7 +288,7 @@ internal object SearchPreviewData {
                             preview = UiText.Plain("Android 17 is here: adaptive layouts by default and more"),
                             date = "9:12 AM",
                             badge = TitleBadge.Verified,
-                            shape = AvatarShape.Channel,
+                            shape = AvatarShape.Circle,
                         ),
                         message(
                             chatId = -100_22,
@@ -299,7 +299,7 @@ internal object SearchPreviewData {
                                     "Material 3 Expressive on Android: what changed in the motion scheme",
                                 ),
                             date = "Mon",
-                            shape = AvatarShape.Channel,
+                            shape = AvatarShape.Circle,
                         ),
                     ),
                 ),

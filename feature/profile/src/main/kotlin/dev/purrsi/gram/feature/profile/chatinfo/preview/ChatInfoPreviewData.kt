@@ -95,7 +95,7 @@ object ChatInfoPreviewData {
                     photo = null,
                     status = UiText.Plain("Public group · 1,024 members"),
                     isVerified = true,
-                    avatarShape = AvatarShape.Group,
+                    avatarShape = AvatarShape.Circle,
                 ),
             kind = GroupKind.Supergroup,
             description =
@@ -126,7 +126,7 @@ object ChatInfoPreviewData {
                     name = UiText.Plain("Compose Weekly"),
                     photo = null,
                     status = UiText.Plain("Private channel · 18,302 subscribers"),
-                    avatarShape = AvatarShape.Channel,
+                    avatarShape = AvatarShape.Circle,
                 ),
             kind = GroupKind.Channel,
             description = FormattedText("What changed in Jetpack Compose this week.", persistentListOf()),

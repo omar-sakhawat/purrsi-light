@@ -137,7 +137,7 @@ class RemindersViewModelTest {
             assertEquals(listOf(2L, 1L), upcoming.map { it.messageId })
             with(upcoming.first()) {
                 assertEquals("Trip", chatTitle)
-                assertEquals(AvatarShape.Group, avatarShape)
+                assertEquals(AvatarShape.Circle, avatarShape)
                 assertEquals(
                     UiText.resource(
                         R.string.reminders_preview_sender,

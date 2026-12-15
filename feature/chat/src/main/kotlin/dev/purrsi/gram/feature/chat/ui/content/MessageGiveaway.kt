@@ -258,7 +258,7 @@ private fun ChannelChip(
                 id = channel.id,
                 size = MaterialTheme.sizes.avatarBadge,
                 placeholderIcon = channel.placeholderIcon,
-                shape = AvatarShape.Channel,
+                shape = AvatarShape.Circle,
             )
         },
         colors = AssistChipDefaults.assistChipColors(containerColor = colors.block, labelColor = colors.blockContent),

@@ -66,7 +66,7 @@ class WidgetReplyViewModelTest {
             val state = viewModel().state.value
 
             assertEquals("Trip", state.title)
-            assertEquals(AvatarShape.Group, state.shape)
+            assertEquals(AvatarShape.Circle, state.shape)
         }
 
     @Test

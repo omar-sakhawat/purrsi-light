@@ -97,8 +97,8 @@ class WidgetChatPickerViewModelTest {
                 viewModel.state.value.chats
                     .orEmpty()
             assertEquals(listOf(TRIP, CAFE, ME), shown.map { it.id })
-            assertEquals(AvatarShape.Group, shown.first().shape)
-            assertEquals(AvatarShape.SavedMessages, shown.last().shape)
+            assertEquals(AvatarShape.Circle, shown.first().shape)
+            assertEquals(AvatarShape.Circle, shown.last().shape)
             assertEquals(UiR.string.chat_saved_messages, shown.last().titleRes)
         }
 

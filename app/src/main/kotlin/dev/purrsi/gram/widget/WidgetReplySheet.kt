@@ -234,7 +234,7 @@ private const val FIELD_LINES = 5
 private fun WidgetReplySheetPreview() {
     PurrsiPreview {
         WidgetReplySheet(
-            WidgetReplyState(chatId = 1, title = "Trip — Coorg 2026", shape = AvatarShape.Group),
+            WidgetReplyState(chatId = 1, title = "Trip — Coorg 2026", shape = AvatarShape.Circle),
             rememberTextFieldState("Booked it!"),
             {},
             {},

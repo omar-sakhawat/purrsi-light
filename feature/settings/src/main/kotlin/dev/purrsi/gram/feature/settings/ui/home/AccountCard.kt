@@ -137,7 +137,7 @@ private fun CardAvatar(account: AccountUiModel) {
             id = account.userId,
             size = sizes.experimentalAccountAvatar,
             // The group shape's Cookie9Sided, as the owner's board draws the account.
-            shape = AvatarShape.Group,
+            shape = AvatarShape.Circle,
         )
         Icon(
             painter = painterResource(UiR.drawable.ic_photo_camera_filled),

@@ -134,7 +134,7 @@ private fun CommunityAvatar(entry: CommunityEntry) {
         name = entry.name,
         id = entry.id,
         size = MaterialTheme.sizes.avatarRow,
-        shape = AvatarShape.Community,
+        shape = AvatarShape.Circle,
     )
 }
 

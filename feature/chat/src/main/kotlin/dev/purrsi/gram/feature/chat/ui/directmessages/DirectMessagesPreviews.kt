@@ -30,7 +30,7 @@ internal object DirectMessagesPreviewData {
                         4,
                     ),
                 ),
-            avatarShape = AvatarShape.Channel,
+            avatarShape = AvatarShape.Circle,
         )
 
     private fun row(

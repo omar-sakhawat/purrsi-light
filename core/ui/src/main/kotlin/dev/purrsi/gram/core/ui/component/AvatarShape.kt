@@ -17,14 +17,14 @@ import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.rectangle
 
 /**
- * The shape of a chat's avatar (`docs/DESIGN_SYSTEM.md` §2.2, §4, §8; owner decision 2026-11-06), the one rule every
- * place that shows a chat's avatar follows: the chat list, search, the forward and share sheets, the conversation's
- * title, the info page's header and the home screen widget.
+ * The shape of a chat's avatar (`docs/DESIGN_SYSTEM.md` §2.2, §4, §8), the one rule every place that shows a chat's
+ * avatar follows: the chat list, search, the forward and share sheets, the conversation's title, the info page's
+ * header and the home screen widget.
  *
- * It names what the chat is, which the composable turns into a shape ([toShape], [rememberPolygon], §13.2): people
- * stay circles, groups take `MaterialShapes.Cookie9Sided`, channels `MaterialShapes.Cookie6Sided` and Saved Messages
- * `MaterialShapes.Clover4Leaf` (Owner decision to confirm (2026-11-07): it differs from the 2026-11-06 decision of
- * circles for every chat), forums a rounded square.
+ * Since the owner's 2026-12-15 decision to match Telegram 12.4, every chat's avatar is a **circle** —
+ * [ofChat] returns [Circle] for all of them. The other values (groups' `Cookie9Sided`, channels' `Cookie6Sided',
+ * Saved Messages' `Clover4Leaf`, forums' rounded square, communities' `Sunny`) stay only where code or tests still
+ * name them; new places should draw [Circle].
  */
 @Immutable
 enum class AvatarShape {
@@ -49,22 +49,15 @@ enum class AvatarShape {
 
     companion object {
         /**
-         * The shape of a chat's avatar: a rounded square for a forum ([isForum], td_api.tl `supergroup.is_forum`), and
-         * otherwise what the chat is ([isGroup], [isChannel], [isSavedMessages]); a circle for people and bots.
+         * The shape of a chat's avatar: always a [Circle] (owner decision 2026-12-15, matching Telegram 12.4).
+         * The parameters stay for their callers, describing the chat; none of them changes the shape.
          */
         fun ofChat(
             isForum: Boolean,
             isGroup: Boolean = false,
             isChannel: Boolean = false,
             isSavedMessages: Boolean = false,
-        ): AvatarShape =
-            when {
-                isForum -> RoundedSquare
-                isSavedMessages -> SavedMessages
-                isChannel -> Channel
-                isGroup -> Group
-                else -> Circle
-            }
+        ): AvatarShape = Circle
     }
 }
 

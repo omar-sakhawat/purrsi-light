@@ -227,10 +227,10 @@ private fun PickerSearchField(
 /** The picker's preview data: the board's chats. */
 internal val WidgetPickerPreviewChats =
     persistentListOf(
-        WidgetPickerChat(1, "Trip — Coorg 2026", null, AvatarShape.Group),
+        WidgetPickerChat(1, "Trip — Coorg 2026", null, AvatarShape.Circle),
         WidgetPickerChat(2, "Meera Iyer", null, AvatarShape.Circle),
-        WidgetPickerChat(3, "Purrsi Beta", null, AvatarShape.Channel),
-        WidgetPickerChat(4, "Me", null, AvatarShape.SavedMessages, UiR.drawable.ic_bookmark_filled),
+        WidgetPickerChat(3, "Purrsi Beta", null, AvatarShape.Circle),
+        WidgetPickerChat(4, "Me", null, AvatarShape.Circle, UiR.drawable.ic_bookmark_filled),
     )
 
 @Preview

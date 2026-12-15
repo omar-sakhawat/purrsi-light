@@ -361,7 +361,7 @@ private fun headerOf(
         photo = chat.photo,
         placeholderIcon = null,
         subtitle = ChatSubtitle.Status(subtitle),
-        avatarShape = AvatarShape.RoundedSquare,
+        avatarShape = AvatarShape.Circle,
     )
 }
 

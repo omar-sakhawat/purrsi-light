@@ -290,7 +290,7 @@ private fun DirectMessagesTopic.toRow(
             name = name,
             photo = user?.profilePhoto ?: chat?.photo,
             avatarId = (sender as? MessageSender.User)?.userId ?: (sender as MessageSender.Chat).chatId,
-            avatarShape = if (chat != null) AvatarShape.Channel else AvatarShape.Circle,
+            avatarShape = if (chat != null) AvatarShape.Circle else AvatarShape.Circle,
             preview =
                 lastMessage?.let { last ->
                     messagePreviewText(last, people.myUserId) { who ->
@@ -322,6 +322,6 @@ private fun headerOf(
         photo = chat.photo,
         placeholderIcon = null,
         subtitle = ChatSubtitle.Status(subtitle),
-        avatarShape = AvatarShape.Channel,
+        avatarShape = AvatarShape.Circle,
     )
 }

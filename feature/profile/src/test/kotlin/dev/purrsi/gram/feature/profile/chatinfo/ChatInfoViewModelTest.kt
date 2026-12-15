@@ -119,8 +119,8 @@ class ChatInfoViewModelTest : GroupViewModelTest() {
                 assertEquals(R.string.chat_info_status, status.id)
                 assertEquals(UiText.resource(R.string.chat_info_public_group), status.args[0])
                 assertEquals(GroupKind.Supergroup, kind)
-                // A group's avatar takes its kind's shape (board 24e).
-                assertEquals(AvatarShape.Group, header.avatarShape)
+                // Every chat's avatar is a circle (owner decision 2026-12-15, matching Telegram).
+                assertEquals(AvatarShape.Circle, header.avatarShape)
                 assertEquals("https://t.me/rustberlin", link?.url)
                 assertEquals("Meetups", description?.text)
                 assertEquals(1_024, members?.totalCount)

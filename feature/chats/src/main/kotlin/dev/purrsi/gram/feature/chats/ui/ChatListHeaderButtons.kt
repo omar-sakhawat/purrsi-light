@@ -159,7 +159,7 @@ internal fun HeaderAccountButton(
                         name = shown.name.resolve(),
                         id = shown.id,
                         size = avatarSize,
-                        shape = AvatarShape.RoundedSquare,
+                        shape = AvatarShape.Circle,
                         onSelection = true,
                     )
                 } else {

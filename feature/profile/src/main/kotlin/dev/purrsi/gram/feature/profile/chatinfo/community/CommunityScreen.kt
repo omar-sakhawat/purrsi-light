@@ -254,7 +254,7 @@ private fun CommunityHeaderBlock(
             name = name,
             id = header.id,
             size = MaterialTheme.sizes.avatarLarge,
-            shape = AvatarShape.Community,
+            shape = AvatarShape.Circle,
         )
         Column(
             modifier = Modifier.semantics(mergeDescendants = true) { heading() },
