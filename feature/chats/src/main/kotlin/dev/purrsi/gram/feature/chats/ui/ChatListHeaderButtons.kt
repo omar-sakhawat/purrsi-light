@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -117,6 +119,58 @@ internal fun HeaderSearchPill(
             }
         }
     }
+}
+
+/**
+ * The overflow menu's items after Mentions — Drafts, Unanswered, Downloads and the signed-in user's profile —
+ * as menu rows; [close] dismisses the menu before an item opens its page.
+ */
+@Composable
+private fun OverflowMenuTail(
+    summary: () -> ChatListSummary,
+    actions: ChatListHeaderActions?,
+    close: () -> Unit,
+) {
+    if (LocalChatSwipes.current.draftsButton && summary().hasDrafts) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.drafts_title)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_description), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openDrafts?.invoke()
+            },
+        )
+    }
+    if (summary().hasUnanswered) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.unanswered_title)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_reply), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openUnanswered?.invoke()
+            },
+        )
+    }
+    val downloads = LocalHeaderDownloads.current
+    if (downloads() != HeaderDownloads.Hidden) {
+        val resources = LocalResources.current
+        DropdownMenuItem(
+            text = { Text(downloadsLabel(downloads(), resources)) },
+            leadingIcon = { Icon(painterResource(UiR.drawable.ic_download), contentDescription = null) },
+            onClick = {
+                close()
+                actions?.openDownloads?.invoke()
+            },
+        )
+    }
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.chat_list_your_profile)) },
+        leadingIcon = { Icon(painterResource(UiR.drawable.ic_person_filled), contentDescription = null) },
+        onClick = {
+            close()
+            actions?.openAccount?.invoke()
+        },
+    )
 }
 
 /**

@@ -357,57 +357,6 @@ private fun HeaderOverflowMenu(
     }
 }
 
-/**
- * The overflow menu's items after Mentions — Drafts, Unanswered, Downloads and the signed-in user's profile —
- * as menu rows; [close] dismisses the menu before an item opens its page.
- */
-@Composable
-private fun OverflowMenuTail(
-    summary: () -> ChatListSummary,
-    actions: ChatListHeaderActions?,
-    close: () -> Unit,
-) {
-    if (LocalChatSwipes.current.draftsButton && summary().hasDrafts) {
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.drafts_title)) },
-            leadingIcon = { Icon(painterResource(UiR.drawable.ic_description), contentDescription = null) },
-            onClick = {
-                close()
-                actions?.openDrafts?.invoke()
-            },
-        )
-    }
-    if (summary().hasUnanswered) {
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.unanswered_title)) },
-            leadingIcon = { Icon(painterResource(UiR.drawable.ic_reply), contentDescription = null) },
-            onClick = {
-                close()
-                actions?.openUnanswered?.invoke()
-            },
-        )
-    }
-    val downloads = LocalHeaderDownloads.current
-    if (downloads() != HeaderDownloads.Hidden) {
-        val resources = LocalResources.current
-        DropdownMenuItem(
-            text = { Text(downloadsLabel(downloads(), resources)) },
-            leadingIcon = { Icon(painterResource(UiR.drawable.ic_download), contentDescription = null) },
-            onClick = {
-                close()
-                actions?.openDownloads?.invoke()
-            },
-        )
-    }
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.chat_list_your_profile)) },
-        leadingIcon = { Icon(painterResource(UiR.drawable.ic_person_filled), contentDescription = null) },
-        onClick = {
-            close()
-            actions?.openAccount?.invoke()
-        },
-    )
-}
 
 /**
  * An action of a top bar: a `FilledTonalIconButton` showing [icon], named [label] in its plain tooltip (on a long
