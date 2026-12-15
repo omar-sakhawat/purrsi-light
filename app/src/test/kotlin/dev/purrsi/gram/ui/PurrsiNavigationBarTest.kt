@@ -131,7 +131,10 @@ class PurrsiNavigationBarTest {
         assertEquals(measured, NavigationLabelWidths.widthPx(firstFrame) { error("measured again") })
     }
 
+    // A medium window: on a phone the four labels plus the in-bar button do not fit side by side (the Chats
+// tab's New chat floats above the bar instead, so its pill is centred there; see the shell's FAB).
     @Test
+    @Config(qualifiers = "w500dp-h900dp-xxhdpi")
     fun `the pill stays centred with New chat beside it, or moves toward the start by what the button misses`() {
         composeRule.setContent {
             PurrsiTheme(dynamicColor = false) {

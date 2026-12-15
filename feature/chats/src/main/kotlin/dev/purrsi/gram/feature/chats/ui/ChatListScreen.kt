@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -184,7 +185,15 @@ internal fun ChatListScreen(
             topBar = {
                 ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions)
             },
-            snackbarHost = { SnackbarHost(snackbarHostState) },
+            snackbarHost = {
+                SnackbarHost(snackbarHostState) { data ->
+                    // Above the shell's new-chat FAB, which floats over this screen's end and would cover the
+                    // snackbar's action (as Material's Scaffold raises a snackbar over its floating action button).
+                    val fabRoom =
+                        MaterialTheme.sizes.floatingNavigationBar + MaterialTheme.spacing.medium
+                    Snackbar(data, Modifier.padding(bottom = fabRoom))
+                }
+            },
             contentWindowInsets = insets,
         ) { innerPadding ->
             ChatListBody(

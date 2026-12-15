@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -97,11 +98,9 @@ class PseudoLocaleScreenshotTest {
 
     private fun captureSettings() {
         showApp()
-        // Settings is the third tab of the four (Chats, Contacts, Settings, Profile), found by its place:
-        // the pseudo-locale rewrites every label, so the text cannot name it.
-        composeRule.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).let { tabs ->
-            tabs[SETTINGS_TAB_INDEX].performClick()
-        }
+        // Settings, by the tab's test tag: the pseudo-locale rewrites every label, and the folder tabs are
+        // tabs of their own, so neither the text nor the place can name it.
+        composeRule.onNodeWithTag("nav_settings").performClick()
         waitForText(SettingsR.string.settings_appearance)
         composeRule.onRoot().captureRoboImage()
     }
@@ -114,8 +113,6 @@ class PseudoLocaleScreenshotTest {
     }
 
     private companion object {
-        /** Chats, Contacts, Settings, Profile. */
-        const val SETTINGS_TAB_INDEX = 2
         const val TIMEOUT_MILLIS = 5_000L
     }
 }
