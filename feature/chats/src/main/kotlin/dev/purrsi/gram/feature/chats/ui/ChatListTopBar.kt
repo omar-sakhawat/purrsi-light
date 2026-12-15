@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.chats.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
@@ -17,8 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Badge
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
@@ -73,7 +75,6 @@ import dev.purrsi.gram.core.ui.component.tabHeaderActionSize
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
-import dev.purrsi.gram.core.ui.theme.unreadBadgeColors
 import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.feature.chats.navigation.ChatListHeaderActions
 import dev.purrsi.gram.feature.chats.ui.focus.LocalChatListFocus
@@ -150,6 +151,8 @@ internal fun ChatListTopBar(
     val selectedCount = state.selectedCount
     val connection = state.connection
     val focus = LocalChatListFocus.current
+    // Which title rows can show: flips only as collapse starts or ends, not per scrolled pixel.
+    val titles = rememberTwoRowTitles(scrollBehavior)
     // Room for the Focus pill below the status line, growing and shrinking with it on the scheme's spring: its touch
     // target's height, or more where its label takes two lines (large font scales).
     val pillShows by remember(focus) { derivedStateOf { focus?.pill?.invoke() != null } }
@@ -197,19 +200,18 @@ internal fun ChatListTopBar(
                 navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
                 actions = {
                     if (selectedCount == null) {
-                        state.hiddenArchive?.let { HiddenArchiveButton(it, onOpenArchive) }
-                        HeaderMentionsButton(summary, onClick = { actions?.openMentions?.invoke() })
-                        if (LocalChatSwipes.current.draftsButton) {
-                            HeaderDraftsButton(summary, onClick = { actions?.openDrafts?.invoke() })
-                        }
-                        HeaderUnansweredButton(summary, onClick = { actions?.openUnanswered?.invoke() })
-                        HeaderDownloadsButton(onClick = { actions?.openDownloads?.invoke() })
-                        HeaderSearchButton(actions)
+                        // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
+                        if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
                         HeaderAccountButton(summary, actions)
+                        HeaderOverflowMenu(state, summary, actions, onOpenArchive)
                     }
                 },
                 subtitleExtraHeight = pillRoom,
             )
+            // The search field under the title while it shows, as Telegram's chat list has it.
+            if (selectedCount == null) {
+                HeaderSearchPill(actions, shown = titles.shows(expanded = true))
+            }
         }
     }
 }
@@ -303,37 +305,94 @@ private fun SelectionTitle(
 }
 
 /**
- * The archive while its row is hidden: a [TopBarAction] with the archive symbol, its unread chats in a `secondary`
- * badge, muted beside the chats' `primary` ones as the row's is. Screen readers hear "Archived chats, 2 unread chats".
+ * The header's overflow menu (Telegram 12.4): everything its actions used to show as buttons — the archive while
+ * its row is hidden, Mentions & replies with its count, Drafts, Unanswered, Downloads and the signed-in user's
+ * profile — behind a `⋮` button, so the bar's only actions are the menu and, once collapsed, search.
  */
 @Composable
-private fun HiddenArchiveButton(
-    archive: ArchiveEntry,
-    onClick: () -> Unit,
+private fun HeaderOverflowMenu(
+    state: ChatListTopBarState,
+    summary: () -> ChatListSummary,
+    actions: ChatListHeaderActions?,
+    onOpenArchive: () -> Unit,
 ) {
-    val title = stringResource(R.string.chat_list_archived_chats)
-    val resources = LocalResources.current
-    val count = archive.unreadCount
-    TopBarAction(
-        label = title,
-        onClick = onClick,
-        description = {
-            if (count > 0) {
-                val unread = resources.getQuantityString(R.plurals.chat_list_a11y_unread_chats, count, count)
-                resources.getString(R.string.chat_list_a11y_tab, title, unread)
-            } else {
-                title
+    val label = stringResource(R.string.chat_list_more)
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }, shapes = IconButtonDefaults.shapes()) {
+            Icon(painterResource(UiR.drawable.ic_more_vert), contentDescription = label)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            if (state.hiddenArchive != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.chat_list_archived_chats)) },
+                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_archive), contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        onOpenArchive()
+                    },
+                )
             }
-        },
-        badge = {
-            if (count > 0) {
-                // Muted, as the archive row's badge, on the button's secondaryContainer as on a selected row.
-                val (container, content) =
-                    MaterialTheme.colorScheme.unreadBadgeColors(muted = true, onSelectedRow = true)
-                Badge(containerColor = container, contentColor = content) { Text(unreadCountText(count)) }
+            val mentions = summary().mentionChats
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.mentions_title)) },
+                leadingIcon = { Icon(painterResource(UiR.drawable.ic_alternate_email), contentDescription = null) },
+                trailingIcon = {
+                    if (mentions > 0) {
+                        Text(
+                            text = unreadCountText(mentions),
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                },
+                onClick = {
+                    expanded = false
+                    actions?.openMentions?.invoke()
+                },
+            )
+            if (LocalChatSwipes.current.draftsButton && summary().hasDrafts) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.drafts_title)) },
+                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_description), contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        actions?.openDrafts?.invoke()
+                    },
+                )
             }
-        },
-    ) { Icon(painterResource(UiR.drawable.ic_archive), contentDescription = null) }
+            if (summary().hasUnanswered) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.unanswered_title)) },
+                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_reply), contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        actions?.openUnanswered?.invoke()
+                    },
+                )
+            }
+            val downloads = LocalHeaderDownloads.current
+            if (downloads() != HeaderDownloads.Hidden) {
+                val resources = LocalResources.current
+                DropdownMenuItem(
+                    text = { Text(downloadsLabel(downloads(), resources)) },
+                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_download), contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        actions?.openDownloads?.invoke()
+                    },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.chat_list_your_profile)) },
+                leadingIcon = { Icon(painterResource(UiR.drawable.ic_person_filled), contentDescription = null) },
+                onClick = {
+                    expanded = false
+                    actions?.openAccount?.invoke()
+                },
+            )
+        }
+    }
 }
 
 /**

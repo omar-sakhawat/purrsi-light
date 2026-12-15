@@ -5,7 +5,12 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
@@ -16,6 +21,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
@@ -25,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
@@ -35,8 +42,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.AvatarShape
+import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.theme.sizes
+import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.transition.LocalNavAnimatedVisibilityScope
 import dev.purrsi.gram.core.ui.transition.ProvideNavAnimatedVisibilityScope
 import dev.purrsi.gram.feature.chats.R
@@ -64,6 +73,43 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
                 modifier = transform.testTag(CHAT_LIST_SEARCH_TEST_TAG),
                 icon = icon,
             )
+        }
+    }
+}
+
+/**
+ * The header's search field (Telegram 12.4): a full-width pill under the title while the bar is expanded, opening
+ * global search ([ChatListHeaderActions.openSearch]) on a tap, gone once the bar collapses (where the search button
+ * shows instead). [shown] comes from the bar's own titles, so it flips only when collapse starts or ends.
+ */
+@Composable
+internal fun HeaderSearchPill(
+    actions: ChatListHeaderActions?,
+    shown: Boolean,
+) {
+    val label = stringResource(R.string.chat_list_search)
+    AnimatedVisibility(visible = shown, enter = fadeIn(), exit = fadeOut()) {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = windowMargin()),
+        ) {
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable { actions?.openSearch?.invoke() }
+                        .padding(
+                            horizontal = MaterialTheme.spacing.medium,
+                            vertical = MaterialTheme.spacing.small,
+                        ),
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(painterResource(UiR.drawable.ic_search), contentDescription = null)
+                Text(label, maxLines = 1, style = MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }
