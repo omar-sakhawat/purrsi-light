@@ -1,0 +1,53 @@
+name: Ship APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the newest debug APK artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts?name=purrsi-foss-debug&per_page=1" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['artifacts'][0]['id'])")
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$RID/zipball" -o apk.zip
+          unzip -q apk.zip "*arm64*"
+          APK=$(find . -name "*arm64*.apk" | head -1)
+          cp "$APK" purrsi-foss-debug-arm64.apk
+          ls -la purrsi-foss-debug-arm64.apk
+
+      - name: Upload to the debug-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          RID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$API/releases/tags/debug-latest" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('id',''))" || true)
+          if [ -z "$RID" ]; then
+            RID=$(curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" "$API/releases" \
+              -d '{"tag_name":"debug-latest","name":"Debug APK (latest)","prerelease":true,"body":"Latest debug build with the Telegram 12.4-style redesign."}' \
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          fi
+          # Replace a previous asset with the same name.
+          AID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$API/releases/$RID/assets" \
+            | python3 -c "import json,sys; a=[x for x in json.load(sys.stdin) if x['name']=='purrsi-foss-debug-arm64.apk']; print(a[0]['id'] if a else '')")
+          if [ -n "$AID" ]; then
+            curl -s -X DELETE -H "Authorization: Bearer $GH_TOKEN" "$API/releases/assets/$AID" > /dev/null
+          fi
+          UP=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$API/releases/$RID" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['upload_url'].split('{')[0])")
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary @purrsi-foss-debug-arm64.apk \
+            "$UP?name=purrsi-foss-debug-arm64.apk" \
+            | python3 -c "import json,sys; print('DOWNLOAD:', json.load(sys.stdin)['browser_download_url'])"
