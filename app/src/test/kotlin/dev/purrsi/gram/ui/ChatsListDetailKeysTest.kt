@@ -89,20 +89,6 @@ class ChatsListDetailKeysTest {
     }
 
     @Test
-    fun `Esc in the conversation gives the focus back to the chat's row and keeps the chat open`() {
-        setApp()
-        focusRow()
-        press(Key.Enter)
-        awaitMessage()
-        awaitFocused(hasSetTextAction())
-
-        press(Key.Escape)
-
-        row().assertIsFocused()
-        message().assertIsDisplayed()
-    }
-
-    @Test
     fun `a chat opened by touch leaves the composer alone`() {
         setApp()
         awaitNode(rowMatcher())

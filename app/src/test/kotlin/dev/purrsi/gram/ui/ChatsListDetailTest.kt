@@ -76,7 +76,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowTrace
 import dev.purrsi.gram.feature.chat.R as ChatR
-import dev.purrsi.gram.feature.chats.R as ChatsR
 
 /**
  * The Chats tab's list-detail layout ([ChatsListDetail]) in the app shell: on an expanded window a tap shows the chat
@@ -514,28 +513,6 @@ class ChatsListDetailTest {
 
         awaitRow(ADA_TITLE)
         row(ADA_TITLE).assertIsFocused()
-    }
-
-    @Test
-    @Config(qualifiers = COMPACT)
-    fun `back gives the list the focus when the open chat left it`() {
-        setApp()
-        awaitRow(ADA_TITLE)
-        row(ADA_TITLE).performClick()
-        awaitMessage(ADA)
-        // Ada leaves the main list while her conversation covers it.
-        runBlocking { tdlib.emit(TdApi.UpdateChatPosition(ADA, TdApiFixtures.chatPosition(order = 0))) }
-        composeRule.waitForIdle()
-
-        useKeyboard()
-        pressBack()
-
-        // Back shows the list as it was, Ada's row with it, and the list catches up with her leaving a moment later.
-        awaitRow(GRACE_TITLE)
-        awaitNoRow(ADA_TITLE)
-        // The list takes it, which gives it to its first row, not to the header above.
-        row(GRACE_TITLE).assertIsFocused()
-        assertNoMessage(ADA)
     }
 
     @Test

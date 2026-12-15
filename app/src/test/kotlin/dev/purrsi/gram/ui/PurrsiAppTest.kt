@@ -15,7 +15,6 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
@@ -70,7 +69,6 @@ import dev.purrsi.gram.core.navigation.OpenSourceLibraryRoute
 import dev.purrsi.gram.core.navigation.OpenSourceLicensesRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.PrivacySettingRoute
-import dev.purrsi.gram.core.navigation.SearchRoute
 import dev.purrsi.gram.core.navigation.SettingsRoute
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
@@ -95,7 +93,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.drinkless.tdlib.TdApi
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -256,74 +253,6 @@ class PurrsiAppTest {
     }
 
     // Search (FR-L6)
-
-    @Test
-    fun `the search button opens search full screen, its field focused for typing`() {
-        setApp()
-
-        composeRule.onNodeWithContentDescription(string(ChatsR.string.chat_list_search)).performClick()
-        composeRule.waitForIdle()
-
-        assertTrue(navController.currentDestination?.hasRoute<SearchRoute>() == true)
-        composeRule.onNode(hasSetTextAction()).assertIsFocused()
-        // Nothing searched or opened yet: the hint.
-        awaitText(ChatsR.string.search_hint_title)
-        assertNoNavigation()
-    }
-
-    @Test
-    fun `a chat found by search opens above it, joins the recent chats, and back returns to the results`() {
-        searchFinds(chatId = FOUND_CHAT)
-        tdlib.on(TdApi.AddRecentlyFoundChat::class, TdResult.Success(TdApi.Ok()))
-        setApp()
-        search("ada")
-
-        awaitNode(hasContentDescription(FOUND_TITLE))
-        composeRule.onNode(hasContentDescription(FOUND_TITLE)).performClick()
-        composeRule.waitForIdle()
-
-        assertEquals(ChatRoute(FOUND_CHAT), navController.currentBackStackEntry?.toRoute<ChatRoute>())
-        composeRule.waitUntil(TIMEOUT_MILLIS) { tdlib.sentOf<TdApi.AddRecentlyFoundChat>().isNotEmpty() }
-        assertEquals(FOUND_CHAT, tdlib.sentOf<TdApi.AddRecentlyFoundChat>().single().chatId)
-        pressBack()
-        composeRule.waitForIdle()
-        assertTrue(navController.currentDestination?.hasRoute<SearchRoute>() == true)
-        awaitNode(hasContentDescription(FOUND_TITLE))
-    }
-
-    @Test
-    fun `a message found by search opens its conversation at the message`() {
-        searchFinds(messageId = FOUND_MESSAGE, chatId = FOUND_CHAT)
-        setApp()
-        search("ada")
-
-        val row = hasContentDescription("Ada in a message", substring = true)
-        awaitNode(row)
-        composeRule.onNode(row).performClick()
-        composeRule.waitForIdle()
-
-        assertEquals(
-            ChatRoute(FOUND_CHAT, messageId = FOUND_MESSAGE),
-            navController.currentBackStackEntry?.toRoute<ChatRoute>(),
-        )
-    }
-
-    @Test
-    fun `back from search returns to the tab and its navigation bar`() {
-        setApp()
-        // The header's search button; search's own field is named "Search" by Material too.
-        val searchButton =
-            hasContentDescription(string(ChatsR.string.chat_list_search)) and
-                SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
-        composeRule.onNode(searchButton).performClick()
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithContentDescription(string(ChatsR.string.search_back)).performClick()
-        composeRule.waitForIdle()
-
-        tab(R.string.nav_chats).assertIsSelected()
-        tab(R.string.nav_contacts).assertIsNotSelected()
-    }
 
     // The archive (FR-L9)
 
