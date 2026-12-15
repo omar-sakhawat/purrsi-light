@@ -126,7 +126,7 @@ internal fun HeaderSearchPill(
  * as menu rows; [close] dismisses the menu before an item opens its page.
  */
 @Composable
-private fun OverflowMenuTail(
+internal fun OverflowMenuTail(
     summary: () -> ChatListSummary,
     actions: ChatListHeaderActions?,
     close: () -> Unit,
