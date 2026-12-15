@@ -145,6 +145,42 @@
     <style name="Theme.Purrsi.Starting.Dark.Brown">
         <item name="windowSplashScreenBackground">@color/splash_brown_dark</item>
     </style>
+    <style name="Theme.Purrsi.Starting.SystemDarkPurple">
+        <item name="windowSplashScreenBackground">@color/splash_dark_purple_system</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.SystemDarkPurpleAmoled">
+        <item name="windowSplashScreenBackground">@color/splash_dark_purple_system_amoled</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Light.DarkPurple">
+        <item name="windowSplashScreenBackground">@color/splash_dark_purple_light</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Dark.DarkPurple">
+        <item name="windowSplashScreenBackground">@color/splash_dark_purple_dark</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.SystemDarkGray">
+        <item name="windowSplashScreenBackground">@color/splash_dark_gray_system</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.SystemDarkGrayAmoled">
+        <item name="windowSplashScreenBackground">@color/splash_dark_gray_system_amoled</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Light.DarkGray">
+        <item name="windowSplashScreenBackground">@color/splash_dark_gray_light</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Dark.DarkGray">
+        <item name="windowSplashScreenBackground">@color/splash_dark_gray_dark</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.SystemLightOrange">
+        <item name="windowSplashScreenBackground">@color/splash_light_orange_system</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.SystemLightOrangeAmoled">
+        <item name="windowSplashScreenBackground">@color/splash_light_orange_system_amoled</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Light.LightOrange">
+        <item name="windowSplashScreenBackground">@color/splash_light_orange_light</item>
+    </style>
+    <style name="Theme.Purrsi.Starting.Dark.LightOrange">
+        <item name="windowSplashScreenBackground">@color/splash_light_orange_dark</item>
+    </style>
     <style name="Theme.Purrsi.Starting.SystemMonochrome">
         <item name="windowSplashScreenBackground">@color/splash_monochrome_system</item>
     </style>

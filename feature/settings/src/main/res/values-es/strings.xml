@@ -123,6 +123,9 @@
     <string name="settings_color_theme_indigo">Índigo</string>
     <string name="settings_color_theme_brown">Marrón</string>
     <string name="settings_color_theme_coral">Coral</string>
+    <string name="settings_color_theme_dark_purple">Morado oscuro</string>
+    <string name="settings_color_theme_dark_gray">Gris oscuro</string>
+    <string name="settings_color_theme_light_orange">Naranja claro</string>
     <string name="settings_color_theme_monochrome">Monocromo</string>
     <string name="settings_color_theme_preview">Vista previa del tema %1$s: un chat, dos mensajes y un botón</string>
     <string name="settings_color_theme_sample_name">Ada Lovelace</string>

@@ -113,6 +113,27 @@ private val PaletteSplashThemes: Map<ThemePalette, IntArray> =
                 R.style.Theme_Purrsi_Starting_Light_Brown,
                 R.style.Theme_Purrsi_Starting_Dark_Brown,
             ),
+        ThemePalette.DarkPurple to
+            intArrayOf(
+                R.style.Theme_Purrsi_Starting_SystemDarkPurple,
+                R.style.Theme_Purrsi_Starting_SystemDarkPurpleAmoled,
+                R.style.Theme_Purrsi_Starting_Light_DarkPurple,
+                R.style.Theme_Purrsi_Starting_Dark_DarkPurple,
+            ),
+        ThemePalette.DarkGray to
+            intArrayOf(
+                R.style.Theme_Purrsi_Starting_SystemDarkGray,
+                R.style.Theme_Purrsi_Starting_SystemDarkGrayAmoled,
+                R.style.Theme_Purrsi_Starting_Light_DarkGray,
+                R.style.Theme_Purrsi_Starting_Dark_DarkGray,
+            ),
+        ThemePalette.LightOrange to
+            intArrayOf(
+                R.style.Theme_Purrsi_Starting_SystemLightOrange,
+                R.style.Theme_Purrsi_Starting_SystemLightOrangeAmoled,
+                R.style.Theme_Purrsi_Starting_Light_LightOrange,
+                R.style.Theme_Purrsi_Starting_Dark_LightOrange,
+            ),
         ThemePalette.Monochrome to
             intArrayOf(
                 R.style.Theme_Purrsi_Starting_SystemMonochrome,

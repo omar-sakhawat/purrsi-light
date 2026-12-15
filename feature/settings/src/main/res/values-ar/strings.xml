@@ -123,6 +123,9 @@
     <string name="settings_color_theme_indigo">نيلي</string>
     <string name="settings_color_theme_brown">بني</string>
     <string name="settings_color_theme_coral">مرجاني</string>
+    <string name="settings_color_theme_dark_purple">بنفسجي داكن</string>
+    <string name="settings_color_theme_dark_gray">رمادي داكن</string>
+    <string name="settings_color_theme_light_orange">برتقالي فاتح</string>
     <string name="settings_color_theme_monochrome">أحادي اللون</string>
     <string name="settings_color_theme_preview">معاينة سمة %1$s: دردشة ورسالتان وزر</string>
     <string name="settings_color_theme_sample_name">آدا لافلايس</string>

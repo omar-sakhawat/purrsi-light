@@ -123,6 +123,9 @@
     <string name="settings_color_theme_indigo">Индиго</string>
     <string name="settings_color_theme_brown">Коричневый</string>
     <string name="settings_color_theme_coral">Коралловый</string>
+    <string name="settings_color_theme_dark_purple">Тёмно-фиолетовый</string>
+    <string name="settings_color_theme_dark_gray">Тёмно-серый</string>
+    <string name="settings_color_theme_light_orange">Светло-оранжевый</string>
     <string name="settings_color_theme_monochrome">Монохромный</string>
     <string name="settings_color_theme_preview">Предпросмотр темы «%1$s»: чат, два сообщения и кнопка</string>
     <string name="settings_color_theme_sample_name">Ада Лавлейс</string>

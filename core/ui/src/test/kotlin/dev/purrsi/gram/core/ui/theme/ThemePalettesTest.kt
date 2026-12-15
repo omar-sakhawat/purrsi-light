@@ -135,6 +135,9 @@ class ThemePalettesTest {
                 ThemePalette.Purple to Triple("#FF9C27B0", "#FF7B4E7F", "#FFEBB5ED"),
                 ThemePalette.Indigo to Triple("#FF3F51B5", "#FF515B92", "#FFBAC3FF"),
                 ThemePalette.Brown to Triple("#FF795548", "#FF8F4C33", "#FFFFB59A"),
+                ThemePalette.DarkPurple to Triple("#FF8544D6", "#FF6C538C", "#FFD7BAFB"),
+                ThemePalette.DarkGray to Triple("#FF6D7885", "#FF30628C", "#FF9BCBFB"),
+                ThemePalette.LightOrange to Triple("#FFFAA774", "#FF8C4F26", "#FFFFB68B"),
                 ThemePalette.Monochrome to Triple("#FF9E9E9E", "#FF000000", "#FFFFFFFF"),
             )
     }

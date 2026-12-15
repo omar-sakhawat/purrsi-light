@@ -38,6 +38,15 @@
     <color name="splash_brown_system">#FF1A110E</color>
     <color name="splash_brown_system_amoled">#FF000000</color>
     <!-- The theme mode "System": dark here. -->
+    <color name="splash_dark_purple_system">#FF151218</color>
+    <color name="splash_dark_purple_system_amoled">#FF000000</color>
+    <!-- The theme mode "System": dark here. -->
+    <color name="splash_dark_gray_system">#FF101418</color>
+    <color name="splash_dark_gray_system_amoled">#FF000000</color>
+    <!-- The theme mode "System": dark here. -->
+    <color name="splash_light_orange_system">#FF1A120D</color>
+    <color name="splash_light_orange_system_amoled">#FF000000</color>
+    <!-- The theme mode "System": dark here. -->
     <color name="splash_monochrome_system">#FF131313</color>
     <color name="splash_monochrome_system_amoled">#FF000000</color>
 </resources>

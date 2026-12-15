@@ -23,6 +23,11 @@ enum class ThemePalette {
     Indigo,
     Brown,
 
+    // Telegram's accent picker (owner decision 2026-12-15): its dark purple, dark gray and light orange.
+    DarkPurple,
+    DarkGray,
+    LightOrange,
+
     /** Greys only: material-color-utilities' monochrome scheme. */
     Monochrome,
 }

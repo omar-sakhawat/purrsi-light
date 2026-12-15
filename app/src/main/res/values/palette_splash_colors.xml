@@ -61,6 +61,21 @@
     <!-- The theme mode "System": light here. -->
     <color name="splash_brown_system">#FFFFF8F6</color>
     <color name="splash_brown_system_amoled">#FFFFF8F6</color>
+    <color name="splash_dark_purple_light">#FFFFF7FF</color>
+    <color name="splash_dark_purple_dark">#FF151218</color>
+    <!-- The theme mode "System": light here. -->
+    <color name="splash_dark_purple_system">#FFFFF7FF</color>
+    <color name="splash_dark_purple_system_amoled">#FFFFF7FF</color>
+    <color name="splash_dark_gray_light">#FFF7F9FF</color>
+    <color name="splash_dark_gray_dark">#FF101418</color>
+    <!-- The theme mode "System": light here. -->
+    <color name="splash_dark_gray_system">#FFF7F9FF</color>
+    <color name="splash_dark_gray_system_amoled">#FFF7F9FF</color>
+    <color name="splash_light_orange_light">#FFFFF8F5</color>
+    <color name="splash_light_orange_dark">#FF1A120D</color>
+    <!-- The theme mode "System": light here. -->
+    <color name="splash_light_orange_system">#FFFFF8F5</color>
+    <color name="splash_light_orange_system_amoled">#FFFFF8F5</color>
     <color name="splash_monochrome_light">#FFF9F9F9</color>
     <color name="splash_monochrome_dark">#FF131313</color>
     <!-- The theme mode "System": light here. -->

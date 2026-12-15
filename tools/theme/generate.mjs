@@ -48,6 +48,11 @@ const PALETTES = [
   { name: 'Purple', seed: '#9C27B0', variant: 'TonalSpot' },
   { name: 'Indigo', seed: '#3F51B5', variant: 'TonalSpot' },
   { name: 'Brown', seed: '#795548', variant: 'TonalSpot' },
+  // Telegram's accent picker colours the owner asked for (2026-12-15): the dark purple of its violet
+  // (tdesktop's #8544D6), its dark gray, and its light orange (its #FAA774).
+  { name: 'DarkPurple', seed: '#8544D6', variant: 'TonalSpot' },
+  { name: 'DarkGray', seed: '#6D7885', variant: 'TonalSpot' },
+  { name: 'LightOrange', seed: '#FAA774', variant: 'TonalSpot' },
   { name: 'Monochrome', seed: '#9E9E9E', variant: 'Monochrome' },
 ];
 // Material green 500; harmonized toward the active scheme's primary at runtime (§2.2, online indicator).

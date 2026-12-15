@@ -275,6 +275,9 @@ private fun ThemePalette.nameRes(): Int =
         ThemePalette.Purple -> R.string.settings_color_theme_purple
         ThemePalette.Indigo -> R.string.settings_color_theme_indigo
         ThemePalette.Brown -> R.string.settings_color_theme_brown
+        ThemePalette.DarkPurple -> R.string.settings_color_theme_dark_purple
+        ThemePalette.DarkGray -> R.string.settings_color_theme_dark_gray
+        ThemePalette.LightOrange -> R.string.settings_color_theme_light_orange
         ThemePalette.Monochrome -> R.string.settings_color_theme_monochrome
     }
 

@@ -139,6 +139,9 @@
     <string name="settings_color_theme_indigo">نیلی</string>
     <string name="settings_color_theme_brown">قهوه‌ای</string>
     <string name="settings_color_theme_coral">مرجانی</string>
+    <string name="settings_color_theme_dark_purple">بنفش تیره</string>
+    <string name="settings_color_theme_dark_gray">خاکستری تیره</string>
+    <string name="settings_color_theme_light_orange">نارنجی روشن</string>
     <string name="settings_color_theme_monochrome">تک‌رنگ</string>
     <string name="settings_color_theme_preview">پیش‌نمایش پوستهٔ %1$s: یک گفتگو، دو پیام و یک دکمه</string>
     <string name="settings_color_theme_sample_name">آدا لاولیس</string>

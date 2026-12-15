@@ -123,6 +123,9 @@
     <string name="settings_color_theme_indigo">கருநீலம்</string>
     <string name="settings_color_theme_brown">பழுப்பு</string>
     <string name="settings_color_theme_coral">பவளம்</string>
+    <string name="settings_color_theme_dark_purple">இருண்ட ஊதா</string>
+    <string name="settings_color_theme_dark_gray">இருண்ட சாம்பல்</string>
+    <string name="settings_color_theme_light_orange">இளம் ஆரஞ்சு</string>
     <string name="settings_color_theme_monochrome">ஒற்றை நிறம்</string>
     <string name="settings_color_theme_preview">%1$s தீமின் முன்னோட்டம்: ஓர் அரட்டை, இரண்டு செய்திகள் மற்றும் ஒரு பொத்தான்</string>
     <string name="settings_color_theme_sample_name">ஏடா லவ்லேஸ்</string>
