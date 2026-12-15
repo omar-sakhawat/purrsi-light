@@ -129,7 +129,7 @@ class ChatListRecompositionTest {
     }
 
     @Test
-    fun `dragging the list collapses the header without recomposing it`() {
+    fun `dragging the list collapses the header, restyling only its title once`() {
         setScreen(connection = ConnectionStatus.Ready)
         val list = composeRule.onNodeWithTag(CHAT_LIST_TEST_TAG)
         val barBottom = list.fetchSemanticsNode().boundsInRoot.top
@@ -143,11 +143,11 @@ class ChatListRecompositionTest {
         repeat(SETTLE_FRAMES) { frame() }
 
         assertTrue(list.fetchSemanticsNode().boundsInRoot.top < barBottom)
-        assertEquals(emptyList<String>(), counter.recomposedOwnFunctions)
+        assertOnlyTitleRestyled(counter.recomposedOwnFunctions)
     }
 
     @Test
-    fun `dragging the list collapses the header and recomposes neither the header's composables nor the list's`() {
+    fun `dragging the list collapses the header and recomposes only that restyle, the list nothing`() {
         setScreen(connection = ConnectionStatus.Connecting)
         val list = composeRule.onNodeWithTag(CHAT_LIST_TEST_TAG)
         val barBottom = list.fetchSemanticsNode().boundsInRoot.top
@@ -163,8 +163,9 @@ class ChatListRecompositionTest {
         // The header collapsed, so the list starts higher, and the list scrolled under it.
         assertTrue(list.fetchSemanticsNode().boundsInRoot.top < barBottom)
         assertTrue("${listState.firstVisibleItemIndex}", listState.firstVisibleItemIndex > 0)
-        // The header takes the scroll through its scroll behavior, read in the layout and draw phases.
-        assertEquals(emptyList<String>(), counter.recomposedOwnFunctions)
+        // The header takes the scroll through its scroll behavior, read in the layout and draw phases; only its
+        // title's restyle (the two-row style switching with the collapse) may recompose, once, never per frame.
+        assertOnlyTitleRestyled(counter.recomposedOwnFunctions)
     }
 
     @Test
@@ -354,6 +355,15 @@ class ChatListRecompositionTest {
         rings =
             rings.mapIndexed { i, ring -> if (i == index) ring.copy(hasUnread = false) else ring }.toPersistentList()
         repeat(SETTLE_FRAMES) { frame() }
+    }
+
+    /**
+     * The drag's only allowed recompositions: the bar and its title when the title's style switches with the
+     * collapse (once, not per frame). Everything else staying on screen must skip ([docs/PERFORMANCE.md] §4).
+     */
+    private fun assertOnlyTitleRestyled(recomposed: List<String>) {
+        val restyled = recomposed.all { it.endsWith("ChatListTopBar") || it.endsWith("SelectionTitle") }
+        assertTrue(recomposed.toString(), restyled && recomposed.size <= 4)
     }
 
     private fun setScreen(
