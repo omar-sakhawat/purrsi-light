@@ -6,22 +6,41 @@ on:
 permissions:
   contents: write
 
+env:
+  JAVA_VERSION: "17"
+
 jobs:
   ship:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch the newest debug APK artifact
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Write secrets.properties
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          printf 'TELEGRAM_API_ID=%s\nTELEGRAM_API_HASH=%s\n' \
+            "${TELEGRAM_API_ID:-0}" "${TELEGRAM_API_HASH:-00000000000000000000000000000000}" \
+            > secrets.properties
+
+      - name: Assemble debug APK
+        run: tools/ci/gradle-plugin-retry.sh -I tools/ci/maven-central-mirror.gradle :app:assembleFossDebug --stacktrace --no-daemon
+
+      - name: Collect arm64 APK
         run: |
           set -euo pipefail
-          RID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts?name=purrsi-foss-debug&per_page=1" \
-            | python3 -c "import json,sys; print(json.load(sys.stdin)['artifacts'][0]['id'])")
-          curl -sL -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$RID/zipball" -o apk.zip
-          unzip -q apk.zip "*arm64*"
-          APK=$(find . -name "*arm64*.apk" | head -1)
+          APK=$(find app/build/outputs/apk -name "*arm64*.apk" | head -1)
           cp "$APK" purrsi-foss-debug-arm64.apk
           ls -la purrsi-foss-debug-arm64.apk
 
@@ -38,7 +57,6 @@ jobs:
               -d '{"tag_name":"debug-latest","name":"Debug APK (latest)","prerelease":true,"body":"Latest debug build with the Telegram 12.4-style redesign."}' \
               | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
           fi
-          # Replace a previous asset with the same name.
           AID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$API/releases/$RID/assets" \
             | python3 -c "import json,sys; a=[x for x in json.load(sys.stdin) if x['name']=='purrsi-foss-debug-arm64.apk']; print(a[0]['id'] if a else '')")
           if [ -n "$AID" ]; then
