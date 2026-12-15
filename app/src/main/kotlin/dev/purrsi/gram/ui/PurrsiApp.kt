@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
@@ -77,6 +78,7 @@ import dev.purrsi.gram.core.ui.navigation.OverlayHost
 import dev.purrsi.gram.core.ui.navigation.rememberOverlayNavigator
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
+import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.transition.LocalSharedTransitionScope
 import dev.purrsi.gram.core.ui.transition.ProvideSharedTransitionScope
 import dev.purrsi.gram.feature.auth.ui.AuthProgressScreen
