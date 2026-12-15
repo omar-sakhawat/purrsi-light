@@ -153,10 +153,10 @@ private fun Modifier.placedWhile(placed: () -> Boolean): Modifier =
  * their outlined icon instead, named for screen readers by the label. With an [accountMenu], a long press on the
  * Settings tab opens it ([AccountMenuAnchor]).
  *
- * [newChat] (the Contacts tab's "Add contact") sits `spacing.small` beside the pill, at its end; the Chats tab's
- * round "New chat", [BarNewChatButton], floats above the bar's end instead, as Telegram's FAB. The pill stays centred in the window; only where it and the button's
- * room would not fit side by side does it move toward the start, by what is missing, on every tab alike, so switching
- * tabs never moves it.
+ * [newChat] (the Contacts tab's "Add contact") sits `spacing.small` beside the pill, at its end; the Chats
+ * tab's round "New chat", [BarNewChatButton], floats above the bar's end instead, as Telegram's FAB. The pill
+ * stays centred in the window; only where it and the button's room would not fit side by side does it move
+ * toward the start, by what is missing, on every tab alike, so switching tabs never moves it.
  */
 @Composable
 internal fun PurrsiNavigationBar(
