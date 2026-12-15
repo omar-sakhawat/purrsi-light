@@ -334,6 +334,12 @@ fun PurrsiApp(
                             shares = shares,
                             shareToOpen = shareToOpen,
                             onShareOpened = onShareOpened,
+                            fabShown =
+                                floatingBar &&
+                                    showNavigation &&
+                                    !navigationBarVisibility.isHidden &&
+                                    barTab == TopLevelDestination.Chats &&
+                                    !newChatOpen,
                         )
                     }
                 }

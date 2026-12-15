@@ -169,8 +169,10 @@ internal fun PurrsiNavigationBar(
     val gap = MaterialTheme.spacing.small
     val buttonWidth = MaterialTheme.sizes.floatingNavigationBar
     BoxWithConstraints(modifier.padding(horizontal = FloatingToolbarDefaults.ScreenOffset)) {
-        // The button's room is kept on every tab, so changing tabs never switches labels and icons.
-        val showLabels = labelsFit(maxWidth - buttonWidth - gap)
+        // The labels' room: the whole width, on every tab alike, so changing tabs never switches labels and
+        // icons. The New chat button no longer counts here (the Chats FAB floats above the bar): the pill moves
+        // aside for the Contacts button instead (see [PillAndButton]).
+        val showLabels = labelsFit(maxWidth)
         PillAndButton(gap, buttonWidth) {
             Surface(
                 shape = FloatingToolbarDefaults.ContainerShape,
@@ -298,7 +300,7 @@ private fun NavigationTab(
                 .clip(CircleShape)
                 .indication(interactionSource, ripple())
                 .tabIndicator(indicatorColor, width = { indicatorWidth.value }, alpha = { indicatorAlpha.value })
-                .padding(horizontal = spacing.medium),
+                .padding(horizontal = spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The selected tab's extra room at each side, growing with its indicator in the layout phase. Kept within
@@ -392,7 +394,7 @@ private fun Modifier.tabIndicator(
     }
 
 /**
- * Whether every tab can show its label in [maxWidth], the bar's room beside the New chat button. Measured for the
+ * Whether every tab can show its label in [maxWidth], the bar's whole width. Measured for the
  * widest selection (the tab that grows most when emphasized and given its icon and wider padding), so selecting another
  * tab never switches between labels and icons. The labels' width comes from [NavigationLabelWidths], which measured it
  * off the first frame, or once per process.
@@ -406,7 +408,7 @@ private fun labelsFit(maxWidth: Dp): Boolean {
     val textMeasurer = rememberTextMeasurer(cacheSize = 0)
     val labelsWidth = remember(key) { NavigationLabelWidths.widthPx(key) { textMeasurer } }
     return with(density) {
-        val tabPadding = spacing.medium * 2 * (key.labels.size - 1) + spacing.large * 2
+        val tabPadding = (spacing.small * 2 + (spacing.large - spacing.medium) * 2) * key.labels.size
         val icon = ICON_SIZE + spacing.small
         val toolbarPadding = spacing.small * 2
         labelsWidth.toDp() + tabPadding + icon + toolbarPadding <= maxWidth

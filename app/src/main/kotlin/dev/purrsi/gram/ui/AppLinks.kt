@@ -5,9 +5,11 @@ import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -24,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import dev.purrsi.gram.MainActivityUiState
@@ -37,6 +40,8 @@ import dev.purrsi.gram.core.ui.component.floatingToolbarInsets
 import dev.purrsi.gram.core.ui.link.rememberPlatformUriHandler
 import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
+import dev.purrsi.gram.core.ui.theme.sizes
+import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.navigation.ShareNotices
 import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
 import dev.purrsi.gram.link.LinkDispatcher
@@ -271,6 +276,7 @@ internal fun BoxScope.LinkHandling(
     shares: ShareInbox? = null,
     shareToOpen: IncomingShare? = null,
     onShareOpened: () -> Unit = {},
+    fabShown: Boolean = false,
 ) {
     val snackbars = remember { SnackbarHostState() }
     val share =
@@ -300,7 +306,16 @@ internal fun BoxScope.LinkHandling(
         hostState = snackbars,
         modifier = Modifier.align(Alignment.BottomCenter).testTag(APP_SNACKBAR_HOST_TEST_TAG),
     ) { data ->
-        Snackbar(data, Modifier.windowInsetsPadding(WindowInsets.safeDrawing.union(floatingToolbarInsets())))
+        // Above the new-chat FAB while it floats (its end would cover the snackbar's action, as Material's
+        // Scaffold raises a snackbar over its floating action button).
+        val fabRoom =
+            if (fabShown) MaterialTheme.sizes.floatingNavigationBar + MaterialTheme.spacing.medium else 0.dp
+        Snackbar(
+            data,
+            Modifier
+                .windowInsetsPadding(WindowInsets.safeDrawing.union(floatingToolbarInsets()))
+                .padding(bottom = fabRoom),
+        )
     }
 }
 
