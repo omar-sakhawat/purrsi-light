@@ -128,6 +128,7 @@ private fun ColumnScope.Conversation(chat: ConversationContent.Chat) {
 /** The avatar, the title and the unread count, in the muted colors while the chat is muted. */
 @Composable
 private fun Header(chat: ConversationContent.Chat) {
+    val locale = LocalContext.current.resources.configuration.locales[0]
     val colors = GlanceTheme.colors
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         val avatar = chat.avatar
@@ -160,7 +161,7 @@ private fun Header(chat: ConversationContent.Chat) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = badgeCountOf(context.resources.configuration.locales[0], chat.unreadCount),
+                    text = badgeCountOf(locale, chat.unreadCount),
                     style =
                         TextStyle(
                             color = if (chat.isMuted) colors.onSurfaceVariant else colors.onPrimary,
