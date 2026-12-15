@@ -357,7 +357,6 @@ private fun HeaderOverflowMenu(
     }
 }
 
-
 /**
  * An action of a top bar: a `FilledTonalIconButton` showing [icon], named [label] in its plain tooltip (on a long
  * press or hover) and for screen readers, or by [description] for them, built only when they read it. A [badge] sits

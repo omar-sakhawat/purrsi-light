@@ -10,7 +10,6 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasClickAction
@@ -35,7 +34,6 @@ import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
-import dev.purrsi.gram.ui.ChatsScript.ADA
 import dev.purrsi.gram.ui.ChatsScript.ADA_TITLE
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -148,20 +146,6 @@ class ChatsListDetailKeysTest {
     private fun rowMatcher() = hasContentDescription(ADA_TITLE, substring = true) and hasClickAction()
 
     private fun row(): SemanticsNodeInteraction = composeRule.onNode(rowMatcher())
-
-    private fun message(): SemanticsNodeInteraction =
-        composeRule.onNode(hasContentDescription(ChatsScript.olderMessage.getValue(ADA), substring = true))
-
-    private fun awaitMessage() =
-        awaitNode(hasContentDescription(ChatsScript.olderMessage.getValue(ADA), substring = true))
-
-    private fun awaitFocused(matcher: SemanticsMatcher) = awaitNode(matcher and isFocused())
-
-    /** Waits for [matcher]: the screens get their state from a background dispatcher. */
-    private fun awaitNode(matcher: SemanticsMatcher) {
-        composeRule.waitUntil(TIMEOUT_MILLIS) { composeRule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
-        composeRule.onNode(matcher).assertIsDisplayed()
-    }
 
     private companion object {
         const val TIMEOUT_MILLIS = 5_000L

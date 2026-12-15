@@ -21,7 +21,6 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToKeyAction
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelectable
@@ -34,7 +33,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
@@ -734,35 +732,8 @@ class PurrsiAppTest {
     private fun setApp() = composeRule.setContent { App() }
 
     /**
-     * TDLib's searches find chat [chatId], [FOUND_TITLE], on the device and its message [messageId] (if any), and
-     * nothing else.
-     */
-    private fun searchFinds(
-        chatId: Long,
-        messageId: Long? = null,
-    ) {
-        val noChats = TdResult.Success(TdApi.Chats(0, LongArray(0)))
-        tdlib.on(TdApi.SearchChats::class, TdResult.Success(TdApi.Chats(1, longArrayOf(chatId))))
-        tdlib.on(TdApi.SearchChatsOnServer::class, noChats)
-        tdlib.on(TdApi.SearchPublicChats::class, noChats)
-        tdlib.on(TdApi.SearchContacts::class, TdResult.Success(TdApi.Users(0, LongArray(0))))
-        tdlib.on(TdApi.GetChat::class) { request ->
-            TdResult.Success(TdApiFixtures.chat(request.chatId, title = FOUND_TITLE))
-        }
-        val found =
-            listOfNotNull(messageId).map { id ->
-                TdApiFixtures.message(id = id, chatId = chatId, content = TdApiFixtures.messageText("Ada in a message"))
-            }
-        val messages = TdApi.FoundMessages(found.size, found.toTypedArray(), "")
-        tdlib.on(TdApi.SearchMessages::class, TdResult.Success(messages))
-    }
 
     /** Opens search from the navigation bar and types [query]. */
-    private fun search(query: String) {
-        composeRule.onNodeWithContentDescription(string(ChatsR.string.chat_list_search)).performClick()
-        composeRule.waitForIdle()
-        composeRule.onNode(hasSetTextAction()).performTextInput(query)
-    }
 
     /** Waits for a node matching [matcher]: search answers from a background dispatcher, after its debounce. */
     private fun awaitNode(matcher: SemanticsMatcher) {

@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import dev.purrsi.gram.core.navigation.MiniAppRoute
+import dev.purrsi.gram.core.navigation.MyProfileRoute
 import dev.purrsi.gram.core.navigation.ProfileRoute
 import dev.purrsi.gram.core.ui.transition.AvatarTransformKey
 import dev.purrsi.gram.core.ui.transition.ProvideNavAnimatedVisibilityScope
@@ -53,6 +54,27 @@ fun NavGraphBuilder.profileScreen(
                 onOpenMedia = onOpenMedia,
                 onOpenMessage = onOpenMessage,
                 modifier = Modifier.avatarTransformTarget(AvatarTransformKey.profile(userId)),
+                onEditContact = onEditContact,
+                onExportChat = onExportChat,
+                onChatWallpaper = onChatWallpaper,
+                stories = stories,
+                profileMusic = profileMusic,
+                onChatDeleted = onChatDeleted,
+                onOpenMiniApp = onOpenMiniApp,
+            )
+        }
+    }
+    // The Profile tab (TopLevelDestination.Profile): the account's own profile as a tab root — no avatar above it
+    // to grow out of, so no shared-element target; the view model resolves the user from the account.
+    composable<MyProfileRoute> {
+        ProvideNavAnimatedVisibilityScope(this) {
+            ProfileScreenRoute(
+                onBack = onBack,
+                onOpenChat = onOpenChat,
+                onOpenProfile = onOpenProfile,
+                onOpenMedia = onOpenMedia,
+                onOpenMessage = onOpenMessage,
+                modifier = Modifier,
                 onEditContact = onEditContact,
                 onExportChat = onExportChat,
                 onChatWallpaper = onChatWallpaper,

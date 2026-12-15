@@ -20,9 +20,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -159,21 +157,6 @@ class ChatListIdleTest {
     }
 
     /**
-     * After [change], [text] is laid out once (with at most the text beside it in its row, which gives it room) and
-     * no frame is requested by the time the motion scheme's slowest spring would have ended.
-     */
-    private fun assertLaysOutOnce(
-        label: String,
-        text: String,
-        change: () -> Unit,
-    ) {
-        TextLayoutCounter.reset()
-        change()
-        repeat(SETTLE_FRAMES) { frame() }
-        assertEquals("$label: layouts of \"$text\"", 1, TextLayoutCounter.texts[text])
-        assertTrue("$label: texts laid out ${TextLayoutCounter.texts}", TextLayoutCounter.texts.values.sum() <= 2)
-        assertFalse("$label: a frame is still requested", framePending())
-    }
 
     /** Lets what [label] started settle, then asserts no frame is requested for [IDLE_FRAMES] frames. */
     private fun assertIdle(label: String) {

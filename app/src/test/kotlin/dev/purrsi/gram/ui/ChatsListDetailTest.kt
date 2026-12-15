@@ -792,14 +792,6 @@ class ChatsListDetailTest {
 
     private fun awaitRow(title: String) = awaitNode(hasContentDescription(title, substring = true) and hasClickAction())
 
-    private fun awaitNoRow(title: String) =
-        composeRule.waitUntil(TIMEOUT_MILLIS) {
-            composeRule
-                .onAllNodes(hasContentDescription(title, substring = true) and hasClickAction())
-                .fetchSemanticsNodes()
-                .isEmpty()
-        }
-
     private fun awaitMessage(chatId: Long) =
         awaitNode(hasContentDescription(ChatsScript.olderMessage.getValue(chatId), substring = true))
 

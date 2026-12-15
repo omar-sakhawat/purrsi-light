@@ -764,6 +764,14 @@ data class PinnedMessagesRoute(
 )
 
 /**
+ * The Profile tab (`REQUIREMENTS.md` FR-P2): the current user's own profile as a tab root of the navigation bar
+ * (`TopLevelDestination.Profile`), never pushed above another screen. The page resolves the account's own user id;
+ * [ProfileRoute] is what a profile someone else's opens with.
+ */
+@Serializable
+data object MyProfileRoute
+
+/**
  * The profile of user [userId] (`REQUIREMENTS.md` FR-P2), `:feature:profile`: photos, bio, usernames, phone number and
  * birthday, sending a message, a secret chat, notifications, blocking and reporting, and the media shared in the
  * private chat. Pushed above the screen it is opened from (the conversation's title, a sender's avatar or name, a

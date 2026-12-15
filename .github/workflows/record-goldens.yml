@@ -11,7 +11,7 @@ on:
         default: "recordRoborazziDebug"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   JAVA_VERSION: "17"
@@ -52,12 +52,27 @@ jobs:
         run: |
           tools/ci/gradle-plugin-retry.sh -I tools/ci/maven-central-mirror.gradle ${TASKS:-recordRoborazziDebug} --continue --stacktrace --no-daemon
 
-      - name: Prune empty files and upload
+      - name: Prune empty files
         if: always()
         run: |
           find . -path '*/src/test/snapshots/*.png' -size 0 -delete
           find . -path '*/src/test/snapshots/*.png' | wc -l
-          tar czf /tmp/snapshots.tar.gz $(find . -type d -path '*/src/test/snapshots' -not -path '*/build/*')
+
+      # The artifact cannot be downloaded back (zipball 404), so the goldens land as a commit CI then verifies.
+      - name: Commit updated goldens
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':(glob)**/src/test/snapshots/**'
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: re-record screenshot goldens"
+            git push
+          fi
+
+      - name: Pack goldens artifact
+        if: always()
+        run: tar czf /tmp/snapshots.tar.gz $(find . -type d -path '*/src/test/snapshots' -not -path '*/build/*')
 
       - name: Upload goldens
         if: always()
