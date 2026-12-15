@@ -149,9 +149,6 @@ class ChatsListDetailKeysTest {
 
     private fun row(): SemanticsNodeInteraction = composeRule.onNode(rowMatcher())
 
-    private fun message(): SemanticsNodeInteraction =
-        composeRule.onNode(hasContentDescription(ChatsScript.olderMessage.getValue(ADA), substring = true))
-
     private fun awaitMessage() =
         awaitNode(hasContentDescription(ChatsScript.olderMessage.getValue(ADA), substring = true))
 
