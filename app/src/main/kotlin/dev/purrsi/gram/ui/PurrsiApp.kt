@@ -350,15 +350,6 @@ fun PurrsiApp(
     }
 }
 
-/** Whether the new-chat FAB floats above the bar right now: the snackbar then keeps clear of its end. */
-private fun newChatFabShown(
-    floatingBar: Boolean,
-    showNavigation: Boolean,
-    hidden: Boolean,
-    tab: TopLevelDestination?,
-    newChatOpen: Boolean,
-): Boolean = floatingBar && showNavigation && !hidden && tab == TopLevelDestination.Chats && !newChatOpen
-
 /** Progress while [uiState] is not known yet, then [navHost]; signed out, docked [search] closes. */
 @Composable
 private fun AppContent(

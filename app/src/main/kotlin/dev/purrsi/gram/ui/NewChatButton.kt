@@ -125,6 +125,15 @@ internal fun BarPrimaryActions(
     BarAddContactButton(shown = tab == TopLevelDestination.Contacts, onClick = onNewContact)
 }
 
+/** Whether the new-chat FAB floats above the bar right now: the snackbar then keeps clear of its end. */
+internal fun newChatFabShown(
+    floatingBar: Boolean,
+    showNavigation: Boolean,
+    hidden: Boolean,
+    tab: TopLevelDestination?,
+    newChatOpen: Boolean,
+): Boolean = floatingBar && showNavigation && !hidden && tab == TopLevelDestination.Chats && !newChatOpen
+
 /** The rail header's counterpart of [BarPrimaryActions]. */
 @Composable
 internal fun RailPrimaryActions(
