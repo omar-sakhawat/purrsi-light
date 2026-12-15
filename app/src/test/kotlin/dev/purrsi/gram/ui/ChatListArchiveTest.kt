@@ -186,18 +186,23 @@ class ChatListArchiveTest {
     private fun undo() {
         awaitText(ChatsR.string.chat_list_undo)
         val action = composeRule.onNode(hasText(string(ChatsR.string.chat_list_undo)))
-        val fab = composeRule.onNode(hasContentDescription(string(ChatsR.string.new_chat)))
-        val fabNodes = fab.fetchSemanticsNodes()
-        println(
-            "ARCHIVE-DIAG undo=${action.fetchSemanticsNode().boundsInRoot} " +
-                "fab=${if (fabNodes.isEmpty()) "absent" else fab.fetchSemanticsNode().boundsInRoot} " +
-                "action=${action.fetchSemanticsNode().contentDescription}",
-        )
+        val fabBounds =
+            runCatching {
+                composeRule
+                    .onNode(hasContentDescription(string(ChatsR.string.new_chat)))
+                    .fetchSemanticsNode()
+                    .boundsInRoot
+            }.getOrNull()
+        println("ARCHIVE-DIAG undo=${action.fetchSemanticsNode().boundsInRoot} fab=$fabBounds")
         action.performClick()
         composeRule.waitForIdle()
+        val fabGone =
+            runCatching {
+                composeRule.onNode(hasContentDescription(string(ChatsR.string.new_chat))).fetchSemanticsNode()
+            }.isFailure
         println(
             "ARCHIVE-DIAG after-click undoStillThere=${exists(hasText(string(ChatsR.string.chat_list_undo)))} " +
-                "fabStillThere=${fab.fetchSemanticsNodes().isNotEmpty()}",
+                "fabGone=$fabGone",
         )
     }
 
