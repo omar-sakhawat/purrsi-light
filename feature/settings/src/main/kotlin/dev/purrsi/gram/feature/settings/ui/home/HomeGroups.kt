@@ -13,6 +13,7 @@ import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
 import dev.purrsi.gram.core.ui.theme.CategoryColors
 import dev.purrsi.gram.core.ui.theme.CategoryHue
 import dev.purrsi.gram.core.ui.theme.purrsiColors
+import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsListItem
