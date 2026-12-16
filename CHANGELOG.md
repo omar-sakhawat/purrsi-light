@@ -9,6 +9,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-16
+
 ### Changed
 
 - **Phase 4 of the Telegram-aligned redesign — Settings**, against Telegram Android 12.4's own screens (the frames
