@@ -72,6 +72,7 @@
     <string name="settings_chat_corners_extra_large">Muy redondeadas</string>
     <string name="settings_chat_corners_extra_large_increased">Las más redondeadas</string>
     <string name="settings_chat_wallpaper_none">Sin fondo</string>
+    <string name="settings_chat_wallpaper_purrsi">Patrón de Purrsi</string>
     <string name="settings_chat_wallpaper_neutral">Gris</string>
     <string name="settings_chat_wallpaper_primary">Color principal</string>
     <string name="settings_chat_wallpaper_secondary">Segundo color</string>

@@ -27,6 +27,7 @@ import dev.purrsi.gram.core.domain.model.GroupBubbles
  * @property bubbleShapes the bubbles' shapes with the chosen round corners in place of `extraLarge`
  *   (`docs/DESIGN_SYSTEM.md` §4); the joined corners stay `extraSmall`.
  * @property wallpaper the conversation's background, or null for none (the sheet's `surface`).
+ * @property wallpaperPattern whether [wallpaper]'s doodle pattern (Purrsi's brand pattern) is tiled over it.
  * @property groupBubbles how groups' bubbles are colored (`docs/DESIGN_SYSTEM.md` §13.6).
  * @property headerStyle how much the conversation's top bar shows (`docs/DESIGN_SYSTEM.md` §13.5).
  * @property shouts whether a group's shouted words show large, without a bubble (`docs/DESIGN_SYSTEM.md` §13.6).
@@ -36,8 +37,9 @@ class ChatStyle(
     val messageText: TextStyle,
     val bubbleShapes: MessageBubbleShapes,
     val wallpaper: Brush?,
+    val wallpaperPattern: Boolean = false,
     val groupBubbles: GroupBubbles = GroupBubbles.Default,
-    val headerStyle: ChatHeaderStyle = ChatHeaderStyle.Compact,
+    val headerStyle: ChatHeaderStyle = ChatHeaderStyle.Detailed,
     val shouts: Boolean = true,
 ) {
     override fun equals(other: Any?): Boolean =
@@ -45,6 +47,7 @@ class ChatStyle(
             other.messageText == messageText &&
             other.bubbleShapes == bubbleShapes &&
             other.wallpaper == wallpaper &&
+            other.wallpaperPattern == wallpaperPattern &&
             other.groupBubbles == groupBubbles &&
             other.headerStyle == headerStyle &&
             other.shouts == shouts
@@ -52,7 +55,10 @@ class ChatStyle(
     override fun hashCode(): Int =
         (
             (
-                ((messageText.hashCode() * 31 + bubbleShapes.hashCode()) * 31 + wallpaper.hashCode()) * 31 +
+                (
+                    ((messageText.hashCode() * 31 + bubbleShapes.hashCode()) * 31 + wallpaper.hashCode()) * 31 +
+                        wallpaperPattern.hashCode()
+                ) * 31 +
                     groupBubbles.hashCode()
             ) * 31 + headerStyle.hashCode()
         ) * 31 + shouts.hashCode()
@@ -80,6 +86,7 @@ internal fun chatStyle(
         messageText = messageText,
         bubbleShapes = MessageBubbleShapes(shapes.copy(extraLarge = appearance.bubbleCorners.shape(shapes))),
         wallpaper = appearance.wallpaper.brush(colorScheme),
+        wallpaperPattern = appearance.wallpaper == ChatWallpaper.Purrsi,
         groupBubbles = appearance.groupBubbles,
         headerStyle = appearance.headerStyle,
         shouts = appearance.shouts,
@@ -108,13 +115,24 @@ fun ChatWallpaper.brush(colorScheme: ColorScheme): Brush? {
     val tertiary = tint(colorScheme.tertiary)
     return when (this) {
         ChatWallpaper.None -> null
+
+        // The pattern draws its doodles over the conversation's own surface; the brush is that surface.
+        ChatWallpaper.Purrsi -> SolidColor(colorScheme.surface)
+
         ChatWallpaper.Neutral -> SolidColor(colorScheme.surfaceContainerLow)
+
         ChatWallpaper.Primary -> SolidColor(primary)
+
         ChatWallpaper.Secondary -> SolidColor(secondary)
+
         ChatWallpaper.Tertiary -> SolidColor(tertiary)
+
         ChatWallpaper.PrimaryToTertiary -> Brush.verticalGradient(listOf(primary, tertiary))
+
         ChatWallpaper.SecondaryToPrimary -> Brush.verticalGradient(listOf(secondary, primary))
+
         ChatWallpaper.TertiaryToSecondary -> Brush.verticalGradient(listOf(tertiary, secondary))
+
         ChatWallpaper.NeutralToPrimary -> Brush.verticalGradient(listOf(colorScheme.surfaceContainerLow, primary))
     }
 }

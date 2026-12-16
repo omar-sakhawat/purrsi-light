@@ -51,6 +51,7 @@ import dev.purrsi.gram.core.ui.theme.popIn
 import dev.purrsi.gram.core.ui.theme.popOut
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
+import dev.purrsi.gram.core.ui.wallpaper.PurrsiPattern
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.label
 import dev.purrsi.gram.core.ui.R as UiR
@@ -159,7 +160,10 @@ private fun ThemeColorThumbnail(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    Thumbnail(wallpaper.label(), selected, wallpaper.brush(colors) ?: SolidColor(colors.surface), onClick) {}
+    Thumbnail(wallpaper.label(), selected, wallpaper.brush(colors) ?: SolidColor(colors.surface), onClick) {
+        // The brand pattern's cell shows its doodles, as the conversation draws them.
+        if (wallpaper == ChatWallpaper.Purrsi) PurrsiPattern(Modifier.matchParentSize())
+    }
 }
 
 /**

@@ -335,9 +335,10 @@ private fun UnavailableLabel(reason: UiText) {
 /**
  * The composer (`docs/DESIGN_SYSTEM.md` §6 Composer): a 56 dp pill ([ComposerField], a multi-line text field that
  * grows to six lines and then scrolls) 8 dp from the window's sides, beside a 56 dp round button, the two
- * bottom-aligned. In the pill, the emoji button ([PanelButton]) at the start and the attach button ([AttachButton]) at
- * the end where the chat takes attachments. The round button is the microphone ([RecordButton]) while the field is
- * empty and, once there is something to send, the send button ([SendButton], a rounded square, a long press for its
+ * bottom-aligned. Before the pill the emoji button ([PanelButton]) in its own circle, as Telegram's bar has it; at
+ * the pill's end the attach button ([AttachButton]) where the chat takes attachments. The round button is the
+ * microphone ([RecordButton]) while the field is empty and, once there is something to send, the send button
+ * ([SendButton], a rounded square, a long press for its
  * other ways to send), growing in on the motion scheme's spatial spring; while editing, a check ([SaveEditButton]) in
  * its place, also for an emptied caption, and no attach button. Formatting comes from the selection menu
  * ([formattingItems]) and Ctrl shortcuts, a link from [LinkDialog], a time from [ScheduleDialog]. Sending and saving
@@ -396,6 +397,8 @@ private fun Composer(
                 RecordingBar(recording, voice.drag, voice.onEvent, Modifier.fillMaxWidth(), voice.onVideoEvent)
             } else {
                 ComposerPillRow(composer, onSendAs) {
+                    // Beside the field, as Telegram puts it, not inside it.
+                    PanelButton(panel, focusRequester)
                     ComposerPill(
                         composer = composer,
                         text = text,
@@ -482,7 +485,7 @@ private fun RowScope.ComposerAction(
 }
 
 /**
- * The composer's pill ([ComposerField]): the emoji button at its start ([PanelButton]); at its end a bot's keyboard
+ * The composer's pill ([ComposerField]): at its end a bot's keyboard
  * toggle, the bot button where the chat's bots offer commands or a menu ([BotMenuButton], [BotInput.onMenu]), and
  * the attach button where the chat takes attachments ([pillTrailingIcons], owner decision 2026-12-04). With snippets
  * saved, the field's menu offers "Insert snippet" ([BotInput.onOpenSnippets]).
@@ -517,7 +520,6 @@ private fun ComposerPill(
         modifier = modifier.focusRequester(focusRequester),
         placeholder = botKeyboard?.placeholder.orEmpty().ifBlank { stringResource(R.string.composer_placeholder) },
         containerColor = pillColor(),
-        leadingIcons = { PanelButton(panel, focusRequester) },
         trailingIcons = pillTrailingIcons(composer, hasText, onAttach, bots.onMenu, keyboardToggle),
         onKeyEvent = onFieldKey,
         hint = hint,

@@ -111,6 +111,7 @@ internal fun ChatWallpaper.label(): String =
     stringResource(
         when (this) {
             ChatWallpaper.None -> R.string.settings_chat_wallpaper_none
+            ChatWallpaper.Purrsi -> R.string.settings_chat_wallpaper_purrsi
             ChatWallpaper.Neutral -> R.string.settings_chat_wallpaper_neutral
             ChatWallpaper.Primary -> R.string.settings_chat_wallpaper_primary
             ChatWallpaper.Secondary -> R.string.settings_chat_wallpaper_secondary

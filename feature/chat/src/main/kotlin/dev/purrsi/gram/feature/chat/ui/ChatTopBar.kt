@@ -11,14 +11,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Badge
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -61,8 +63,9 @@ import dev.purrsi.gram.core.ui.R as UiR
  * The conversation's top bar (`docs/DESIGN_SYSTEM.md` §13.5) on the screen's `surfaceContainer`, above the sheet the
  * messages scroll in, in the [style] Settings → Appearance chose (owner decision 2026-12-04). [ChatHeaderStyle.Compact]
  * is Material's standard [TopAppBar]: back, then the chat's avatar and [ChatTitle] at its start, and "More options" at
- * its end with every other action ([compactBarActions]). [ChatHeaderStyle.Detailed] is the taller [CenterAlignedTopAppBar]
- * with the centred title (a group's people over its name) and the chat's actions as buttons ([DetailedActions]):
+ * its end with every other action ([compactBarActions]). [ChatHeaderStyle.Detailed] is the [TopAppBar] whose title
+ * sits in a rounded pill filling the middle (the chat's avatar beside its name, a group's last writers in place of
+ * one avatar) with the chat's actions as buttons ([DetailedActions]):
  * a private chat's call ([ChatHeader.callUserId], through [LocalCallStarter]), a channel's notifications
  * ([onSetMuted]), a secret chat's timer ([onSecretChatEvent], FR-E1) or a forum's [topicAction] ("New topic",
  * "Manage topic"), then "More options". Search ([onSearch], `REQUIREMENTS.md` §5.9) is in "More options" in both, with
@@ -135,8 +138,25 @@ internal fun ChatTopBar(
                     contentPadding = edgePadding,
                 )
             } else {
-                CenterAlignedTopAppBar(
-                    title = title,
+                // Telegram 12.4: the avatar and the name in a pill filling the middle, the chat's buttons beside it.
+                TopAppBar(
+                    title = {
+                        Surface(
+                            shape = MaterialTheme.shapes.extraLarge,
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Box(
+                                modifier =
+                                    Modifier.padding(
+                                        horizontal = MaterialTheme.spacing.medium,
+                                        vertical = MaterialTheme.spacing.small,
+                                    ),
+                            ) {
+                                title()
+                            }
+                        }
+                    },
                     navigationIcon = navigation,
                     actions = {
                         DetailedActions(header, onSecretChatEvent, onSetMuted, topicAction)

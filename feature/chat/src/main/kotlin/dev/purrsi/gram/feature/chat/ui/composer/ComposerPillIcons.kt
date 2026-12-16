@@ -17,9 +17,9 @@ import dev.purrsi.gram.core.ui.R as UiR
 // The icons inside the composer's pill (`docs/DESIGN_SYSTEM.md` §13.5).
 
 /**
- * The attach button at the pill's end (§13.5): Material Symbols "add_circle" in `onSurfaceVariant`, no container
- * (owner decisions 2026-11-22 and 2026-12-04), in a 48 dp touch target whose press morphs its shape. It opens the
- * attach menu ([onAttach]).
+ * The attach button at the pill's end (§13.5): Material Symbols "attach_file" (the paperclip Telegram's bar shows)
+ * in `onSurfaceVariant`, no container (owner decisions 2026-11-22 and 2026-12-04, icon follow-up 2026-12-16), in a
+ * 48 dp touch target whose press morphs its shape. It opens the attach menu ([onAttach]).
  */
 @Composable
 internal fun AttachButton(onAttach: () -> Unit) {
@@ -29,7 +29,7 @@ internal fun AttachButton(onAttach: () -> Unit) {
         shapes = IconButtonDefaults.shapes(),
     ) {
         Icon(
-            painter = painterResource(UiR.drawable.ic_add_circle),
+            painter = painterResource(UiR.drawable.ic_attach_file),
             contentDescription = stringResource(R.string.attach),
         )
     }

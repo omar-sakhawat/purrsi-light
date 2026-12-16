@@ -47,8 +47,8 @@ import dev.purrsi.gram.core.ui.R as UiR
 // with a group's cluster of the people who wrote last; the online members in the status.
 
 /**
- * The title: in the [compact] header the chat's avatar at the start beside the name and status; else a centred block
- * of the chat's avatar, or in a group up to five people who wrote last overlapping ([MemberCluster]), over them. The
+ * The title: the chat's avatar at the start beside the name and status; in the detailed header a group shows up to
+ * five people who wrote last overlapping ([MemberCluster]) in that place instead of one avatar. The
  * name in `titleMediumEmphasized` (after a secret chat's lock, ending in an ellipsis where it is long), the status line
  * in `bodySmall` (a group's online members after its count, in `purrsiColors.online`). One heading and button for
  * screen readers: it opens
@@ -90,24 +90,15 @@ internal fun ChatTitle(
             TitleAvatar(header, title, cluster = !compact, transformKey)
         }
     val spacing = MaterialTheme.spacing
-    if (compact) {
-        Row(
-            modifier = modifier,
-            horizontalArrangement = Arrangement.spacedBy(spacing.medium),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            avatar()
-            TitleLines(header, title, connecting, Alignment.Start)
-        }
-    } else {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(spacing.extraSmall),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            avatar()
-            TitleLines(header, title, connecting, Alignment.CenterHorizontally)
-        }
+    // Both styles put the people beside the name (Telegram 12.4's header pill); only the detailed one clusters a
+    // group's last writers ([cluster]) and sits in that pill, drawn by the top bar around this.
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(spacing.medium),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        avatar()
+        TitleLines(header, title, connecting, Alignment.Start)
     }
 }
 
@@ -260,7 +251,9 @@ internal fun titleHeight(style: ChatHeaderStyle = MaterialTheme.chatStyle.header
     val content =
         when (style) {
             ChatHeaderStyle.Compact -> max(MaterialTheme.sizes.avatarSmall, lines) + spacing.large
-            ChatHeaderStyle.Detailed -> MaterialTheme.sizes.avatarSmall + lines + spacing.extraSmall + spacing.large
+
+            // The detailed row's pill: its content plus the pill's own small padding and a margin inside the bar.
+            ChatHeaderStyle.Detailed -> max(MaterialTheme.sizes.avatarSmall, lines) + spacing.large + spacing.small
         }
     return max(TopAppBarDefaults.TopAppBarExpandedHeight, content)
 }

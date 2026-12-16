@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarDefaults
@@ -171,9 +171,9 @@ internal fun rememberComposerPanelState(): ComposerPanelState =
     rememberSaveable(saver = ComposerPanelState.Saver) { ComposerPanelState() }
 
 /**
- * The button at the start of the text field: a smiley (Material Symbols "sentiment_satisfied", owner decision
- * 2026-12-04) that opens the panel, hiding the keyboard; while the panel shows, a keyboard that brings the keyboard
- * back and gives the field the focus ([focusRequester]).
+ * The button beside the start of the text field, in its own tonal circle as Telegram's bar has it: a smiley (Material
+ * Symbols "sentiment_satisfied", owner decision 2026-12-04) that opens the panel, hiding the keyboard; while the
+ * panel shows, a keyboard that brings the keyboard back and gives the field the focus ([focusRequester]).
  */
 @Composable
 internal fun PanelButton(
@@ -181,7 +181,7 @@ internal fun PanelButton(
     focusRequester: FocusRequester,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
-    IconButton(
+    FilledTonalIconButton(
         onClick = {
             if (panel.shows(PanelContent.Emoji)) {
                 panel.showKeyboard()

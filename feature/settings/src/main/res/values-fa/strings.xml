@@ -72,7 +72,7 @@
     <string name="settings_chat_header_compact">فشرده</string>
     <string name="settings_chat_header_compact_summary">نام گفتگو در آغاز، کارهایش زیر «گزینه‌های بیشتر»</string>
     <string name="settings_chat_header_detailed">تفصیلی</string>
-    <string name="settings_chat_header_detailed_summary">سرصفحه‌ای بلندتر با افراد گروه و دکمه‌های گفتگو</string>
+    <string name="settings_chat_header_detailed_summary">آواتار و نام گفتگو در قرصی بزرگ، با دکمه‌های گفتگو کنارش</string>
     <string name="settings_chat_preview">پیش‌نمایش گفتگویی با این تنظیمات</string>
     <string name="settings_chat_sample_first">یکشنبه به دیوار صعود می‌آیی؟</string>
     <string name="settings_chat_sample_second">ساعت نه شروع می‌کنیم 🧗</string>
@@ -85,6 +85,7 @@
     <string name="settings_chat_corners_extra_large">خیلی گرد</string>
     <string name="settings_chat_corners_extra_large_increased">گردترین</string>
     <string name="settings_chat_wallpaper_none">بی‌پس‌زمینه</string>
+    <string name="settings_chat_wallpaper_purrsi">الگوی پرسی</string>
     <string name="settings_chat_wallpaper_neutral">خاکستری</string>
     <string name="settings_chat_wallpaper_primary">رنگ اصلی</string>
     <string name="settings_chat_wallpaper_secondary">رنگ دوم</string>

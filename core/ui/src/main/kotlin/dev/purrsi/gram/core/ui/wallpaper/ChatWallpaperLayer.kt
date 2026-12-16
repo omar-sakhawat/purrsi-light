@@ -12,10 +12,15 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isUnspecified
+import androidx.compose.ui.graphics.BitmapShader
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
@@ -27,6 +32,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
 import coil3.Image
@@ -130,12 +136,14 @@ private fun WallpaperLayer(
 ) {
     val colors = MaterialTheme.colorScheme
     val themeWallpaper = MaterialTheme.chatStyle.wallpaper
+    val pattern = MaterialTheme.chatStyle.wallpaperPattern
+    val tile = if (pattern) purrsiWallpaperTile() else null
     val window = LocalWindowInfo.current.containerSize
     val painter = if (wallpaper != null && data != null) wallpaperPainter(wallpaper, data, window, barBlur) else null
     val dim = if (isDarkTheme()) darkThemeDimming.coerceIn(0, PERCENT) / PERCENT_F else 0f
     val look =
-        remember(wallpaper, colors, themeWallpaper, dim, placeholder, wash) {
-            WallpaperLook(wallpaper, colors, themeWallpaper, dim, placeholder, wash)
+        remember(wallpaper, colors, themeWallpaper, pattern, tile, dim, placeholder, wash) {
+            WallpaperLook(wallpaper, colors, themeWallpaper, pattern, tile, dim, placeholder, wash)
         }
     // In a frame, the wallpaper covers the frame and this box shows its part of it: where the box sits in the frame
     // is read after placement and in the draw phase only. Without one, it covers this box's width and the window's
@@ -266,6 +274,45 @@ internal fun keptBlur(
     return imageLoader.memoryCache?.get(MemoryCache.Key(key, request.memoryCacheKeyExtras))?.image
 }
 
+/** The Purrsi doodle tile (a white line drawing), where the theme's wallpaper asks for the brand pattern. */
+@Composable
+private fun purrsiWallpaperTile(): ImageBitmap? =
+    (painterResource(dev.purrsi.gram.core.ui.R.drawable.purrsi_wallpaper_tile) as? BitmapPainter)?.image
+
+/** How faint the pattern's doodles draw over the surface, as Telegram's quiet motifs. */
+private const val PATTERN_ALPHA = 0.07f
+
+/** The density the tile PNG was drawn at: 720 px read as 360 dp. */
+private const val TILE_DESIGN_DENSITY = 2f
+
+/**
+ * The Purrsi doodles over [area]: the white [tile] repeated, tinted in `onSurface` at [PATTERN_ALPHA], one tile
+ * 360 dp wide whatever the density.
+ */
+internal fun DrawScope.drawPurrsiPattern(
+    tile: ImageBitmap,
+    colors: ColorScheme,
+    area: Size,
+) {
+    val scale = density / TILE_DESIGN_DENSITY
+    val brush = ShaderBrush(BitmapShader(tile, TileMode.Repeat, TileMode.Repeat))
+    scale(scale, scale) {
+        drawRect(
+            brush = brush,
+            size = Size(area.width / scale, area.height / scale),
+            colorFilter = ColorFilter.tint(colors.onSurface.copy(alpha = PATTERN_ALPHA), BlendMode.SrcIn),
+        )
+    }
+}
+
+/** The brand pattern over whatever it lays on: a preview of the pattern wallpaper, e.g. its cell in the picker. */
+@Composable
+fun PurrsiPattern(modifier: Modifier = Modifier) {
+    val tile = purrsiWallpaperTile() ?: return
+    val colors = MaterialTheme.colorScheme
+    Spacer(modifier.drawWithCache { onDrawBehind { drawPurrsiPattern(tile, colors, size) } })
+}
+
 /**
  * How [wallpaper] draws with this theme's [colors], the [themeWallpaper] (else [placeholder]) under a photo until it is
  * drawn, its [dim] of `scrim` and the [wash] over it.
@@ -274,6 +321,8 @@ private class WallpaperLook(
     private val wallpaper: Wallpaper?,
     private val colors: ColorScheme,
     private val themeWallpaper: Brush?,
+    private val pattern: Boolean,
+    private val tile: ImageBitmap?,
     private val dim: Float,
     private val placeholder: Color,
     private val wash: Color,
@@ -321,12 +370,19 @@ private class WallpaperLook(
         }
         with(scope) {
             fill?.let { drawRect(it, size = area) }
+            drawPattern(area)
             if (painter != null) drawImage(painter, area, coverHeight)
             if (dim > 0f && (wallpaper is Wallpaper.Photo || wallpaper is Wallpaper.Fill)) {
                 drawRect(colors.scrim, size = area, alpha = dim)
             }
             if (wash.isSpecified) drawRect(wash, size = area)
         }
+    }
+
+    /** The Purrsi doodles where the theme's wallpaper is the brand pattern, over [area]. */
+    private fun DrawScope.drawPattern(area: Size) {
+        if (!pattern || tile == null) return
+        drawPurrsiPattern(tile, colors, area)
     }
 
     /** A photo as it is; a pattern tinted at its intensity, `onSurface` on the fill or `primary` when inverted. */

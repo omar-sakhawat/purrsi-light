@@ -101,7 +101,7 @@
     <string name="settings_chat_header_compact">Compact</string>
     <string name="settings_chat_header_compact_summary">The chat\'s name at the start, its actions under More options</string>
     <string name="settings_chat_header_detailed">Detailed</string>
-    <string name="settings_chat_header_detailed_summary">A taller header with the group\'s people and the chat\'s buttons</string>
+    <string name="settings_chat_header_detailed_summary">The chat\'s avatar and name in a pill, with the chat\'s buttons beside it</string>
     <!-- Screen readers' description of the page's sample conversation -->
     <string name="settings_chat_preview">Preview of a conversation with these settings</string>
     <!-- The sample conversation: two messages from a friend and the user's reply -->
@@ -119,6 +119,7 @@
     <!-- Chat wallpapers, drawn from the current theme's colors: none, a plain gray, a tint of the theme's main, second
          or third color, or a gradient between two of them. Also the "No wallpaper" of the Appearance row's summary -->
     <string name="settings_chat_wallpaper_none">No wallpaper</string>
+    <string name="settings_chat_wallpaper_purrsi">Purrsi pattern</string>
     <string name="settings_chat_wallpaper_neutral">Gray</string>
     <string name="settings_chat_wallpaper_primary">Main color</string>
     <string name="settings_chat_wallpaper_secondary">Second color</string>

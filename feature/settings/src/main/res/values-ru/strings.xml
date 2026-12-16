@@ -72,6 +72,7 @@
     <string name="settings_chat_corners_extra_large">Сильно скруглённые</string>
     <string name="settings_chat_corners_extra_large_increased">Максимально скруглённые</string>
     <string name="settings_chat_wallpaper_none">Без обоев</string>
+    <string name="settings_chat_wallpaper_purrsi">Узор Purrsi</string>
     <string name="settings_chat_wallpaper_neutral">Серый</string>
     <string name="settings_chat_wallpaper_primary">Основной цвет</string>
     <string name="settings_chat_wallpaper_secondary">Второй цвет</string>

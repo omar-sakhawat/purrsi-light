@@ -22,10 +22,10 @@ import kotlin.math.roundToInt
 data class ChatAppearance(
     val textScale: Float = DEFAULT_TEXT_SCALE,
     val bubbleCorners: BubbleCorners = BubbleCorners.ExtraLarge,
-    val wallpaper: ChatWallpaper = ChatWallpaper.None,
+    val wallpaper: ChatWallpaper = ChatWallpaper.Purrsi,
     val groupBubbles: GroupBubbles = GroupBubbles.Default,
     val wallpaperDimming: Int = DEFAULT_WALLPAPER_DIMMING,
-    val headerStyle: ChatHeaderStyle = ChatHeaderStyle.Compact,
+    val headerStyle: ChatHeaderStyle = ChatHeaderStyle.Detailed,
     val shouts: Boolean = true,
 ) {
     companion object {
@@ -97,12 +97,16 @@ enum class BubbleCorners {
 }
 
 /**
- * The conversation's background: none (the conversation's `surface`), one of the theme's roles as a light tint, or a
- * gradient between two of them; never an image (image wallpapers are in the backlog). Drawn from the current theme,
- * so they follow the wallpaper's colors, the color theme, dark theme and contrast.
+ * The conversation's background: the Purrsi doodle pattern over the conversation's `surface` (the default), none
+ * (the surface alone), one of the theme's roles as a light tint, or a gradient between two of them; never an image
+ * (image wallpapers are in the backlog). Drawn from the current theme, so they follow the wallpaper's colors, the
+ * color theme, dark theme and contrast.
  */
 enum class ChatWallpaper {
     None,
+
+    /** The brand pattern: Purrsi's doodles (plane, cat, paw, …) tiled over `surface` ([ChatStyle.wallpaperPattern]). */
+    Purrsi,
     Neutral,
     Primary,
     Secondary,
