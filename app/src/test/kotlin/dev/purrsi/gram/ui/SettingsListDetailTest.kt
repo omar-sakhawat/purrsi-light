@@ -194,7 +194,10 @@ class SettingsListDetailTest {
         assertOnlySettingsTab()
         composeRule.onNode(hasContentDescription(string(SettingsR.string.settings_back))).performClick()
         composeRule.waitForIdle()
-        awaitText(SettingsR.string.settings_appearance)
+        // The home keeps the scroll state the About row scrolled to: Chat Settings, the first row, is back in view
+        // after a scroll.
+        awaitPresent(SettingsR.string.settings_appearance)
+        row(SettingsR.string.settings_appearance)
         tab(R.string.nav_settings).assertIsSelected()
     }
 
