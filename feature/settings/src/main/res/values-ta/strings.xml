@@ -14,7 +14,6 @@
     <string name="settings_account_demo">டெமோ</string>
     <string name="settings_account_premium">Premium</string>
     <string name="settings_add_account">கணக்கைச் சேர்</string>
-    <string name="settings_edit_profile_button">சுயவிவரத்தைத் திருத்து</string>
     <string name="settings_profile_saved">சுயவிவரம் சேமிக்கப்பட்டது</string>
     <string name="settings_appearance">தோற்றம்</string>
     <string name="settings_appearance_summary">தீம், நிறங்கள் மற்றும் மாறுபாடு</string>
@@ -1258,10 +1257,6 @@
     <string name="settings_leave_demo_dialog_title">டெமோவிலிருந்து வெளியேறவா?</string>
     <string name="settings_leave_demo_dialog_text">டெமோவில் நீங்கள் செய்தவை நீக்கப்படும், Purrsi அதன் முதல் திரைக்குத் திரும்பும்.</string>
     <string name="settings_leave_demo_dialog_confirm">வெளியேறு</string>
-    <string name="settings_home_make_it_yours">உங்களுக்கேற்ப மாற்றுங்கள்</string>
-    <string name="settings_home_alerts_privacy">எச்சரிக்கைகள் மற்றும் தனியுரிமை</string>
-    <string name="settings_home_on_this_phone">இந்த ஃபோனில்</string>
-    <string name="settings_home_on_this_phone_footer">இந்த ஃபோனில் மட்டுமே வைக்கப்படும். Telegram-க்கு ஒருபோதும் அனுப்பப்படாது.</string>
     <string name="settings_bookmarks">புக்மார்க்குகள்</string>
     <string name="settings_bookmarks_summary">குறிச்சொற்கள் மற்றும் குறிப்புகளுடன் நீங்கள் சேமித்த செய்திகள்</string>
     <string name="settings_reminders">நினைவூட்டல்கள்</string>
@@ -1288,16 +1283,8 @@
     <string name="reminders_sort_chat">அரட்டைப்படி</string>
     <string name="reminders_empty_title">இன்னும் நினைவூட்டல்கள் இல்லை</string>
     <string name="reminders_empty_body">ஏதேனும் ஒரு செய்தியை அழுத்திப் பிடித்து, எனக்கு நினைவூட்டு என்பதைத் தேர்ந்தெடுக்கவும். அரட்டை ஒலியடக்கப்பட்டிருந்தாலும், உங்களுக்குத் தேவைப்படும்போது அது திரும்பி வரும். இந்த ஃபோனிலேயே இருக்கும். Telegram-க்கு அனுப்பப்படாது.</string>
-    <string name="settings_home_app">செயலி</string>
     <string name="settings_home_stickers_emoji">ஸ்டிக்கர்கள் மற்றும் எமோஜி</string>
-    <string name="settings_home_devices">சாதனங்கள்</string>
-    <string name="settings_home_devices_summary">உங்கள் கணக்கில் உள்நுழைந்துள்ள அமர்வுகள்</string>
-    <plurals name="settings_home_devices_count">
-        <item quantity="one">%1$s செயலில் உள்ள அமர்வு</item>
-        <item quantity="other">%1$s செயலில் உள்ள அமர்வுகள்</item>
-    </plurals>
     <string name="settings_home_qr_code">QR குறியீடு</string>
-    <string name="settings_home_edit_profile_summary">உங்கள் புகைப்படம், பெயர், பயனர்பெயர் மற்றும் அறிமுகம்</string>
     <string name="settings_home_qr_summary">உங்கள் சுயவிவரத்தை QR குறியீடாகப் பகிரவும்</string>
     <string name="settings_home_show_phone">ஃபோன் எண்ணைக் காட்டு</string>
     <string name="settings_home_hide_phone">ஃபோன் எண்ணை மறை</string>

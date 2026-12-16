@@ -14,7 +14,6 @@
     <string name="settings_account_demo">تجريبي</string>
     <string name="settings_account_premium">Premium</string>
     <string name="settings_add_account">إضافة حساب</string>
-    <string name="settings_edit_profile_button">تعديل الملف الشخصي</string>
     <string name="settings_profile_saved">تم حفظ الملف الشخصي</string>
     <string name="settings_appearance">المظهر</string>
     <string name="settings_appearance_summary">السمة والألوان والتباين</string>
@@ -1399,10 +1398,6 @@
     <string name="settings_leave_demo_dialog_title">مغادرة العرض التجريبي؟</string>
     <string name="settings_leave_demo_dialog_text">يُحذف ما فعلته في العرض التجريبي، ويعود Purrsi إلى شاشته الأولى.</string>
     <string name="settings_leave_demo_dialog_confirm">مغادرة</string>
-    <string name="settings_home_make_it_yours">اجعله على ذوقك</string>
-    <string name="settings_home_alerts_privacy">التنبيهات والخصوصية</string>
-    <string name="settings_home_on_this_phone">على هذا الهاتف</string>
-    <string name="settings_home_on_this_phone_footer">يُحفظ على هذا الهاتف فقط. ولا يُرسل إلى Telegram أبدًا.</string>
     <string name="settings_bookmarks">العلامات المرجعية</string>
     <string name="settings_bookmarks_summary">رسائل حفظتها مع وسوم وملاحظات</string>
     <string name="settings_reminders">التذكيرات</string>
@@ -1433,20 +1428,8 @@
     <string name="reminders_sort_chat">حسب الدردشة</string>
     <string name="reminders_empty_title">لا توجد تذكيرات بعد</string>
     <string name="reminders_empty_body">اضغط مطولًا على أي رسالة واختر ذكّرني. تعود إليك عندما تحتاجها، حتى لو كانت الدردشة مكتومة. وتبقى على هذا الهاتف. ولا تُرسل إلى Telegram.</string>
-    <string name="settings_home_app">التطبيق</string>
     <string name="settings_home_stickers_emoji">الملصقات والإيموجي</string>
-    <string name="settings_home_devices">الأجهزة</string>
-    <string name="settings_home_devices_summary">الجلسات المسجَّل دخولها إلى حسابك</string>
-    <plurals name="settings_home_devices_count">
-        <item quantity="zero">%1$s جلسة نشطة</item>
-        <item quantity="one">%1$s جلسة نشطة</item>
-        <item quantity="two">%1$s جلستان نشطتان</item>
-        <item quantity="few">%1$s جلسات نشطة</item>
-        <item quantity="many">%1$s جلسة نشطة</item>
-        <item quantity="other">%1$s جلسة نشطة</item>
-    </plurals>
     <string name="settings_home_qr_code">رمز QR</string>
-    <string name="settings_home_edit_profile_summary">صورتك واسمك واسم المستخدم والنبذة</string>
     <string name="settings_home_qr_summary">شارك ملفك الشخصي كرمز QR</string>
     <string name="settings_home_show_phone">إظهار رقم الهاتف</string>
     <string name="settings_home_hide_phone">إخفاء رقم الهاتف</string>

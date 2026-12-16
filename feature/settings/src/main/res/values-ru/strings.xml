@@ -14,7 +14,6 @@
     <string name="settings_account_demo">Демо</string>
     <string name="settings_account_premium">Premium</string>
     <string name="settings_add_account">Добавить аккаунт</string>
-    <string name="settings_edit_profile_button">Изменить профиль</string>
     <string name="settings_profile_saved">Профиль сохранён</string>
     <string name="settings_appearance">Оформление</string>
     <string name="settings_appearance_summary">Тема, цвета и контрастность</string>
@@ -1329,10 +1328,6 @@
     <string name="settings_leave_demo_dialog_title">Выйти из демо?</string>
     <string name="settings_leave_demo_dialog_text">Всё, что вы сделали в демо, будет удалено, и Purrsi вернётся на первый экран.</string>
     <string name="settings_leave_demo_dialog_confirm">Выйти</string>
-    <string name="settings_home_make_it_yours">Настройте под себя</string>
-    <string name="settings_home_alerts_privacy">Оповещения и конфиденциальность</string>
-    <string name="settings_home_on_this_phone">На этом телефоне</string>
-    <string name="settings_home_on_this_phone_footer">Хранится только на этом телефоне. Никогда не отправляется в Telegram.</string>
     <string name="settings_bookmarks">Закладки</string>
     <string name="settings_bookmarks_summary">Сохранённые вами сообщения с тегами и заметками</string>
     <string name="settings_reminders">Напоминания</string>
@@ -1361,18 +1356,8 @@
     <string name="reminders_sort_chat">По чату</string>
     <string name="reminders_empty_title">Напоминаний пока нет</string>
     <string name="reminders_empty_body">Нажмите на любое сообщение и удерживайте, затем выберите «Напомнить». Оно вернётся, когда понадобится, даже если уведомления в чате отключены. Хранится на этом телефоне. В Telegram не отправляется.</string>
-    <string name="settings_home_app">Приложение</string>
     <string name="settings_home_stickers_emoji">Стикеры и эмодзи</string>
-    <string name="settings_home_devices">Устройства</string>
-    <string name="settings_home_devices_summary">Сеансы, выполненные в вашем аккаунте</string>
-    <plurals name="settings_home_devices_count">
-        <item quantity="one">%1$s активный сеанс</item>
-        <item quantity="few">%1$s активных сеанса</item>
-        <item quantity="many">%1$s активных сеансов</item>
-        <item quantity="other">%1$s активных сеансов</item>
-    </plurals>
     <string name="settings_home_qr_code">QR-код</string>
-    <string name="settings_home_edit_profile_summary">Ваше фото, имя, имя пользователя и раздел «О себе»</string>
     <string name="settings_home_qr_summary">Поделитесь своим профилем в виде QR-кода</string>
     <string name="settings_home_show_phone">Показать номер телефона</string>
     <string name="settings_home_hide_phone">Скрыть номер телефона</string>

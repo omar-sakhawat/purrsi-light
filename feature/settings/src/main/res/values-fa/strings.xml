@@ -15,7 +15,6 @@
     <string name="settings_account_demo">نمایش</string>
     <string name="settings_account_premium">پرمیوم</string>
     <string name="settings_add_account">افزودن حساب</string>
-    <string name="settings_edit_profile_button">ویرایش نمایه</string>
     <string name="settings_profile_saved">نمایه ذخیره شد</string>
     <string name="settings_appearance">تنظیمات گفتگو</string>
     <string name="settings_appearance_summary">والپیپر، حالت شب، انیمیشن‌ها</string>
@@ -693,10 +692,6 @@
     <string name="settings_leave_demo_dialog_title">از نمایش خارج می‌شوید؟</string>
     <string name="settings_leave_demo_dialog_text">آنچه در نمایش کردید حذف می‌شود و پِرسی گرام به صفحهٔ نخستش برمی‌گردد.</string>
     <string name="settings_leave_demo_dialog_confirm">خروج</string>
-    <string name="settings_home_make_it_yours">آن را از خودتان کنید</string>
-    <string name="settings_home_alerts_privacy">هشدارها و حریم خصوصی</string>
-    <string name="settings_home_on_this_phone">روی این گوشی</string>
-    <string name="settings_home_on_this_phone_footer">فقط روی این گوشی نگه داشته می‌شود. هرگز به تلگرام فرستاده نمی‌شود.</string>
     <string name="settings_bookmarks">نشانک‌ها</string>
     <string name="settings_bookmarks_summary">پیام‌هایی که با برچسب و یادداشت ذخیره کرده‌اید</string>
     <string name="settings_reminders">یادآورها</string>
@@ -723,16 +718,8 @@
     <string name="reminders_sort_chat">بر پایهٔ گفتگو</string>
     <string name="reminders_empty_title">هنوز یادآوری نیست</string>
     <string name="reminders_empty_body">هر پیامی را نگه دارید و «یادآوری» را برگزینید. هر وقت لازمش داشتید باز می‌گردد، حتی اگر گفتگو بی‌صدا باشد. روی این گوشی می‌ماند. به تلگرام فرستاده نمی‌شود.</string>
-    <string name="settings_home_app">برنامه</string>
     <string name="settings_home_stickers_emoji">استیکرها و ایموجی</string>
-    <string name="settings_home_devices">دستگاه‌ها</string>
-    <string name="settings_home_devices_summary">نشست‌های واردشده به حساب شما</string>
-    <plurals name="settings_home_devices_count">
-        <item quantity="one">%1$s نشست فعال</item>
-        <item quantity="other">%1$s نشست فعال</item>
-    </plurals>
     <string name="settings_home_qr_code">کد QR</string>
-    <string name="settings_home_edit_profile_summary">عکس، نام، نام کاربری و بیوگرافی شما</string>
     <string name="settings_home_qr_summary">اشتراک‌گذاری نمایه‌تان به‌صورت کد QR</string>
     <string name="settings_home_show_phone">نمایش شمارهٔ تلفن</string>
     <string name="settings_home_hide_phone">پنهان‌کردن شمارهٔ تلفن</string>

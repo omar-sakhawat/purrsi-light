@@ -345,7 +345,7 @@ class SettingsHomeTest {
 
     @Test
     fun `a group without a row is not shown`() {
-        val groups = listOf(HomeGroup(R.string.settings_home_on_this_phone, emptyList(), CategoryHue.Pink))
+        val groups = listOf(HomeGroup(R.string.settings_reminders, emptyList(), CategoryHue.Pink))
         composeRule.setContent {
             PurrsiTheme(themeMode = ThemeMode.Light, dynamicColor = false) {
                 Column {
@@ -359,8 +359,8 @@ class SettingsHomeTest {
             }
         }
 
-        composeRule.onAllNodes(hasText(string(R.string.settings_home_on_this_phone))).assertCountEquals(0)
-        composeRule.onAllNodes(hasText(string(R.string.settings_home_on_this_phone_footer))).assertCountEquals(0)
+        composeRule.onAllNodes(hasText(string(R.string.settings_reminders))).assertCountEquals(0)
+        composeRule.onAllNodes(hasText(string(R.string.reminders_on_this_phone))).assertCountEquals(0)
     }
 
     @Test
@@ -403,10 +403,10 @@ class SettingsHomeTest {
         val groups =
             listOf(
                 HomeGroup(
-                    R.string.settings_home_on_this_phone,
+                    R.string.settings_reminders,
                     listOf(tool),
                     CategoryHue.Pink,
-                    R.string.settings_home_on_this_phone_footer,
+                    R.string.reminders_on_this_phone,
                 ),
             )
         composeRule.setContent {
@@ -422,8 +422,8 @@ class SettingsHomeTest {
             }
         }
 
-        composeRule.onNode(hasText(string(R.string.settings_home_on_this_phone))).assertExists()
-        composeRule.onNode(hasText(string(R.string.settings_home_on_this_phone_footer))).assertExists()
+        composeRule.onNode(hasText(string(R.string.settings_reminders))).assertExists()
+        composeRule.onNode(hasText(string(R.string.reminders_on_this_phone))).assertExists()
         composeRule.onNode(hasText(string(R.string.settings_appearance)) and hasClickAction()).performClick()
         assertEquals(listOf(SettingsPage.Appearance), opened)
     }
