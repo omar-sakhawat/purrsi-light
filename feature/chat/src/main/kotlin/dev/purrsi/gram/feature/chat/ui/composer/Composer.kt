@@ -59,15 +59,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextAlign
 import dev.purrsi.gram.core.domain.model.Animation
-import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
-import dev.purrsi.gram.core.domain.model.TextEntity
-import dev.purrsi.gram.core.domain.model.TextEntityType
 import dev.purrsi.gram.core.ui.component.GrowingVisibility
 import dev.purrsi.gram.core.ui.component.StateCrossfade
-import dev.purrsi.gram.core.ui.preview.PurrsiPreview
-import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.theme.isDarkTheme
@@ -110,7 +105,6 @@ import dev.purrsi.gram.feature.chat.ui.voice.RecordModeUiState
 import dev.purrsi.gram.feature.chat.ui.voice.RecordingBar
 import dev.purrsi.gram.feature.chat.ui.voice.VoiceRecordingUiState
 import dev.purrsi.gram.feature.chat.ui.voice.rememberRecordDrag
-import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 
 /**
@@ -628,45 +622,6 @@ internal fun RowScope.Appearing(
 
 /** The edges the bottom bar keeps clear of: the keyboard and the navigation bar below, cutouts at the sides. */
 internal val BOTTOM_EDGES = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-
-@PurrsiPreviews
-@Composable
-private fun ComposerEmptyPreview() {
-    PurrsiPreview {
-        ChatBottomBar(ComposerUiState.Available(canSchedule = true), remember { ComposerText() }, {}, {})
-    }
-}
-
-@PurrsiPreviews
-@Composable
-private fun ComposerFormattedPreview() {
-    PurrsiPreview {
-        ChatBottomBar(ComposerUiState.Available(canSchedule = true), remember { ComposerText(PREVIEW_TEXT) }, {}, {})
-    }
-}
-
-@PurrsiPreviews
-@Composable
-private fun ComposerUnavailablePreview() {
-    PurrsiPreview {
-        ChatBottomBar(
-            ComposerUiState.Unavailable(UiText.resource(R.string.composer_restricted)),
-            ComposerText(),
-            {},
-            {},
-        )
-    }
-}
-
-private val PREVIEW_TEXT =
-    FormattedText(
-        "Bold, italic and a link",
-        persistentListOf(
-            TextEntity(0, 4, TextEntityType.Bold),
-            TextEntity(6, 6, TextEntityType.Italic),
-            TextEntity(19, 4, TextEntityType.TextUrl("https://example.org")),
-        ),
-    )
 
 /** The pill's container: `surfaceContainerLow` in dark theme, `surfaceContainerHigh` in light (§13.5). */
 @Composable
