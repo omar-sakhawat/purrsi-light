@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -318,11 +319,12 @@ class SettingsHomeTest {
     fun `the phone number shows on request`() {
         show()
         val number = SettingsPreviewData.content.account!!.phoneNumber
-        composeRule.onAllNodes(hasText(number)).assertCountEquals(0)
+        composeRule.onAllNodes(hasText(number, substring = true)).assertCountEquals(0)
 
         composeRule.onNode(hasContentDescription(string(R.string.settings_home_show_phone))).performClick()
 
-        composeRule.onAllNodes(hasText(number)).assertCountEquals(1)
+        // The number and the username share one line: "+44 7911 123456 • @ada".
+        composeRule.onAllNodes(hasText(number, substring = true)).assertCountEquals(1)
     }
 
     @Test
@@ -368,7 +370,7 @@ class SettingsHomeTest {
         show(summaries = SettingsPreviewData.homeSummaries.copy(upcomingReminders = 3))
 
         composeRule.onNodeWithText("3 upcoming").assertExists()
-        composeRule.onNodeWithText(string(R.string.settings_reminders)).performClick()
+        composeRule.onNodeWithText(string(R.string.settings_reminders)).performScrollTo().performClick()
 
         assertEquals(listOf(SettingsPage.Reminders), opened)
     }
@@ -377,7 +379,10 @@ class SettingsHomeTest {
     fun `keyword alerts are on the home`() {
         show()
 
-        composeRule.onNode(hasText(string(R.string.settings_keyword_alerts)) and hasClickAction()).performClick()
+        composeRule
+            .onNode(hasText(string(R.string.settings_keyword_alerts)) and hasClickAction())
+            .performScrollTo()
+            .performClick()
 
         assertEquals(listOf(SettingsPage.KeywordAlerts), opened)
     }
@@ -386,7 +391,7 @@ class SettingsHomeTest {
     fun `focus is on this phone`() {
         show()
 
-        composeRule.onNodeWithText(string(R.string.settings_focus)).performClick()
+        composeRule.onNodeWithText(string(R.string.settings_focus)).performScrollTo().performClick()
 
         assertEquals(listOf(SettingsPage.Focus), opened)
     }

@@ -72,8 +72,9 @@ class SettingsScreenTest {
         setScreen()
 
         composeRule.onNodeWithText("Ada Lovelace").assertExists()
-        composeRule.onNodeWithText("@ada").assertExists()
-        composeRule.onNodeWithText("+44 7911 123456").assertDoesNotExist()
+        // The masked number and the username share one line: "+44 •••• •••••• • @ada".
+        composeRule.onNodeWithText("@ada", substring = true).assertExists()
+        composeRule.onNodeWithText("+44 7911 123456", substring = true).assertDoesNotExist()
     }
 
     @Test

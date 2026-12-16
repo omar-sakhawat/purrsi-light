@@ -194,7 +194,7 @@ class SettingsListDetailTest {
         assertOnlySettingsTab()
         composeRule.onNode(hasContentDescription(string(SettingsR.string.settings_back))).performClick()
         composeRule.waitForIdle()
-        awaitText(SettingsR.string.settings_log_out)
+        awaitText(SettingsR.string.settings_appearance)
         tab(R.string.nav_settings).assertIsSelected()
     }
 
@@ -230,7 +230,9 @@ class SettingsListDetailTest {
     private fun openSettings() {
         tab(R.string.nav_settings).performClick()
         composeRule.waitForIdle()
-        awaitText(SettingsR.string.settings_home_account)
+        // The shell's FakeTdlibClient has no account, so Settings home has no Account row: Chat Settings, the first
+        // row of its first card, says the home is there.
+        awaitText(SettingsR.string.settings_appearance)
     }
 
     /** The Settings tab shows: nothing was pushed above it. */
