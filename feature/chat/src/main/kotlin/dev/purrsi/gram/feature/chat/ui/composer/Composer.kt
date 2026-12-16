@@ -413,7 +413,7 @@ private fun Composer(
  */
 @Suppress("LongParameterList") // One pill, its state and what its field shows.
 @Composable
-private fun ComposerPillOrRecording(
+private fun RowScope.ComposerPillOrRecording(
     voice: VoiceInput,
     composer: ComposerUiState.Available,
     text: ComposerText,

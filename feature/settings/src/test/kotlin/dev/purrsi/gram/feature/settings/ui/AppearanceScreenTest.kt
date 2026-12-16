@@ -250,13 +250,13 @@ class AppearanceScreenTest {
     }
 
     @Test
-    fun `the chat header is compact by default and chosen on the page`() {
+    fun `the chat header is detailed by default and compact is chosen on the page`() {
         setScreen()
 
-        node(R.string.settings_chat_header_compact_summary).performScrollTo().assertExists()
-        node(R.string.settings_chat_header_detailed).performScrollTo().performClick()
+        node(R.string.settings_chat_header_detailed_summary).performScrollTo().assertExists()
+        node(R.string.settings_chat_header_compact).performScrollTo().performClick()
 
-        assertEquals(listOf(AppearanceEvent.SetChatHeaderStyle(ChatHeaderStyle.Detailed)), events)
+        assertEquals(listOf(AppearanceEvent.SetChatHeaderStyle(ChatHeaderStyle.Compact)), events)
     }
 
     @Test

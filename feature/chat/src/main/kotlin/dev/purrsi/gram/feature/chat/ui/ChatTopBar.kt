@@ -171,7 +171,7 @@ private fun ConversationBar(
     onSecretChatEvent: (SecretChatEvent) -> Unit,
     onSetMuted: (Boolean) -> Unit,
     topicAction: BarAction?,
-    expandedHeight: Int,
+    expandedHeight: Dp,
     colors: TopAppBarColors,
     contentPadding: PaddingValues,
 ) {
