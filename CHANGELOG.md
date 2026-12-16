@@ -7,6 +7,25 @@ All notable changes to Purrsi are documented here. The format follows
 The release workflow copies the section for the tagged version into the GitHub Release notes,
 so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
+## [1.3.0] - 2026-12-16
+
+### Added
+
+- **Purrsi pattern wallpaper**: the conversation's background now defaults to Purrsi's brand pattern — the white
+  doodle tile (paper plane, cats, paw, hearts, stars) tiled over the surface at 360 dp per tile in `onSurface` at
+  7% — with a "Purrsi pattern" / «الگوی پرسی» option in Settings → Appearance → Chat wallpaper and its own cell in
+  the picker.
+- **Paperclip attach**: the composer's attach button is Telegram's paperclip, replacing the plus circle.
+
+### Changed
+
+- **Phase 3 of the Telegram-aligned redesign — the chat screen**, screen by screen against Telegram Android 12.4:
+  - The conversation header's Detailed style now holds the avatar and name in a filled pill between the back button
+    and the chat's actions (a channel keeps only the overflow), and Detailed is the default; Compact stays in
+    Settings → Appearance → Chat header.
+  - The composer puts the emoji/panel button in a tonal circle outside the text field at its left, the field free of
+    leading icons, with the send/record circle at its end — Telegram's structure.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
