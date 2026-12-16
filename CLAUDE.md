@@ -202,7 +202,7 @@ commit, then start this step again:
 **3. Wait for CI on the PR's latest commit.** Poll every 2 minutes, for at most 75 minutes:
 
     SHA=$(git rev-parse HEAD)
-    gh api repos/kyra-labs/purrsi-android/commits/$SHA/check-runs \
+    gh api repos/omar-sakhawat/purrsi-light/commits/$SHA/check-runs \
       --jq '.check_runs[] | select(.name=="build") | "\(.status) \(.conclusion)"'
 
 - `completed success` → continue. Anything else that is `completed` → read the failing job,
@@ -213,7 +213,7 @@ commit, then start this step again:
 
 **4. Merge with a squash, pinned to the commit you checked:**
 
-    gh api -X PUT repos/kyra-labs/purrsi-android/pulls/<N>/merge \
+    gh api -X PUT repos/omar-sakhawat/purrsi-light/pulls/<N>/merge \
       -f merge_method=squash \
       -f sha="$SHA" \
       -f commit_title="<PR title> (#<N>)" \
@@ -227,7 +227,7 @@ commit, then start this step again:
   `git merge origin/main`, push, and go back to step 3. Never force anything.
 
 **5. After the merge:** confirm it with
-`gh api repos/kyra-labs/purrsi-android/pulls/<N> --jq .merged`, report the PR link and the
+`gh api repos/omar-sakhawat/purrsi-light/pulls/<N> --jq .merged`, report the PR link and the
 commit on `main`, and stop using that branch. For the next task, start again from fresh
 `origin/main`. Never merge a PR this session did not open, and never push to `main` directly.
 

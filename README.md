@@ -8,9 +8,9 @@
 <h3>A fast, private Telegram client for Android, in Material 3 Expressive.</h3>
 
 <a href="https://play.google.com/store/apps/details?id=dev.purrsi.gram"><img src="docs/images/google-play-badge.png" height="54" alt="Get it on Google Play"></a>
-<a href="https://github.com/kyra-labs/purrsi-android/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
+<a href="https://github.com/omar-sakhawat/purrsi-light/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
 <a href="https://url.cloud.huawei.com/CXKdcPQ1DW"><img src="docs/images/appgallery-badge.png" height="54" alt="Explore it on AppGallery"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kyra-labs/purrsi-android"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/omar-sakhawat/purrsi-light"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
 
 <sub><a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> ·
 <a href="#download-and-install">Download</a> · <a href="CHANGELOG.md">What's new</a> ·
@@ -24,7 +24,8 @@
 
 </div>
 
-Purrsi is an open-source Telegram client for Android, written from scratch in Kotlin and Jetpack Compose on
+Purrsi (پرسی, a cat — the Persian cat the name and mascot come from) is an open-source Telegram client for
+Android, written from scratch in Kotlin and Jetpack Compose on
 [TDLib](https://github.com/tdlib/td), Telegram's official client library. Sign in with your Telegram account and keep
 all your chats: what changes is the app around them. No analytics, no ads, no trackers.
 
@@ -255,8 +256,8 @@ Purrsi needs Android 8.0 or newer and installs alongside other Telegram apps.
 | Get it from | New messages while Purrsi is closed |
 |---|---|
 | **[Google Play](https://play.google.com/store/apps/details?id=dev.purrsi.gram)**<br>For phones with Google Play services | Google's push service, as other apps use; nothing to set up |
-| **[GitHub](https://github.com/kyra-labs/purrsi-android/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
-| **[GitHub](https://github.com/kyra-labs/purrsi-android/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
+| **[GitHub](https://github.com/omar-sakhawat/purrsi-light/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
+| **[GitHub](https://github.com/omar-sakhawat/purrsi-light/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
 | **[AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)**<br>For Huawei phones | The plain build: UnifiedPush or Keep connected |
 | **[Obtainium](https://github.com/ImranR98/Obtainium)**<br>Updates straight from GitHub | The build its APK filter picks: `arm64-v8a\.apk$` plain, `arm64-v8a-gms\.apk$` with Google's push |
 

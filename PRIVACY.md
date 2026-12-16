@@ -85,5 +85,5 @@ Purrsi is not meant for children under 13, Telegram's minimum age.
 
 ## Contact and changes
 
-Questions: open an issue at https://github.com/kyra-labs/purrsi-android/issues. Changes to this policy are made
+Questions: open an issue at https://github.com/omar-sakhawat/purrsi-light/issues. Changes to this policy are made
 in this file; its history is public.

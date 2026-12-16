@@ -2188,7 +2188,9 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/kyra-labs/purrsi-android/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.3.0
+[1.2.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.2.0
 [2.7.0]: https://github.com/kyra-labs/purrsi-android/compare/v2.5.1...v2.7.0
 [2.5.1]: https://github.com/kyra-labs/purrsi-android/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/kyra-labs/purrsi-android/compare/v2.4.0...v2.5.0
@@ -2200,8 +2202,8 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
 [1.1.3]: https://github.com/kyra-labs/purrsi-android/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/kyra-labs/purrsi-android/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/kyra-labs/purrsi-android/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/kyra-labs/purrsi-android/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/kyra-labs/purrsi-android/compare/v0.6.0...v1.0.0
+[1.1.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.0.0
 [0.6.0]: https://github.com/kyra-labs/purrsi-android/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/kyra-labs/purrsi-android/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kyra-labs/purrsi-android/compare/v0.3.0...v0.4.0

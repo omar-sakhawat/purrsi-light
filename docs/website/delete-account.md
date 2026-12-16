@@ -49,4 +49,4 @@ You can delete the account on Telegram's own page, from any browser:
 Nothing. Purrsi has no servers and holds no account data: the app talks only to Telegram, through Telegram's own
 library (TDLib). The developer receives none of your data, so there is nothing for us to delete on our side.
 
-Questions: [open an issue on GitHub](https://github.com/kyra-labs/purrsi-android/issues).
+Questions: [open an issue on GitHub](https://github.com/omar-sakhawat/purrsi-light/issues).
