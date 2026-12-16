@@ -8,8 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.CategoryIconBadge
 import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
 import dev.purrsi.gram.core.ui.theme.CategoryColors
@@ -125,12 +123,9 @@ private fun EntryBadge(
             } else {
                 MaterialTheme.purrsiColors.categories[category]
             },
-        shape = RoundedCornerShape(ICON_CORNER_RADIUS),
+        shape = RoundedCornerShape(MaterialTheme.sizes.settingsRowIconCorner),
     )
 }
-
-/** The row icon's corner radius: 10 dp on its 40 dp square, as Telegram's settings rows draw it (phase 4). */
-private val ICON_CORNER_RADIUS: Dp = 10.dp
 
 /**
  * The line under a row's title: Telegram's own for Language, where the current language stands in for a summary, as

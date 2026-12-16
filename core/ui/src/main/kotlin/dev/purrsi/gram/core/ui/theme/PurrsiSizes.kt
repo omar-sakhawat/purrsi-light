@@ -106,6 +106,8 @@ import androidx.compose.ui.unit.dp
  * @property panelStickerCover the picture of a sticker set on its button in the panel's row of sets.
  * @property leadingIconContainer the tonal circle behind a settings row's leading icon, as in Android 16's Settings:
  *   the size of Material's leading avatar in a list item, so rows keep their heights.
+ * @property settingsRowIconCorner the corner radius of a Settings home row's leading icon badge: Telegram 12.4's
+ *   rounded square on that container (phase 4, `docs/DESIGN_SYSTEM.md` §13.9).
  * @property keyImageOutline the outline around a secret chat's key image, which sets its square off from its frame
  *   whatever the colors of its edge pixels.
  * @property selectedCardOutline the `primary` outline of the selected card in a grid, e.g. the chosen wallpaper.
@@ -190,6 +192,7 @@ data class PurrsiSizes(
     val panelSticker: Dp = 72.dp,
     val panelStickerCover: Dp = 28.dp,
     val leadingIconContainer: Dp = 40.dp,
+    val settingsRowIconCorner: Dp = 10.dp,
     val keyImageOutline: Dp = 2.dp,
     val selectedCardOutline: Dp = 2.dp,
     val pinnedIndicator: Dp = 3.dp,

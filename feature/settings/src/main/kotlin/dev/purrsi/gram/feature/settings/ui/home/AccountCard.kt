@@ -194,7 +194,7 @@ private fun CardActions(
     ) {
         FilledTonalIconButton(onClick = onQrCode, shapes = IconButtonDefaults.shapes()) {
             Icon(
-                painter = painterResource(R.drawable.ic_qr_code),
+                painter = painterResource(UiR.drawable.ic_qr_code),
                 contentDescription = stringResource(R.string.settings_home_qr_code),
             )
         }

@@ -136,7 +136,7 @@ internal val HomeGroups: List<HomeGroup> =
                         SettingsPage.PowerSaving,
                         R.string.settings_power_saving,
                         R.string.settings_power_saving_summary,
-                        UiR.drawable.ic_energy_savings_leaf_filled,
+                        R.drawable.ic_energy_savings_leaf_filled,
                         CategoryHue.Orange,
                     ),
                     page(
@@ -206,9 +206,54 @@ internal val HomeGroups: List<HomeGroup> =
                         SettingsPage.About,
                         R.string.settings_about,
                         R.string.settings_about_summary,
-                        UiR.drawable.ic_info_filled,
+                        R.drawable.ic_info_filled,
                         CategoryHue.Purple,
                     ),
                 ),
         ),
     )
+
+/**
+ * The entries of [entries] whose title or summary holds every word of [query], ignoring case and accents, in their
+ * order; none for a blank query. [available] leaves out what this window cannot open (Bookmarks without its page).
+ */
+internal fun searchEntries(
+    entries: List<HomeEntry>,
+    query: String,
+    resources: Resources,
+    locale: Locale,
+    available: (HomeEntry) -> Boolean = { true },
+): List<HomeEntry> {
+    val words = normalized(query, locale).split(WHITESPACE).filter { it.isNotEmpty() }
+    if (words.isEmpty()) return emptyList()
+    return entries.filter { entry ->
+        val text = resources.getString(entry.title) + " " + resources.getString(entry.summary)
+        available(entry) && normalized(text, locale).let { normalizedText -> words.all { it in normalizedText } }
+    }
+}
+
+private fun normalized(
+    text: String,
+    locale: Locale,
+): String =
+    Normalizer
+        .normalize(text, Normalizer.Form.NFD)
+        .replace(COMBINING_MARKS, "")
+        .lowercase(locale)
+
+private val COMBINING_MARKS = Regex("\\p{Mn}+")
+private val WHITESPACE = Regex("\\s+")
+
+/** What the account card's switch button offers: the device's other accounts, and "Add account" while [canAdd]. */
+internal class AccountSwitcher(
+    val accounts: ImmutableList<OtherAccountUiModel>,
+    val canAdd: Boolean,
+    val onSwitch: (slot: Int) -> Unit,
+    val onAdd: () -> Unit,
+)
+
+/** What every row of the home shows besides its entry: the values beside rows, and the page open beside the list. */
+internal class HomeRowState(
+    val summaries: SettingsHomeSummaries,
+    val selection: SettingsPageSelection?,
+)
