@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
@@ -193,6 +194,8 @@ internal fun PanelButton(
             }
         },
         shapes = IconButtonDefaults.shapes(),
+        // Level with the field's bottom edge, as the leading icon inside it was: the field's row keeps extraSmall.
+        modifier = Modifier.padding(bottom = MaterialTheme.spacing.extraSmall),
     ) {
         if (panel.shows(PanelContent.Emoji)) {
             Icon(painterResource(UiR.drawable.ic_keyboard), stringResource(R.string.panel_keyboard))

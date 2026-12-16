@@ -130,9 +130,8 @@ class TopicManagementScreenTest {
     fun `the top bar's New topic sends its event`() {
         show(TopicsPreviewData.managed)
 
-        // The compact header lists it in More options.
-        composeRule.onNodeWithContentDescription("More options").performClick()
-        composeRule.onNodeWithText("New topic").performClick()
+        // The detailed header gives it a button of its own, where the compact one listed it in More options.
+        composeRule.onNodeWithContentDescription("New topic").performClick()
 
         assertEquals(listOf<TopicEvent>(TopicEvent.NewTopic), topicEvents)
     }

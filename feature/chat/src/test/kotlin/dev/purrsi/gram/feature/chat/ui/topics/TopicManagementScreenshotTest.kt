@@ -96,9 +96,8 @@ class TopicManagementScreenshotTest(
             }
 
             "topBarMenu" -> {
-                // The compact header lists it in More options, whose place its menu takes.
-                composeRule.onNodeWithContentDescription("More options").performClick()
-                composeRule.onNodeWithText("Manage topic").performClick()
+                // The detailed header gives it a button of its own, whose click opens the topic's menu.
+                composeRule.onNodeWithContentDescription("Manage topic").performClick()
             }
         }
         composeRule.waitForIdle()
