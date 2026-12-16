@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -128,45 +129,19 @@ internal fun ChatTopBar(
             val more = moreItems(header, onSearch, openInfo, barActions, onOpenWallpaper)
             val title = @Composable { ChatTitle(header, connection.labelRes(), onOpenProfile, onOpenChatInfo, compact) }
             val navigation = @Composable { ChatNavigationIcon(selectedCount = null, onClearSelection = {}, onBack) }
-            if (compact) {
-                TopAppBar(
-                    title = title,
-                    navigationIcon = navigation,
-                    actions = { MoreMenu(more) },
-                    expandedHeight = height,
-                    colors = barColors,
-                    contentPadding = edgePadding,
-                )
-            } else {
-                // Telegram 12.4: the avatar and the name in a pill filling the middle, the chat's buttons beside it.
-                TopAppBar(
-                    title = {
-                        Surface(
-                            shape = MaterialTheme.shapes.extraLarge,
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Box(
-                                modifier =
-                                    Modifier.padding(
-                                        horizontal = MaterialTheme.spacing.medium,
-                                        vertical = MaterialTheme.spacing.small,
-                                    ),
-                            ) {
-                                title()
-                            }
-                        }
-                    },
-                    navigationIcon = navigation,
-                    actions = {
-                        DetailedActions(header, onSecretChatEvent, onSetMuted, topicAction)
-                        MoreMenu(more)
-                    },
-                    expandedHeight = height,
-                    colors = barColors,
-                    contentPadding = edgePadding,
-                )
-            }
+            ConversationBar(
+                header = header,
+                compact = compact,
+                more = more,
+                title = title,
+                navigation = navigation,
+                onSecretChatEvent = onSecretChatEvent,
+                onSetMuted = onSetMuted,
+                topicAction = topicAction,
+                expandedHeight = height,
+                colors = barColors,
+                contentPadding = edgePadding,
+            )
         } else {
             TopAppBar(
                 title = { count?.let { SelectionTitle(it) } },
@@ -177,6 +152,67 @@ internal fun ChatTopBar(
                 contentPadding = edgePadding,
             )
         }
+    }
+}
+
+/**
+ * The conversation's own bar under [ChatTopBar]'s crossfade: Material's [TopAppBar] in [ChatHeaderStyle.Compact]
+ * (back, avatar and name, the overflow at its end) or, in Detailed, the pill title Telegram12.4 puts between the
+ * buttons with the chat's actions ([DetailedActions]) and the overflow before them.
+ */
+@Suppress("LongParameterList") // The bar's parts, as one bar.
+@Composable
+private fun ConversationBar(
+    header: ChatHeader,
+    compact: Boolean,
+    more: List<BarAction>,
+    title: @Composable () -> Unit,
+    navigation: @Composable () -> Unit,
+    onSecretChatEvent: (SecretChatEvent) -> Unit,
+    onSetMuted: (Boolean) -> Unit,
+    topicAction: BarAction?,
+    expandedHeight: Int,
+    colors: TopAppBarColors,
+    contentPadding: PaddingValues,
+) {
+    if (compact) {
+        TopAppBar(
+            title = title,
+            navigationIcon = navigation,
+            actions = { MoreMenu(more) },
+            expandedHeight = expandedHeight,
+            colors = colors,
+            contentPadding = contentPadding,
+        )
+    } else {
+        // Telegram 12.4: the avatar and the name in a pill filling the middle, the chat's buttons beside it.
+        TopAppBar(
+            title = {
+                Surface(
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Box(
+                        modifier =
+                            Modifier.padding(
+                                horizontal = MaterialTheme.spacing.medium,
+                                vertical = MaterialTheme.spacing.small,
+                            ),
+                    ) {
+                        title()
+                    }
+                }
+            },
+            navigationIcon = navigation,
+            actions = {
+                DetailedActions(header, onSecretChatEvent, onSetMuted, topicAction)
+                MoreMenu(more)
+            },
+            expandedHeight = expandedHeight,
+            colors = colors,
+            contentPadding = contentPadding,
+        )
     }
 }
 

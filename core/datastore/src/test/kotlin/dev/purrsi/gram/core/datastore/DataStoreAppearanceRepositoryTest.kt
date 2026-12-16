@@ -222,13 +222,13 @@ class DataStoreAppearanceRepositoryTest {
         }
 
     @Test
-    fun `the chat header is compact until the user changes it, also for settings saved before it`() =
+    fun `the chat header is detailed until the user changes it, also for settings saved before it`() =
         runTest {
             val dataStore = dataStore()
             dataStore.edit { it[stringPreferencesKey("appearance.chat.group_bubbles")] = "Vivid" }
 
             assertEquals(
-                ChatHeaderStyle.Compact,
+                ChatHeaderStyle.Detailed,
                 repository(dataStore)
                     .appearance
                     .first()

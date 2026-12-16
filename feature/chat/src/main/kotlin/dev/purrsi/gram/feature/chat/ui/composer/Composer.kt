@@ -385,39 +385,23 @@ private fun Composer(
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
         verticalAlignment = Alignment.Bottom,
     ) {
-        // The pill and the recording bar crossfade in place as a recording starts and ends.
-        StateCrossfade(
-            targetState = voice.recording,
-            modifier = Modifier.weight(1f),
-            contentAlignment = Alignment.BottomStart,
-            contentKey = { it != null },
-            label = "composerPill",
-        ) { recording ->
-            if (recording != null) {
-                RecordingBar(recording, voice.drag, voice.onEvent, Modifier.fillMaxWidth(), voice.onVideoEvent)
-            } else {
-                ComposerPillRow(composer, onSendAs) {
-                    // Beside the field, as Telegram puts it, not inside it.
-                    PanelButton(panel, focusRequester)
-                    ComposerPill(
-                        composer = composer,
-                        text = text,
-                        onSend = { send(SendOptions()) },
-                        onLink = { linking = it },
-                        onFocusChanged = onFocusChanged,
-                        onAttach = onAttach,
-                        panel = panel,
-                        focusRequester = focusRequester,
-                        canSend = canSend,
-                        modifier = Modifier.weight(1f),
-                        bots = bots,
-                        onFieldKey = onFieldKey,
-                        hint = fieldHint,
-                        botKeyboard = botKeyboard,
-                    )
-                }
-            }
-        }
+        ComposerPillOrRecording(
+            voice = voice,
+            composer = composer,
+            text = text,
+            send = send,
+            onLink = { linking = it },
+            onFocusChanged = onFocusChanged,
+            onAttach = onAttach,
+            panel = panel,
+            focusRequester = focusRequester,
+            canSend = canSend,
+            onSendAs = onSendAs,
+            bots = bots,
+            onFieldKey = onFieldKey,
+            fieldHint = fieldHint,
+            botKeyboard = botKeyboard,
+        )
         ComposerAction(edit, canSend, composer, send, onSchedule = { scheduling = true }, voice)
     }
     linking?.let { selection -> TextLinkDialog(text, selection, onDone = { linking = null }) }
@@ -425,6 +409,63 @@ private fun Composer(
         ComposerScheduleDialog(composer.canRepeat, now, onDismiss = { scheduling = false }) { options ->
             scheduling = false
             send(options)
+        }
+    }
+}
+
+/**
+ * The pill and the recording bar, crossfading in place as a recording starts and ends: the field ([text]) with
+ * Telegram's panel button beside it while nothing records, the recording bar while [VoiceInput.recording] does.
+ */
+@Suppress("LongParameterList") // One pill, its state and what its field shows.
+@Composable
+private fun ComposerPillOrRecording(
+    voice: VoiceInput,
+    composer: ComposerUiState.Available,
+    text: ComposerText,
+    send: (SendOptions) -> Unit,
+    onLink: (TextRange?) -> Unit,
+    onFocusChanged: (Boolean) -> Unit,
+    onAttach: () -> Unit,
+    panel: ComposerPanelState,
+    focusRequester: FocusRequester,
+    canSend: State<Boolean>,
+    onSendAs: () -> Unit,
+    bots: BotInput,
+    onFieldKey: (KeyEvent) -> Boolean,
+    fieldHint: String?,
+    botKeyboard: BotKeyboardInput?,
+) {
+    StateCrossfade(
+        targetState = voice.recording,
+        modifier = Modifier.weight(1f),
+        contentAlignment = Alignment.BottomStart,
+        contentKey = { it != null },
+        label = "composerPill",
+    ) { recording ->
+        if (recording != null) {
+            RecordingBar(recording, voice.drag, voice.onEvent, Modifier.fillMaxWidth(), voice.onVideoEvent)
+        } else {
+            ComposerPillRow(composer, onSendAs) {
+                // Beside the field, as Telegram puts it, not inside it.
+                PanelButton(panel, focusRequester)
+                ComposerPill(
+                    composer = composer,
+                    text = text,
+                    onSend = { send(SendOptions()) },
+                    onLink = onLink,
+                    onFocusChanged = onFocusChanged,
+                    onAttach = onAttach,
+                    panel = panel,
+                    focusRequester = focusRequester,
+                    canSend = canSend,
+                    modifier = Modifier.weight(1f),
+                    bots = bots,
+                    onFieldKey = onFieldKey,
+                    hint = fieldHint,
+                    botKeyboard = botKeyboard,
+                )
+            }
         }
     }
 }
