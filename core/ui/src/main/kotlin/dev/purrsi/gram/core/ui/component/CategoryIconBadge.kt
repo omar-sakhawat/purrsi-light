@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import dev.purrsi.gram.core.ui.R
@@ -26,7 +27,9 @@ import dev.purrsi.gram.core.ui.theme.spacing
 /**
  * A row's leading icon in a circle of its category's color (`docs/DESIGN_SYSTEM.md` §13.10, "Row icons"): [icon] in
  * [colors]' content on its container, `sizes.leadingIconContainer` wide, as a list item's leading avatar, so rows keep
- * their heights. Decorative: the row's text names it. Disabled, it fades as a disabled row's text does.
+ * their heights. Decorative: the row's text names it. Disabled, it fades as a disabled row's text does. [shape] is
+ * the circle by default; Settings home passes Telegram's rounded square (`RoundedCornerShape`), the shape its rows
+ * put every category icon in (phase 4).
  */
 @Composable
 fun CategoryIconBadge(
@@ -34,6 +37,7 @@ fun CategoryIconBadge(
     colors: CategoryColors,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    shape: Shape = CircleShape,
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     Box(
@@ -42,7 +46,7 @@ fun CategoryIconBadge(
                 .size(MaterialTheme.sizes.leadingIconContainer)
                 .background(
                     color = if (enabled) colors.container else onSurface.copy(alpha = DISABLED_CONTAINER_ALPHA),
-                    shape = CircleShape,
+                    shape = shape,
                 ),
         contentAlignment = Alignment.Center,
     ) {

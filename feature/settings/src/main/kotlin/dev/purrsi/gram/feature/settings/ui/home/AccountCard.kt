@@ -16,7 +16,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,18 +31,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.component.LocalIsDemo
 import dev.purrsi.gram.core.ui.text.LocalPhoneNumbersHidden
 import dev.purrsi.gram.core.ui.text.maskPhoneNumber
-import dev.purrsi.gram.core.ui.text.numericContent
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.experimentalTypography
 import dev.purrsi.gram.core.ui.theme.sizes
@@ -54,19 +52,17 @@ import dev.purrsi.gram.feature.settings.ui.AccountUiModel
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
- * The account at the top of Settings home (`docs/DESIGN_SYSTEM.md` §13.9): a card on
- * `primaryContainer` / `onPrimaryContainer` with `extraLargeIncreased` corners. The avatar
- * (`experimentalAccountAvatar`) in `MaterialShapes.Cookie9Sided` with a camera badge in `tertiaryContainer`; the
- * name in `headlineSmallWide` (a heading), the username, and the phone number masked, with an eye button that shows
- * it on this screen (while "Hide phone numbers" is on it stays masked, without the button). Then "Edit profile"
- * ([onEditProfile], a filled button in the card's inverse colors), "QR code" ([onQrCode], tonal) and, where there is
- * anything to switch to ([switcher]), a tonal icon button opening the account menu. In the demo a "Demo" label stands
- * in the phone number's place, and a Telegram Premium subscriber's card says "Premium" under the username.
+ * The account at the top of Settings home (`docs/DESIGN_SYSTEM.md` §13.9): the block Telegram 12.4's Settings draws
+ * (phase 4) — the avatar (`experimentalAccountAvatar`) centered with its camera badge, the name under it as a
+ * heading, and the phone number with the username in one line beneath, as "+888 992 911 • @alice" reads, the number
+ * masked with the eye button that shows it on this screen (while "Hide phone numbers" is on it stays masked, without
+ * the button). In the demo a "Demo" label stands in the number's place, and a Telegram Premium subscriber's card
+ * says "Premium" under the line. The card's actions are icons: "QR code" ([onQrCode]) and, where there is anything
+ * to switch to ([switcher]), the account menu; "Edit profile" is the home's Account row.
  */
 @Composable
 internal fun AccountCard(
     account: AccountUiModel,
-    onEditProfile: () -> Unit,
     onQrCode: () -> Unit,
     switcher: AccountSwitcher?,
     modifier: Modifier = Modifier,
@@ -80,48 +76,38 @@ internal fun AccountCard(
                 .clip(MaterialTheme.shapes.extraLargeIncreased)
                 .background(colors.primaryContainer)
                 .padding(spacing.large),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(spacing.medium),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            CardAvatar(account)
-            Column(Modifier.weight(1f).padding(start = spacing.large)) {
-                Text(
-                    text = account.name,
-                    modifier = Modifier.semantics { heading() },
-                    color = colors.onPrimaryContainer,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.experimentalTypography.headlineSmallWide.userContent,
-                )
-                account.username?.let {
-                    Text(
-                        text = stringResource(R.string.settings_account_username, it),
-                        color = colors.onPrimaryContainer,
-                        style = MaterialTheme.typography.bodyMedium.userContent,
-                    )
-                }
-                // "Premium" for Telegram Premium subscribers, a status and never an offer (REQUIREMENTS.md §1.2).
-                if (account.isPremium && !LocalIsDemo.current) {
-                    AccountLabel(
-                        text = stringResource(R.string.settings_account_premium),
-                        container = colors.tertiaryContainer,
-                        content = colors.onTertiaryContainer,
-                        modifier = Modifier.padding(vertical = spacing.extraSmall),
-                    )
-                }
-                if (LocalIsDemo.current) {
-                    AccountLabel(
-                        text = stringResource(R.string.settings_account_demo),
-                        container = colors.onPrimaryContainer,
-                        content = colors.primaryContainer,
-                        modifier = Modifier.padding(top = spacing.extraSmall),
-                    )
-                } else if (account.phoneNumber.isNotEmpty()) {
-                    PhoneNumber(account.phoneNumber)
-                }
-            }
+        CardAvatar(account)
+        Text(
+            text = account.name,
+            modifier = Modifier.semantics { heading() },
+            color = colors.onPrimaryContainer,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.experimentalTypography.headlineSmallWide.userContent,
+        )
+        ContactLine(account)
+        // "Premium" for Telegram Premium subscribers, a status and never an offer (REQUIREMENTS.md §1.2).
+        if (account.isPremium && !LocalIsDemo.current) {
+            AccountLabel(
+                text = stringResource(R.string.settings_account_premium),
+                container = colors.tertiaryContainer,
+                content = colors.onTertiaryContainer,
+                modifier = Modifier.padding(vertical = spacing.extraSmall),
+            )
         }
-        CardActions(onEditProfile, onQrCode, switcher)
+        if (LocalIsDemo.current) {
+            AccountLabel(
+                text = stringResource(R.string.settings_account_demo),
+                container = colors.onPrimaryContainer,
+                content = colors.primaryContainer,
+                modifier = Modifier.padding(top = spacing.extraSmall),
+            )
+        }
+        CardActions(onQrCode, switcher)
     }
 }
 
@@ -154,20 +140,31 @@ private fun CardAvatar(account: AccountUiModel) {
     }
 }
 
-/** The phone number, masked until the eye button shows it; always masked while "Hide phone numbers" is on. */
+/**
+ * The phone number and the username in one centered line, as Telegram's Settings draws them; the number is masked
+ * until the eye button shows it, and always masked while "Hide phone numbers" is on.
+ */
 @Composable
-private fun PhoneNumber(formatted: String) {
+private fun ContactLine(account: AccountUiModel) {
     val hiddenEverywhere = LocalPhoneNumbersHidden.current
     var shown by rememberSaveable { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
+    val username = account.username?.let { stringResource(R.string.settings_account_username, it) }
+    val phone =
+        when {
+            LocalIsDemo.current || account.phoneNumber.isEmpty() -> null
+            shown && !hiddenEverywhere -> account.phoneNumber
+            else -> maskPhoneNumber(account.phoneNumber)
+        }
+    val text = listOfNotNull(phone, username).joinToString(separator = " \u2022 ")
+    if (text.isEmpty()) return
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = if (shown && !hiddenEverywhere) formatted else maskPhoneNumber(formatted),
-            modifier = Modifier.weight(1f, fill = false),
+            text = text,
             color = colors.onPrimaryContainer,
-            style = MaterialTheme.typography.bodyMedium.numericContent,
+            style = MaterialTheme.typography.bodyMedium.userContent,
         )
-        if (!hiddenEverywhere) {
+        if (phone != null && !hiddenEverywhere) {
             IconButton(onClick = { shown = !shown }, shapes = IconButtonDefaults.shapes()) {
                 Icon(
                     painter =
@@ -185,74 +182,23 @@ private fun PhoneNumber(formatted: String) {
     }
 }
 
-/**
- * "Edit profile", "QR code" and the account menu's button, sharing the row; from 150% font "QR code" goes under the
- * other two, the full width, so neither label is cut.
- */
+/** The card's icon actions, centered: "QR code" and the account menu's button, where there is one. */
 @Composable
 private fun CardActions(
-    onEditProfile: () -> Unit,
     onQrCode: () -> Unit,
     switcher: AccountSwitcher?,
 ) {
-    val spacing = MaterialTheme.spacing
-    val gap = Arrangement.spacedBy(spacing.small)
-    if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) {
-        Column(verticalArrangement = gap) {
-            Row(horizontalArrangement = gap, verticalAlignment = Alignment.CenterVertically) {
-                EditProfileButton(onEditProfile, Modifier.weight(1f))
-                switcher?.let { SwitchAccountButton(it) }
-            }
-            QrCodeButton(onQrCode, Modifier.fillMaxWidth())
-        }
-    } else {
-        Row(horizontalArrangement = gap, verticalAlignment = Alignment.CenterVertically) {
-            EditProfileButton(onEditProfile, Modifier.weight(1f))
-            QrCodeButton(onQrCode, Modifier.weight(1f))
-            switcher?.let { SwitchAccountButton(it) }
-        }
-    }
-}
-
-/** "Edit profile", a filled [Button] in the card's inverse colors. */
-@Composable
-private fun EditProfileButton(
-    onClick: () -> Unit,
-    modifier: Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    Button(
-        onClick = onClick,
-        modifier = modifier,
-        shapes = ButtonDefaults.shapes(),
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = colors.onPrimaryContainer,
-                contentColor = colors.primaryContainer,
-            ),
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(R.string.settings_edit_profile_button),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.labelLargeEmphasized,
-        )
-    }
-}
-
-/** "QR code", a [FilledTonalButton]. */
-@Composable
-private fun QrCodeButton(
-    onClick: () -> Unit,
-    modifier: Modifier,
-) {
-    FilledTonalButton(onClick = onClick, modifier = modifier, shapes = ButtonDefaults.shapes()) {
-        Text(
-            text = stringResource(R.string.settings_home_qr_code),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.labelLarge,
-        )
+        FilledTonalIconButton(onClick = onQrCode, shapes = IconButtonDefaults.shapes()) {
+            Icon(
+                painter = painterResource(R.drawable.ic_qr_code),
+                contentDescription = stringResource(R.string.settings_home_qr_code),
+            )
+        }
+        switcher?.let { SwitchAccountButton(it) }
     }
 }
 
@@ -337,6 +283,3 @@ private fun AccountMenuItems(
         }
     }
 }
-
-/** From this font scale "QR code" goes under "Edit profile". */
-private const val LARGE_FONT_SCALE = 1.5f

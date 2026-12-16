@@ -7,6 +7,21 @@ All notable changes to Purrsi are documented here. The format follows
 The release workflow copies the section for the tagged version into the GitHub Release notes,
 so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
+## [Unreleased]
+
+### Changed
+
+- **Phase 4 of the Telegram-aligned redesign — Settings**, against Telegram Android 12.4's own screens (the frames
+  of the official @telegram channel's redesign video and of `telegram.org`'s design posts, kept in
+  `tg-chat-ref/settings/`):
+  - Settings home now draws Telegram's cards: no group headings, the account block centered (avatar with its camera
+    badge, the name, and the phone number with the username in one line), and the rows in Telegram's order —
+    Account, Chat Settings, Privacy and Security, Notifications, Data and Storage, Chat Folders, Power Saving,
+    Language — followed by this app's own card (Chats, Stickers and Emoji, the on-this-phone tools, About).
+  - Every row icon is a rounded square in its row's Telegram hue; "Appearance" is Telegram's **Chat Settings**
+    («تنظیمات گفتگو», "Wallpaper, Night Mode, Animations"); each row's summary is Telegram's own line; the language
+    is the row's line, as Telegram shows "English"; Devices is reached through Privacy and Security, as in Telegram.
+
 ## [1.3.0] - 2026-12-16
 
 ### Added

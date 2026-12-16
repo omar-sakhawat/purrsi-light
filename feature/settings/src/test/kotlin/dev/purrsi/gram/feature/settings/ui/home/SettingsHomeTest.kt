@@ -16,6 +16,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.text.LocalPhoneNumbersHidden
+import dev.purrsi.gram.core.ui.theme.CategoryHue
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.navigation.route
@@ -298,15 +299,17 @@ class SettingsHomeTest {
 
         composeRule.onNode(hasContentDescription(string(R.string.settings_home_search_close))).performClick()
 
-        composeRule.onAllNodes(hasText(string(R.string.settings_home_make_it_yours))).assertCountEquals(1)
+        composeRule.onAllNodes(hasText(string(R.string.settings_appearance))).assertCountEquals(1)
     }
 
     @Test
-    fun `the card's buttons open Edit profile and the QR code`() {
+    fun `the Account row opens Edit profile and the card's QR icon the QR code`() {
         show()
 
-        composeRule.onNode(hasText(string(R.string.settings_edit_profile_button)) and hasClickAction()).performClick()
-        composeRule.onNode(hasText(string(R.string.settings_home_qr_code)) and hasClickAction()).performClick()
+        composeRule.onNode(hasText(string(R.string.settings_home_account)) and hasClickAction()).performClick()
+        composeRule
+            .onNode(hasContentDescription(string(R.string.settings_home_qr_code)) and hasClickAction())
+            .performClick()
 
         assertEquals(listOf(SettingsPage.EditProfile, SettingsPage.MyQrCode), opened)
     }
@@ -341,11 +344,8 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `on this phone stays hidden while no tool has a row there`() {
-        val groups =
-            HomeGroups.map {
-                if (it === OnThisPhoneGroup) HomeGroup(it.title, emptyList(), it.category, it.footer) else it
-            }
+    fun `a group without a row is not shown`() {
+        val groups = listOf(HomeGroup(R.string.settings_home_on_this_phone, emptyList(), CategoryHue.Pink))
         composeRule.setContent {
             PurrsiTheme(themeMode = ThemeMode.Light, dynamicColor = false) {
                 Column {
@@ -367,7 +367,6 @@ class SettingsHomeTest {
     fun `on this phone lists reminders with how many are to come, and opens them`() {
         show(summaries = SettingsPreviewData.homeSummaries.copy(upcomingReminders = 3))
 
-        composeRule.onNodeWithText(string(R.string.settings_home_on_this_phone)).assertExists()
         composeRule.onNodeWithText("3 upcoming").assertExists()
         composeRule.onNodeWithText(string(R.string.settings_reminders)).performClick()
 
@@ -375,10 +374,9 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `on this phone opens keyword alerts`() {
+    fun `keyword alerts are on the home`() {
         show()
 
-        composeRule.onNode(hasText(string(R.string.settings_home_on_this_phone))).assertExists()
         composeRule.onNode(hasText(string(R.string.settings_keyword_alerts)) and hasClickAction()).performClick()
 
         assertEquals(listOf(SettingsPage.KeywordAlerts), opened)
@@ -402,8 +400,15 @@ class SettingsHomeTest {
                 R.string.settings_appearance_summary,
                 UiR.drawable.ic_shield_filled,
             )
-        val onThisPhone = OnThisPhoneGroup
-        val groups = listOf(HomeGroup(onThisPhone.title, listOf(tool), onThisPhone.category, onThisPhone.footer))
+        val groups =
+            listOf(
+                HomeGroup(
+                    R.string.settings_home_on_this_phone,
+                    listOf(tool),
+                    CategoryHue.Pink,
+                    R.string.settings_home_on_this_phone_footer,
+                ),
+            )
         composeRule.setContent {
             PurrsiTheme(themeMode = ThemeMode.Light, dynamicColor = false) {
                 Column {
@@ -424,8 +429,21 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `on this phone comes first`() {
-        assertEquals(OnThisPhoneGroup, HomeGroups.first())
+    fun `the first card holds Telegram's Settings rows in Telegram's order`() {
+        val pages = HomeGroups.first().entries.mapNotNull { (it.destination as? HomeDestination.Page)?.page }
+        assertEquals(
+            listOf(
+                SettingsPage.EditProfile,
+                SettingsPage.Appearance,
+                SettingsPage.PrivacySecurity,
+                SettingsPage.Notifications,
+                SettingsPage.DataStorage,
+                SettingsPage.ChatFolders,
+                SettingsPage.PowerSaving,
+                SettingsPage.Language,
+            ),
+            pages,
+        )
     }
 
     @Test
@@ -434,6 +452,7 @@ class SettingsHomeTest {
             HomeGroups.flatMap { it.entries }.mapNotNull { (it.destination as? HomeDestination.Page)?.page }.toSet()
         val standard =
             listOf(
+                SettingsPage.EditProfile,
                 SettingsPage.Appearance,
                 SettingsPage.Chats,
                 SettingsPage.ChatFolders,
@@ -469,29 +488,32 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `the groups after On this phone hold their pages in order, with no More group`() {
+    fun `the home's cards hold their pages in Telegram's order, with no More group`() {
         val pages =
-            HomeGroups.drop(1).map { group ->
-                string(group.title) to group.entries.map { (it.destination as HomeDestination.Page).page }
+            HomeGroups.map { group ->
+                group.entries.mapNotNull { (it.destination as? HomeDestination.Page)?.page }
             }
         assertEquals(
             listOf(
-                string(R.string.settings_home_make_it_yours) to
-                    listOf(
-                        SettingsPage.Appearance,
-                        SettingsPage.Chats,
-                        SettingsPage.ChatFolders,
-                        SettingsPage.Stickers,
-                    ),
-                string(R.string.settings_home_alerts_privacy) to
-                    listOf(
-                        SettingsPage.Notifications,
-                        SettingsPage.PrivacySecurity,
-                        SettingsPage.ActiveSessions,
-                        SettingsPage.DataStorage,
-                    ),
-                string(R.string.settings_home_app) to
-                    listOf(SettingsPage.Language, SettingsPage.PowerSaving, SettingsPage.About),
+                listOf(
+                    SettingsPage.EditProfile,
+                    SettingsPage.Appearance,
+                    SettingsPage.PrivacySecurity,
+                    SettingsPage.Notifications,
+                    SettingsPage.DataStorage,
+                    SettingsPage.ChatFolders,
+                    SettingsPage.PowerSaving,
+                    SettingsPage.Language,
+                ),
+                listOf(
+                    SettingsPage.Chats,
+                    SettingsPage.Stickers,
+                    SettingsPage.Reminders,
+                    SettingsPage.Focus,
+                    SettingsPage.KeywordAlerts,
+                    SettingsPage.Backup,
+                    SettingsPage.About,
+                ),
             ),
             pages,
         )
@@ -504,9 +526,12 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `Chats follows Appearance in Make it yours`() {
-        val pages = HomeGroups[1].entries.map { (it.destination as HomeDestination.Page).page }
-        assertEquals(SettingsPage.Chats, pages[pages.indexOf(SettingsPage.Appearance) + 1])
+    fun `Appearance's row is Telegram's Chat Settings, in the first card`() {
+        val first = HomeGroups.first().entries
+        val appearance = first.single { (it.destination as? HomeDestination.Page)?.page == SettingsPage.Appearance }
+        assertEquals(R.string.settings_appearance, appearance.title)
+        assertEquals(R.string.settings_home_account, first.first().title)
+        assertEquals(SettingsPage.EditProfile, (first.first().destination as HomeDestination.Page).page)
     }
 
     @Test
@@ -542,8 +567,8 @@ class SettingsHomeTest {
                 SettingsSubPage.Transcription to R.string.settings_chats,
                 SettingsSubPage.LoginEmail to R.string.settings_privacy_security,
                 SettingsSubPage.Passkeys to R.string.settings_privacy_security,
-                SettingsSubPage.PersonalChannel to R.string.settings_edit_profile_button,
-                SettingsSubPage.ProfileColor to R.string.settings_edit_profile_button,
+                SettingsSubPage.PersonalChannel to R.string.settings_home_account,
+                SettingsSubPage.ProfileColor to R.string.settings_home_account,
             )
         for ((subPage, parent) in expected) {
             val entry = SearchEntries.single { it.destination == HomeDestination.SubPage(subPage) }

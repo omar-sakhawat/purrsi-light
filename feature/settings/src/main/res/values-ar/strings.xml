@@ -1764,4 +1764,6 @@
         <item quantity="many">%1$d شيئًا يمكن لأي شخص على Telegram رؤيته</item>
         <item quantity="other">%1$d شيء يمكن لأي شخص على Telegram رؤيته</item>
     </plurals>
+    <string name="settings_home_account">Account</string>
+    <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

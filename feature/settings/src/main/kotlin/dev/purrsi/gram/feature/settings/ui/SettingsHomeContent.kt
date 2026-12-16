@@ -13,7 +13,7 @@ import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeSummaries
 
 /**
  * Settings home (`docs/DESIGN_SYSTEM.md` §13.9): while Telegram keeps the account frozen, its notice
- * ([FrozenAccountBanner]); the account card with its own account menu ([AccountCard]), the groups of
+ * ([FrozenAccountBanner]); the account card with its own account menu ([AccountCard]), the cards of
  * [SettingsHomeGroups], "Log out".
  */
 @Suppress("LongParameterList") // The screen's state and callbacks, passed on.
@@ -41,12 +41,11 @@ internal fun SettingsHome(
             }
         AccountCard(
             account = it,
-            onEditProfile = { onOpen(HomeDestination.Page(SettingsPage.EditProfile)) },
             onQrCode = { onOpen(HomeDestination.Page(SettingsPage.MyQrCode)) },
             switcher = switcher,
         )
     }
-    SettingsHomeGroups(summaries, onOpen, selection)
+    SettingsHomeGroups(summaries, onOpen, selection, hasAccount = state.account != null)
     LogOutGroup(state, onEvent)
 }
 

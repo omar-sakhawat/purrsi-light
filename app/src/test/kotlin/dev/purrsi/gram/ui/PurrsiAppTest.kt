@@ -470,9 +470,9 @@ class PurrsiAppTest {
             tdlib.emit(TdApiFixtures.updateUser(me))
             tdlib.emit(TdApiFixtures.myIdOption(42))
         }
-        // The account's card, whose "Edit profile" button opens Edit profile.
+        // The Account row, which opens Edit profile.
         awaitNode(hasText("Ada Lovelace"))
-        val editProfile = hasText(string(SettingsR.string.settings_edit_profile_button)) and hasClickAction()
+        val editProfile = hasText(string(SettingsR.string.settings_home_account)) and hasClickAction()
 
         composeRule.onNode(editProfile).performScrollTo().performClick()
         composeRule.waitForIdle()

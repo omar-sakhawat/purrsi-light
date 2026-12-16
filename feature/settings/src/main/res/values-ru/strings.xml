@@ -1668,4 +1668,6 @@
         <item quantity="many">%1$d элементов, видимых всем в Telegram</item>
         <item quantity="other">%1$d элементов, видимых всем в Telegram</item>
     </plurals>
+    <string name="settings_home_account">Account</string>
+    <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

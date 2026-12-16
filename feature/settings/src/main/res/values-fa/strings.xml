@@ -17,21 +17,21 @@
     <string name="settings_add_account">افزودن حساب</string>
     <string name="settings_edit_profile_button">ویرایش نمایه</string>
     <string name="settings_profile_saved">نمایه ذخیره شد</string>
-    <string name="settings_appearance">ظاهر</string>
-    <string name="settings_appearance_summary">پوسته، رنگ‌ها و کنتراست</string>
+    <string name="settings_appearance">تنظیمات گفتگو</string>
+    <string name="settings_appearance_summary">والپیپر، حالت شب، انیمیشن‌ها</string>
     <string name="settings_chats">گفتگوها</string>
     <string name="settings_chats_summary">فرستادن، پیام‌های صوتی و کشیدن</string>
     <string name="settings_section_voice_messages">پیام‌های صوتی</string>
     <string name="settings_language">زبان</string>
     <string name="settings_language_summary">زبان خود پِرسی گرام</string>
     <string name="settings_data_storage">داده و حافظه</string>
-    <string name="settings_data_storage_summary">بارگیری خودکار، استفاده از حافظه</string>
+    <string name="settings_data_storage_summary">بارگیری رسانه‌ها</string>
     <string name="settings_about">درباره</string>
     <string name="settings_about_summary">نسخه، کد منبع، پروانه</string>
     <string name="settings_privacy_security">حریم خصوصی و امنیت</string>
-    <string name="settings_privacy_security_summary">چه کسی شما را می‌بیند، کاربران مسدود، دستگاه‌ها</string>
+    <string name="settings_privacy_security_summary">آخرین بازدید، دستگاه‌ها، کلیدهای عبور</string>
     <string name="settings_notifications">اعلان‌ها</string>
-    <string name="settings_notifications_summary">پیام‌ها، گروه‌ها، کانال‌ها، استثناها</string>
+    <string name="settings_notifications_summary">صداها، تماس‌ها، نشان‌ها</string>
     <string name="settings_log_out">خروج از حساب</string>
     <string name="settings_log_out_summary">برداشتن این حساب از پِرسی گرام روی این دستگاه</string>
     <string name="settings_logging_out">خروج از حساب</string>
@@ -221,7 +221,7 @@
     <string name="settings_photos_original">فرستادن عکس‌ها با کیفیت اصلی</string>
     <string name="settings_photos_original_summary">عکس‌ها و ویدیوهای گالری به‌صورت فایل، با اندازه و کیفیت کامل و بدون جزئیات موقعیت و دوربین فرستاده می‌شوند. هنگام فرستادن می‌توانید تغییرش دهید.</string>
     <string name="settings_power_saving">صرفه‌جویی انرژی</string>
-    <string name="settings_power_saving_summary">پویانمایی‌ها و ویدیوهایی که خودبه‌خود پخش می‌شوند</string>
+    <string name="settings_power_saving_summary">کاهش مصرف باتری هنگام شارژ کم</string>
     <string name="settings_power_saving_section_mode">روشن‌کردن</string>
     <string name="settings_power_saving_off">خاموش</string>
     <string name="settings_power_saving_with_battery_saver">با ذخیره‌ساز باتری</string>
@@ -1420,7 +1420,7 @@
     <string name="settings_delete_account_dialog_text">حساب شما و هر چه در آن است روی هر دستگاه، برای همیشه حذف می‌شود. بازگشت‌پذیر نیست.</string>
     <string name="settings_delete_account_dialog_confirm">حذف حساب</string>
     <string name="settings_chat_folders">پوشه‌های گفتگو</string>
-    <string name="settings_chat_folders_summary">گفتگوهایتان را در زبانه‌ها مرتب کنید</string>
+    <string name="settings_chat_folders_summary">گفتگوها را در پوشه‌ها مرتب کنید</string>
     <string name="settings_chat_folders_loading">بارگیری پوشه‌های شما</string>
     <string name="settings_chat_folders_section_yours">پوشه‌های شما</string>
     <string name="settings_chat_folders_footer">پوشه‌ها به‌صورت زبانه بالای گفتگوهایتان نشان داده می‌شوند. برای جابه‌جایی، پوشه‌ای را نگه دارید یا دسته‌اش را بکشید.</string>
@@ -1732,4 +1732,6 @@
     <string name="settings_network_usage_amount">فرستاده %1$s · گرفته %2$s</string>
     <string name="settings_network_usage_messages">پیام‌ها و دیگر داده‌ها</string>
     <string name="settings_network_usage_photos">عکس‌ها</string>
+    <string name="settings_home_account">حساب</string>
+    <string name="settings_home_account_summary">شماره، نام کاربری، بیوگرافی</string>
 </resources>

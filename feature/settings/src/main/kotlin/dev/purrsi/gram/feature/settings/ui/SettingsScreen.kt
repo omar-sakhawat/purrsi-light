@@ -112,7 +112,7 @@ internal fun SettingsRoute(
  * Settings (`REQUIREMENTS.md` FR-S1; `docs/DESIGN_SYSTEM.md` §13.9): the tabs' large header ([TabHeader], as the
  * Chats and Contacts tabs have it) with its search button, which turns it into settings search
  * ([SettingsSearchBar], [SettingsSearchResults]); then Settings home ([SettingsHome]): the logged-in account's card,
- * whose menu switches and adds accounts, the groups of pages with their values ([summaries]), and "Log out" on its own,
+ * whose menu switches and adds accounts, the cards of pages with their values ([summaries]), and "Log out" on its own,
  * which asks for confirmation first (FR-A8). In the demo ([LocalIsDemo]) the card says "Demo", no account can be
  * switched or added, and "Leave demo" replaces "Log out" (`docs/adr/0034-demo-mode-for-store-review.md`).
  * The page draws behind the floating navigation bar and ends clear of it ([screenContentWindowInsets]). As the list of
@@ -157,7 +157,7 @@ internal fun SettingsScreen(
         // The floating navigation bar covers the bottom of top-level screens.
         contentWindowInsets = screenContentWindowInsets(),
     ) { innerPadding ->
-        // Without headings between them the groups sit closer, as in the account menus.
+        // Without headings between them the cards sit closer, as Telegram 12.4's Settings draws them (phase 4).
         SettingsContent(innerPadding, groupSpacing = MaterialTheme.spacing.medium) {
             // Home and the results cross-fade as search opens and closes; typing changes the results in place.
             searching.AnimatedContent(

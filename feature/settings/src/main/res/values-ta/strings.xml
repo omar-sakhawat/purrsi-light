@@ -1571,4 +1571,6 @@
         <item quantity="one">Telegram-இல் யார் வேண்டுமானாலும் பார்க்கக்கூடிய %1$d விஷயம்</item>
         <item quantity="other">Telegram-இல் யார் வேண்டுமானாலும் பார்க்கக்கூடிய %1$d விஷயங்கள்</item>
     </plurals>
+    <string name="settings_home_account">Account</string>
+    <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

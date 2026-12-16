@@ -88,10 +88,10 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun `the card's Edit profile button opens edit profile`() {
+    fun `the Account row opens edit profile`() {
         setScreen()
 
-        composeRule.onNodeWithText(string(R.string.settings_edit_profile_button)).performClick()
+        composeRule.onNodeWithText(string(R.string.settings_home_account)).performScrollTo().performClick()
 
         assertEquals(listOf(SettingsPage.EditProfile), pages)
     }
@@ -100,7 +100,7 @@ class SettingsScreenTest {
     fun `without an account there is no profile to edit`() {
         setScreen(SettingsUiState())
 
-        composeRule.onAllNodesWithText(string(R.string.settings_edit_profile_button)).assertCountEquals(0)
+        composeRule.onAllNodesWithText(string(R.string.settings_home_account)).assertCountEquals(0)
     }
 
     @Test

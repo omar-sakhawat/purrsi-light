@@ -56,15 +56,9 @@ private fun setting(
     return HomeEntry(HomeDestination.Page(page), title, parent.title, parent.icon)
 }
 
-/** Edit profile and the user's QR code, which the account card opens rather than a group. */
+/** The user's QR code, which the account card opens rather than a group; Edit profile is a row of the home. */
 private val AccountEntries: List<HomeEntry> =
     listOf(
-        page(
-            SettingsPage.EditProfile,
-            R.string.settings_edit_profile_button,
-            R.string.settings_home_edit_profile_summary,
-            UiR.drawable.ic_edit_filled,
-        ),
         page(
             SettingsPage.MyQrCode,
             R.string.settings_my_qr_title,
