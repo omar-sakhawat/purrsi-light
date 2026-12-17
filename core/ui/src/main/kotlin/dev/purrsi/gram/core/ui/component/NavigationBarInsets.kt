@@ -14,10 +14,10 @@ import androidx.compose.ui.unit.dp
 /**
  * The bottom of the window reserved for the compact navigation bar on top-level screens, as insets
  * (`docs/DESIGN_SYSTEM.md` §6–7). The shell draws the bar above the system navigation area; none where there is no
- * compact bar: the login flow, the navigation rail of larger windows. Screens pushed on top of a tab, which hide the bar, do
- * not read them: they stay the same whatever the destination, because changing this static local recomposes every
- * screen. A screen that hides the bar ([HideNavigationBar]) keeps these insets, as its own floating toolbar takes the
- * bar's place.
+ * compact bar: the login flow, the navigation rail of larger windows. Screens pushed on top of a tab, which hide the
+ * bar, do not read them: they stay the same whatever the destination, because changing this static local recomposes
+ * every screen. A screen that hides the bar ([HideNavigationBar]) keeps these insets, as its own floating toolbar takes
+ * the bar's place.
  */
 val LocalNavigationBarInsets = staticCompositionLocalOf { WindowInsets(0, 0, 0, 0) }
 

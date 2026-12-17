@@ -27,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
+import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.trace.CloseChatTrace
 import dev.purrsi.gram.navigation.TopLevelDestination
 import dev.purrsi.gram.core.ui.theme.sizes
@@ -169,6 +170,7 @@ private fun androidx.compose.foundation.layout.RowScope.NavigationTabs(
     }
 }
 
+@PurrsiPreviews
 @Composable
 private fun PurrsiNavigationBarPreview() {
     PurrsiPreview {
