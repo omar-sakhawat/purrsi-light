@@ -78,6 +78,7 @@ import dev.purrsi.gram.core.ui.R as UiR
  * Transparent on the page's color. Without [onBack] there is no back button. [actions] go at the bar's end, told
  * whether the bar is collapsed past half way (the profile's Call shows only then, and its ⋮ menu always).
  */
+@Suppress("LongMethod") // The expanded/collapsed title, navigation, and actions share one app bar.
 @Composable
 internal fun ProfileTopBar(
     header: ProfileHeader?,
