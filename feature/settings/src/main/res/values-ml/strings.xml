@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="settings_home_search">ക്രമീകരണങ്ങളിൽ തിരയുക</string>
+    <string name="settings_home_search_clear">തിരച്ചിൽ മായ്ക്കുക</string>
+    <string name="settings_home_search_close">തിരച്ചിൽ അടയ്ക്കുക</string>
+    <string name="settings_my_qr_title">എന്റെ QR കോഡ്</string>
         <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

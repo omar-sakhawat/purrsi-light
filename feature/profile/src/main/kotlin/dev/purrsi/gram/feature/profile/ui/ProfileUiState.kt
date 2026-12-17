@@ -159,6 +159,7 @@ data class BirthdaySuggestionOffer(
 data class PersonalChannel(
     val chatId: Long,
     val title: String,
+    val photo: ProfilePhoto? = null,
 )
 
 /**

@@ -55,7 +55,10 @@ internal fun CallBubbleRow(
     val shape = theme.shapes.of(call.isOutgoing, joinsPrevious = false, joinsNext = false)
     val spoken = listOf(item.text.resolve(), call.duration, call.time).filterNotNull().joinToString(", ")
     val callBack = stringResource(R.string.chat_call_back)
-    Row(modifier.fillMaxWidth(), horizontalArrangement = if (call.isOutgoing) Arrangement.End else Arrangement.Start) {
+    Row(
+        modifier.fillMaxWidth(),
+        horizontalArrangement = if (call.isOutgoing) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
+    ) {
         Row(
             modifier =
                 Modifier

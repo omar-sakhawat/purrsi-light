@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">Другие параметры</string>
     <string name="settings_frozen_title">Ваш аккаунт заморожен</string>
     <string name="settings_frozen_text">Telegram заморозил ваш аккаунт за нарушение условий использования. Вы можете читать чаты, но не можете отправлять сообщения. Если апелляция не будет одобрена, Telegram удалит аккаунт %1$s.</string>
     <string name="settings_frozen_text_no_date">Telegram заморозил ваш аккаунт за нарушение условий использования. Вы можете читать чаты, но не можете отправлять сообщения, пока апелляция не будет одобрена.</string>
@@ -1350,8 +1351,6 @@
     <string name="reminders_empty_title">Напоминаний пока нет</string>
     <string name="reminders_empty_body">Нажмите на любое сообщение и удерживайте, затем выберите «Напомнить». Оно вернётся, когда понадобится, даже если уведомления в чате отключены. Хранится на этом телефоне. В Telegram не отправляется.</string>
     <string name="settings_home_stickers_emoji">Стикеры и эмодзи</string>
-    <string name="settings_home_qr_code">QR-код</string>
-    <string name="settings_home_qr_summary">Поделитесь своим профилем в виде QR-кода</string>
     <string name="settings_home_show_phone">Показать номер телефона</string>
     <string name="settings_home_hide_phone">Скрыть номер телефона</string>
     <string name="settings_home_search">Поиск по настройкам</string>

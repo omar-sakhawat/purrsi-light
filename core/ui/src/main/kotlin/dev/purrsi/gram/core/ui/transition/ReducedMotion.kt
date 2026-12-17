@@ -13,6 +13,7 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -22,13 +23,15 @@ import androidx.compose.ui.platform.LocalInspectionMode
  * applies to every animation by ending it at once). Content that moves in ways that carry no information, such as a
  * container transform or a shape morph, steps aside then (`docs/DESIGN_SYSTEM.md` §5).
  *
- * It follows the setting while the app runs: turning animations off or on recomposes whatever read it
- * ([AnimatorScaleObserver]). Previews never reduce motion.
+ * It follows both the system setting ([AnimatorScaleObserver]) and the app's separate Power Saving switch. Turning
+ * either off recomposes readers; previews never reduce motion.
  */
+val LocalPowerSavingReducedMotion = compositionLocalOf { false }
+
 @Composable
 fun isReducedMotion(): Boolean {
     if (LocalInspectionMode.current) return false
-    return ReducedMotion.state(LocalContext.current).value
+    return LocalPowerSavingReducedMotion.current || ReducedMotion.state(LocalContext.current).value
 }
 
 /**

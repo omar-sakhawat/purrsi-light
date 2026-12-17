@@ -101,8 +101,8 @@ internal fun SettingsRoute(
 }
 
 /**
- * Settings (`REQUIREMENTS.md` FR-S1; `docs/DESIGN_SYSTEM.md` §13.9; Telegram 12.4's layout, phase 5): the top bar with
- * the QR code and the search and ⋮ pill ([SettingsTopBar]), the search turning it into settings search
+ * Settings (`REQUIREMENTS.md` FR-S1; `docs/DESIGN_SYSTEM.md` §13.9; Telegram 12.4's layout): the top bar with search
+ * and ⋮ ([SettingsTopBar]), the search turning it into settings search
  * ([SettingsSearchBar], [SettingsSearchResults]); then Settings home ([SettingsHome]): the account's header on the
  * page's own background, the Accounts card that switches and adds accounts, and the cards of pages with their values
  * ([summaries]). "Log out" is the ⋮ menu's item, which asks for confirmation first (FR-A8). In the demo
@@ -147,7 +147,6 @@ internal fun SettingsScreen(
                 searching = searching,
                 crossfade = crossfade,
                 search = search,
-                onQrCode = { onOpenPage(SettingsPage.MyQrCode) },
                 onLogOut = { onEvent(SettingsEvent.LogOut) },
                 isDemo = LocalIsDemo.current,
                 loggingOut = state.isLoggingOut,
@@ -194,7 +193,6 @@ private fun SettingsHomeTopBar(
     searching: Transition<Boolean>,
     crossfade: AnimatedContentTransitionScope<Boolean>.() -> ContentTransform,
     search: SettingsSearch,
-    onQrCode: () -> Unit,
     onLogOut: () -> Unit,
     isDemo: Boolean,
     loggingOut: Boolean,
@@ -204,7 +202,6 @@ private fun SettingsHomeTopBar(
             SettingsSearchBar(search.query, focus = search.focusOnShow, onClose = search::close)
         } else {
             SettingsTopBar(
-                onQrCode = onQrCode,
                 onSearch = search::open,
                 onLogOut = onLogOut,
                 isDemo = isDemo,

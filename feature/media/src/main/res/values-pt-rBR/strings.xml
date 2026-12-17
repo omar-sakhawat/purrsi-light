@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">Stories</string>
+    <string name="profile_stories_archived">Stories arquivados</string>
+    <string name="profile_stories_archived_empty">Ainda não há Stories arquivados</string>
+    <string name="profile_stories_archived_empty_body">Os Stories que você arquivar aparecerão aqui.</string>
 </resources>

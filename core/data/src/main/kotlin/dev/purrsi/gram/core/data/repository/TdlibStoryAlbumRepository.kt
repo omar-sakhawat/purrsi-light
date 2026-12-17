@@ -56,6 +56,13 @@ class TdlibStoryAlbumRepository
         ): Outcome<StoryAlbumPage> =
             client.request(TdApi.GetChatPostedToChatPageStories(chatId, fromStoryId, limit)).map { it.toPage() }
 
+        override suspend fun archivedStories(
+            chatId: Long,
+            fromStoryId: Int,
+            limit: Int,
+        ): Outcome<StoryAlbumPage> =
+            client.request(TdApi.GetChatArchivedStories(chatId, fromStoryId, limit)).map { it.toPage() }
+
         override suspend fun createAlbum(
             chatId: Long,
             name: String,

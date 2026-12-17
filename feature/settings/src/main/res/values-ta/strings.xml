@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">மேலும் விருப்பங்கள்</string>
     <string name="settings_frozen_title">உங்கள் கணக்கு முடக்கப்பட்டுள்ளது</string>
     <string name="settings_frozen_text">Telegram அதன் சேவை விதிமுறைகளை மீறியதற்காக உங்கள் கணக்கை முடக்கியது. உங்கள் அரட்டைகளைப் படிக்கலாம், ஆனால் செய்திகளை அனுப்ப முடியாது. மேல்முறையீடு வெற்றிபெறாவிட்டால், %1$s அன்று Telegram கணக்கை நீக்கும்.</string>
     <string name="settings_frozen_text_no_date">Telegram அதன் சேவை விதிமுறைகளை மீறியதற்காக உங்கள் கணக்கை முடக்கியது. உங்கள் அரட்டைகளைப் படிக்கலாம், ஆனால் மேல்முறையீடு வெற்றிபெறும் வரை செய்திகளை அனுப்ப முடியாது.</string>
@@ -1277,8 +1278,6 @@
     <string name="reminders_empty_title">இன்னும் நினைவூட்டல்கள் இல்லை</string>
     <string name="reminders_empty_body">ஏதேனும் ஒரு செய்தியை அழுத்திப் பிடித்து, எனக்கு நினைவூட்டு என்பதைத் தேர்ந்தெடுக்கவும். அரட்டை ஒலியடக்கப்பட்டிருந்தாலும், உங்களுக்குத் தேவைப்படும்போது அது திரும்பி வரும். இந்த ஃபோனிலேயே இருக்கும். Telegram-க்கு அனுப்பப்படாது.</string>
     <string name="settings_home_stickers_emoji">ஸ்டிக்கர்கள் மற்றும் எமோஜி</string>
-    <string name="settings_home_qr_code">QR குறியீடு</string>
-    <string name="settings_home_qr_summary">உங்கள் சுயவிவரத்தை QR குறியீடாகப் பகிரவும்</string>
     <string name="settings_home_show_phone">ஃபோன் எண்ணைக் காட்டு</string>
     <string name="settings_home_hide_phone">ஃபோன் எண்ணை மறை</string>
     <string name="settings_home_search">அமைப்புகளைத் தேடு</string>

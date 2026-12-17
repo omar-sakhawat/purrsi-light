@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_action_set_photo">ഫോട്ടോ സജ്ജീകരിക്കുക</string>
+    <string name="profile_action_edit_info">വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="profile_action_settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="profile_open_qr_code">എന്റെ QR കോഡ്</string>
+    <string name="profile_stories">സ്റ്റോറികൾ</string>
 </resources>

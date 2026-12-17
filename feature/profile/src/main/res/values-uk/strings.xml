@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_action_set_photo">Встановити фото</string>
+    <string name="profile_action_edit_info">Редагувати інформацію</string>
+    <string name="profile_action_settings">Налаштування</string>
+    <string name="profile_open_qr_code">Мій QR-код</string>
+    <string name="profile_stories">Історії</string>
 </resources>

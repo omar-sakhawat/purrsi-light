@@ -291,10 +291,7 @@ fun PurrsiApp(
                             // What plays (NA-01), above the bar while it shows; the tabs' content clears it.
                             nowPlaying.AboveBar(barVisible, Modifier.align(Alignment.BottomCenter))
                             // Telegram's structure: the new-chat FAB floats above the bar's end, in Purrsi's blue.
-                            val fabBottom =
-                                FloatingToolbarDefaults.ScreenOffset +
-                                    floatingNavigationBarHeight() +
-                                    MaterialTheme.spacing.medium
+                            val fabBottom = floatingNavigationBarHeight() + MaterialTheme.spacing.medium
                             BarNewChatButton(
                                 shown = barVisible && barTab == TopLevelDestination.Chats && !newChatOpen,
                                 onClick = openNewChat,
@@ -315,8 +312,7 @@ fun PurrsiApp(
                                 modifier =
                                     Modifier
                                         .align(Alignment.BottomCenter)
-                                        .windowInsetsPadding(WindowInsets.navigationBars)
-                                        .padding(bottom = FloatingToolbarDefaults.ScreenOffset),
+                                        .windowInsetsPadding(WindowInsets.navigationBars),
                             )
                         } else {
                             // Beside the rail, at the bottom of the tabs but Chats, which has it in its list pane.

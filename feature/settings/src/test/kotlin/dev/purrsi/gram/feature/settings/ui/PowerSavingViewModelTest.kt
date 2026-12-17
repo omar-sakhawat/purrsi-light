@@ -88,7 +88,11 @@ class PowerSavingViewModelTest {
 
             assertEquals(PowerSavingMode.Always, viewModel.uiState.value.mode)
             assertEquals(
-                setOf(PowerSavingPart.AnimatedStickers, PowerSavingPart.CallAnimations),
+                setOf(
+                    PowerSavingPart.AnimatedStickers,
+                    PowerSavingPart.CallAnimations,
+                    PowerSavingPart.InterfaceAnimations,
+                ),
                 viewModel.uiState.value.parts,
             )
             assertTrue(viewModel.uiState.value.isOn)

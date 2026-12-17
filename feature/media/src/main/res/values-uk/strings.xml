@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">Історії</string>
+    <string name="profile_stories_archived">Архів історій</string>
+    <string name="profile_stories_archived_empty">В архіві ще немає історій</string>
+    <string name="profile_stories_archived_empty_body">Заархівовані історії з’являться тут.</string>
 </resources>

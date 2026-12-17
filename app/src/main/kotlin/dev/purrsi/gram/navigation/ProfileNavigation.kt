@@ -58,8 +58,10 @@ internal fun NavGraphBuilder.profile(
         // Deleting the chat with a deleted account takes the conversation below with it.
         onChatDeleted = { navController.popBackStackToChats() },
         onOpenMiniApp = navController::navigateToMiniApp,
-        onSetProfilePhoto = { navController.navigate(EditProfileRoute) { launchSingleTop = true } },
-        onEditProfile = { navController.navigate(EditProfileRoute) { launchSingleTop = true } },
+        onSetProfilePhoto = {
+            navController.navigate(EditProfileRoute(openPhotoPicker = true)) { launchSingleTop = true }
+        },
+        onEditProfile = { navController.navigate(EditProfileRoute()) { launchSingleTop = true } },
         onOpenSettings = { navController.navigateToTopLevelDestination(TopLevelDestination.Settings) },
         onOpenQrCode = { navController.navigate(MyQrCodeRoute) { launchSingleTop = true } },
     )
@@ -117,11 +119,15 @@ internal fun NavGraphBuilder.chatInfo(
  * profile's stories, an album its grid, each above the profile.
  */
 private fun profileStories(navController: NavHostController): ProfileStoriesSlot =
-    { chatId, active ->
+    { chatId, active, archived, isSelf ->
         rememberProfileStoriesItems(
             chatId = chatId,
             active = active,
-            onOpenStory = { storyId -> navController.navigateToProfileStoryViewer(chatId, storyId) },
+            archived = archived,
+            isSelf = isSelf,
+            onOpenStory = { storyId, inArchive ->
+                navController.navigateToProfileStoryViewer(chatId, storyId, archived = inArchive)
+            },
             onOpenAlbum = { albumId -> navController.navigateToStoryAlbum(chatId, albumId) },
             onCreateAlbum = { name -> navController.navigateToNewStoryAlbum(chatId, name) },
         )

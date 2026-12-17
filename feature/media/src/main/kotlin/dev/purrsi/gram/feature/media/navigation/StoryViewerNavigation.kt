@@ -28,6 +28,9 @@ fun NavController.navigateToStoryViewer(chatId: Long) {
 fun NavController.navigateToProfileStoryViewer(
     chatId: Long,
     storyId: Int,
+    archived: Boolean = false,
 ) {
-    navigate(StoryViewerRoute(chatId, storyId, fromProfile = true)) { launchSingleTop = true }
+    navigate(StoryViewerRoute(chatId, storyId, fromProfile = true, archivedProfileStories = archived)) {
+        launchSingleTop = true
+    }
 }

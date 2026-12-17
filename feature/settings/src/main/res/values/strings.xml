@@ -283,7 +283,7 @@
     <string name="settings_power_saving_off">Off</string>
     <string name="settings_power_saving_with_battery_saver">With Battery Saver</string>
     <string name="settings_power_saving_always">Always</string>
-    <string name="settings_power_saving_mode_footer">Power saving stops what plays by itself, so the battery lasts longer.</string>
+    <string name="settings_power_saving_mode_footer">Power saving stops what plays by itself, so the battery lasts longer. With Battery Saver follows Android’s schedule; if your device offers a battery-percentage trigger, set it in Battery settings.</string>
     <string name="settings_power_saving_section_parts">While on</string>
     <string name="settings_power_saving_stickers">Stop animated stickers and emoji</string>
     <string name="settings_power_saving_stickers_summary">They show still, as their first frame</string>
@@ -291,12 +291,14 @@
     <string name="settings_power_saving_autoplay_summary">Videos and GIFs wait for you to tap play</string>
     <string name="settings_power_saving_calls">Stop call screen animations</string>
     <string name="settings_power_saving_calls_summary">The avatar of a ringing call and the speaking rings stand still</string>
+    <string name="settings_power_saving_motion">Reduce interface motion</string>
+    <string name="settings_power_saving_motion_summary">Use simpler transitions and stop decorative motion while power saving is on</string>
     <!-- Experimental UI (docs/DESIGN_SYSTEM.md §13.10): the card at the top of Power saving -->
     <string name="settings_power_saving_now">Right now</string>
     <string name="settings_power_saving_card_battery_saver_on">Battery Saver is on</string>
     <string name="settings_power_saving_card_battery_saver_off">Battery Saver is off</string>
     <string name="settings_power_saving_card_off">Power saving is off</string>
-    <string name="settings_power_saving_card_with_battery_saver">Power saving follows Battery Saver</string>
+    <string name="settings_power_saving_card_with_battery_saver">Follows Android Battery Saver and its system schedule</string>
     <string name="settings_power_saving_card_always">Power saving is always on</string>
     <string name="settings_power_saving_card_saving">Saving power now</string>
     <string name="settings_power_saving_card_normal">Everything plays normally</string>
@@ -1741,8 +1743,6 @@
     <string name="reminders_empty_title">No reminders yet</string>
     <string name="reminders_empty_body">Long-press any message and choose Remind me. It comes back when you need it, even if the chat is muted. Stays on this phone. Not sent to Telegram.</string>
     <string name="settings_home_stickers_emoji">Stickers and emoji</string>
-    <string name="settings_home_qr_code">QR code</string>
-    <string name="settings_home_qr_summary">Share your profile as a QR code</string>
     <string name="settings_home_show_phone">Show phone number</string>
     <string name="settings_home_hide_phone">Hide phone number</string>
     <string name="settings_home_search">Search settings</string>

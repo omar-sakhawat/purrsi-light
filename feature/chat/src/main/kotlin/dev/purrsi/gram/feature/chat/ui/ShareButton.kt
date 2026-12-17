@@ -58,7 +58,8 @@ internal fun shareAction(
     }
 
 /**
- * [bubble] with the share button on its far side (the end for incoming messages, the start for outgoing ones),
+ * [bubble] with the share button on its far side (physical right for incoming messages, physical left for outgoing
+ * ones),
  * `spacing.small` from it, the button's circle level with the bubble's bottom ([bubbleBottom], above its reaction
  * badges): a small `FilledIconButton` in `surfaceContainerHighest` / `onSurfaceVariant`, as the swipe-to-reply circle,
  * with the forward icon and its press morph, which opens the forward sheet through [onShare]. The bubble is measured
@@ -96,12 +97,12 @@ internal fun WithShareButton(
         val width = (bubblePlaceable.width + side).coerceAtMost(constraints.maxWidth)
         val bottom = bubblePlaceable.bubbleBottom()
         layout(width, bubblePlaceable.height, mapOf(BubbleBottom to bottom)) {
-            // From the start; placeRelative mirrors both in right-to-left layouts.
+            // Keep the bubble on its physical side; the sharing control remains on its outer edge.
             val bubbleX = if (isOutgoing) width - bubblePlaceable.width else 0
             val circleX = if (isOutgoing) bubbleX - side else bubbleX + bubblePlaceable.width + gap.roundToPx()
             val buttonX = circleX - inset
-            bubblePlaceable.placeRelative(bubbleX, 0)
-            buttonPlaceable.placeRelative(buttonX, bottom - buttonPlaceable.height + inset)
+            bubblePlaceable.place(bubbleX, 0)
+            buttonPlaceable.place(buttonX, bottom - buttonPlaceable.height + inset)
         }
     }
 }

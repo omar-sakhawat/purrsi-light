@@ -59,14 +59,12 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.LayoutDirection
 import dev.purrsi.gram.core.ui.component.rememberSelectionBack
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
@@ -132,9 +130,7 @@ internal fun MessageActionsMenu(
     DisposableEffect(lift) { onDispose { lift.clear() } }
     val close: (ChatEvent) -> Unit = remember(motion) { { event -> motion.close { currentOnEvent(event) } } }
     val back = rememberSelectionBack(enabled = !motion.closing) { close(ChatEvent.DismissMessageActions) }
-    val alignEnd = isOutgoing
-    val endIsRight = LocalLayoutDirection.current == LayoutDirection.Ltr
-    val originX = if (alignEnd == endIsRight) 1f else 0f
+    val originX = if (isOutgoing) 1f else 0f
     val focus = rememberMenuFocus(lift)
     Box(modifier.fillMaxSize().menuFocus(focus) { close(ChatEvent.DismissMessageActions) }) {
         Scrim(
@@ -144,7 +140,7 @@ internal fun MessageActionsMenu(
         )
         MenuLayout(
             anchor = anchor,
-            alignRight = alignEnd == endIsRight,
+            alignRight = isOutgoing,
             move = { motion.move.value },
             onFit = { motion.moved = it != 0 },
             modifier =

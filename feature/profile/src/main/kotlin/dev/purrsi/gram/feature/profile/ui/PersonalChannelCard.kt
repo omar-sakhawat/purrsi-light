@@ -44,7 +44,7 @@ internal fun PersonalChannelCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Avatar(
-                photo = null,
+                photo = channel.photo,
                 name = channel.title,
                 id = channel.chatId,
                 size = MaterialTheme.sizes.avatarExtraSmall,

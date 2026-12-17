@@ -19,13 +19,25 @@ import dev.purrsi.gram.core.ui.theme.spacing
 @Composable
 internal fun ProfileStoriesGrid(
     state: ProfileStoriesUiState,
-    actions: ProfileStoriesActions = ProfileStoriesActions({}, {}, {}),
+    actions: ProfileStoriesActions = ProfileStoriesActions({}, { _, _ -> }, {}),
+    isSelf: Boolean = false,
+    archived: Boolean = false,
+    onSelectArchived: (Boolean) -> Unit = {},
 ) {
     val motion = rememberItemMotion()
     val margin = MaterialTheme.spacing.medium
     Surface {
         LazyVerticalGrid(columns = GridCells.Adaptive(MaterialTheme.sizes.sharedMediaCell)) {
-            profileStories(state, actions, sizePx = 0, margin = margin, motion = motion)
+            profileStories(
+                state,
+                actions,
+                sizePx = 0,
+                margin = margin,
+                motion = motion,
+                archived = archived,
+                isSelf = isSelf,
+                onSelectArchived = onSelectArchived,
+            )
         }
     }
 }

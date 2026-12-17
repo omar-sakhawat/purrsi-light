@@ -117,6 +117,7 @@ private fun PowerSavingPart.title(): Int =
         PowerSavingPart.AnimatedStickers -> R.string.settings_power_saving_stickers
         PowerSavingPart.Autoplay -> R.string.settings_power_saving_autoplay
         PowerSavingPart.CallAnimations -> R.string.settings_power_saving_calls
+        PowerSavingPart.InterfaceAnimations -> R.string.settings_power_saving_motion
     }
 
 @StringRes
@@ -125,6 +126,7 @@ private fun PowerSavingPart.summary(): Int =
         PowerSavingPart.AnimatedStickers -> R.string.settings_power_saving_stickers_summary
         PowerSavingPart.Autoplay -> R.string.settings_power_saving_autoplay_summary
         PowerSavingPart.CallAnimations -> R.string.settings_power_saving_calls_summary
+        PowerSavingPart.InterfaceAnimations -> R.string.settings_power_saving_motion_summary
     }
 
 @PurrsiPreviews

@@ -53,7 +53,11 @@ class DataStorePowerSavingRepositoryTest {
 
                 repository.setPart(PowerSavingPart.Autoplay, off = false)
                 assertEquals(
-                    setOf(PowerSavingPart.AnimatedStickers, PowerSavingPart.CallAnimations),
+                    setOf(
+                        PowerSavingPart.AnimatedStickers,
+                        PowerSavingPart.CallAnimations,
+                        PowerSavingPart.InterfaceAnimations,
+                    ),
                     awaitItem().parts,
                 )
 
@@ -75,7 +79,11 @@ class DataStorePowerSavingRepositoryTest {
             assertEquals(
                 PowerSavingSettings(
                     mode = PowerSavingMode.Off,
-                    parts = persistentSetOf(PowerSavingPart.AnimatedStickers, PowerSavingPart.Autoplay),
+                    parts = persistentSetOf(
+                        PowerSavingPart.AnimatedStickers,
+                        PowerSavingPart.Autoplay,
+                        PowerSavingPart.InterfaceAnimations,
+                    ),
                 ),
                 DataStorePowerSavingRepository(dataStore()).settings.first(),
             )

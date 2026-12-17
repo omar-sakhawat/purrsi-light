@@ -26,10 +26,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The floating navigation bar of compact windows (`docs/DESIGN_SYSTEM.md` §6.1, owner decision 2026-11-13): every
- * tab's label, the selected tab on its `primary` pill, and the round button beside it, New chat on the Chats tab and
- * Add contact on the Contacts tab, in light and dark, right to left, and on a narrow phone at 200% font scale, where
- * the tabs not selected show their icons instead. A plain [Application] keeps app start-up work out of it.
+ * The full-width Material bottom navigation bar of compact windows (`docs/DESIGN_SYSTEM.md` §6.1): all four tabs with
+ * persistent labels, the selected icon, and the Contacts action above the trailing edge, in light and dark, right to
+ * left, and on a narrow phone at 200% font scale. A plain [Application] keeps app start-up work out of it.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp-xxhdpi")

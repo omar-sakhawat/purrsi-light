@@ -88,7 +88,8 @@ import kotlin.math.max
 
 /**
  * A message in the conversation (`REQUIREMENTS.md` FR-C2, FR-C4, `docs/DESIGN_SYSTEM.md` §2.2, §4, §9): its bubble at
- * the end for outgoing messages, at the start for incoming ones, beside the sender's avatar in group chats.
+ * the physical right for outgoing messages and physical left for incoming ones, beside the sender's avatar in group
+ * chats, consistently in LTR and RTL.
  *
  * - **Bubble**: the [BubbleColors] of its side, a shape from the shape scale by its place in the group
  *   ([messageBubble], built once for the list: [BubbleResources.shapes]), at most [MaterialTheme.sizes]' share of the
@@ -236,7 +237,8 @@ private fun rowSwipe(
     }
 
 /**
- * The bubble of a row, at the end for outgoing messages and at the start for incoming ones, beside the sender's avatar
+ * The bubble of a row, on the physical right for outgoing messages and left for incoming ones, beside the sender's
+ * avatar
  * in group chats; the list's rows and the message lifted for its floating menu ([MessageActionsMenu]) both show it.
  * While the row has the keyboard's focus ([focus], the list's rows only), the bubble shows its focus ring. Where
  * [showsShare] (the list's rows of channel posts, outside selection mode), the share button sits beside it
@@ -259,7 +261,7 @@ internal fun BubbleRowContent(
 ) = CompositionLocalProvider(LocalPrivacyHidden provides privacy.hidden) {
     Row(
         modifier = modifier.privacyReveal(privacy),
-        horizontalArrangement = if (bubble.isOutgoing) Arrangement.End else Arrangement.Start,
+        horizontalArrangement = if (bubble.isOutgoing) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
         verticalAlignment = Alignment.Bottom,
     ) {
         if (bubble.hasAvatarColumn) SenderAvatarColumn(bubble.avatar, bubble.senderUserId, onEvent)
@@ -283,6 +285,7 @@ internal fun BubbleRowContent(
             if (resources.theme.namesAbove(bubble)) {
                 { namedModifier ->
                     WithNameAbove(
+                        isOutgoing = bubble.isOutgoing,
                         modifier = namedModifier,
                         name = { SenderNameAbove(bubble, resources.theme, onEvent) },
                         bubble = { messageBubble(Modifier) },

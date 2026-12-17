@@ -36,7 +36,6 @@ import dev.purrsi.gram.startup.LoginHint
 import dev.purrsi.gram.startup.StartupTrace
 import dev.purrsi.gram.startup.TdjniPreload
 import dev.purrsi.gram.startup.asyncTraceSection
-import dev.purrsi.gram.ui.NavigationLabelWidths
 import dev.purrsi.gram.widget.ConversationWidgetUpdater
 import dev.purrsi.gram.widget.RecentChatsWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -207,12 +206,8 @@ class PurrsiApplication :
                 settings.screenPrivacy.first { it != null }
             }
         }
-        // Parses the font and makes its typefaces while the activity is created, instead of in the first frame, then
-        // measures the navigation bar's labels with them, which the first frame would otherwise do.
-        applicationScope.launch {
-            warmUpGoogleSansFlex(this@PurrsiApplication)
-            NavigationLabelWidths.warmUp(this@PurrsiApplication)
-        }
+        // Parses the font and makes its typefaces while the activity is created, instead of in the first frame.
+        applicationScope.launch { warmUpGoogleSansFlex(this@PurrsiApplication) }
         startInBackground()
     }
 

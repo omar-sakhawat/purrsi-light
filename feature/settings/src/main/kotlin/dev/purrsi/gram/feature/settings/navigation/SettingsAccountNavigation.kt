@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.settings.navigation
 
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.toRoute
 import dev.purrsi.gram.core.domain.model.PrivacySetting
 import dev.purrsi.gram.core.navigation.AutoDeleteRoute
 import dev.purrsi.gram.core.navigation.ChangePhoneNumberRoute
@@ -27,9 +28,10 @@ internal fun NavGraphBuilder.accountPages(
     onBack: () -> Unit,
     onProfileSaved: () -> Unit,
 ) {
-    settingsPage<EditProfileRoute> {
+    settingsPage<EditProfileRoute> { entry ->
         EditProfileScreenRoute(
             onBack = onBack,
+            openPhotoPicker = entry.toRoute<EditProfileRoute>().openPhotoPicker,
             onSaved = onProfileSaved,
             onChangeNumber = { onOpen(ChangePhoneNumberRoute) },
             onOpenBirthdatePrivacy = { onOpen(PrivacySettingRoute(PrivacySetting.Birthdate.name)) },

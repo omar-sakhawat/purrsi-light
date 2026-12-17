@@ -24,6 +24,9 @@ enum class PowerSavingPart {
 
     /** The call screens' moving avatar and its speaking rings stand still. */
     CallAnimations,
+
+    /** Non-essential interface transitions and decorative motion are suppressed. */
+    InterfaceAnimations,
 }
 
 /**
@@ -53,6 +56,7 @@ data class PowerSaving(
     val stillStickers: Boolean get() = PowerSavingPart.AnimatedStickers in off
     val noAutoplay: Boolean get() = PowerSavingPart.Autoplay in off
     val stillCalls: Boolean get() = PowerSavingPart.CallAnimations in off
+    val reduceInterfaceMotion: Boolean get() = PowerSavingPart.InterfaceAnimations in off
 
     companion object {
         val None = PowerSaving()

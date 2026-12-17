@@ -61,6 +61,7 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.core.ui.theme.isDark
 import dev.purrsi.gram.core.ui.theme.themeWallpaperSeeds
 import dev.purrsi.gram.core.ui.transition.LocalAutoplay
+import dev.purrsi.gram.core.ui.transition.LocalPowerSavingReducedMotion
 import dev.purrsi.gram.feature.calls.Calls
 import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
 import dev.purrsi.gram.feature.chats.ui.focus.FocusSwitcherRequests
@@ -445,7 +446,14 @@ class MainActivity : ComponentActivity() {
             val background = MaterialTheme.colorScheme.background
             LaunchedEffect(background) { window.setBackgroundDrawable(background.toArgb().toDrawable()) }
             val gifsMove by autoplay.collectAsStateWithLifecycle(initialValue = false)
-            CompositionLocalProvider(LocalAutoplay provides gifsMove, content = content)
+            val powerSavingMotion by powerSaving.inEffect
+                .map { it.reduceInterfaceMotion }
+                .collectAsStateWithLifecycle(initialValue = false)
+            CompositionLocalProvider(
+                LocalAutoplay provides gifsMove,
+                LocalPowerSavingReducedMotion provides powerSavingMotion,
+                content = content,
+            )
         }
     }
 

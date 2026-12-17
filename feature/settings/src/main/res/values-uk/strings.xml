@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">Інші параметри</string>
+    <string name="settings_home_search">Пошук у налаштуваннях</string>
+    <string name="settings_home_search_clear">Очистити пошук</string>
+    <string name="settings_home_search_close">Закрити пошук</string>
+    <string name="settings_my_qr_title">Мій QR-код</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

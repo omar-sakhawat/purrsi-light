@@ -1,13 +1,18 @@
 package dev.purrsi.gram.feature.media.storyalbum
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -15,6 +20,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,6 +38,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -39,6 +46,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.ui.R as UiR
 import dev.purrsi.gram.core.ui.component.DelayedLoadingIndicator
 import dev.purrsi.gram.core.ui.component.ItemMotion
 import dev.purrsi.gram.core.ui.component.ListNotice
@@ -48,10 +56,16 @@ import dev.purrsi.gram.core.ui.text.errorText
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.media.R
-import dev.purrsi.gram.core.ui.R as UiR
 
 /** The items a profile adds to its grid for its Stories tab, [margin] in from the grid's sides, moving on [motion]. */
-typealias ProfileStoriesItems = LazyGridScope.(margin: Dp, motion: ItemMotion) -> Unit
+typealias ProfileStoriesItems =
+    LazyGridScope.(
+        margin: Dp,
+        motion: ItemMotion,
+        archived: Boolean,
+        isSelf: Boolean,
+        onSelectArchived: (Boolean) -> Unit,
+    ) -> Unit
 
 /**
  * A profile's Stories tab (owner decision 2026-11-20, `docs/DESIGN_SYSTEM.md` §6 "Story albums") for chat [chatId],
@@ -65,12 +79,14 @@ typealias ProfileStoriesItems = LazyGridScope.(margin: Dp, motion: ItemMotion) -
 fun rememberProfileStoriesItems(
     chatId: Long,
     active: Boolean,
-    onOpenStory: (storyId: Int) -> Unit,
+    archived: Boolean,
+    isSelf: Boolean,
+    onOpenStory: (storyId: Int, archived: Boolean) -> Unit,
     onOpenAlbum: (albumId: Int) -> Unit,
     onCreateAlbum: (name: String) -> Unit = {},
     viewModel: ProfileStoriesViewModel = hiltViewModel(key = "profileStories-$chatId"),
 ): ProfileStoriesItems {
-    LaunchedEffect(viewModel, chatId, active) { if (active) viewModel.start(chatId) }
+    LaunchedEffect(viewModel, chatId, active, archived) { if (active) viewModel.start(chatId, archived) }
     // Not on the first start, which reads the tab already.
     val starts = remember { intArrayOf(0) }
     LifecycleStartEffect(viewModel) {
@@ -97,18 +113,15 @@ fun rememberProfileStoriesItems(
         remember(viewModel) {
             ProfileStoriesActions(
                 viewModel::onEvent,
-                { currentOnOpenStory(it) },
+                { storyId, inArchive -> currentOnOpenStory(storyId, inArchive) },
                 { currentOnOpenAlbum(it) },
                 onNewAlbum = { naming = true },
             )
         }
     val sizePx = with(LocalDensity.current) { (MaterialTheme.sizes.sharedMediaCell * 2).roundToPx() }
-    return remember(state, actions, sizePx) {
-        {
-            margin,
-            motion,
-            ->
-            profileStories(state, actions, sizePx, margin, motion)
+    return remember(state, actions, sizePx, archived, isSelf) {
+        { margin, motion, archivedMode, selfProfile, onSelectArchived ->
+            profileStories(state, actions, sizePx, margin, motion, archivedMode, selfProfile, onSelectArchived)
         }
     }
 }
@@ -117,7 +130,7 @@ fun rememberProfileStoriesItems(
 @Immutable
 class ProfileStoriesActions(
     val onEvent: (ProfileStoriesEvent) -> Unit,
-    val onOpenStory: (storyId: Int) -> Unit,
+    val onOpenStory: (storyId: Int, archived: Boolean) -> Unit,
     val onOpenAlbum: (albumId: Int) -> Unit,
     val onNewAlbum: () -> Unit = {},
 )
@@ -133,14 +146,22 @@ internal fun LazyGridScope.profileStories(
     sizePx: Int,
     margin: Dp,
     motion: ItemMotion,
+    archived: Boolean = false,
+    isSelf: Boolean = false,
+    onSelectArchived: (Boolean) -> Unit = {},
 ) {
+    if (isSelf) {
+        fullSpan(ARCHIVE_TABS, motion) {
+            StoriesArchiveTabs(archived, onSelectArchived, Modifier.padding(horizontal = margin))
+        }
+    }
     when (state) {
         ProfileStoriesUiState.Loading -> {
             fullSpan(STATE, motion) { StoriesLoading() }
         }
 
         ProfileStoriesUiState.Empty -> {
-            fullSpan(STATE, motion) { StoriesEmpty() }
+            fullSpan(STATE, motion) { StoriesEmpty(archived) }
         }
 
         is ProfileStoriesUiState.Error -> {
@@ -166,7 +187,7 @@ internal fun LazyGridScope.profileStories(
             items(state.stories, key = { "$STORY${it.id}" }, contentType = { STORY }) { story ->
                 // Apart by the album's gap, as the profile's media cells are.
                 val tile = Modifier.animateItem(this, motion).padding(MaterialTheme.sizes.mediaAlbumGap / 2)
-                StoryTile(story, sizePx, actions.onOpenStory, tile)
+                StoryTile(story, sizePx, { storyId -> actions.onOpenStory(storyId, archived) }, tile)
             }
             footer(state, actions)
         }
@@ -214,11 +235,17 @@ private fun StoriesLoading() {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun StoriesEmpty() {
+private fun StoriesEmpty(archived: Boolean) {
     ListNotice(
         scene = Illustrations.s28,
-        title = stringResource(R.string.profile_stories_empty),
-        body = stringResource(R.string.profile_stories_empty_body),
+        title =
+            stringResource(
+                if (archived) R.string.profile_stories_archived_empty else R.string.profile_stories_empty,
+            ),
+        body =
+            stringResource(
+                if (archived) R.string.profile_stories_archived_empty_body else R.string.profile_stories_empty_body,
+            ),
     )
 }
 
@@ -243,6 +270,62 @@ private fun StoriesError(
 
 /** "New album" on the user's own Stories tab: a tonal button with the add symbol, at the start of the grid. */
 @Composable
+private fun StoriesArchiveTabs(
+    archived: Boolean,
+    onSelectArchived: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(top = MaterialTheme.spacing.medium).selectableGroup(),
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        StoryModeTab(
+            label = stringResource(R.string.profile_stories_tab),
+            selected = !archived,
+            onClick = { onSelectArchived(false) },
+        )
+        StoryModeTab(
+            label = stringResource(R.string.profile_stories_archived),
+            selected = archived,
+            onClick = { onSelectArchived(true) },
+        )
+    }
+}
+
+@Composable
+private fun StoryModeTab(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier.selectable(selected = selected, onClick = onClick, role = Role.Tab),
+        shape = CircleShape,
+        color =
+            if (selected) {
+                MaterialTheme.colorScheme.secondaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            },
+    ) {
+        Text(
+            text = label,
+            modifier =
+                Modifier.padding(
+                    horizontal = MaterialTheme.spacing.large,
+                    vertical = MaterialTheme.spacing.small,
+                ),
+            color =
+                if (selected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
 private fun NewAlbumButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -272,5 +355,6 @@ private fun LazyGridScope.fullSpan(
 private const val STATE = "stories:state"
 private const val ALBUMS = "stories:albums"
 private const val NEW_ALBUM = "stories:new-album"
+private const val ARCHIVE_TABS = "stories:archive-tabs"
 private const val STORY = "stories:story:"
 private const val FOOTER = "stories:footer"

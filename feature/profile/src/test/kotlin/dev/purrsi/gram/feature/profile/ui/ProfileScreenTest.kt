@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -124,7 +125,10 @@ class ProfileScreenTest {
                 info = ProfilePreviewData.content.info.copy(personalChannel = PersonalChannel(42L, "BOSS TEAM")),
                 actions = ProfilePreviewData.content.actions.copy(isSelf = true),
             )
-        setScreen(state = self)
+        setScreen(
+            state = self,
+            stories = storiesSlot(mutableListOf()),
+        )
 
         composeRule.onNodeWithText(string(R.string.profile_action_set_photo)).performScrollTo().performClick()
         composeRule.onNodeWithText(string(R.string.profile_action_edit_info)).performScrollTo().performClick()
@@ -136,14 +140,11 @@ class ProfileScreenTest {
             .onNode(hasClickAction() and hasContentDescription(string(R.string.profile_action_set_photo)))
             .performClick()
         composeRule.onNodeWithText("BOSS TEAM").performScrollTo().performClick()
-        scrollTo(string(R.string.profile_posts_empty_title))
-        composeRule.onNodeWithText(string(R.string.profile_posts_empty_title)).assertIsDisplayed()
-        scrollTo(string(R.string.profile_posts_archived))
-        composeRule.onNodeWithText(string(R.string.profile_posts_archived)).assertIsDisplayed()
-        scrollTo(string(R.string.profile_posts_tab))
-        composeRule.onNodeWithText(string(R.string.profile_posts_tab)).assertIsDisplayed()
-        scrollTo(string(R.string.profile_posts_add))
-        composeRule.onNodeWithText(string(R.string.profile_posts_add)).assertIsNotEnabled()
+        scrollTo(string(R.string.profile_stories))
+        composeRule.onNodeWithText(string(R.string.profile_stories)).performClick()
+        scrollTo("Stories of 42")
+        composeRule.onNodeWithText("Stories of 42").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Posts").assertCountEquals(0)
 
         assertEquals(2, photoEditorOpened)
         assertEquals(1, profileEditorOpened)
@@ -166,9 +167,9 @@ class ProfileScreenTest {
 
     /** A Stories tab's slot whose items say whose stories they are and whether the tab is selected. */
     private fun storiesSlot(asked: MutableList<Pair<Long, Boolean>>): ProfileStoriesSlot =
-        { chatId, active ->
+        { chatId, active, _, _ ->
             asked += chatId to active
-            { _, _ -> item(key = "stories") { Text("Stories of $chatId") } }
+            { _, _, _, _, _ -> item(key = "stories") { Text("Stories of $chatId") } }
         }
 
     @Test

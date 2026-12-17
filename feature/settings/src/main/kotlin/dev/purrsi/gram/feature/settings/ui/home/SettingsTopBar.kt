@@ -11,7 +11,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -40,14 +39,12 @@ import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
- * Settings home's top bar as Telegram 12.4 draws it (phase 5, 2026-12-16, the owner's screenshot): no title, two pills
- * on the page's own background — the QR code at the leading side (a tonal circle, "QR code", [onQrCode]), and at the
- * trailing side one tonal pill holding search ("Search settings", [onSearch]) and the overflow menu (⋮), whose one
- * item is "Log out" ("Leave demo" in the demo, [onLogOut]) as Telegram's own Settings has it.
+ * Settings home's top bar as Telegram 12.4 draws it: no title, with search ("Search settings", [onSearch]) and the
+ * overflow menu (⋮), whose one item is "Log out" ("Leave demo" in the demo, [onLogOut]). The account QR code belongs
+ * to the self-profile header, not Settings.
  */
 @Composable
 internal fun SettingsTopBar(
-    onQrCode: () -> Unit,
     onSearch: () -> Unit,
     onLogOut: () -> Unit,
     modifier: Modifier = Modifier,
@@ -69,15 +66,9 @@ internal fun SettingsTopBar(
                     .widthIn(max = MaterialTheme.sizes.contentMaxWidth)
                     .fillMaxWidth()
                     .padding(horizontal = windowMargin()),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            FilledTonalIconButton(onClick = onQrCode, shapes = IconButtonDefaults.shapes()) {
-                Icon(
-                    painter = painterResource(UiR.drawable.ic_qr_code),
-                    contentDescription = stringResource(R.string.settings_home_qr_code),
-                )
-            }
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SearchButton(onClick = onSearch)

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">Stories</string>
+    <string name="profile_stories_archived">Archived Stories</string>
+    <string name="profile_stories_archived_empty">No archived stories yet</string>
+    <string name="profile_stories_archived_empty_body">Stories you archive will appear here.</string>
     <!-- Media viewer (REQUIREMENTS.md FR-C10) -->
     <string name="media_back">Close</string>
     <!-- Where the shown photo or video is among the chat's: "3 of 120" -->

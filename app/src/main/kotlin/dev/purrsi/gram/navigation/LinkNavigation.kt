@@ -106,7 +106,7 @@ internal fun NavHostController.openLinkTarget(
         is LinkTarget.BotStart -> openLinkedChat(LinkTarget.Chat(target.chatId), fromOutside, besideList)
         is LinkTarget.ChatInfo -> navigateToChatInfo(target.chatId)
         is LinkTarget.UserProfile -> navigateToProfile(target.userId)
-        LinkTarget.EditProfile -> navigate(EditProfileRoute) { launchSingleTop = true }
+        LinkTarget.EditProfile -> navigate(EditProfileRoute()) { launchSingleTop = true }
         LinkTarget.Contacts -> navigateToTopLevelDestination(TopLevelDestination.Contacts)
         is LinkTarget.Settings -> openSettings(target.page)
         is LinkTarget.NewChat -> navigate(NewChatRoute) { launchSingleTop = true }
