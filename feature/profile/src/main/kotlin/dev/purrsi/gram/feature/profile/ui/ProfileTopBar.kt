@@ -103,8 +103,8 @@ internal fun ProfileTopBar(
                         ProfileTitle(it, expanded, collapsing, onSetProfilePhoto)
                     } else {
                         HiddenTitle(
-                        if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized,
-                    )
+                            if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized,
+                        )
                     }
                 }
             },
@@ -113,14 +113,17 @@ internal fun ProfileTopBar(
                     modifier
                 } else {
                     modifier.clip(
-                    MaterialTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize),
-                )
+                        MaterialTheme.shapes.extraLarge.copy(
+                            topStart = ZeroCornerSize,
+                            topEnd = ZeroCornerSize,
+                        ),
+                    )
                 },
             subtitle = { expanded ->
-            header?.let {
-                if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it)
-            }
-        },
+                header?.let {
+                    if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it)
+                }
+            },
             navigationIcon = {
                 when {
                     onOpenQrCode != null -> {
@@ -131,7 +134,7 @@ internal fun ProfileTopBar(
                             )
                         }
                     }
-    
+
                     onBack != null -> {
                         IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
                             Icon(
