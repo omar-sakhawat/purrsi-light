@@ -52,7 +52,7 @@ internal fun ProfilePostsEmpty(modifier: Modifier = Modifier) {
                         .background(colors.surfaceContainerHigh)
                         .selectableGroup()
                         .padding(spacing.extraSmall),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing.extraSmall),
             ) {
                 PostTab(
                     selected = archived,

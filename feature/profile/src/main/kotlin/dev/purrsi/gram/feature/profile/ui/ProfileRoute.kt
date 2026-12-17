@@ -53,7 +53,7 @@ import kotlinx.coroutines.launch
  * system's share sheet. The dialogs, the note dialog and the report sheet show over the screen while the view model has
  * one.
  */
-@Suppress("LongParameterList") // The app's navigation from the profile.
+@Suppress("LongParameterList", "LongMethod") // App navigation and effects are coordinated at this route.
 @Composable
 internal fun ProfileRoute(
     onBack: (() -> Unit)?,

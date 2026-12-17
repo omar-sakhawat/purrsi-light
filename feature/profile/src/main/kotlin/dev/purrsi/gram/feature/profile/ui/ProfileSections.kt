@@ -62,6 +62,7 @@ import dev.purrsi.gram.core.ui.R as UiR
  * or `ToggleOff` haptic. Pills that do not apply are left out; a deleted account's one pill is "Delete chat", which
  * asks first.
  */
+@Suppress("LongMethod", "CyclomaticComplexMethod") // A single action row maps the profile's available actions.
 @Composable
 internal fun ProfileActionsRow(
     actions: ProfileActions,

@@ -37,8 +37,8 @@ import dev.purrsi.gram.core.ui.theme.stateCrossfade
 import dev.purrsi.gram.core.ui.transition.rememberSeekableSteps
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.home.HomeDestination
-import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeViewModel
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeSummaries
+import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeViewModel
 import dev.purrsi.gram.feature.settings.ui.home.SettingsTopBar
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearch
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearchBar

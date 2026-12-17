@@ -317,6 +317,7 @@ private fun ProfileGrid(
 }
 
 /** The actions, photos and rows of the profile, each a full-width item inset by [inset]. */
+@Suppress("LongMethod", "CyclomaticComplexMethod") // Ordered grid sections share state and scroll-motion parameters.
 private fun LazyGridScope.profileItems(
     state: ProfileUiState.Content,
     page: ProfilePageParts,

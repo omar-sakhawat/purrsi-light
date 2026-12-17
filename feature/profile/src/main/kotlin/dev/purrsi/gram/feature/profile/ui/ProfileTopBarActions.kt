@@ -59,7 +59,9 @@ internal fun ProfileTopBarActions(
             }
         }
     }
-    if (actions.canStartSecretChat || (actions.isSelf && (onEditProfile != null || onOpenSettings != null))) {
+    val hasMoreOptions =
+        actions.canStartSecretChat || (actions.isSelf && (onEditProfile != null || onOpenSettings != null))
+    if (hasMoreOptions) {
         MoreOptions(
             actions,
             onEvent,
