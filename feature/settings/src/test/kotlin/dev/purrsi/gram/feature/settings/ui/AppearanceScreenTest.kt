@@ -158,7 +158,7 @@ class AppearanceScreenTest {
     fun `choosing another theme mode saves it with a segment tick`() {
         setScreen()
 
-        node(R.string.settings_theme_light).performClick()
+        node(R.string.settings_theme_light).performScrollTo().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetThemeMode(ThemeMode.Light)), events)
         assertEquals(listOf(HapticFeedbackType.SegmentTick), performedHaptics)
@@ -168,7 +168,7 @@ class AppearanceScreenTest {
     fun `the AMOLED row toggles AMOLED black with a toggle-on haptic`() {
         setScreen()
 
-        switchRow(R.string.settings_amoled).assertIsOff().performClick()
+        switchRow(R.string.settings_amoled).performScrollTo().assertIsOff().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetAmoled(true)), events)
         assertEquals(listOf(HapticFeedbackType.ToggleOn), performedHaptics)
@@ -322,7 +322,7 @@ class AppearanceScreenTest {
     fun `choosing a contrast level saves it`() {
         setScreen()
 
-        node(R.string.settings_contrast_high).assertIsEnabled().performClick()
+        node(R.string.settings_contrast_high).performScrollTo().assertIsEnabled().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetContrast(Contrast.High)), events)
     }
@@ -381,13 +381,13 @@ class AppearanceScreenTest {
     }
 
     @Test
-    fun `the page holds only looks, with the text size on Chat appearance and the folder tabs on Chat folders`() {
+    fun `the page keeps chat appearance controls and leaves chat behavior and folder tabs elsewhere`() {
         setScreen()
 
+        node(R.string.settings_chat_text_size).performScrollTo().assertExists()
         node(R.string.settings_chat_type_icons).performScrollTo().assertExists()
         node(R.string.settings_group_bubbles).performScrollTo().assertExists()
         for (moved in listOf(
-            R.string.settings_chat_text_size,
             R.string.settings_double_tap,
             R.string.settings_snippets,
             R.string.settings_enter_sends_hardware,
