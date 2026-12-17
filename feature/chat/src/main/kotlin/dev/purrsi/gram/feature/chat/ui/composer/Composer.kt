@@ -378,27 +378,27 @@ private fun Composer(
     LeftToRightLayout {
         Row(
             modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.small),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        ComposerPillOrRecording(
-            voice = voice,
-            composer = composer,
-            text = text,
-            send = send,
-            onLink = { linking = it },
-            onFocusChanged = onFocusChanged,
-            onAttach = onAttach,
-            panel = panel,
-            focusRequester = focusRequester,
-            canSend = canSend,
-            onSendAs = onSendAs,
-            bots = bots,
-            onFieldKey = onFieldKey,
-            fieldHint = fieldHint,
-            botKeyboard = botKeyboard,
-        )
-        ComposerAction(edit, canSend, composer, send, onSchedule = { scheduling = true }, voice)
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            ComposerPillOrRecording(
+                voice = voice,
+                composer = composer,
+                text = text,
+                send = send,
+                onLink = { linking = it },
+                onFocusChanged = onFocusChanged,
+                onAttach = onAttach,
+                panel = panel,
+                focusRequester = focusRequester,
+                canSend = canSend,
+                onSendAs = onSendAs,
+                bots = bots,
+                onFieldKey = onFieldKey,
+                fieldHint = fieldHint,
+                botKeyboard = botKeyboard,
+            )
+            ComposerAction(edit, canSend, composer, send, onSchedule = { scheduling = true }, voice)
         }
     }
     linking?.let { selection -> TextLinkDialog(text, selection, onDone = { linking = null }) }

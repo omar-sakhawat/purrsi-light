@@ -57,6 +57,7 @@ import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.component.withTop
 import dev.purrsi.gram.core.ui.illustration.Illustrations
 import dev.purrsi.gram.core.ui.text.errorText
+import dev.purrsi.gram.core.ui.theme.PurrsiSpacing
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.profile.R
@@ -296,7 +297,7 @@ private fun ProfileGrid(
                     spacing,
                 ) { innerPadding.withTop(0.dp).plusBottom(spacing.extraLarge) },
         ) {
-            profileItems(state, page, inset, motion)
+            profileItems(state, page, inset, motion, spacing)
             if (withMedia && !state.actions.isSelf && page.media.chatId != null) {
                 fullWidth(key = MEDIA_HEADER, inset = inset, motion = motion, top = spacing.extraLarge) {
                     ProfileSectionHeader(stringResource(R.string.profile_section_media))
@@ -321,11 +322,14 @@ private fun LazyGridScope.profileItems(
     page: ProfilePageParts,
     inset: Dp,
     motion: ItemMotion,
+    spacing: PurrsiSpacing,
 ) {
     // The music draws nothing for another user without songs, so it leads the first item rather than being one: a
     // zero-height first item leaves the grid scrolling backward at its top, taking the scroll that expands the bar.
     val music: (@Composable () -> Unit)? =
-        page.profileMusic?.let { slot -> { slot(state.header.userId, state.actions.isSelf, Modifier) } }
+        page.profileMusic?.let { slot ->
+            @Composable { slot(state.header.userId, state.actions.isSelf, Modifier) }
+        }
     strangerItem(state, page, inset, motion, leading = music)
     fullWidth(key = ACTIONS, inset = inset, motion = motion) {
         Column {
@@ -365,7 +369,7 @@ private fun LazyGridScope.profileItems(
                 key = PERSONAL_CHANNEL,
                 inset = inset,
                 motion = motion,
-                top = MaterialTheme.spacing.large,
+                top = spacing.large,
             ) {
                 PersonalChannelCard(
                     channel,
@@ -407,7 +411,7 @@ private fun LazyGridScope.profileItems(
         }
     }
     if (actions.isSelf) {
-        fullWidth(key = POSTS, inset = inset, motion = motion, top = MaterialTheme.spacing.extraLarge) {
+        fullWidth(key = POSTS, inset = inset, motion = motion, top = spacing.extraLarge) {
             ProfilePostsEmpty()
         }
     }

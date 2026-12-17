@@ -269,8 +269,10 @@ internal fun ArchiveTopBar(
             expandedHeight = MaterialTheme.sizes.denseTopAppBar,
             // Keep the back button at the physical left and archive settings at the physical right in RTL too.
             contentPadding =
-                PaddingValues(start = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
-                    end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall),
+                PaddingValues(
+                    start = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
+                    end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
+                ),
             scrollBehavior = scrollBehavior,
         )
     }

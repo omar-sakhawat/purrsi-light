@@ -67,7 +67,7 @@ internal fun ProfilePostsEmpty(modifier: Modifier = Modifier) {
                 )
             }
         }
-        Spacer(Modifier.size(spacing.extraLargeIncreased))
+        Spacer(Modifier.size(spacing.extraExtraLarge))
         Text(
             text = stringResource(R.string.profile_posts_empty_title),
             color = colors.onSurface,

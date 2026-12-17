@@ -18,8 +18,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.model.ThemePalette
 import dev.purrsi.gram.core.ui.R
-import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
+import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.spacing
 import org.junit.Test
