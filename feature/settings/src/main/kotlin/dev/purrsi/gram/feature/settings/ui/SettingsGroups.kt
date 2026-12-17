@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
@@ -108,7 +107,7 @@ internal fun settingsGroupShapes(
     count: Int,
 ): ListItemShapes {
     val base = ListItemDefaults.shapes()
-    val card = MaterialTheme.shapes.large as CornerBasedShape
+    val card = MaterialTheme.shapes.large
     val shape =
         when {
             count == 1 -> card
