@@ -158,19 +158,53 @@ class AppearanceViewModel
         /** Saves an [event] that changes how the app looks, or answers null for one that does not. */
         private suspend fun saveLook(event: AppearanceEvent): Outcome<Unit>? =
             when (event) {
-                AppearanceEvent.Reset -> reset()
-                AppearanceEvent.UndoReset -> beforeReset?.let { apply(it) }.also { beforeReset = null }
-                is AppearanceEvent.SetThemeMode -> appearanceRepository.setThemeMode(event.themeMode)
-                is AppearanceEvent.SetAmoled -> appearanceRepository.setAmoled(event.enabled)
-                is AppearanceEvent.SetContrast -> appearanceRepository.setContrast(event.contrast)
-                is AppearanceEvent.SetGroupBubbles -> appearanceRepository.setGroupBubbles(event.bubbles)
-                is AppearanceEvent.SetChatHeaderStyle -> appearanceRepository.setChatHeaderStyle(event.style)
-                is AppearanceEvent.SetShouts -> appearanceRepository.setShouts(event.show)
-                is AppearanceEvent.SetTextScale ->
+                AppearanceEvent.Reset -> {
+                    reset()
+                }
+
+                AppearanceEvent.UndoReset -> {
+                    beforeReset?.let { apply(it) }.also { beforeReset = null }
+                }
+
+                is AppearanceEvent.SetThemeMode -> {
+                    appearanceRepository.setThemeMode(event.themeMode)
+                }
+
+                is AppearanceEvent.SetAmoled -> {
+                    appearanceRepository.setAmoled(event.enabled)
+                }
+
+                is AppearanceEvent.SetContrast -> {
+                    appearanceRepository.setContrast(event.contrast)
+                }
+
+                is AppearanceEvent.SetGroupBubbles -> {
+                    appearanceRepository.setGroupBubbles(event.bubbles)
+                }
+
+                is AppearanceEvent.SetChatHeaderStyle -> {
+                    appearanceRepository.setChatHeaderStyle(event.style)
+                }
+
+                is AppearanceEvent.SetShouts -> {
+                    appearanceRepository.setShouts(event.show)
+                }
+
+                is AppearanceEvent.SetTextScale -> {
                     appearanceRepository.setChatTextScale(ChatAppearance.textScaleOf(event.scale))
-                is AppearanceEvent.SetBubbleCorners -> appearanceRepository.setBubbleCorners(event.corners)
-                is AppearanceEvent.SetColorTheme -> saveColorTheme(event.option)
-                else -> null
+                }
+
+                is AppearanceEvent.SetBubbleCorners -> {
+                    appearanceRepository.setBubbleCorners(event.corners)
+                }
+
+                is AppearanceEvent.SetColorTheme -> {
+                    saveColorTheme(event.option)
+                }
+
+                else -> {
+                    null
+                }
             }
 
         private suspend fun saveColorTheme(option: ColorThemeOption): Outcome<Unit> =

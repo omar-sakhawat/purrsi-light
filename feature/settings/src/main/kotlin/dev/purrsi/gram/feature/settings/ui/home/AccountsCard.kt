@@ -95,7 +95,8 @@ private fun AccountRow(
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.titleMedium.userContent.copy(fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.titleMedium.userContent
+                .copy(fontWeight = FontWeight.SemiBold),
         )
         if (account.unreadChats > 0) {
             // Muted, as Telegram draws another account's count (the owner's screenshot, phase 5).

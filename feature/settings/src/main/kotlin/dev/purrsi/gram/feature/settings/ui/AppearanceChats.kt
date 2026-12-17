@@ -15,7 +15,6 @@ import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import kotlinx.collections.immutable.persistentListOf
 
-
 /**
  * The "Chat list" group, how the list looks: "Chat type icons", the symbols before a group's or channel's name
  * (`docs/DESIGN_SYSTEM.md` §13.3), and "Show stories", whether the story rings show above the chats (they load only
