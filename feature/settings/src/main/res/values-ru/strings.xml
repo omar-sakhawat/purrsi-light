@@ -1318,7 +1318,6 @@
         <item quantity="other">Выберите чаты (не более %1$d)</item>
     </plurals>
     <string name="settings_leave_demo">Выйти из демо</string>
-    <string name="settings_leave_demo_summary">Удаляет всё, что вы в нём сделали, и возвращает в начало</string>
     <string name="settings_leave_demo_dialog_title">Выйти из демо?</string>
     <string name="settings_leave_demo_dialog_text">Всё, что вы сделали в демо, будет удалено, и Purrsi вернётся на первый экран.</string>
     <string name="settings_leave_demo_dialog_confirm">Выйти</string>

@@ -682,7 +682,6 @@
         <item quantity="other">تا %1$d گفتگو برگزینید</item>
     </plurals>
     <string name="settings_leave_demo">خروج از نمایش</string>
-    <string name="settings_leave_demo_summary">آنچه در آن کردید حذف می‌کند و به آغاز برمی‌گردد</string>
     <string name="settings_leave_demo_dialog_title">از نمایش خارج می‌شوید؟</string>
     <string name="settings_leave_demo_dialog_text">آنچه در نمایش کردید حذف می‌شود و پِرسی گرام به صفحهٔ نخستش برمی‌گردد.</string>
     <string name="settings_leave_demo_dialog_confirm">خروج</string>

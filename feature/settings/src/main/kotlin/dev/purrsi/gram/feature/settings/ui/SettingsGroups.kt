@@ -32,8 +32,8 @@ import dev.purrsi.gram.core.ui.theme.shrinkOutVertically
 // per group, Telegram 12.4's cards as the owner's screenshots draw them (phase 5, 2026-12-16): the rows on the
 // card's own container `surface` (`surfaceContainer` with AMOLED black, settingsRowColors), touching with no gap
 // between them, the group's large corners (MaterialTheme.shapes.large, 16 dp, as Telegram's cards measure) only on its
-// first and last row (settingsGroupShapes), a pressed or selected row morphing as Material's list item does
-// (ListItemDefaults.shapes), its leading icon on its own in the row's text color (SettingsItemIcon).
+// first and last row (settingsGroupShapes); interaction feedback uses color while the outline stays fixed to avoid
+// spring overshoot at zero-radius corners as rows move; its leading icon uses the row's text color (SettingsItemIcon).
 
 /**
  * The rows of a [SettingsGroup], collected in order by its builder like a lazy list's items: each [item] is composed
@@ -98,8 +98,8 @@ internal fun SettingsGroup(
 /**
  * The shapes of a row at [index] of [count] in a [SettingsGroup]'s card: the card's corners
  * ([MaterialTheme.shapes]' `large`, Telegram's 16 dp) on the top row's top and the bottom row's bottom, square where
- * the row meets its neighbours (a lone row keeps all four). The row's other states — pressed, selected, focused,
- * hovered, dragged — are Material's `ListItemDefaults.shapes()`.
+ * the row meets its neighbours (a lone row keeps all four). The outline remains the same in every interaction state;
+ * selection and press feedback are expressed through the row's colors.
  */
 @Composable
 internal fun settingsGroupShapes(
@@ -115,7 +115,14 @@ internal fun settingsGroupShapes(
             index == count - 1 -> card.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize)
             else -> RectangleShape
         }
-    return base.copy(shape = shape)
+    return base.copy(
+        shape = shape,
+        selectedShape = shape,
+        pressedShape = shape,
+        focusedShape = shape,
+        hoveredShape = shape,
+        draggedShape = shape,
+    )
 }
 
 /** The key of a row given none: its place in the group, so it comes and goes at once, as rows did before. */

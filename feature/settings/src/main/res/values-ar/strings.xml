@@ -1388,7 +1388,6 @@
         <item quantity="other">اختر حتى %1$d من الدردشات</item>
     </plurals>
     <string name="settings_leave_demo">مغادرة العرض التجريبي</string>
-    <string name="settings_leave_demo_summary">يحذف ما فعلته فيه ويعود إلى البداية</string>
     <string name="settings_leave_demo_dialog_title">مغادرة العرض التجريبي؟</string>
     <string name="settings_leave_demo_dialog_text">يُحذف ما فعلته في العرض التجريبي، ويعود Purrsi إلى شاشته الأولى.</string>
     <string name="settings_leave_demo_dialog_confirm">مغادرة</string>

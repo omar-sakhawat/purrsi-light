@@ -1247,7 +1247,6 @@
         <item quantity="other">அதிகபட்சம் %1$d அரட்டைகளைத் தேர்ந்தெடுக்கவும்</item>
     </plurals>
     <string name="settings_leave_demo">டெமோவிலிருந்து வெளியேறு</string>
-    <string name="settings_leave_demo_summary">அதில் நீங்கள் செய்தவற்றை நீக்கி, தொடக்கத்துக்குத் திரும்பும்</string>
     <string name="settings_leave_demo_dialog_title">டெமோவிலிருந்து வெளியேறவா?</string>
     <string name="settings_leave_demo_dialog_text">டெமோவில் நீங்கள் செய்தவை நீக்கப்படும், Purrsi அதன் முதல் திரைக்குத் திரும்பும்.</string>
     <string name="settings_leave_demo_dialog_confirm">வெளியேறு</string>
