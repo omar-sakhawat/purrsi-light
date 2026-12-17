@@ -126,7 +126,7 @@ internal fun LazyGridScope.sharedMediaItems(
             stories.items(this, margin, motion, stories.archived, stories.isSelf, stories.onSelectArchived)
         }
 
-        selfProfile -> Unit
+        selfProfile -> {}
 
         else -> {
             when (val content = media.content) {
