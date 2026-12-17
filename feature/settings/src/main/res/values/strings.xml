@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_title">Settings</string>
     <!-- A frozen account (`docs/DESIGN_SYSTEM.md` §6 "Frozen account"). %1$s is the date Telegram deletes the account. -->
     <string name="settings_frozen_title">Your account is frozen</string>
     <string name="settings_frozen_text">Telegram froze your account for breaking its terms of service. You can read your chats, but you can\'t send messages. Unless an appeal succeeds, Telegram deletes the account on %1$s.</string>
@@ -34,18 +33,16 @@
     <string name="settings_section_voice_messages">Voice messages</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_summary">Purrsi\'s own language</string>
-    <string name="settings_data_storage">Data and storage</string>
+    <string name="settings_data_storage">Data and Storage</string>
     <string name="settings_data_storage_summary">Media download settings</string>
     <string name="settings_about">About</string>
     <string name="settings_about_summary">Version, source code, license</string>
-    <string name="settings_privacy_security">Privacy and security</string>
+    <string name="settings_privacy_security">Privacy and Security</string>
     <string name="settings_privacy_security_summary">Last Seen, Devices, Passkeys</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_notifications_summary">Sounds, Calls, Badges</string>
     <string name="settings_log_out">Log out</string>
-    <string name="settings_log_out_summary">Remove this account from Purrsi on this device</string>
     <!-- Spoken by screen readers for the progress indicator while logging out. -->
-    <string name="settings_logging_out">Logging out</string>
 
     <!-- Log out confirmation (FR-A8) -->
     <string name="settings_log_out_dialog_title">Log out?</string>
@@ -63,12 +60,9 @@
     <string name="settings_amoled_summary">Pure black backgrounds in dark theme</string>
     <string name="settings_section_colors">Colors</string>
     <!-- Settings → Appearance → Theme (docs/adr/0016-color-themes.md): the color theme: wallpaper colors or a basic color. -->
-    <!-- Settings → Appearance → Chat appearance (REQUIREMENTS.md FR-S1): how conversations look. The row on Appearance shows the
-         text size and the corners, e.g. "110% text · Very rounded" (the wallpaper has its own row) -->
-    <string name="settings_chat_appearance">Chat appearance</string>
+    <!-- Settings → Appearance (Chat Settings, Telegram 12.4's one page, phase 5): its "Chats" group, and the row that
+         opens the account's wallpaper page, its summary what conversations show. -->
     <string name="settings_section_chats">Chats</string>
-    <string name="settings_chat_appearance_summary">%1$s text · %2$s</string>
-    <!-- Settings → Appearance → Chats: the row that opens the account's wallpaper page, its summary what conversations show. -->
     <string name="settings_chat_wallpaper_row">Chat wallpaper</string>
     <string name="settings_chat_section_messages">Messages</string>
     <!-- Experimental UI only (docs/DESIGN_SYSTEM.md §13.6): how the bubbles of a group's people are colored. -->
@@ -137,7 +131,6 @@
     <string name="settings_chat_wallpaper_blur_summary">Softens the photo behind your messages</string>
     <string name="settings_chat_wallpaper_dimming">Dimming in dark theme</string>
     <string name="settings_chat_wallpaper_title">Wallpaper for this chat</string>
-    <string name="settings_chat_wallpaper_footer">Telegram\'s wallpapers and your photos are saved to your Telegram account, for light and dark theme apart, and show in your other Telegram apps too. The colors stay on this phone.</string>
     <string name="settings_wallpaper_title">Wallpaper</string>
     <string name="settings_wallpaper_title_chat">Wallpaper for %1$s</string>
     <string name="settings_wallpaper_reset">Reset to default</string>
@@ -284,7 +277,7 @@
     <string name="settings_photos_original_summary">Photos and videos from the gallery go as files, at their full size and quality, without their location or camera details. You can change it when you send them.</string>
 
     <!-- Power saving -->
-    <string name="settings_power_saving">Power saving</string>
+    <string name="settings_power_saving">Power Saving</string>
     <string name="settings_power_saving_summary">Reduce power usage on low charge</string>
     <string name="settings_power_saving_section_mode">Turn on</string>
     <string name="settings_power_saving_off">Off</string>
@@ -1045,7 +1038,7 @@
     <string name="settings_delete_account_dialog_confirm">Delete account</string>
 
     <!-- Chat folders (FR-L3), Settings → Chat folders -->
-    <string name="settings_chat_folders">Chat folders</string>
+    <string name="settings_chat_folders">Chat Folders</string>
     <string name="settings_chat_folders_summary">Sort chats into folders</string>
     <!-- Spoken by screen readers for the progress indicator while the page loads. -->
     <string name="settings_chat_folders_loading">Loading your folders</string>
@@ -1753,7 +1746,6 @@
     <string name="settings_home_qr_summary">Share your profile as a QR code</string>
     <string name="settings_home_show_phone">Show phone number</string>
     <string name="settings_home_hide_phone">Hide phone number</string>
-    <string name="settings_home_switch_account">Switch or add account</string>
     <string name="settings_home_search">Search settings</string>
     <string name="settings_home_search_close">Close search</string>
     <string name="settings_home_search_clear">Clear search</string>
@@ -2039,6 +2031,9 @@
     <string name="backup_restored_other_account">Restored. Another account\'s data stays in the backup.</string>
     <string name="backup_restore_newer">This backup is from a newer Purrsi. Update the app to restore it.</string>
     <string name="backup_restore_not_backup">This file isn\'t a Purrsi backup, or it\'s damaged.</string>
+    <string name="settings_accounts">Accounts</string>
+    <string name="settings_home_devices_summary">Manage connected devices</string>
+    <string name="settings_home_more">More options</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

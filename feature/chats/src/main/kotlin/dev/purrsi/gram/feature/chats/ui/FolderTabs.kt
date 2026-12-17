@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import dev.purrsi.gram.core.domain.repository.FolderTabStyle
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.folderIconDrawable
 import dev.purrsi.gram.core.ui.component.rememberTabScroll
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
@@ -111,7 +112,8 @@ internal fun FolderTabs(
         }
     // The floating navigation bar's color, a tonal step above the sheet (docs/DESIGN_SYSTEM.md §13.3).
     val barColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    Surface(
+    LeftToRightLayout {
+        Surface(
         modifier = modifier,
         shape = CircleShape,
         color = barColor,
@@ -134,6 +136,7 @@ internal fun FolderTabs(
             if (onEditFolder != null && LocalChatSwipes.current.editFoldersButton) {
                 EditFoldersButton(onClick = { onEditFolder(null) }, enabled = enabled)
             }
+        }
         }
     }
 }

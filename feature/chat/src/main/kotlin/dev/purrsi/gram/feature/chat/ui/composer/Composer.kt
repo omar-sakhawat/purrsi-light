@@ -62,6 +62,7 @@ import dev.purrsi.gram.core.domain.model.Animation
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.ui.component.GrowingVisibility
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.StateCrossfade
 import dev.purrsi.gram.core.ui.text.UiText
 import dev.purrsi.gram.core.ui.text.resolve
@@ -374,8 +375,9 @@ private fun Composer(
     // Read by the pill and the button only, so the first letter typed recomposes them and not this row.
     val canSend = remember(text) { derivedStateOf { !text.isBlank } }
     val focusRequester = rememberFocusRequester(focus)
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.small),
+    LeftToRightLayout {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.small),
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
         verticalAlignment = Alignment.Bottom,
     ) {
@@ -397,6 +399,7 @@ private fun Composer(
             botKeyboard = botKeyboard,
         )
         ComposerAction(edit, canSend, composer, send, onSchedule = { scheduling = true }, voice)
+        }
     }
     linking?.let { selection -> TextLinkDialog(text, selection, onDone = { linking = null }) }
     if (scheduling) {

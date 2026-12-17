@@ -26,6 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
+import dev.purrsi.gram.core.ui.text.numericContent
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.popIn
 import dev.purrsi.gram.core.ui.theme.popOut
@@ -68,7 +69,7 @@ internal fun ChatMeta(
                             else -> colors.primary
                         },
                     maxLines = 1,
-                    style = (if (hot) typography.labelSmallEmphasized else typography.labelSmall).userContent,
+                    style = (if (hot) typography.labelSmallEmphasized else typography.labelSmall).numericContent,
                 )
             }
         }

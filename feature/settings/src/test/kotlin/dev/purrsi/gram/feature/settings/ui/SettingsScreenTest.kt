@@ -2,8 +2,6 @@ package dev.purrsi.gram.feature.settings.ui
 
 import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -15,10 +13,10 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
@@ -134,10 +132,11 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun `log out asks the view model for confirmation`() {
+    fun `log out asks the view model for confirmation from the top bar's menu`() {
         setScreen()
 
-        node(R.string.settings_log_out).performClick()
+        composeRule.onNodeWithContentDescription(string(R.string.settings_home_more)).performClick()
+        composeRule.onNodeWithText(string(R.string.settings_log_out)).performClick()
 
         assertEquals(listOf(SettingsEvent.LogOut), events)
     }
@@ -146,7 +145,8 @@ class SettingsScreenTest {
     fun `log out is disabled while logging out`() {
         setScreen(SettingsPreviewData.content.copy(isLoggingOut = true))
 
-        node(R.string.settings_log_out).assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription(string(R.string.settings_home_more)).performClick()
+        composeRule.onNodeWithText(string(R.string.settings_log_out)).assertIsNotEnabled()
     }
 
     @Test

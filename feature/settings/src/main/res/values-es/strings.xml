@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_title">Ajustes</string>
     <string name="settings_frozen_title">Tu cuenta está congelada</string>
     <string name="settings_frozen_text">Telegram congeló tu cuenta por incumplir sus condiciones del servicio. Puedes leer tus chats, pero no puedes enviar mensajes. Si no prospera una apelación, Telegram eliminará la cuenta el %1$s.</string>
     <string name="settings_frozen_text_no_date">Telegram congeló tu cuenta por incumplir sus condiciones del servicio. Puedes leer tus chats, pero no puedes enviar mensajes hasta que prospere una apelación.</string>
@@ -31,8 +30,6 @@
     <string name="settings_notifications">Notificaciones</string>
     <string name="settings_notifications_summary">Mensajes, grupos, canales, excepciones</string>
     <string name="settings_log_out">Cerrar sesión</string>
-    <string name="settings_log_out_summary">Quita esta cuenta de Purrsi en este dispositivo</string>
-    <string name="settings_logging_out">Cerrando sesión</string>
     <string name="settings_log_out_dialog_title">¿Cerrar sesión?</string>
     <string name="settings_log_out_dialog_text">Purrsi eliminará los datos de esta cuenta de este dispositivo, incluidos los chats secretos, que solo existen aquí. Tus demás chats siguen en tu cuenta de Telegram y puedes volver a iniciar sesión cuando quieras.</string>
     <string name="settings_log_out_dialog_confirm">Cerrar sesión</string>
@@ -44,9 +41,7 @@
     <string name="settings_amoled">Negro AMOLED</string>
     <string name="settings_amoled_summary">Fondos negros puros en el tema oscuro</string>
     <string name="settings_section_colors">Colores</string>
-    <string name="settings_chat_appearance">Apariencia del chat</string>
     <string name="settings_section_chats">Chats</string>
-    <string name="settings_chat_appearance_summary">\'Texto al %1$s · %2$s\'</string>
     <string name="settings_chat_section_messages">Mensajes</string>
     <string name="settings_group_bubbles">Burbujas de grupo</string>
     <string name="settings_appearance_reset">Restablecer</string>
@@ -91,7 +86,6 @@
     <string name="settings_chat_wallpaper_blur_summary">Suaviza la foto detrás de tus mensajes</string>
     <string name="settings_chat_wallpaper_dimming">Atenuación en el tema oscuro</string>
     <string name="settings_chat_wallpaper_title">Fondo de este chat</string>
-    <string name="settings_chat_wallpaper_footer">Los fondos de Telegram y tus fotos se guardan en tu cuenta de Telegram, por separado para el tema claro y el oscuro, y se muestran también en tus otras aplicaciones de Telegram. Los colores se quedan en este teléfono.</string>
     <string name="settings_wallpaper_title">Fondo</string>
     <string name="settings_wallpaper_title_chat">Fondo para %1$s</string>
     <string name="settings_wallpaper_reset">Restablecer al predeterminado</string>
@@ -1325,7 +1319,6 @@
     <string name="settings_home_qr_summary">Comparte tu perfil como código QR</string>
     <string name="settings_home_show_phone">Mostrar número de teléfono</string>
     <string name="settings_home_hide_phone">Ocultar número de teléfono</string>
-    <string name="settings_home_switch_account">Cambiar o añadir cuenta</string>
     <string name="settings_home_search">Buscar en los ajustes</string>
     <string name="settings_home_search_close">Cerrar búsqueda</string>
     <string name="settings_home_search_clear">Borrar búsqueda</string>

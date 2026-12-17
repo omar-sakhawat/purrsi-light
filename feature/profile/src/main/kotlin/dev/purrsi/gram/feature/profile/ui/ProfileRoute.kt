@@ -69,6 +69,10 @@ internal fun ProfileRoute(
     profileMusic: ProfileMusicSlot? = null,
     onChatDeleted: (() -> Unit)? = null,
     onOpenMiniApp: ((MiniAppRoute) -> Unit)? = null,
+    onSetProfilePhoto: (() -> Unit)? = null,
+    onEditProfile: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
+    onOpenQrCode: (() -> Unit)? = null,
     viewModel: ProfileViewModel = hiltViewModel(),
     notesViewModel: ChatNoteViewModel = hiltViewModel(),
 ) {
@@ -117,6 +121,10 @@ internal fun ProfileRoute(
             onExportChat = if (onExportChat != null && exportChatId != null) ({ onExportChat(exportChatId) }) else null,
             onChatWallpaper =
                 if (onChatWallpaper != null && exportChatId != null) ({ onChatWallpaper(exportChatId) }) else null,
+            onSetProfilePhoto = onSetProfilePhoto,
+            onEditProfile = onEditProfile,
+            onOpenSettings = onOpenSettings,
+            onOpenQrCode = onOpenQrCode,
             snackbarHostState = snackbarHostState,
             stories = stories,
             profileMusic = profileMusic,

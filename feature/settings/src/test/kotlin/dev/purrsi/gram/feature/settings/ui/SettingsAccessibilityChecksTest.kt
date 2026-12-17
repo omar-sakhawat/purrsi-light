@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
-import dev.purrsi.gram.core.domain.model.ChatAppearance
 import dev.purrsi.gram.core.domain.model.ColorSource
 import dev.purrsi.gram.core.domain.model.ContactSyncStatus
 import dev.purrsi.gram.core.domain.model.FileRef
@@ -155,18 +154,6 @@ class SettingsAccessibilityChecksTest {
     @Test
     fun raiseToListenOff() =
         check { RaiseToListenScreen(RaiseToListenUiState.Content(RaiseToListenSettings(enabled = false)), {}, {}) }
-
-    @Test
-    fun chatAppearance() =
-        check {
-            ChatAppearanceScreen(
-                state = ChatAppearanceUiState.Content(ChatAppearance()),
-                onTextScale = {},
-                onBubbleCorners = {},
-                onOpenWallpaper = {},
-                onBack = {},
-            )
-        }
 
     @Test
     fun wallpaperPage() =

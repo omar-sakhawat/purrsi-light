@@ -2,27 +2,20 @@ package dev.purrsi.gram.feature.settings.ui.home
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberSearchBarState
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -44,7 +37,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.Locale
 import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
-import dev.purrsi.gram.core.ui.component.tabHeaderActionSize
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -84,27 +76,6 @@ internal fun rememberSettingsSearch(): SettingsSearch {
     val query = rememberTextFieldState()
     val open = rememberSaveable { mutableStateOf(false) }
     return remember(query, open) { SettingsSearch(query, open) }
-}
-
-/** The header's search button, a 48 dp tonal circle with its tooltip ("Search settings"). */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun SearchAction(onClick: () -> Unit) {
-    val label = stringResource(R.string.settings_home_search)
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
-        tooltip = { PlainTooltip { Text(label) } },
-        state = rememberTooltipState(),
-    ) {
-        val size = tabHeaderActionSize()
-        FilledTonalIconButton(
-            onClick = onClick,
-            modifier = Modifier.size(size),
-            shapes = IconButtonDefaults.shapes(),
-        ) {
-            Icon(painter = painterResource(UiR.drawable.ic_search), contentDescription = label)
-        }
-    }
 }
 
 /**
@@ -205,7 +176,7 @@ internal fun SettingsSearchResults(
             item(key = entry.title) { shapes ->
                 HomeEntryRow(
                     entry = entry,
-                    category = homeCategory(entry),
+                    hue = homeHue(entry),
                     shapes = shapes,
                     state = HomeRowState(summaries, selection = null),
                     onClick = { onOpen(entry.destination) },

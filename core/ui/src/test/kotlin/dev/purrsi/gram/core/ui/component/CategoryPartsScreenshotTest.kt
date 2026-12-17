@@ -18,7 +18,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.model.ThemePalette
 import dev.purrsi.gram.core.ui.R
-import dev.purrsi.gram.core.ui.theme.CategoryHue
+import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -108,16 +108,17 @@ private fun Parts(background: Color) {
     }
 }
 
-/** The back button, then the six circles with their filled symbols, and a disabled one. */
+/** The back button, then the solid icon squares with their white glyphs, a disabled one and a tonal circle. */
 @Composable
 private fun CategoryRow() {
     val categories = MaterialTheme.purrsiColors.categories
     Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
         RoundBackButton(label = "Back", onClick = {})
-        CategoryHue.entries.forEachIndexed { index, hue ->
-            CategoryIconBadge(painterResource(Icons[index]), categories[hue])
+        SolidIconHue.entries.forEachIndexed { index, hue ->
+            SolidIconBadge(painterResource(Icons[index % Icons.size]), hue)
         }
-        CategoryIconBadge(painterResource(R.drawable.ic_person_filled), categories[CategoryHue.Pink], enabled = false)
+        SolidIconBadge(painterResource(R.drawable.ic_person_filled), SolidIconHue.Blue, enabled = false)
+        CategoryIconBadge(painterResource(R.drawable.ic_logout), categories[0])
     }
 }
 

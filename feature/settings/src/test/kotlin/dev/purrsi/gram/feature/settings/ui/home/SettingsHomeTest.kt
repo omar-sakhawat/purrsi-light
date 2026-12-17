@@ -17,7 +17,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.text.LocalPhoneNumbersHidden
-import dev.purrsi.gram.core.ui.theme.CategoryHue
+import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.navigation.route
@@ -335,19 +335,43 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `the account menu switches to another account`() {
+    fun `a row of the Accounts card switches to that account`() {
         show(SettingsPreviewData.withOtherAccounts)
         val other = SettingsPreviewData.otherAccounts.first()
 
-        composeRule.onNode(hasContentDescription(string(R.string.settings_home_switch_account))).performClick()
-        composeRule.onNode(hasText(other.name) and hasClickAction()).performClick()
+        composeRule.onNode(hasText(other.name) and hasClickAction()).performScrollTo().performClick()
 
         assertEquals(listOf<SettingsEvent>(SettingsEvent.SwitchAccount(other.slot)), events)
     }
 
     @Test
+    fun `the Accounts card names the other accounts and offers Add account while one can be added`() {
+        show(
+            SettingsPreviewData.withOtherAccounts.copy(
+                otherAccounts = SettingsPreviewData.otherAccounts,
+                canAddAccount = true,
+            ),
+        )
+
+        composeRule.onNodeWithText(string(R.string.settings_accounts)).assertExists()
+        for (other in SettingsPreviewData.otherAccounts) {
+            composeRule.onNodeWithText(other.name).performScrollTo().assertExists()
+        }
+        composeRule.onNodeWithText(string(R.string.settings_add_account)).performScrollTo().performClick()
+
+        assertEquals(listOf<SettingsEvent>(SettingsEvent.AddAccount), events)
+    }
+
+    @Test
+    fun `without other accounts the Accounts card is not shown`() {
+        show()
+
+        composeRule.onAllNodes(hasText(string(R.string.settings_accounts))).assertCountEquals(0)
+    }
+
+    @Test
     fun `a group without a row is not shown`() {
-        val groups = listOf(HomeGroup(R.string.settings_reminders, emptyList(), CategoryHue.Pink))
+        val groups = listOf(HomeGroup(R.string.settings_reminders, emptyList(), SolidIconHue.Orange))
         composeRule.setContent {
             PurrsiTheme(themeMode = ThemeMode.Light, dynamicColor = false) {
                 Column {
@@ -410,7 +434,7 @@ class SettingsHomeTest {
                 HomeGroup(
                     R.string.settings_reminders,
                     listOf(tool),
-                    CategoryHue.Pink,
+                    SolidIconHue.Orange,
                     R.string.reminders_on_this_phone,
                 ),
             )
@@ -444,6 +468,7 @@ class SettingsHomeTest {
                 SettingsPage.Notifications,
                 SettingsPage.DataStorage,
                 SettingsPage.ChatFolders,
+                SettingsPage.ActiveSessions,
                 SettingsPage.PowerSaving,
                 SettingsPage.Language,
             ),
@@ -507,6 +532,7 @@ class SettingsHomeTest {
                     SettingsPage.Notifications,
                     SettingsPage.DataStorage,
                     SettingsPage.ChatFolders,
+                    SettingsPage.ActiveSessions,
                     SettingsPage.PowerSaving,
                     SettingsPage.Language,
                 ),
@@ -548,7 +574,6 @@ class SettingsHomeTest {
             SettingsSubPage.DoubleTapReaction to chats,
             SettingsSubPage.SwipeActions to chats,
             SettingsSubPage.ChatsShownFirst to chats,
-            SettingsSubPage.ChatAppearance to appearance,
             SettingsSubPage.ChatWallpaper to appearance,
             SettingsSubPage.ColorTheme to appearance,
         )) {
@@ -601,10 +626,9 @@ class SettingsHomeTest {
 
     @OptIn(ExperimentalRoborazziApi::class)
     @Test
-    fun accountMenu() {
-        show(SettingsPreviewData.withOtherAccounts)
-        composeRule.onNode(hasContentDescription(string(R.string.settings_home_switch_account))).performClick()
+    fun accountsCard() {
+        show(SettingsPreviewData.withOtherAccounts.copy(canAddAccount = true))
         composeRule.waitForIdle()
-        captureScreenRoboImage("src/test/snapshots/${javaClass.name}.accountMenu.png")
+        captureScreenRoboImage("src/test/snapshots/${javaClass.name}.accountsCard.png")
     }
 }

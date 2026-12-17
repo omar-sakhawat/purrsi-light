@@ -1,6 +1,5 @@
 package dev.purrsi.gram.feature.profile.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -23,17 +22,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
-import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
-import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldDefaults
-import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldRole
-import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldDestinationItem
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
-import androidx.compose.material3.adaptive.layout.calculateThreePaneScaffoldValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,15 +35,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
@@ -66,17 +56,12 @@ import dev.purrsi.gram.core.ui.component.topOnly
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.component.withTop
 import dev.purrsi.gram.core.ui.illustration.Illustrations
-import dev.purrsi.gram.core.ui.preview.PurrsiPreview
-import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
-import dev.purrsi.gram.core.ui.preview.PurrsiVariantPreviews
 import dev.purrsi.gram.core.ui.text.errorText
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.profile.R
 import dev.purrsi.gram.feature.profile.notes.ChatNoteGroup
 import dev.purrsi.gram.feature.profile.notes.ChatNoteSlot
-import dev.purrsi.gram.feature.profile.ui.preview.ProfilePreviewData
-import dev.purrsi.gram.core.ui.R as UiR
 
 /**
  * A user's profile (`REQUIREMENTS.md` FR-P2; `docs/DESIGN_SYSTEM.md` §6 "Profile header", §7):
@@ -113,6 +98,10 @@ internal fun ProfileScreen(
     onEditContact: (() -> Unit)? = null,
     onExportChat: (() -> Unit)? = null,
     onChatWallpaper: (() -> Unit)? = null,
+    onSetProfilePhoto: (() -> Unit)? = null,
+    onEditProfile: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
+    onOpenQrCode: (() -> Unit)? = null,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     twoPanes: Boolean = rememberTwoPanes(),
     gridState: LazyGridState = rememberLazyGridState(),
@@ -136,6 +125,10 @@ internal fun ProfileScreen(
             storiesTab,
             profileMusic,
             notes,
+            onSetProfilePhoto = onSetProfilePhoto,
+            onEditProfile = onEditProfile,
+            onOpenSettings = onOpenSettings,
+            onOpenQrCode = onOpenQrCode,
         )
     if (twoPanes) {
         ProfilePanes(page, onBack, snackbarHostState, modifier, gridState)
@@ -158,6 +151,10 @@ internal class ProfilePageParts(
     val profileMusic: ProfileMusicSlot? = null,
     /** "On this phone" (`REQUIREMENTS.md` FR-X20); the route gives it to bots and people who are not contacts. */
     val notes: ChatNoteSlot? = null,
+    val onSetProfilePhoto: (() -> Unit)? = null,
+    val onEditProfile: (() -> Unit)? = null,
+    val onOpenSettings: (() -> Unit)? = null,
+    val onOpenQrCode: (() -> Unit)? = null,
 )
 
 /**
@@ -202,8 +199,22 @@ internal fun ProfilePage(
         containerColor = profilePageColor(),
         topBar = {
             val content = page.state as? ProfileUiState.Content
-            ProfileTopBar(content?.header, scrollBehavior, onBack) { collapsed ->
-                content?.let { ProfileTopBarActions(it.actions, collapsed, page.onEvent) }
+            ProfileTopBar(
+                content?.header,
+                scrollBehavior,
+                onBack,
+                onOpenQrCode = page.onOpenQrCode.takeIf { content?.actions?.isSelf == true },
+                onSetProfilePhoto = page.onSetProfilePhoto.takeIf { content?.actions?.isSelf == true },
+            ) { collapsed ->
+                content?.let {
+                    ProfileTopBarActions(
+                        it.actions,
+                        collapsed,
+                        page.onEvent,
+                        onEditProfile = page.onEditProfile,
+                        onOpenSettings = page.onOpenSettings,
+                    )
+                }
             }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -261,7 +272,9 @@ private fun ProfileGrid(
     val sizes = MaterialTheme.sizes
     val spacing = MaterialTheme.spacing
     // The media's next page is not asked for while the Stories tab shows instead.
-    if (withMedia && page.stories?.selected != true) SharedMediaLoadMoreEffect(gridState, page.media, page.onMediaEvent)
+    if (withMedia && !state.actions.isSelf && page.stories?.selected != true) {
+        SharedMediaLoadMoreEffect(gridState, page.media, page.onMediaEvent)
+    }
     BoxWithConstraints(modifier) {
         val inset = max(margin, (maxWidth - sizes.contentMaxWidth) / 2)
         val columns = (maxWidth / sizes.sharedMediaCell).toInt().coerceAtLeast(1)
@@ -284,7 +297,7 @@ private fun ProfileGrid(
                 ) { innerPadding.withTop(0.dp).plusBottom(spacing.extraLarge) },
         ) {
             profileItems(state, page, inset, motion)
-            if (withMedia && page.media.chatId != null) {
+            if (withMedia && !state.actions.isSelf && page.media.chatId != null) {
                 fullWidth(key = MEDIA_HEADER, inset = inset, motion = motion, top = spacing.extraLarge) {
                     ProfileSectionHeader(stringResource(R.string.profile_section_media))
                 }
@@ -316,8 +329,19 @@ private fun LazyGridScope.profileItems(
     strangerItem(state, page, inset, motion, leading = music)
     fullWidth(key = ACTIONS, inset = inset, motion = motion) {
         Column {
-            if (state.stranger == null) music?.invoke()
-            ProfileActionsRow(state.actions, page.onEvent, Modifier.padding(top = MaterialTheme.spacing.small))
+            ProfileActionsRow(
+                actions = state.actions,
+                onEvent = page.onEvent,
+                modifier = Modifier.padding(top = MaterialTheme.spacing.small),
+                onSetProfilePhoto = page.onSetProfilePhoto,
+                onEditProfile = page.onEditProfile,
+                onOpenSettings = page.onOpenSettings,
+            )
+            if (state.stranger == null) {
+                music?.let { slot ->
+                    Box(Modifier.padding(top = MaterialTheme.spacing.small)) { slot() }
+                }
+            }
         }
     }
     if (state.isDeletedAccount) {
@@ -325,7 +349,7 @@ private fun LazyGridScope.profileItems(
             DeletedAccountCard(Modifier.padding(top = MaterialTheme.spacing.large))
         }
     }
-    if (state.photos.totalCount > 1) {
+    if (!state.actions.isSelf && state.photos.totalCount > 1) {
         item(key = PHOTOS, span = { GridItemSpan(maxLineSpan) }, contentType = PHOTOS) {
             ProfilePhotosCarousel(
                 photos = state.photos,
@@ -335,9 +359,25 @@ private fun LazyGridScope.profileItems(
             )
         }
     }
-    if (!state.info.isEmpty) {
+    if (state.actions.isSelf) {
+        state.info.personalChannel?.let { channel ->
+            fullWidth(
+                key = PERSONAL_CHANNEL,
+                inset = inset,
+                motion = motion,
+                top = MaterialTheme.spacing.large,
+            ) {
+                PersonalChannelCard(
+                    channel,
+                    onClick = { page.onEvent(ProfileEvent.OpenPersonalChannel(channel.chatId)) },
+                )
+            }
+        }
+    }
+    val profileInfo = if (state.actions.isSelf) state.info.copy(personalChannel = null) else state.info
+    if (!profileInfo.isEmpty) {
         fullWidth(key = INFO, inset = inset, motion = motion) {
-            ProfileInfoGroup(state.info, page.onEvent, Modifier.padding(top = MaterialTheme.spacing.extraLarge))
+            ProfileInfoGroup(profileInfo, page.onEvent, Modifier.padding(top = MaterialTheme.spacing.extraLarge))
         }
     }
     val actions = state.actions
@@ -364,6 +404,11 @@ private fun LazyGridScope.profileItems(
                 onExportChat = page.onExportChat,
                 onChatWallpaper = page.onChatWallpaper,
             )
+        }
+    }
+    if (actions.isSelf) {
+        fullWidth(key = POSTS, inset = inset, motion = motion, top = MaterialTheme.spacing.extraLarge) {
+            ProfilePostsEmpty()
         }
     }
 }
@@ -435,9 +480,11 @@ internal const val PROFILE_GRID_TEST_TAG = "profile_grid"
 
 private const val ACTIONS = "actions"
 private const val DELETED = "deleted"
+private const val PERSONAL_CHANNEL = "personal-channel"
 private const val STRANGER = "stranger"
 private const val PHOTOS = "photos"
 private const val NOTES = "notes"
 private const val INFO = "info"
 private const val MORE = "more"
+private const val POSTS = "posts"
 private const val MEDIA_HEADER = "media-header"

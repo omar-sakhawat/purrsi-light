@@ -132,13 +132,6 @@ data object SettingsChatsRoute
 data object ColorThemeRoute
 
 /**
- * How conversations look (`REQUIREMENTS.md` FR-S1, Chat settings): message text size, bubble corners and wallpaper,
- * `:feature:settings`, pushed above Appearance.
- */
-@Serializable
-data object ChatAppearanceRoute
-
-/**
  * The account's wallpaper page (ADR 0041): its wallpaper for light and dark theme, previewed and then applied,
  * `:feature:settings`, pushed above Chat appearance. A chat's own opens the same page ([ChatWallpaperRoute]).
  */

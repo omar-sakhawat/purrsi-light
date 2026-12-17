@@ -1,7 +1,6 @@
 package dev.purrsi.gram.feature.settings.ui
 
 import androidx.compose.material3.ListItemShapes
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
@@ -11,28 +10,6 @@ import dev.purrsi.gram.core.domain.model.ChatWallpaper
 import dev.purrsi.gram.core.domain.model.Wallpaper
 import dev.purrsi.gram.feature.settings.R
 import java.text.NumberFormat
-
-/**
- * Chat appearance's "Wallpaper" (ADR 0041): one row, what the conversation shows in its summary (the account's
- * wallpaper for the theme the page shows in, else the theme-color one), opening the wallpaper page ([onOpen]).
- */
-@Composable
-internal fun WallpaperGroup(
-    themeColor: ChatWallpaper,
-    set: Wallpaper?,
-    onOpen: () -> Unit,
-) {
-    SettingsGroup(footer = stringResource(R.string.settings_chat_wallpaper_footer)) {
-        item { shapes ->
-            SettingsRow(
-                title = stringResource(R.string.settings_wallpaper_title),
-                shapes = shapes,
-                supportingContent = { Text(wallpaperSummary(themeColor, set)) },
-                onClick = onOpen,
-            )
-        }
-    }
-}
 
 /** What the conversation shows: a photo, a pattern or colors from Telegram, else the theme-color wallpaper's name. */
 @Composable

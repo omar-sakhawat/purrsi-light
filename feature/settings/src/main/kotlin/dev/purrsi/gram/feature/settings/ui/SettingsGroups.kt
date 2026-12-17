@@ -4,10 +4,11 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
@@ -22,15 +23,18 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import dev.purrsi.gram.core.ui.theme.growInVertically
 import dev.purrsi.gram.core.ui.theme.isAmoledBlack
 import dev.purrsi.gram.core.ui.theme.shrinkOutVertically
 
-// The groups of rows on every settings screen (docs/DESIGN_SYSTEM.md §6, "Settings rows"): Material 3 Expressive
-// segmented lists, each row its own container on `surface` (`surfaceContainer` with AMOLED black, settingsRowColors),
-// its corners from its place in the group (ListItemDefaults.segmentedShapes), ListItemDefaults.SegmentedGap from its
-// neighbours, its leading icon on its own in the row's text color (SettingsItemIcon).
+// The groups of rows on every settings screen (docs/DESIGN_SYSTEM.md §6 "Settings rows", §13.10): one contiguous card
+// per group, Telegram 12.4's cards as the owner's screenshots draw them (phase 5, 2026-12-16): the rows on the
+// card's own container `surface` (`surfaceContainer` with AMOLED black, settingsRowColors), touching with no gap
+// between them, the group's large corners (MaterialTheme.shapes.large, 16 dp, as Telegram's cards measure) only on its
+// first and last row (settingsGroupShapes), a pressed or selected row morphing as Material's list item does
+// (ListItemDefaults.shapes), its leading icon on its own in the row's text color (SettingsItemIcon).
 
 /**
  * The rows of a [SettingsGroup], collected in order by its builder like a lazy list's items: each [item] is composed
@@ -54,11 +58,10 @@ internal class SettingsGroupItem(
 )
 
 /**
- * A group of rows, Material 3 Expressive's segmented list (`docs/DESIGN_SYSTEM.md` §6, "Settings rows"): [title], if
- * any, as a heading ([SettingsSectionHeader]), then the [items], each in a container of its own,
- * `ListItemDefaults.SegmentedGap` apart, with large outer corners at the ends of the group and small ones between rows
- * (`ListItemDefaults.segmentedShapes`), and a [footer] note below them ([SettingsFooter]). [rowsModifier] applies to
- * the rows alone, e.g. `Modifier.selectableGroup()` for radio rows.
+ * A group of rows as one contiguous card (`docs/DESIGN_SYSTEM.md` §13.10; Telegram 12.4's cards, phase 5): [title], if
+ * any, as a heading ([SettingsSectionHeader]), then the [items] touching, with the group's large corners
+ * ([settingsGroupShapes]) only on its first and last row and square corners between them, and a [footer] note below
+ * them ([SettingsFooter]). [rowsModifier] applies to the rows alone, e.g. `Modifier.selectableGroup()` for radio rows.
  */
 @Composable
 internal fun SettingsGroup(
@@ -76,14 +79,14 @@ internal fun SettingsGroup(
     val exit = remember(motion) { shrinkOutVertically(motion) }
     Column(modifier) {
         if (title != null) SettingsSectionHeader(title)
-        Column(rowsModifier, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        Column(rowsModifier) {
             entries.forEach { entry ->
                 key(entry.key) {
                     if (entry.key is RowIndex) {
-                        entry.item.content(ListItemDefaults.segmentedShapes(entry.index, entry.count))
+                        entry.item.content(settingsGroupShapes(entry.index, entry.count))
                     } else {
                         AnimatedVisibility(visibleState = entry.visibility, enter = enter, exit = exit) {
-                            entry.item.content(ListItemDefaults.segmentedShapes(entry.index, entry.count))
+                            entry.item.content(settingsGroupShapes(entry.index, entry.count))
                         }
                     }
                 }
@@ -91,6 +94,29 @@ internal fun SettingsGroup(
         }
         if (footer != null) SettingsFooter(footer)
     }
+}
+
+/**
+ * The shapes of a row at [index] of [count] in a [SettingsGroup]'s card: the card's corners
+ * ([MaterialTheme.shapes]' `large`, Telegram's 16 dp) on the top row's top and the bottom row's bottom, square where
+ * the row meets its neighbours (a lone row keeps all four). The row's other states — pressed, selected, focused,
+ * hovered, dragged — are Material's `ListItemDefaults.shapes()`.
+ */
+@Composable
+internal fun settingsGroupShapes(
+    index: Int,
+    count: Int,
+): ListItemShapes {
+    val base = ListItemDefaults.shapes()
+    val card = MaterialTheme.shapes.large as CornerBasedShape
+    val shape =
+        when {
+            count == 1 -> card
+            index == 0 -> card.copy(bottomStart = ZeroCornerSize, bottomEnd = ZeroCornerSize)
+            index == count - 1 -> card.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize)
+            else -> RectangleShape
+        }
+    return base.copy(shape = shape)
 }
 
 /** The key of a row given none: its place in the group, so it comes and goes at once, as rows did before. */

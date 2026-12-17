@@ -7,13 +7,10 @@ import androidx.compose.animation.core.Transition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,17 +19,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
 import dev.purrsi.gram.core.ui.component.LocalIsDemo
-import dev.purrsi.gram.core.ui.component.TabHeader
-import dev.purrsi.gram.core.ui.component.TabHeaderTitle
 import dev.purrsi.gram.core.ui.component.screenContentWindowInsets
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
@@ -43,10 +36,9 @@ import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.theme.stateCrossfade
 import dev.purrsi.gram.core.ui.transition.rememberSeekableSteps
 import dev.purrsi.gram.feature.settings.R
-import dev.purrsi.gram.feature.settings.ui.home.AccountSwitcher
 import dev.purrsi.gram.feature.settings.ui.home.HomeDestination
-import dev.purrsi.gram.feature.settings.ui.home.SearchAction
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeSummaries
+import dev.purrsi.gram.feature.settings.ui.home.SettingsTopBar
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeViewModel
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearch
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearchBar
@@ -109,12 +101,13 @@ internal fun SettingsRoute(
 }
 
 /**
- * Settings (`REQUIREMENTS.md` FR-S1; `docs/DESIGN_SYSTEM.md` §13.9): the tabs' large header ([TabHeader], as the
- * Chats and Contacts tabs have it) with its search button, which turns it into settings search
- * ([SettingsSearchBar], [SettingsSearchResults]); then Settings home ([SettingsHome]): the logged-in account's card,
- * whose menu switches and adds accounts, the cards of pages with their values ([summaries]), and "Log out" on its own,
- * which asks for confirmation first (FR-A8). In the demo ([LocalIsDemo]) the card says "Demo", no account can be
- * switched or added, and "Leave demo" replaces "Log out" (`docs/adr/0034-demo-mode-for-store-review.md`).
+ * Settings (`REQUIREMENTS.md` FR-S1; `docs/DESIGN_SYSTEM.md` §13.9; Telegram 12.4's layout, phase 5): the top bar with
+ * the QR code and the search and ⋮ pill ([SettingsTopBar]), the search turning it into settings search
+ * ([SettingsSearchBar], [SettingsSearchResults]); then Settings home ([SettingsHome]): the account's header on the
+ * page's own background, the Accounts card that switches and adds accounts, and the cards of pages with their values
+ * ([summaries]). "Log out" is the ⋮ menu's item, which asks for confirmation first (FR-A8). In the demo
+ * ([LocalIsDemo]) the header says "Demo", no account can be switched or added, and "Leave demo" replaces "Log out"
+ * (`docs/adr/0034-demo-mode-for-store-review.md`).
  * The page draws behind the floating navigation bar and ends clear of it ([screenContentWindowInsets]). As the list of
  * a list-detail layout, its page rows are selectable, and the [selection]'s open page reads as selected.
  */
@@ -130,7 +123,6 @@ internal fun SettingsScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     summaries: SettingsHomeSummaries = SettingsHomeSummaries(),
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val search = rememberSettingsSearch()
     // Closing search (back, or the bar's back) follows the predictive back gesture: home cross-fades back in with its
     // progress (docs/DESIGN_SYSTEM.md §5.1, Q-08).
@@ -146,13 +138,21 @@ internal fun SettingsScreen(
     val crossfade = remember(motionScheme) { stateCrossfade<Boolean>(motionScheme) }
     val onOpen = homeOpener(onOpenPage, onOpenSubPage)
     Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection).testTag(SETTINGS_HOME_TEST_TAG),
-        // The page's color, which the transparent top bar shares.
+        modifier = modifier.testTag(SETTINGS_HOME_TEST_TAG),
+        // The page's color, which the top bar shares.
         containerColor = settingsPageColor(),
-        // The tabs' large header, as Chats and Contacts have it (owner decision 2026-11-07); pages keep the medium bar.
-        // The header and the search bar cross-fade on the effects springs, the height between them on the default
-        // spatial one (docs/DESIGN_SYSTEM.md §6 "In-chat search"), so the page below moves rather than jumps.
-        topBar = { SettingsHomeTopBar(searching, crossfade, search, scrollBehavior) },
+        // The top bar and the search bar cross-fade on the effects springs, so the page below moves rather than jumps.
+        topBar = {
+            SettingsHomeTopBar(
+                searching = searching,
+                crossfade = crossfade,
+                search = search,
+                onQrCode = { onOpenPage(SettingsPage.MyQrCode) },
+                onLogOut = { onEvent(SettingsEvent.LogOut) },
+                isDemo = LocalIsDemo.current,
+                loggingOut = state.isLoggingOut,
+            )
+        },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         // The floating navigation bar covers the bottom of top-level screens.
         contentWindowInsets = screenContentWindowInsets(),
@@ -187,22 +187,27 @@ internal fun SettingsScreen(
     }
 }
 
-/** The tab's large header, or the search bar while [searching], cross-fading on [crossfade]. */
+/** The top bar, or the search bar while [searching], cross-fading on [crossfade]. */
 @Composable
 private fun SettingsHomeTopBar(
     searching: Transition<Boolean>,
     crossfade: AnimatedContentTransitionScope<Boolean>.() -> ContentTransform,
     search: SettingsSearch,
-    scrollBehavior: TopAppBarScrollBehavior,
+    onQrCode: () -> Unit,
+    onLogOut: () -> Unit,
+    isDemo: Boolean,
+    loggingOut: Boolean,
 ) {
     searching.AnimatedContent(transitionSpec = crossfade, contentAlignment = Alignment.TopCenter) { open ->
         if (open) {
             SettingsSearchBar(search.query, focus = search.focusOnShow, onClose = search::close)
         } else {
-            TabHeader(
-                scrollBehavior = scrollBehavior,
-                title = { style -> TabHeaderTitle(stringResource(R.string.settings_title), style) },
-                actions = { SearchAction(onClick = search::open) },
+            SettingsTopBar(
+                onQrCode = onQrCode,
+                onSearch = search::open,
+                onLogOut = onLogOut,
+                isDemo = isDemo,
+                loggingOut = loggingOut,
             )
         }
     }

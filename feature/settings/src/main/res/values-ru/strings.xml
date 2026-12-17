@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_title">Настройки</string>
     <string name="settings_frozen_title">Ваш аккаунт заморожен</string>
     <string name="settings_frozen_text">Telegram заморозил ваш аккаунт за нарушение условий использования. Вы можете читать чаты, но не можете отправлять сообщения. Если апелляция не будет одобрена, Telegram удалит аккаунт %1$s.</string>
     <string name="settings_frozen_text_no_date">Telegram заморозил ваш аккаунт за нарушение условий использования. Вы можете читать чаты, но не можете отправлять сообщения, пока апелляция не будет одобрена.</string>
@@ -31,8 +30,6 @@
     <string name="settings_notifications">Уведомления</string>
     <string name="settings_notifications_summary">Сообщения, группы, каналы, исключения</string>
     <string name="settings_log_out">Выйти</string>
-    <string name="settings_log_out_summary">Удалить этот аккаунт из Purrsi на этом устройстве</string>
-    <string name="settings_logging_out">Выход из аккаунта</string>
     <string name="settings_log_out_dialog_title">Выйти?</string>
     <string name="settings_log_out_dialog_text">Purrsi удалит данные этого аккаунта с устройства, включая секретные чаты, которые есть только здесь. Остальные чаты останутся в вашем аккаунте Telegram, и вы сможете войти снова в любое время.</string>
     <string name="settings_log_out_dialog_confirm">Выйти</string>
@@ -44,9 +41,7 @@
     <string name="settings_amoled">Чёрный для AMOLED</string>
     <string name="settings_amoled_summary">Чисто чёрный фон в тёмной теме</string>
     <string name="settings_section_colors">Цвета</string>
-    <string name="settings_chat_appearance">Оформление чата</string>
     <string name="settings_section_chats">Чаты</string>
-    <string name="settings_chat_appearance_summary">\'Текст %1$s · %2$s\'</string>
     <string name="settings_chat_section_messages">Сообщения</string>
     <string name="settings_group_bubbles">Пузыри в группах</string>
     <string name="settings_appearance_reset">Сбросить</string>
@@ -91,7 +86,6 @@
     <string name="settings_chat_wallpaper_blur_summary">Смягчает фото за сообщениями</string>
     <string name="settings_chat_wallpaper_dimming">Затемнение в тёмной теме</string>
     <string name="settings_chat_wallpaper_title">Обои для этого чата</string>
-    <string name="settings_chat_wallpaper_footer">Обои Telegram и ваши фото сохраняются в аккаунте Telegram отдельно для светлой и тёмной темы и отображаются в других приложениях Telegram. Цвета остаются на этом телефоне.</string>
     <string name="settings_wallpaper_title">Обои</string>
     <string name="settings_wallpaper_title_chat">Обои для %1$s</string>
     <string name="settings_wallpaper_reset">Сбросить на стандартные</string>
@@ -1361,7 +1355,6 @@
     <string name="settings_home_qr_summary">Поделитесь своим профилем в виде QR-кода</string>
     <string name="settings_home_show_phone">Показать номер телефона</string>
     <string name="settings_home_hide_phone">Скрыть номер телефона</string>
-    <string name="settings_home_switch_account">Сменить или добавить аккаунт</string>
     <string name="settings_home_search">Поиск по настройкам</string>
     <string name="settings_home_search_close">Закрыть поиск</string>
     <string name="settings_home_search_clear">Очистить поиск</string>

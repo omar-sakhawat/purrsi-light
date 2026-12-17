@@ -9,6 +9,10 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- **Phase 5 — Settings and profile redesign:** settings navigation and chat appearance were reorganized toward Telegram Android 12.4; the signed-in profile now has the reference-aligned header, actions, personal-channel card, information rows, and post/archive empty state. RTL locales keep interface chrome in English LTR order while Persian content remains RTL; usernames, phone numbers, file names and times retain LTR formatting. Post creation remains disabled because the app has no post-creation flow.
+
 ## [1.4.0] - 2026-12-16
 
 ### Changed

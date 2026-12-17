@@ -105,7 +105,7 @@ class SettingsListDetailTest {
 
         awaitText(SettingsR.string.settings_about_source_code)
         assertOnlySettingsTab()
-        row(SettingsR.string.settings_log_out).assertExists()
+        row(SettingsR.string.settings_notifications).assertExists()
         assertNoBackButton()
         composeRule.onAllNodes(hasText(string(SettingsR.string.settings_no_page_selected_title))).assertCountEquals(0)
     }
@@ -148,7 +148,7 @@ class SettingsListDetailTest {
 
         awaitNode(hasScrollToKeyAction())
         assertOnlySettingsTab()
-        row(SettingsR.string.settings_log_out).assertExists()
+        row(SettingsR.string.settings_notifications).assertExists()
         composeRule.onNode(hasContentDescription(string(SettingsR.string.settings_back))).assertIsDisplayed()
         pressBack()
         awaitText(SettingsR.string.settings_about_source_code)
@@ -190,7 +190,7 @@ class SettingsListDetailTest {
         restorationTester.emulateSavedInstanceStateRestore()
 
         awaitText(SettingsR.string.settings_about_source_code)
-        composeRule.onAllNodes(hasText(string(SettingsR.string.settings_log_out))).assertCountEquals(0)
+        composeRule.onAllNodes(hasText(string(SettingsR.string.settings_appearance))).assertCountEquals(0)
         assertOnlySettingsTab()
         composeRule.onNode(hasContentDescription(string(SettingsR.string.settings_back))).performClick()
         composeRule.waitForIdle()

@@ -13,7 +13,6 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -77,10 +76,12 @@ class MainActivityTest {
         tab(R.string.nav_chats).assertIsSelected()
 
         tab(R.string.nav_settings).performClick()
-        // Below the groups, past the bottom of a phone's screen, where the floating navigation bar covers it.
+        // "Log out" is the top bar's ⋮ menu item (Telegram 12.4's layout, phase 5).
+        composeRule
+            .onNode(hasContentDescription(string(SettingsR.string.settings_home_more)))
+            .performClick()
         composeRule
             .onNodeWithText(string(SettingsR.string.settings_log_out))
-            .performScrollTo()
             .performSemanticsAction(SemanticsActions.OnClick)
         composeRule
             .onNode(hasText(string(SettingsR.string.settings_log_out_dialog_confirm)) and hasAnyAncestor(isDialog()))

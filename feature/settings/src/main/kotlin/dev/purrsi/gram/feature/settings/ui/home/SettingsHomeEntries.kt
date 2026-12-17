@@ -3,7 +3,7 @@ package dev.purrsi.gram.feature.settings.ui.home
 import android.content.res.Resources
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import dev.purrsi.gram.core.ui.theme.CategoryHue
+import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.OtherAccountUiModel
 import dev.purrsi.gram.feature.settings.ui.SettingsPage
@@ -32,39 +32,39 @@ internal sealed interface HomeDestination {
     ) : HomeDestination
 }
 
-/** An entry: where it leads ([destination]), its [title], [summary], [icon] and its row's [category] color. */
+/** An entry: where it leads ([destination]), its [title], [summary], [icon] and its row's [hue]. */
 internal class HomeEntry(
     val destination: HomeDestination,
     @param:StringRes val title: Int,
     @param:StringRes val summary: Int,
     @param:DrawableRes val icon: Int,
-    /** The hue of this row's icon, or of its group's ([HomeGroup.category]) where it has none of its own. */
-    val category: CategoryHue? = null,
+    /** The hue of this row's icon square, or of its group's ([HomeGroup.hue]) where it has none of its own. */
+    val hue: SolidIconHue? = null,
 )
 
 /**
- * A group of entries under its [title] — `null` on Settings home's cards, which Telegram 12.4 draws without headings
- * (phase 4) — with its rows' icons in circles of its own [category] color (`docs/DESIGN_SYSTEM.md` §13.9), with a
- * [footer] where it explains what the group holds.
+ * A group of entries: one contiguous card ([SettingsGroup]), no heading on Settings home's cards (Telegram 12.4
+ * draws none), with the rows' icons in solid gradient squares of their own Telegram hue (`SolidIconHue`,
+ * `docs/DESIGN_SYSTEM.md` §13.9) or of its own [hue] where a row has none, and a [footer] where the group has one.
  */
 internal class HomeGroup(
     @param:StringRes val title: Int?,
     val entries: List<HomeEntry>,
-    val category: CategoryHue,
+    val hue: SolidIconHue,
     @param:StringRes val footer: Int? = null,
 )
 
 /**
- * The category color of [entry]'s icon: its own hue where it has one, or of its parent page's group on Settings home
- * (settings search); teal for the QR code, which is in no group.
+ * The color of [entry]'s icon square: its own hue where it has one, or of its parent page's group on Settings home
+ * (settings search); blue for the QR code, which is in no group.
  */
-internal fun homeCategory(entry: HomeEntry): CategoryHue {
-    entry.category?.let { return it }
+internal fun homeHue(entry: HomeEntry): SolidIconHue {
+    entry.hue?.let { return it }
     val destination =
         (entry.destination as? HomeDestination.SubPage)?.let { HomeDestination.Page(it.subPage.parent) }
             ?: entry.destination
-    return HomeGroups.firstOrNull { group -> group.entries.any { it.destination == destination } }?.category
-        ?: CategoryHue.Teal
+    return HomeGroups.firstOrNull { group -> group.entries.any { it.destination == destination } }?.hue
+        ?: SolidIconHue.Blue
 }
 
 internal fun page(
@@ -72,22 +72,22 @@ internal fun page(
     @StringRes title: Int,
     @StringRes summary: Int,
     @DrawableRes icon: Int,
-    category: CategoryHue? = null,
-) = HomeEntry(HomeDestination.Page(page), title, summary, icon, category)
+    hue: SolidIconHue? = null,
+) = HomeEntry(HomeDestination.Page(page), title, summary, icon, hue)
 
 /**
- * Settings home's cards, as Telegram 12.4 draws them (phase 4): no headings, one card holding the rows Telegram's
- * own Settings shows — Account, Chat Settings, Privacy and Security, Notifications, Data and Storage, Chat Folders,
- * Power Saving and Language, in that order — and a second card for the rest of this app's pages: how chats behave,
- * stickers, the tools that keep what they hold on the device (Reminders, Bookmarks, Focus, Keyword alerts, Backup;
- * owner decision 2026-11-15, board 29g), and About. Devices is not a row here: Telegram reaches active sessions
- * through Privacy and Security, which has its own row to them. Every row keeps its own Telegram hue on its icon.
+ * Settings home's cards as Telegram 12.4 draws them (owner decisions of 2026-12-16 and 2026-12-16, phase 5): no
+ * headings, the first card holding Telegram's own Settings rows in Telegram's order — Account, Chat Settings, Privacy
+ * and Security, Notifications, Data and Storage, Chat Folders, Devices, Power Saving and Language, each on Telegram's
+ * own icon hue (`IconBackgroundColors`: blue, orange, green, red, blue deep, blue alt, cyan, orange deep, purple) — and
+ * a second card for the rest of this app's pages: how chats behave, stickers, the tools that keep what they hold on the
+ * device (Reminders, Bookmarks, Focus, Keyword alerts, Backup; owner decision 2026-11-15, board 29g), and About.
  */
 internal val HomeGroups: List<HomeGroup> =
     listOf(
         HomeGroup(
             title = null,
-            category = CategoryHue.Blue,
+            hue = SolidIconHue.Blue,
             entries =
                 listOf(
                     page(
@@ -95,62 +95,69 @@ internal val HomeGroups: List<HomeGroup> =
                         R.string.settings_home_account,
                         R.string.settings_home_account_summary,
                         UiR.drawable.ic_person_filled,
-                        CategoryHue.Blue,
+                        SolidIconHue.Blue,
                     ),
                     page(
                         SettingsPage.Appearance,
                         R.string.settings_appearance,
                         R.string.settings_appearance_summary,
                         UiR.drawable.ic_palette_filled,
-                        CategoryHue.Orange,
+                        SolidIconHue.Orange,
                     ),
                     page(
                         SettingsPage.PrivacySecurity,
                         R.string.settings_privacy_security,
                         R.string.settings_privacy_security_summary,
                         UiR.drawable.ic_shield_filled,
-                        CategoryHue.Green,
+                        SolidIconHue.Green,
                     ),
                     page(
                         SettingsPage.Notifications,
                         R.string.settings_notifications,
                         R.string.settings_notifications_summary,
                         UiR.drawable.ic_notifications_filled,
-                        CategoryHue.Pink,
+                        SolidIconHue.Red,
                     ),
                     page(
                         SettingsPage.DataStorage,
                         R.string.settings_data_storage,
                         R.string.settings_data_storage_summary,
                         R.drawable.ic_storage,
-                        CategoryHue.Blue,
+                        SolidIconHue.BlueDeep,
                     ),
                     page(
                         SettingsPage.ChatFolders,
                         R.string.settings_chat_folders,
                         R.string.settings_chat_folders_summary,
                         UiR.drawable.ic_folder_filled,
-                        CategoryHue.Blue,
+                        SolidIconHue.BlueAlt,
+                    ),
+                    page(
+                        SettingsPage.ActiveSessions,
+                        R.string.settings_active_sessions,
+                        R.string.settings_home_devices_summary,
+                        R.drawable.ic_devices_filled,
+                        SolidIconHue.Cyan,
                     ),
                     page(
                         SettingsPage.PowerSaving,
                         R.string.settings_power_saving,
                         R.string.settings_power_saving_summary,
                         R.drawable.ic_energy_savings_leaf_filled,
-                        CategoryHue.Orange,
+                        SolidIconHue.OrangeDeep,
                     ),
                     page(
                         SettingsPage.Language,
                         R.string.settings_language,
                         R.string.settings_language_summary,
                         R.drawable.ic_language,
-                        CategoryHue.Purple,
+                        SolidIconHue.Purple,
                     ),
                 ),
         ),
         HomeGroup(
             title = null,
-            category = CategoryHue.Teal,
+            hue = SolidIconHue.Blue,
             entries =
                 listOf(
                     page(
@@ -158,56 +165,56 @@ internal val HomeGroups: List<HomeGroup> =
                         R.string.settings_chats,
                         R.string.settings_chats_summary,
                         UiR.drawable.ic_chat_filled,
-                        CategoryHue.Teal,
+                        SolidIconHue.Cyan,
                     ),
                     page(
                         SettingsPage.Stickers,
                         R.string.settings_home_stickers_emoji,
                         R.string.settings_stickers_summary,
                         UiR.drawable.ic_mood_filled,
-                        CategoryHue.Pink,
+                        SolidIconHue.Purple,
                     ),
                     page(
                         SettingsPage.Reminders,
                         R.string.settings_reminders,
                         R.string.settings_reminders_summary,
                         UiR.drawable.ic_alarm_filled,
-                        CategoryHue.Orange,
+                        SolidIconHue.Orange,
                     ),
                     HomeEntry(
                         HomeDestination.Bookmarks,
                         R.string.settings_bookmarks,
                         R.string.settings_bookmarks_summary,
                         UiR.drawable.ic_bookmark_filled,
-                        CategoryHue.Blue,
+                        SolidIconHue.BlueDeep,
                     ),
                     page(
                         SettingsPage.Focus,
                         R.string.settings_focus,
                         R.string.settings_focus_summary,
                         UiR.drawable.ic_notifications_off_filled,
-                        CategoryHue.Teal,
+                        SolidIconHue.Gray,
                     ),
                     page(
                         SettingsPage.KeywordAlerts,
                         R.string.settings_keyword_alerts,
                         R.string.settings_keyword_alerts_summary,
                         UiR.drawable.ic_notifications_filled,
-                        CategoryHue.Pink,
+                        SolidIconHue.Red,
                     ),
                     page(
                         SettingsPage.Backup,
                         R.string.settings_backup,
                         R.string.settings_backup_summary,
                         UiR.drawable.ic_settings_backup_restore,
-                        CategoryHue.Green,
+                        SolidIconHue.Green,
                     ),
                     page(
                         SettingsPage.About,
                         R.string.settings_about,
                         R.string.settings_about_summary,
                         R.drawable.ic_info_filled,
-                        CategoryHue.Purple,
+                        SolidIconHue.Gray,
                     ),
                 ),
         ),
@@ -244,7 +251,7 @@ private fun normalized(
 private val COMBINING_MARKS = Regex("\\p{Mn}+")
 private val WHITESPACE = Regex("\\s+")
 
-/** What the account card's switch button offers: the device's other accounts, and "Add account" while [canAdd]. */
+/** What the Accounts card offers: the device's other accounts, and "Add account" while [canAdd]. */
 internal class AccountSwitcher(
     val accounts: ImmutableList<OtherAccountUiModel>,
     val canAdd: Boolean,

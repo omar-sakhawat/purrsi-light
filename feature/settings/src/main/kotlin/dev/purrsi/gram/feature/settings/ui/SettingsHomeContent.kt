@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import dev.purrsi.gram.core.ui.component.LocalIsDemo
 import dev.purrsi.gram.feature.settings.ui.home.AccountCard
 import dev.purrsi.gram.feature.settings.ui.home.AccountSwitcher
+import dev.purrsi.gram.feature.settings.ui.home.AccountsCard
 import dev.purrsi.gram.feature.settings.ui.home.FrozenAccountBanner
 import dev.purrsi.gram.feature.settings.ui.home.HomeDestination
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeGroups
@@ -12,11 +13,12 @@ import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeSummaries
 // What Settings home shows (SettingsScreen, docs/DESIGN_SYSTEM.md §13.9).
 
 /**
- * Settings home (`docs/DESIGN_SYSTEM.md` §13.9): while Telegram keeps the account frozen, its notice
- * ([FrozenAccountBanner]); the account card with its own account menu ([AccountCard]), the cards of
- * [SettingsHomeGroups], "Log out".
+ * Settings home (`docs/DESIGN_SYSTEM.md` §13.9; Telegram 12.4's layout, phase 5): while Telegram keeps the account
+ * frozen, its notice ([FrozenAccountBanner]); the account's header on the page's own background ([AccountCard]); the
+ * Accounts card ([AccountsCard]) where there are other accounts to switch to or one to add; then the cards of
+ * [SettingsHomeGroups]. "Log out" is the top bar's overflow menu
+ * ([dev.purrsi.gram.feature.settings.ui.home.SettingsTopBar]).
  */
-@Suppress("LongParameterList") // The screen's state and callbacks, passed on.
 @Composable
 internal fun SettingsHome(
     state: SettingsUiState,
@@ -28,6 +30,7 @@ internal fun SettingsHome(
     val isDemo = LocalIsDemo.current
     summaries.freeze?.let { FrozenAccountBanner(it) }
     state.account?.let {
+        AccountCard(it)
         val switcher =
             if (!isDemo && (state.otherAccounts.isNotEmpty() || state.canAddAccount)) {
                 AccountSwitcher(
@@ -39,31 +42,7 @@ internal fun SettingsHome(
             } else {
                 null
             }
-        AccountCard(
-            account = it,
-            onQrCode = { onOpen(HomeDestination.Page(SettingsPage.MyQrCode)) },
-            switcher = switcher,
-        )
+        switcher?.let { AccountsCard(it) }
     }
     SettingsHomeGroups(summaries, onOpen, selection, hasAccount = state.account != null)
-    LogOutGroup(state, onEvent)
-}
-
-/** "Log out" ("Leave demo" in the demo) on its own. */
-@Composable
-private fun LogOutGroup(
-    state: SettingsUiState,
-    onEvent: (SettingsEvent) -> Unit,
-) {
-    val isDemo = LocalIsDemo.current
-    SettingsGroup {
-        item { shapes ->
-            LogOutItem(
-                isLoggingOut = state.isLoggingOut,
-                shapes = shapes,
-                onClick = { onEvent(SettingsEvent.LogOut) },
-                isDemo = isDemo,
-            )
-        }
-    }
 }

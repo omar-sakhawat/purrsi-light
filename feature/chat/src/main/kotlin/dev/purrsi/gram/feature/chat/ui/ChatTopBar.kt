@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.max
 import dev.purrsi.gram.core.domain.model.ChatHeaderStyle
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
 import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.LocalCallStarter
 import dev.purrsi.gram.core.ui.component.StateCrossfade
 import dev.purrsi.gram.core.ui.text.resolve
@@ -106,51 +107,54 @@ internal fun ChatTopBar(
             containerColor = containerColor,
             scrolledContainerColor = containerColor,
         )
-    // The first and last buttons' 40 dp containers start and end on the window margin (docs/DESIGN_SYSTEM.md §7): the
-    // bar keeps spacing.extraSmall, the buttons' touch targets another.
+    // Keep back at the physical left and chat actions at the physical right in RTL too.
     val edgePadding = PaddingValues(start = MaterialTheme.spacing.small, end = MaterialTheme.spacing.small)
     val compact = style == ChatHeaderStyle.Compact
     val height = titleHeight(style)
     // The two bars crossfade in place, the same height; a new count changes the selection bar's title, not the bar.
-    StateCrossfade(
-        targetState = selectedCount,
-        modifier = modifier,
-        contentKey = { it != null },
-        label = "ChatTopBar",
-    ) { count ->
-        if (count == null && header != null) {
-            val openInfo = onOpenChatInfo.takeIf { header.opensChatInfo }?.let { { it(header.chatId) } }
-            val barActions =
-                if (compact) {
-                    compactBarActions(header, onSetMuted, onSecretChatEvent, topicAction)
-                } else {
-                    detailedBarActions(header, onSetMuted)
+    LeftToRightLayout {
+        StateCrossfade(
+            targetState = selectedCount,
+            modifier = modifier,
+            contentKey = { it != null },
+            label = "ChatTopBar",
+        ) { count ->
+            if (count == null && header != null) {
+                val openInfo = onOpenChatInfo.takeIf { header.opensChatInfo }?.let { { it(header.chatId) } }
+                val barActions =
+                    if (compact) {
+                        compactBarActions(header, onSetMuted, onSecretChatEvent, topicAction)
+                    } else {
+                        detailedBarActions(header, onSetMuted)
+                    }
+                val more = moreItems(header, onSearch, openInfo, barActions, onOpenWallpaper)
+                val title = @Composable {
+                    ChatTitle(header, connection.labelRes(), onOpenProfile, onOpenChatInfo, compact)
                 }
-            val more = moreItems(header, onSearch, openInfo, barActions, onOpenWallpaper)
-            val title = @Composable { ChatTitle(header, connection.labelRes(), onOpenProfile, onOpenChatInfo, compact) }
-            val navigation = @Composable { ChatNavigationIcon(selectedCount = null, onClearSelection = {}, onBack) }
-            ConversationBar(
-                header = header,
-                compact = compact,
-                more = more,
-                title = title,
-                navigation = navigation,
-                onSecretChatEvent = onSecretChatEvent,
-                onSetMuted = onSetMuted,
-                topicAction = topicAction,
-                expandedHeight = height,
-                colors = barColors,
-                contentPadding = edgePadding,
-            )
-        } else {
-            TopAppBar(
-                title = { count?.let { SelectionTitle(it) } },
-                navigationIcon = { ChatNavigationIcon(count, onClearSelection, onBack) },
-                // The same height in selection mode, so entering it moves nothing.
-                expandedHeight = height,
-                colors = barColors,
-                contentPadding = edgePadding,
-            )
+                val navigation = @Composable { ChatNavigationIcon(selectedCount = null, onClearSelection = {}, onBack) }
+                ConversationBar(
+                    header = header,
+                    compact = compact,
+                    more = more,
+                    title = title,
+                    navigation = navigation,
+                    onSecretChatEvent = onSecretChatEvent,
+                    onSetMuted = onSetMuted,
+                    topicAction = topicAction,
+                    expandedHeight = height,
+                    colors = barColors,
+                    contentPadding = edgePadding,
+                )
+            } else {
+                TopAppBar(
+                    title = { count?.let { SelectionTitle(it) } },
+                    navigationIcon = { ChatNavigationIcon(count, onClearSelection, onBack) },
+                    // The same height in selection mode, so entering it moves nothing.
+                    expandedHeight = height,
+                    colors = barColors,
+                    contentPadding = edgePadding,
+                )
+            }
         }
     }
 }

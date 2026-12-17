@@ -106,8 +106,13 @@ import androidx.compose.ui.unit.dp
  * @property panelStickerCover the picture of a sticker set on its button in the panel's row of sets.
  * @property leadingIconContainer the tonal circle behind a settings row's leading icon, as in Android 16's Settings:
  *   the size of Material's leading avatar in a list item, so rows keep their heights.
+ * @property settingsIconBadge the side of a Settings home row's solid icon square: Telegram 12.4's SettingCell icon
+ *   (28 dp, phase 5, `docs/DESIGN_SYSTEM.md` §13.9).
  * @property settingsRowIconCorner the corner radius of a Settings home row's leading icon badge: Telegram 12.4's
  *   rounded square on that container (phase 4, `docs/DESIGN_SYSTEM.md` §13.9).
+ * @property accountRowAvatar the avatar of another account's row in Settings home's Accounts card: Telegram 12.4's
+ *   AccountCell avatar (28 dp).
+ * @property accountRowHeight the height of an Accounts card row, as Telegram's AccountCell measures (48 dp).
  * @property keyImageOutline the outline around a secret chat's key image, which sets its square off from its frame
  *   whatever the colors of its edge pixels.
  * @property selectedCardOutline the `primary` outline of the selected card in a grid, e.g. the chosen wallpaper.
@@ -192,7 +197,10 @@ data class PurrsiSizes(
     val panelSticker: Dp = 72.dp,
     val panelStickerCover: Dp = 28.dp,
     val leadingIconContainer: Dp = 40.dp,
+    val settingsIconBadge: Dp = 28.dp,
     val settingsRowIconCorner: Dp = 10.dp,
+    val accountRowAvatar: Dp = 28.dp,
+    val accountRowHeight: Dp = 48.dp,
     val keyImageOutline: Dp = 2.dp,
     val selectedCardOutline: Dp = 2.dp,
     val pinnedIndicator: Dp = 3.dp,

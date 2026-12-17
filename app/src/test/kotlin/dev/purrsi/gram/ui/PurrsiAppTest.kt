@@ -247,7 +247,7 @@ class PurrsiAppTest {
 
         tab(R.string.nav_settings).assertIsSelected()
         tab(R.string.nav_chats).assertIsNotSelected()
-        text(SettingsR.string.settings_log_out).performScrollTo().assertIsDisplayed()
+        text(SettingsR.string.settings_appearance).performScrollTo().assertIsDisplayed()
     }
 
     // Search (FR-L6)
@@ -681,8 +681,11 @@ class PurrsiAppTest {
         setApp()
         tab(R.string.nav_settings).performClick()
 
-        // Below the groups, past the bottom of a phone's screen, where the floating navigation bar covers it.
-        text(SettingsR.string.settings_log_out).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        // "Log out" is the top bar's ⋮ menu item (Telegram 12.4's layout, phase 5).
+        composeRule.onNodeWithContentDescription(string(SettingsR.string.settings_home_more)).performClick()
+        composeRule
+            .onNodeWithText(string(SettingsR.string.settings_log_out))
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule
             .onNode(hasText(string(SettingsR.string.settings_log_out_dialog_confirm)) and hasAnyAncestor(isDialog()))
             .performClick()

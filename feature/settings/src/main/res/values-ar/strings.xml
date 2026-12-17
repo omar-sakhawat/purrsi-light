@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_title">الإعدادات</string>
     <string name="settings_frozen_title">تم تجميد حسابك</string>
     <string name="settings_frozen_text">جمّد Telegram حسابك لمخالفته شروط الخدمة. يمكنك قراءة دردشاتك لكن لا يمكنك إرسال الرسائل. ما لم ينجح الاستئناف، سيحذف Telegram الحساب في %1$s.</string>
     <string name="settings_frozen_text_no_date">جمّد Telegram حسابك لمخالفته شروط الخدمة. يمكنك قراءة دردشاتك لكن لا يمكنك إرسال الرسائل إلى أن ينجح الاستئناف.</string>
@@ -31,8 +30,6 @@
     <string name="settings_notifications">الإشعارات</string>
     <string name="settings_notifications_summary">الرسائل والمجموعات والقنوات والاستثناءات</string>
     <string name="settings_log_out">تسجيل الخروج</string>
-    <string name="settings_log_out_summary">إزالة هذا الحساب من Purrsi على هذا الجهاز</string>
-    <string name="settings_logging_out">جارٍ تسجيل الخروج</string>
     <string name="settings_log_out_dialog_title">تسجيل الخروج؟</string>
     <string name="settings_log_out_dialog_text">سيحذف Purrsi بيانات هذا الحساب من هذا الجهاز، بما فيها الدردشات السرية التي لا توجد إلا هنا. تبقى دردشاتك الأخرى في حساب Telegram ويمكنك تسجيل الدخول مجددًا في أي وقت.</string>
     <string name="settings_log_out_dialog_confirm">تسجيل الخروج</string>
@@ -44,9 +41,7 @@
     <string name="settings_amoled">أسود AMOLED</string>
     <string name="settings_amoled_summary">خلفيات سوداء نقية في السمة الداكنة</string>
     <string name="settings_section_colors">الألوان</string>
-    <string name="settings_chat_appearance">مظهر الدردشة</string>
     <string name="settings_section_chats">الدردشات</string>
-    <string name="settings_chat_appearance_summary">%1$s نص · %2$s</string>
     <string name="settings_chat_section_messages">الرسائل</string>
     <string name="settings_group_bubbles">فقاعات المجموعات</string>
     <string name="settings_appearance_reset">إعادة تعيين</string>
@@ -91,7 +86,6 @@
     <string name="settings_chat_wallpaper_blur_summary">يخفف حدة الصورة خلف رسائلك</string>
     <string name="settings_chat_wallpaper_dimming">التعتيم في السمة الداكنة</string>
     <string name="settings_chat_wallpaper_title">خلفية هذه الدردشة</string>
-    <string name="settings_chat_wallpaper_footer">تُحفظ خلفيات Telegram وصورك في حساب Telegram، بشكل منفصل للسمتين الفاتحة والداكنة، وتظهر في تطبيقات Telegram الأخرى أيضًا. أما الألوان فتبقى على هذا الهاتف.</string>
     <string name="settings_wallpaper_title">الخلفية</string>
     <string name="settings_wallpaper_title_chat">خلفية %1$s</string>
     <string name="settings_wallpaper_reset">إعادة التعيين إلى الافتراضي</string>
@@ -1433,7 +1427,6 @@
     <string name="settings_home_qr_summary">شارك ملفك الشخصي كرمز QR</string>
     <string name="settings_home_show_phone">إظهار رقم الهاتف</string>
     <string name="settings_home_hide_phone">إخفاء رقم الهاتف</string>
-    <string name="settings_home_switch_account">تبديل الحساب أو إضافة حساب</string>
     <string name="settings_home_search">البحث في الإعدادات</string>
     <string name="settings_home_search_close">إغلاق البحث</string>
     <string name="settings_home_search_clear">مسح البحث</string>
