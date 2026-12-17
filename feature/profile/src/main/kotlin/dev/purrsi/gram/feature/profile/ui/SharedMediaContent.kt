@@ -135,7 +135,12 @@ internal fun LazyGridScope.sharedMediaItems(
                 }
 
                 SharedMediaContent.Empty -> {
-                    fullSpan(key = STATE, contentType = STATE, motion = motion) { MediaEmpty(media.selected, emptyBody) }
+                    fullSpan(key = STATE, contentType = STATE, motion = motion) {
+                        MediaEmpty(
+                            media.selected,
+                            emptyBody,
+                        )
+                    }
                 }
 
                 is SharedMediaContent.Error -> {
