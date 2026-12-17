@@ -1706,7 +1706,6 @@
     </plurals>
     <!-- In place of "Log out" while the demo for app store reviewers shows: it ends the demo, deleting what was done in it, and returns to the first screen. -->
     <string name="settings_leave_demo">Leave demo</string>
-    <string name="settings_leave_demo_summary">Deletes what you did in it and goes back to the start</string>
     <string name="settings_leave_demo_dialog_title">Leave the demo?</string>
     <string name="settings_leave_demo_dialog_text">What you did in the demo is deleted, and Purrsi goes back to its first screen.</string>
     <string name="settings_leave_demo_dialog_confirm">Leave</string>

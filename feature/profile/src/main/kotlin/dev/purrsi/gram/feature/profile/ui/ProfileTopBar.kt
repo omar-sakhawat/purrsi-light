@@ -84,9 +84,9 @@ internal fun ProfileTopBar(
     header: ProfileHeader?,
     scrollBehavior: TopAppBarScrollBehavior,
     onBack: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     onOpenQrCode: (() -> Unit)? = null,
     onSetProfilePhoto: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
     actions: @Composable RowScope.(collapsed: Boolean) -> Unit = {},
 ) {
     val collapsing by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction > HALF } }
