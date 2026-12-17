@@ -44,6 +44,7 @@ import kotlinx.collections.immutable.persistentListOf
  * sideways ([ColorThemeRow]) and the contrast; "Light and dark" with the three modes as cards ([ThemeModeCards]) and
  * AMOLED black; "Chat list" ([ChatListGroup]); and "Chats" with the group bubbles, the chat header and Shouts.
  */
+@Suppress("LongMethod") // This page declares its settings groups in the same order they are read.
 @Composable
 internal fun AppearanceContent(
     state: AppearanceUiState.Content,

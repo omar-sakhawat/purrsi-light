@@ -39,10 +39,10 @@ import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.home.HomeDestination
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeSummaries
 import dev.purrsi.gram.feature.settings.ui.home.SettingsHomeViewModel
-import dev.purrsi.gram.feature.settings.ui.home.SettingsTopBar
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearch
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearchBar
 import dev.purrsi.gram.feature.settings.ui.home.SettingsSearchResults
+import dev.purrsi.gram.feature.settings.ui.home.SettingsTopBar
 import dev.purrsi.gram.feature.settings.ui.home.rememberSettingsSearch
 import dev.purrsi.gram.feature.settings.ui.preview.SettingsPreviewData
 import kotlinx.coroutines.launch
