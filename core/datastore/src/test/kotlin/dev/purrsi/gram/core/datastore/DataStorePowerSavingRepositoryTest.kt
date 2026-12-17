@@ -79,11 +79,12 @@ class DataStorePowerSavingRepositoryTest {
             assertEquals(
                 PowerSavingSettings(
                     mode = PowerSavingMode.Off,
-                    parts = persistentSetOf(
-                        PowerSavingPart.AnimatedStickers,
-                        PowerSavingPart.Autoplay,
-                        PowerSavingPart.InterfaceAnimations,
-                    ),
+                    parts =
+                        persistentSetOf(
+                            PowerSavingPart.AnimatedStickers,
+                            PowerSavingPart.Autoplay,
+                            PowerSavingPart.InterfaceAnimations,
+                        ),
                 ),
                 DataStorePowerSavingRepository(dataStore()).settings.first(),
             )

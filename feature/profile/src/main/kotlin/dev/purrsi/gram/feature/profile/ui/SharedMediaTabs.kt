@@ -100,13 +100,7 @@ internal fun SharedMediaTabRow(
     selfProfile: Boolean = false,
 ) {
     val colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)
-    // The Stories tab, where the profile has one, comes first; null stands for it.
-    val tabs: List<SharedMediaKind?> =
-        when {
-            selfProfile && stories != null -> listOf(null)
-            stories != null -> listOf(null) + SharedMediaTabs
-            else -> SharedMediaTabs
-        }
+    val tabs = mediaTabKinds(stories, selfProfile)
     val storiesLabel = stringResource(R.string.profile_stories)
     val labels = tabs.map { it?.label() ?: storiesLabel }
     val chosen = if (stories?.selected == true) null else selected
@@ -162,6 +156,17 @@ internal fun SharedMediaTabRow(
         }
     }
 }
+
+/** Stories is first where it exists; on the owner profile it is the only tab. */
+private fun mediaTabKinds(
+    stories: StoriesTab?,
+    selfProfile: Boolean,
+): List<SharedMediaKind?> =
+    when {
+        selfProfile && stories != null -> listOf(null)
+        stories != null -> listOf(null) + SharedMediaTabs
+        else -> SharedMediaTabs
+    }
 
 /** Selects tab [kind], or for null the [stories] tab, which a media tab's selection leaves. */
 private fun select(

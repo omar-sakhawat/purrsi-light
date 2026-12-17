@@ -307,7 +307,9 @@ private fun ProfileGrid(
                 ) { innerPadding.withTop(0.dp).plusBottom(spacing.extraLarge) },
         ) {
             profileItems(state, page, inset, motion, spacing)
-            if (withMedia && page.media.chatId != null && (!state.actions.isSelf || page.stories != null)) {
+            val hasMediaChat = page.media.chatId != null
+            val canShowMedia = if (state.actions.isSelf) page.stories != null else true
+            if (withMedia && hasMediaChat && canShowMedia) {
                 if (!state.actions.isSelf) {
                     fullWidth(key = MEDIA_HEADER, inset = inset, motion = motion, top = spacing.extraLarge) {
                         ProfileSectionHeader(stringResource(R.string.profile_section_media))

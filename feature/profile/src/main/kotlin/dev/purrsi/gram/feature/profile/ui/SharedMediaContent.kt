@@ -121,28 +121,33 @@ internal fun LazyGridScope.sharedMediaItems(
             )
         }
     }
-    if (stories?.selected == true) {
-        stories.items(this, margin, motion, stories.archived, stories.isSelf, stories.onSelectArchived)
-        return
-    }
-    if (selfProfile) return
-    when (val content = media.content) {
-        null, SharedMediaContent.Loading -> {
-            fullSpan(key = STATE, contentType = STATE, motion = motion) { MediaLoading() }
+    when {
+        stories?.selected == true -> {
+            stories.items(this, margin, motion, stories.archived, stories.isSelf, stories.onSelectArchived)
         }
 
-        SharedMediaContent.Empty -> {
-            fullSpan(key = STATE, contentType = STATE, motion = motion) { MediaEmpty(media.selected, emptyBody) }
-        }
+        selfProfile -> Unit
 
-        is SharedMediaContent.Error -> {
-            fullSpan(key = STATE, contentType = STATE, motion = motion) {
-                MediaError(content, onRetry = { onEvent(SharedMediaEvent.Retry) })
+        else -> {
+            when (val content = media.content) {
+                null, SharedMediaContent.Loading -> {
+                    fullSpan(key = STATE, contentType = STATE, motion = motion) { MediaLoading() }
+                }
+
+                SharedMediaContent.Empty -> {
+                    fullSpan(key = STATE, contentType = STATE, motion = motion) { MediaEmpty(media.selected, emptyBody) }
+                }
+
+                is SharedMediaContent.Error -> {
+                    fullSpan(key = STATE, contentType = STATE, motion = motion) {
+                        MediaError(content, onRetry = { onEvent(SharedMediaEvent.Retry) })
+                    }
+                }
+
+                is SharedMediaContent.Items -> {
+                    itemsWithMore(content, chatId, onEvent, actions, cellSizePx, margin, motion)
+                }
             }
-        }
-
-        is SharedMediaContent.Items -> {
-            itemsWithMore(content, chatId, onEvent, actions, cellSizePx, margin, motion)
         }
     }
 }

@@ -57,7 +57,10 @@ class ProfileStoriesViewModel internal constructor(
     private var requestGeneration = 0
 
     /** Reads the selected profile-story list once per chat and mode. */
-    fun start(chatId: Long, archived: Boolean = false) {
+    fun start(
+        chatId: Long,
+        archived: Boolean = false,
+    ) {
         if (this.chatId == chatId && this.archived == archived) return
         this.chatId = chatId
         this.archived = archived
@@ -103,7 +106,7 @@ class ProfileStoriesViewModel internal constructor(
                     } else {
                         albums.profileStories(chatId, fromStoryId = 0, limit = PAGE_SIZE)
                     }
-                if (generation != requestGeneration) return@launch
+                if (generation != requestGeneration) return@coroutineScope
                 state.value =
                     when (page) {
                         is Outcome.Failure -> {

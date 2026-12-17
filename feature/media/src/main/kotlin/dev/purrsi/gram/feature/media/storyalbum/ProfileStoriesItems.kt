@@ -46,7 +46,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.purrsi.gram.core.ui.R as UiR
 import dev.purrsi.gram.core.ui.component.DelayedLoadingIndicator
 import dev.purrsi.gram.core.ui.component.ItemMotion
 import dev.purrsi.gram.core.ui.component.ListNotice
@@ -56,6 +55,7 @@ import dev.purrsi.gram.core.ui.text.errorText
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.media.R
+import dev.purrsi.gram.core.ui.R as UiR
 
 /** The items a profile adds to its grid for its Stories tab, [margin] in from the grid's sides, moving on [motion]. */
 typealias ProfileStoriesItems =
@@ -76,6 +76,7 @@ typealias ProfileStoriesItems =
  * Its own view model, keyed by the chat.
  */
 @Composable
+@Suppress("LongParameterList") // The profile slot passes the chat, visibility, state, and its navigation callbacks.
 fun rememberProfileStoriesItems(
     chatId: Long,
     active: Boolean,
@@ -173,7 +174,7 @@ internal fun LazyGridScope.profileStories(
                 fullSpan(
                     NEW_ALBUM,
                     motion,
-                ) { NewAlbumButton(actions.onNewAlbum, Modifier.padding(horizontal = margin)) }
+                ) { newAlbumButton(actions.onNewAlbum, Modifier.padding(horizontal = margin)) }
             }
             if (state.albums.isNotEmpty()) {
                 fullSpan(ALBUMS, motion) {
@@ -326,7 +327,8 @@ private fun StoryModeTab(
     }
 }
 
-private fun NewAlbumButton(
+@Composable
+private fun newAlbumButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

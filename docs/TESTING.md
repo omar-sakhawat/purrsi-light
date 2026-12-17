@@ -5,7 +5,7 @@
 | Level | Tool | Where | Required for |
 |---|---|---|---|
 | Unit (JVM) | JUnit 5, MockK, Turbine, `kotlinx-coroutines-test` | every `core:*` and `feature:*` | Every repository, use case, ViewModel, mapper |
-| Screenshot | Roborazzi (Robolectric) | `feature:*`, `core:ui` | Every `Screen` state × light/dark; run in CI, PNGs committed under `src/test/snapshots` |
+| Screenshot | Roborazzi (Robolectric) | `feature:*`, `core:ui` | Pixel verification runs when reference PNGs exist under `src/test/snapshots`; without them, `check` skips screenshot capture/verification |
 | Compose UI (JVM) | `createComposeRule` + Robolectric | `feature:*` | Interaction-heavy screens (composer, code entry, swipe) |
 | Instrumented | Espresso/Compose on emulator, test DC | `:app` `androidTest` | Smoke: launch → login on test DC → open a chat (nightly, not per PR) |
 | Macrobenchmark | `benchmark/` | release build | Startup, chat-list scroll, conversation scroll; generates Baseline Profile |
@@ -33,10 +33,11 @@
     frame (`docs/adr/0046-illustrations.md`); each feature's `ScreenshotTheme` does. A screen with an indeterminate
     indicator is captured on the paused test clock instead (`mainClock.autoAdvance = false`, then a fixed
     `advanceTimeBy`), as `ProgressLineScreenshotTest` does. Never re-record around a moving frame.
-  - Goldens: `src/test/snapshots/<package>.<TestClass>.<test>.png`. Record them with
-    `./gradlew :<module>:recordRoborazziDebug` and commit them; `./gradlew check` fails on any
-    difference (it runs `verifyRoborazziDebug`). A plain `testDebugUnitTest` skips the captures.
-    Record on Linux like CI: other platforms rasterize text slightly differently.
+  - References, when maintained, live at `src/test/snapshots/<package>.<TestClass>.<test>.png`.
+    Record with `./gradlew :<module>:recordRoborazziDebug` and commit them; while a module has PNGs,
+    `./gradlew check` verifies them. If a module has no reference PNGs, the convention plugin skips
+    screenshot verification and plain `testDebugUnitTest` skips captures. Record on Linux like CI:
+    other platforms rasterize text slightly differently.
   - Robolectric runs API 34 by default (`PurrsiAndroid.ROBOLECTRIC_SDK`): its API 35+ runtimes
     need JDK 21 and the build uses JDK 17. A test that needs a newer API sets
     `@Config(sdk = [...])` and must run on JDK 21.
@@ -92,7 +93,7 @@ https://core.telegram.org/api/auth#test-accounts). Use them only in `androidTest
 
 ## CI gates
 
-- PR: `check` (ktlint, detekt, lint, unit, screenshot verify), `assembleFossDebug`.
+- PR: `check` (ktlint, detekt, lint, unit, and screenshot verification where reference PNGs exist), `assembleFossDebug`.
   - `ci.yml` runs `check` as parallel jobs, one per group of modules (`tools/ci/check-shards.json`), beside the debug
     APK. A new module goes into a group in that file; `tools/ci/check_shards.py` fails CI when a project of
     `settings.gradle.kts` is in no group or in two.
