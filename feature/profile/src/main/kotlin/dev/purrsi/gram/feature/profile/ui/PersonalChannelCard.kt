@@ -17,9 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.AvatarShape
+import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
-import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.feature.profile.R
 import dev.purrsi.gram.core.ui.R as UiR
 

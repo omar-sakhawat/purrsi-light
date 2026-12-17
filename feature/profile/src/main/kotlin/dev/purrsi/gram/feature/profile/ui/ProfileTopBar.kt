@@ -96,54 +96,54 @@ internal fun ProfileTopBar(
     val typography = MaterialTheme.typography
     LeftToRightLayout {
         TwoRowsTopAppBar(
-        title = { expanded ->
-            header?.let {
-                if (titles.shows(expanded)) {
-                    ProfileTitle(it, expanded, collapsing, onSetProfilePhoto)
-                } else {
-                    HiddenTitle(if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized)
+            title = { expanded ->
+                header?.let {
+                    if (titles.shows(expanded)) {
+                        ProfileTitle(it, expanded, collapsing, onSetProfilePhoto)
+                    } else {
+                        HiddenTitle(if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized)
+                    }
                 }
-            }
-        },
-        modifier =
-            if (tint == Color.Transparent) {
-                modifier
-            } else {
-                modifier.clip(MaterialTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize))
             },
-        subtitle = { expanded -> header?.let { if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it) } },
-        navigationIcon = {
-            when {
-                onOpenQrCode != null -> {
-                    IconButton(onClick = onOpenQrCode, shapes = IconButtonDefaults.shapes()) {
-                        Icon(
-                            painter = painterResource(UiR.drawable.ic_qr_code),
-                            contentDescription = stringResource(R.string.profile_open_qr_code),
-                        )
+            modifier =
+                if (tint == Color.Transparent) {
+                    modifier
+                } else {
+                    modifier.clip(MaterialTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize))
+                },
+            subtitle = { expanded -> header?.let { if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it) } },
+            navigationIcon = {
+                when {
+                    onOpenQrCode != null -> {
+                        IconButton(onClick = onOpenQrCode, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_qr_code),
+                                contentDescription = stringResource(R.string.profile_open_qr_code),
+                            )
+                        }
+                    }
+    
+                    onBack != null -> {
+                        IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_arrow_back),
+                                contentDescription = stringResource(R.string.profile_back),
+                            )
+                        }
                     }
                 }
-
-                onBack != null -> {
-                    IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
-                        Icon(
-                            painter = painterResource(UiR.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.profile_back),
-                        )
-                    }
-                }
-            }
-        },
-        actions = { actions(collapsing) },
-        titleHorizontalAlignment = Alignment.CenterHorizontally,
-        collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
-        expandedHeight = expandedHeight(),
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = tint,
-                scrolledContainerColor = tint,
-            ),
-        scrollBehavior = scrollBehavior,
-    )
+            },
+            actions = { actions(collapsing) },
+            titleHorizontalAlignment = Alignment.CenterHorizontally,
+            collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+            expandedHeight = expandedHeight(),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = tint,
+                    scrolledContainerColor = tint,
+                ),
+            scrollBehavior = scrollBehavior,
+        )
     }
 }
 
