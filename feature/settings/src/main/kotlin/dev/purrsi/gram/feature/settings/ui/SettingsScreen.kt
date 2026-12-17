@@ -188,6 +188,7 @@ internal fun SettingsScreen(
 }
 
 /** The top bar, or the search bar while [searching], cross-fading on [crossfade]. */
+@Suppress("LongParameterList") // The two bars' state, callbacks and logout flags, passed through without hidden state.
 @Composable
 private fun SettingsHomeTopBar(
     searching: Transition<Boolean>,

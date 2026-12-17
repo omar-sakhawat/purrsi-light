@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.text.userContent
+import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.theme.unreadBadgeColors
 import dev.purrsi.gram.feature.settings.R

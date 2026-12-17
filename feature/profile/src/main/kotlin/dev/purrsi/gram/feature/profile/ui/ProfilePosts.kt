@@ -28,7 +28,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -52,7 +51,7 @@ internal fun ProfilePostsEmpty(modifier: Modifier = Modifier) {
                         .clip(CircleShape)
                         .background(colors.surfaceContainerHigh)
                         .selectableGroup()
-                        .padding(4.dp),
+                        .padding(spacing.extraSmall),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 PostTab(
@@ -100,13 +99,14 @@ private fun PostTab(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val spacing = MaterialTheme.spacing
     Box(
         modifier =
             Modifier
                 .clip(CircleShape)
                 .background(if (selected) colors.surfaceContainerHighest else colors.surfaceContainerHigh)
                 .selectable(selected = selected, onClick = onClick, role = Role.Tab)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = spacing.large, vertical = spacing.small),
         contentAlignment = Alignment.Center,
     ) {
         Text(
