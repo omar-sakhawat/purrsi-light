@@ -1,6 +1,5 @@
 package dev.purrsi.gram.feature.settings.ui.home
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -8,12 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import dev.purrsi.gram.core.ui.component.CategoryIconBadge
 import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
+import dev.purrsi.gram.core.ui.component.SolidIconBadge
 import dev.purrsi.gram.core.ui.theme.CategoryColors
-import dev.purrsi.gram.core.ui.theme.CategoryHue
-import dev.purrsi.gram.core.ui.theme.purrsiColors
-import dev.purrsi.gram.core.ui.theme.sizes
+import dev.purrsi.gram.core.ui.theme.SolidIconHue
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsListItem
@@ -23,10 +20,9 @@ import dev.purrsi.gram.feature.settings.ui.settingsRowColors
 import java.util.Locale
 
 /**
- * Settings home's cards ([HomeGroups], `docs/DESIGN_SYSTEM.md` §13.9): segmented rows ([HomeEntryRow]) under a
- * `titleSmallEmphasized` `primary` header where the group has one — Settings home's cards have none, as Telegram
- * 12.4's do not (phase 4) — with each row's icon a rounded square in its own Telegram hue, and a footer where the
- * group has one.
+ * Settings home's cards ([HomeGroups], `docs/DESIGN_SYSTEM.md` §13.9): one contiguous card per group of [HomeEntryRow]s
+ * — no headings (Telegram 12.4 draws none) — each row's icon a solid Telegram hue square ([SolidIconBadge]), and a
+ * footer where the group has one.
  * Account is left out where there is no account to edit, Bookmarks where the app does not provide its page, and a
  * group without a row is not shown.
  */
@@ -53,7 +49,7 @@ internal fun SettingsHomeGroups(
         ) {
             entries.forEach { entry ->
                 item(key = entry.title) { shapes ->
-                    HomeEntryRow(entry, group.category, shapes, rowState, onClick = { onOpen(entry.destination) })
+                    HomeEntryRow(entry, group.hue, shapes, rowState, onClick = { onOpen(entry.destination) })
                 }
             }
         }
@@ -61,14 +57,14 @@ internal fun SettingsHomeGroups(
 }
 
 /**
- * An entry's row: Material's segmented list item (two lines, at least 72 dp), its icon in a rounded square of the
- * entry's own hue ([HomeEntry.category]) or [category]'s (`primary` on the selected row), its title and summary, and
- * a value at its end in `labelLarge` `primary` where the entry has one (a bookmark count).
+ * An entry's row: Material's segmented list item (two lines, at least 72 dp) in the group's contiguous card, its icon
+ * a solid square of the entry's own Telegram hue ([HomeEntry.hue]) or [hue]'s (`primary` on the selected row), its
+ * title and summary, and a value at its end in `labelLarge` `primary` where the entry has one (a bookmark count).
  */
 @Composable
 internal fun HomeEntryRow(
     entry: HomeEntry,
-    category: CategoryHue,
+    hue: SolidIconHue,
     shapes: ListItemShapes,
     state: HomeRowState,
     onClick: () -> Unit,
@@ -79,7 +75,7 @@ internal fun HomeEntryRow(
     val summary = entrySummary(entry, summaries)
     val page = (entry.destination as? HomeDestination.Page)?.page
     val selected = selection?.let { page != null && it.openPage == page }
-    val leading = @Composable { EntryBadge(entry, entry.category ?: category, selected == true) }
+    val leading = @Composable { EntryBadge(entry, entry.hue ?: hue, selected == true) }
     val trailing: (@Composable () -> Unit)? =
         value?.let {
             {
@@ -108,23 +104,20 @@ internal fun HomeEntryRow(
     }
 }
 
-/** The entry's icon in a rounded square of [category]'s color, or `primary` / `onPrimary` on the [selected] row. */
+/**
+ * The entry's icon in a solid square of [hue]'s Telegram gradient, or on `primary` / `onPrimary` on the [selected] row.
+ */
 @Composable
 private fun EntryBadge(
     entry: HomeEntry,
-    category: CategoryHue,
+    hue: SolidIconHue,
     selected: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
-    CategoryIconBadge(
+    SolidIconBadge(
         icon = painterResource(entry.icon),
-        colors =
-            if (selected) {
-                CategoryColors(colors.primary, colors.onPrimary)
-            } else {
-                MaterialTheme.purrsiColors.categories[category]
-            },
-        shape = RoundedCornerShape(MaterialTheme.sizes.settingsRowIconCorner),
+        hue = hue,
+        colors = if (selected) CategoryColors(colors.primary, colors.onPrimary) else null,
     )
 }
 

@@ -1,7 +1,9 @@
 package dev.purrsi.gram.feature.profile.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -34,6 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +46,7 @@ import androidx.compose.ui.unit.Dp
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.AvatarShape
 import dev.purrsi.gram.core.ui.component.HiddenTitle
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.rememberPolygon
 import dev.purrsi.gram.core.ui.component.rememberTwoRowTitles
 import dev.purrsi.gram.core.ui.sticker.CustomEmojiImage
@@ -74,12 +78,15 @@ import dev.purrsi.gram.core.ui.R as UiR
  * Transparent on the page's color. Without [onBack] there is no back button. [actions] go at the bar's end, told
  * whether the bar is collapsed past half way (the profile's Call shows only then, and its ⋮ menu always).
  */
+@Suppress("LongMethod") // The expanded/collapsed title, navigation, and actions share one app bar.
 @Composable
 internal fun ProfileTopBar(
     header: ProfileHeader?,
     scrollBehavior: TopAppBarScrollBehavior,
     onBack: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    onOpenQrCode: (() -> Unit)? = null,
+    onSetProfilePhoto: (() -> Unit)? = null,
     actions: @Composable RowScope.(collapsed: Boolean) -> Unit = {},
 ) {
     val collapsing by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction > HALF } }
@@ -88,44 +95,68 @@ internal fun ProfileTopBar(
     // copy held an emoji status that kept playing.
     val titles = rememberTwoRowTitles(scrollBehavior)
     val typography = MaterialTheme.typography
-    TwoRowsTopAppBar(
-        title = { expanded ->
-            header?.let {
-                if (titles.shows(expanded)) {
-                    ProfileTitle(it, expanded, collapsing)
-                } else {
-                    HiddenTitle(if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized)
+    LeftToRightLayout {
+        TwoRowsTopAppBar(
+            title = { expanded ->
+                header?.let {
+                    if (titles.shows(expanded)) {
+                        ProfileTitle(it, expanded, collapsing, onSetProfilePhoto)
+                    } else {
+                        HiddenTitle(
+                            if (expanded) typography.displaySmallEmphasized else typography.titleLargeEmphasized,
+                        )
+                    }
                 }
-            }
-        },
-        modifier =
-            if (tint == Color.Transparent) {
-                modifier
-            } else {
-                modifier.clip(MaterialTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, topEnd = ZeroCornerSize))
             },
-        subtitle = { expanded -> header?.let { if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it) } },
-        navigationIcon = {
-            if (onBack != null) {
-                IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
-                    Icon(
-                        painter = painterResource(UiR.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.profile_back),
+            modifier =
+                if (tint == Color.Transparent) {
+                    modifier
+                } else {
+                    modifier.clip(
+                        MaterialTheme.shapes.extraLarge.copy(
+                            topStart = ZeroCornerSize,
+                            topEnd = ZeroCornerSize,
+                        ),
                     )
+                },
+            subtitle = { expanded ->
+                header?.let {
+                    if (expanded && titles.shows(expanded = true)) ProfileSubtitle(it)
                 }
-            }
-        },
-        actions = { actions(collapsing) },
-        titleHorizontalAlignment = Alignment.CenterHorizontally,
-        collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
-        expandedHeight = expandedHeight(),
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = tint,
-                scrolledContainerColor = tint,
-            ),
-        scrollBehavior = scrollBehavior,
-    )
+            },
+            navigationIcon = {
+                when {
+                    onOpenQrCode != null -> {
+                        IconButton(onClick = onOpenQrCode, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_qr_code),
+                                contentDescription = stringResource(R.string.profile_open_qr_code),
+                            )
+                        }
+                    }
+
+                    onBack != null -> {
+                        IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_arrow_back),
+                                contentDescription = stringResource(R.string.profile_back),
+                            )
+                        }
+                    }
+                }
+            },
+            actions = { actions(collapsing) },
+            titleHorizontalAlignment = Alignment.CenterHorizontally,
+            collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+            expandedHeight = expandedHeight(),
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = tint,
+                    scrolledContainerColor = tint,
+                ),
+            scrollBehavior = scrollBehavior,
+        )
+    }
 }
 
 /**
@@ -167,6 +198,7 @@ private fun ProfileTitle(
     header: ProfileHeader,
     expanded: Boolean,
     collapsing: Boolean,
+    onSetProfilePhoto: (() -> Unit)?,
 ) {
     val name = header.name.resolve()
     val typography = MaterialTheme.typography
@@ -175,7 +207,7 @@ private fun ProfileTitle(
     val resources = LocalResources.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         if (expanded) {
-            ProfileAvatar(header, name, collapsing)
+            ProfileAvatar(header, name, collapsing, onSetProfilePhoto)
             Spacer(Modifier.size(MaterialTheme.spacing.medium))
         }
         Row(
@@ -238,20 +270,44 @@ private fun ProfileAvatar(
     header: ProfileHeader,
     name: String,
     collapsing: Boolean,
+    onSetProfilePhoto: (() -> Unit)?,
 ) {
     val size = MaterialTheme.sizes.avatarProfile
     val start = header.avatarShape.rememberPolygon(size)
     val shape = rememberMorphShape(start, MaterialShapes.Cookie9Sided, morphed = collapsing)
-    Avatar(
-        photo = header.photo,
-        name = name,
-        id = header.userId,
-        size = size,
-        shape = header.avatarShape,
-        modifier = Modifier.clip(shape),
-        placeholderIcon = header.placeholderIcon,
-        contentDescription = stringResource(R.string.profile_photo_description, name),
-    )
+    Box {
+        Avatar(
+            photo = header.photo,
+            name = name,
+            id = header.userId,
+            size = size,
+            shape = header.avatarShape,
+            modifier = Modifier.clip(shape),
+            placeholderIcon = header.placeholderIcon,
+            contentDescription = stringResource(R.string.profile_photo_description, name),
+        )
+        onSetProfilePhoto?.let { onClick ->
+            val description = stringResource(R.string.profile_action_set_photo)
+            Box(
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(MaterialTheme.sizes.avatarBadge)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .clickable(onClickLabel = description, role = Role.Button, onClick = onClick)
+                        .semantics { contentDescription = description },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(UiR.drawable.ic_photo_camera_filled),
+                    contentDescription = null,
+                    modifier = Modifier.size(MaterialTheme.sizes.inlineIcon),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
 }
 
 /**

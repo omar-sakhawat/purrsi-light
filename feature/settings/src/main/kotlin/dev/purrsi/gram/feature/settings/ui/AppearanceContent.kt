@@ -1,71 +1,50 @@
 package dev.purrsi.gram.feature.settings.ui
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.GroupBubbles
-import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.theme.isDark
-import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.theme.themeColorScheme
 import dev.purrsi.gram.feature.settings.R
 import kotlinx.collections.immutable.persistentListOf
-import dev.purrsi.gram.core.ui.R as UiR
 
 // The Appearance page's groups (docs/DESIGN_SYSTEM.md §13.10, owner decision 2026-11-19): only how the app and its
 // chats look; how chats behave is on the Chats page.
 
 /**
- * The page's groups: the sample conversation ([ChatPreview]), "Light and dark" with the three
- * modes as cards ([ThemeModeCards]) and AMOLED black, "Colors" with every color theme as a chip in a row that scrolls
- * sideways ([ColorThemeRow]) and the contrast, "Chat list" ([ChatListGroup]), and "Chats" with the group bubbles, the
- * Chat appearance row, whose page holds the message text size, and the Chat wallpaper row ([ChatWallpaperItem]).
+ * The page's groups, in Telegram 12.4's Chat Settings order (owner decision 2026-12-16, phase 5: the old Chat
+ * appearance page merged into this one, as Telegram keeps them on one page): the sample conversation ([ChatPreview])
+ * over the wallpaper row ([ChatWallpaperItem]); "Messages" with text-size and bubble-corner sliders
+ * ([TextSizeSegment], [BubbleCornersSegment]), "Color theme" with every theme as a chip in a row that scrolls
+ * sideways ([ColorThemeRow]) and the contrast; "Light and dark" with the three modes as cards ([ThemeModeCards]) and
+ * AMOLED black; "Chat list" ([ChatListGroup]); and "Chats" with the group bubbles, the chat header and Shouts.
  */
+@Suppress("LongMethod") // This page declares its settings groups in the same order they are read.
 @Composable
 internal fun AppearanceContent(
     state: AppearanceUiState.Content,
@@ -77,21 +56,16 @@ internal fun AppearanceContent(
     val settings = state.settings
     SettingsGroup {
         item { shapes -> SettingsSegment(shapes) { ChatPreview(Modifier.clip(shapes.shape)) } }
-    }
-    SettingsGroup(title = stringResource(R.string.settings_section_light_dark)) {
         item { shapes ->
-            SettingsSegment(shapes) {
-                ThemeModeCards(settings, wallpaperSchemes) { onEvent(AppearanceEvent.SetThemeMode(it)) }
-            }
+            ChatWallpaperItem(settings.chat.wallpaper, state.wallpapers, shapes, pages.onOpenWallpaper)
+        }
+    }
+    SettingsGroup(title = stringResource(R.string.settings_chat_section_messages)) {
+        item { shapes ->
+            TextSizeSegment(settings.chat.textScale, shapes) { onEvent(AppearanceEvent.SetTextScale(it)) }
         }
         item { shapes ->
-            SwitchItem(
-                title = stringResource(R.string.settings_amoled),
-                summary = stringResource(R.string.settings_amoled_summary),
-                checked = settings.amoled,
-                shapes = shapes,
-                onCheckedChange = { onEvent(AppearanceEvent.SetAmoled(it)) },
-            )
+            BubbleCornersSegment(settings.chat.bubbleCorners, shapes) { onEvent(AppearanceEvent.SetBubbleCorners(it)) }
         }
     }
     SettingsGroup(title = stringResource(R.string.settings_section_colors)) {
@@ -113,19 +87,31 @@ internal fun AppearanceContent(
             )
         }
     }
+    SettingsGroup(title = stringResource(R.string.settings_section_light_dark)) {
+        item { shapes ->
+            SettingsSegment(shapes) {
+                ThemeModeCards(settings, wallpaperSchemes) { onEvent(AppearanceEvent.SetThemeMode(it)) }
+            }
+        }
+        item { shapes ->
+            SwitchItem(
+                title = stringResource(R.string.settings_amoled),
+                summary = stringResource(R.string.settings_amoled_summary),
+                checked = settings.amoled,
+                shapes = shapes,
+                onCheckedChange = { onEvent(AppearanceEvent.SetAmoled(it)) },
+            )
+        }
+    }
     ChatListGroup(state.chatList, onEvent)
     SettingsGroup(title = stringResource(R.string.settings_section_chats)) {
         item { shapes ->
             GroupBubblesSegment(settings.chat.groupBubbles, shapes) { onEvent(AppearanceEvent.SetGroupBubbles(it)) }
         }
-        item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
         item { shapes ->
             ChatHeaderSegment(settings.chat.headerStyle, shapes) { onEvent(AppearanceEvent.SetChatHeaderStyle(it)) }
         }
-        item { shapes -> ChatAppearanceItem(settings.chat, shapes, pages.onOpenChatAppearance) }
-        item { shapes ->
-            ChatWallpaperItem(settings.chat.wallpaper, state.wallpapers, shapes, pages.onOpenWallpaper)
-        }
+        item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
     }
 }
 

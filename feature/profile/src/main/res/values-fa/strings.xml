@@ -15,6 +15,15 @@
     <string name="profile_badge_verified">تأییدشده</string>
     <string name="profile_action_message">پیام</string>
     <string name="profile_action_saved_messages">پیام‌های ذخیره‌شده</string>
+    <string name="profile_action_set_photo">تنظیم عکس</string>
+    <string name="profile_action_edit_info">ویرایش اطلاعات</string>
+    <string name="profile_action_settings">تنظیمات</string>
+    <string name="profile_open_qr_code">کد QR من</string>
+    <string name="profile_posts_archived">پست‌های بایگانی‌شده</string>
+    <string name="profile_posts_tab">پست‌ها</string>
+    <string name="profile_posts_empty_title">هنوز پستی وجود ندارد…</string>
+    <string name="profile_posts_empty_body">عکس‌ها و ویدیوها را در نمایهٔ خود منتشر کنید.</string>
+    <string name="profile_posts_add">افزودن پست</string>
     <string name="profile_action_mute">بی‌صدا</string>
     <string name="profile_action_unmute">باصدا</string>
     <string name="profile_action_secret_chat">گفتگوی محرمانه</string>

@@ -9,6 +9,12 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-13
+
+### Changed
+
+- **Phase 5 — Settings and profile redesign:** settings navigation and chat appearance were reorganized toward Telegram Android 12.4; the signed-in profile now has the reference-aligned header, actions, personal-channel card, information rows, and post/archive empty state. RTL locales keep interface chrome in English LTR order while Persian content remains RTL; usernames, phone numbers, file names and times retain LTR formatting. Post creation remains disabled because the app has no post-creation flow.
+
 ## [1.4.0] - 2026-12-16
 
 ### Changed
@@ -2205,7 +2211,9 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.3.0
 [1.2.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.2.0
 [2.7.0]: https://github.com/kyra-labs/purrsi-android/compare/v2.5.1...v2.7.0

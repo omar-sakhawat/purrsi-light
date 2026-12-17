@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.PausableLoadingIndicator
 import dev.purrsi.gram.core.ui.component.StateCrossfade
 import dev.purrsi.gram.core.ui.component.TabHeader
@@ -167,50 +168,52 @@ internal fun ChatListTopBar(
     // Whether any of the expanded row shows: once the bar is collapsed, the pill there is hidden and its indicator
     // stops (`docs/PERFORMANCE.md` §4). Composes again only when that flips, not on every scrolled pixel.
     val expandedRowShows by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction < 1f } }
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        // Behind the bar: what the user touches there stays the bar's.
-        ConnectedAnnouncement(connection, Modifier.matchParentSize())
-        // As wide as the rows below, so the title lines up with them on wide windows.
-        Column(Modifier.widthIn(max = MaterialTheme.sizes.contentMaxWidth)) {
-            TabHeader(
-                scrollBehavior = scrollBehavior,
-                // Room between the status line or the Catch-up chip (expanded), or the actions (collapsed), and the
-                // folder tabs on the list's sheet below.
-                modifier = Modifier.padding(bottom = MaterialTheme.spacing.small),
-                title = { style ->
-                    SelectionTitle(
-                        title = stringResource(R.string.chat_list_title),
-                        selectedCount = selectedCount,
-                        style = style,
-                    )
-                },
-                subtitle = { expanded ->
-                    if (selectedCount == null) {
-                        HeaderSubtitle(
-                            connection = connection,
-                            summary = summary,
-                            expanded = expanded,
-                            expandedRowShows = expandedRowShows,
-                            focus = focus,
-                            onCatchUp = { actions?.openCatchUp?.invoke() },
+    LeftToRightLayout {
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            // Behind the bar: what the user touches there stays the bar's.
+            ConnectedAnnouncement(connection, Modifier.matchParentSize())
+            // As wide as the rows below, so the title lines up with them on wide windows.
+            Column(Modifier.widthIn(max = MaterialTheme.sizes.contentMaxWidth)) {
+                TabHeader(
+                    scrollBehavior = scrollBehavior,
+                    // Room between the status line or the Catch-up chip (expanded), or the actions (collapsed), and the
+                    // folder tabs on the list's sheet below.
+                    modifier = Modifier.padding(bottom = MaterialTheme.spacing.small),
+                    title = { style ->
+                        SelectionTitle(
+                            title = stringResource(R.string.chat_list_title),
+                            selectedCount = selectedCount,
+                            style = style,
                         )
-                    }
-                },
-                // The Catch-up chip's line (owner decision 2026-11-15), whether it shows or not, so nothing moves.
-                subtitleMinHeight = ButtonDefaults.ExtraSmallContainerHeight,
-                navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
-                actions = {
-                    if (selectedCount == null) {
-                        // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
-                        if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
-                        HeaderOverflowMenu(state, summary, actions, onOpenArchive)
-                    }
-                },
-                subtitleExtraHeight = pillRoom,
-            )
-            // The search field under the title while it shows, as Telegram's chat list has it.
-            if (selectedCount == null) {
-                HeaderSearchPill(actions, shown = titles.shows(expanded = true))
+                    },
+                    subtitle = { expanded ->
+                        if (selectedCount == null) {
+                            HeaderSubtitle(
+                                connection = connection,
+                                summary = summary,
+                                expanded = expanded,
+                                expandedRowShows = expandedRowShows,
+                                focus = focus,
+                                onCatchUp = { actions?.openCatchUp?.invoke() },
+                            )
+                        }
+                    },
+                    // The Catch-up chip's line (owner decision 2026-11-15), whether it shows or not, so nothing moves.
+                    subtitleMinHeight = ButtonDefaults.ExtraSmallContainerHeight,
+                    navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
+                    actions = {
+                        if (selectedCount == null) {
+                            // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
+                            if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
+                            HeaderOverflowMenu(state, summary, actions, onOpenArchive)
+                        }
+                    },
+                    subtitleExtraHeight = pillRoom,
+                )
+                // The search field under the title while it shows, as Telegram's chat list has it.
+                if (selectedCount == null) {
+                    HeaderSearchPill(actions, shown = titles.shows(expanded = true))
+                }
             }
         }
     }
@@ -230,45 +233,49 @@ internal fun ArchiveTopBar(
     onClearSelection: () -> Unit,
     onOpenSettings: () -> Unit = {},
 ) {
-    TopAppBar(
-        title = {
-            SelectionTitle(
-                title = stringResource(R.string.chat_list_archived_chats),
-                selectedCount = selectedCount,
-                style = MaterialTheme.typography.titleLargeEmphasized,
-            )
-        },
-        navigationIcon = {
-            if (selectedCount != null) {
-                ClearSelectionButton(onClearSelection)
-            } else {
-                IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
-                    Icon(
-                        painter = painterResource(UiR.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.chat_list_archive_back),
-                    )
+    LeftToRightLayout {
+        TopAppBar(
+            title = {
+                SelectionTitle(
+                    title = stringResource(R.string.chat_list_archived_chats),
+                    selectedCount = selectedCount,
+                    style = MaterialTheme.typography.titleLargeEmphasized,
+                )
+            },
+            navigationIcon = {
+                if (selectedCount != null) {
+                    ClearSelectionButton(onClearSelection)
+                } else {
+                    IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
+                        Icon(
+                            painter = painterResource(UiR.drawable.ic_arrow_back),
+                            contentDescription = stringResource(R.string.chat_list_archive_back),
+                        )
+                    }
                 }
-            }
-        },
-        actions = {
-            if (selectedCount == null) {
-                TopBarAction(stringResource(R.string.archive_settings_title), onOpenSettings) {
-                    Icon(painterResource(UiR.drawable.ic_settings), contentDescription = null)
+            },
+            actions = {
+                if (selectedCount == null) {
+                    TopBarAction(stringResource(R.string.archive_settings_title), onOpenSettings) {
+                        Icon(painterResource(UiR.drawable.ic_settings), contentDescription = null)
+                    }
                 }
-            }
-        },
-        colors =
-            TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent,
-                scrolledContainerColor = Color.Transparent,
-            ),
-        expandedHeight = MaterialTheme.sizes.denseTopAppBar,
-        // The settings action's 48 dp circle ends on the window margin, past the bar's own spacing.extraSmall, as
-        // back's arrow (a plain icon button) starts on it (docs/DESIGN_SYSTEM.md §7).
-        contentPadding =
-            PaddingValues(end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall),
-        scrollBehavior = scrollBehavior,
-    )
+            },
+            colors =
+                TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
+            expandedHeight = MaterialTheme.sizes.denseTopAppBar,
+            // Keep the back button at the physical left and archive settings at the physical right in RTL too.
+            contentPadding =
+                PaddingValues(
+                    start = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
+                    end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
+                ),
+            scrollBehavior = scrollBehavior,
+        )
+    }
 }
 
 /**

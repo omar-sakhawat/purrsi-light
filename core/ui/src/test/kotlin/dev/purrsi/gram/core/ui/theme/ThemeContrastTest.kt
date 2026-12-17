@@ -76,18 +76,22 @@ class ThemeContrastTest {
 
     @ParameterizedTest
     @EnumSource(ThemePalette::class)
-    fun `category icons keep 3 to 1 on their circles in every contrast level and look`(palette: ThemePalette) {
+    fun `tonal category icons keep 3 to 1 on their circles in every contrast level and look`(palette: ThemePalette) {
         forEachScheme(palette) { look, scheme ->
             val contrast = Contrast.entries.first { look.endsWith(it.name) }
             val categories = categoryPalette(scheme, dark = !look.startsWith("light"), contrast)
-            assertTrue(categories.size == CategoryHue.entries.size, "$look: ${categories.size} categories")
-            for (hue in CategoryHue.entries) {
-                val colors = categories[hue]
+            for (index in 0 until categories.size) {
+                val colors = categories[index]
                 val ratio = contrastRatio(colors.content, colors.container)
-                assertTrue(ratio >= NON_TEXT, "$palette $look $hue: $ratio")
+                assertTrue(ratio >= NON_TEXT, "$palette $look category $index: $ratio")
             }
-            val containers = CategoryHue.entries.map { categories[it].container }
+            val containers = (0 until categories.size).map { categories[it].container }
             assertTrue(containers.distinct().size == containers.size, "$palette $look: $containers")
+            // The solid hues are Telegram 12.4's own gradient pairs with a white glyph (owner decision 2026-12-16):
+            // white on them is below 3:1 in the lighter hues, as Telegram ships them, so no contrast rule applies.
+            for (hue in SolidIconHue.entries) {
+                assertTrue(hue.top != hue.bottom, "$hue gradient")
+            }
         }
     }
 

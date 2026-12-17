@@ -19,7 +19,6 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.AutoDownloadRoute
 import dev.purrsi.gram.core.navigation.BackupRoute
 import dev.purrsi.gram.core.navigation.BlockedUsersRoute
-import dev.purrsi.gram.core.navigation.ChatAppearanceRoute
 import dev.purrsi.gram.core.navigation.ChatFolderEditRoute
 import dev.purrsi.gram.core.navigation.ChatFoldersRoute
 import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
@@ -66,18 +65,13 @@ import dev.purrsi.gram.core.ui.component.SheetDialogProperties
 import dev.purrsi.gram.feature.settings.ui.LocalSettingsBackButton
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsPage
 import dev.purrsi.gram.feature.settings.ui.SettingsPage
-import dev.purrsi.gram.feature.settings.ui.chats.ChatsPagePages
-import dev.purrsi.gram.feature.settings.ui.chats.ChatsPageRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.set.StickerSetSheetRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.stickerSetKind
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationFlow
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationResult
 import dev.purrsi.gram.feature.settings.ui.AboutRoute as AboutScreenRoute
 import dev.purrsi.gram.feature.settings.ui.ActiveSessionsRoute as ActiveSessionsScreenRoute
-import dev.purrsi.gram.feature.settings.ui.AppearanceRoute as AppearanceScreenRoute
 import dev.purrsi.gram.feature.settings.ui.AutoDownloadRoute as AutoDownloadScreenRoute
-import dev.purrsi.gram.feature.settings.ui.ChatAppearanceRoute as ChatAppearanceScreenRoute
-import dev.purrsi.gram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
 import dev.purrsi.gram.feature.settings.ui.DataStorageRoute as DataStorageScreenRoute
 import dev.purrsi.gram.feature.settings.ui.LanguageRoute as LanguageScreenRoute
 import dev.purrsi.gram.feature.settings.ui.NotificationExceptionsRoute as NotificationExceptionsScreenRoute
@@ -86,7 +80,6 @@ import dev.purrsi.gram.feature.settings.ui.OpenSourceLibraryRoute as OpenSourceL
 import dev.purrsi.gram.feature.settings.ui.OpenSourceLicensesRoute as OpenSourceLicensesScreenRoute
 import dev.purrsi.gram.feature.settings.ui.PowerSavingRoute as PowerSavingScreenRoute
 import dev.purrsi.gram.feature.settings.ui.backup.BackupRoute as BackupScreenRoute
-import dev.purrsi.gram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFolderEditRoute as ChatFolderEditScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFoldersRoute as ChatFoldersScreenRoute
 import dev.purrsi.gram.feature.settings.ui.keywords.KeywordAlertsRoute as KeywordAlertsScreenRoute
@@ -95,14 +88,10 @@ import dev.purrsi.gram.feature.settings.ui.passcode.PasscodeLockRoute as Passcod
 import dev.purrsi.gram.feature.settings.ui.passcode.SetPasscodeRoute as SetPasscodeScreenRoute
 import dev.purrsi.gram.feature.settings.ui.qr.MyQrCodeRoute as MyQrCodeScreenRoute
 import dev.purrsi.gram.feature.settings.ui.qr.QrLoginRoute as QrLoginScreenRoute
-import dev.purrsi.gram.feature.settings.ui.reactions.QuickReactionRoute as QuickReactionScreenRoute
 import dev.purrsi.gram.feature.settings.ui.reminders.RemindersRoute as RemindersScreenRoute
-import dev.purrsi.gram.feature.settings.ui.shownfirst.ChatsShownFirstRoute as ChatsShownFirstScreenRoute
-import dev.purrsi.gram.feature.settings.ui.snippets.SnippetsRoute as SnippetsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.StickerSetListRoute as StickerSetListScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.StickersRoute as StickersScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.create.NewStickerSetRoute as NewStickerSetScreenRoute
-import dev.purrsi.gram.feature.settings.ui.transcription.TranscriptionSettingsRoute as TranscriptionSettingsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationFlowRoute as TwoStepVerificationFlowScreenRoute
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationRoute as TwoStepVerificationScreenRoute
 
@@ -181,7 +170,7 @@ private fun NavGraphBuilder.stickerPages(
  * [ChatFoldersRoute],
  * [StickersRoute], [NotificationSettingsRoute], [DataStorageRoute], [PowerSavingRoute], [LanguageRoute],
  * [AboutRoute] and [PrivacySecurityRoute], and the ones these push above themselves, which they open with [onOpen]:
- * [ChangePhoneNumberRoute] above Edit profile, [ColorThemeRoute] and [ChatAppearanceRoute] above Appearance,
+ * [ChangePhoneNumberRoute] above Edit profile, [ColorThemeRoute] above Appearance,
  * [QuickReactionRoute], [SnippetsRoute], [TranscriptionSettingsRoute], [SwipeActionsRoute], [ChatsShownFirstRoute],
  * [MutedWordsRoute] and [CleanupRoute] above Chats, [ChatFolderEditRoute] above Chat folders, [StickerSetListRoute]
  * and the sheet of a sticker set ([StickerSetRoute], a dialog destination) above Stickers,

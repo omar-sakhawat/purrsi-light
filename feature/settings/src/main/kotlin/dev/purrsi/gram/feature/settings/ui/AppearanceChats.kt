@@ -1,50 +1,19 @@
 package dev.purrsi.gram.feature.settings.ui
 
-import android.os.Build
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.AccountWallpapers
-import dev.purrsi.gram.core.domain.model.AppearanceSettings
-import dev.purrsi.gram.core.domain.model.ChatAppearance
 import dev.purrsi.gram.core.domain.model.ChatHeaderStyle
 import dev.purrsi.gram.core.domain.model.ChatWallpaper
-import dev.purrsi.gram.core.domain.model.Contrast
-import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
-import dev.purrsi.gram.core.ui.component.DelayedLoadingIndicator
-import dev.purrsi.gram.core.ui.preview.PurrsiPreview
-import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
-import dev.purrsi.gram.core.ui.text.errorMessage
-import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.core.ui.theme.isDarkTheme
-import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
-import dev.purrsi.gram.core.ui.theme.systemContrastOrNull
 import dev.purrsi.gram.feature.settings.R
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.launch
-import java.text.NumberFormat
 
 /**
  * The "Chat list" group, how the list looks: "Chat type icons", the symbols before a group's or channel's name
@@ -76,34 +45,6 @@ internal fun ChatListGroup(
             )
         }
     }
-}
-
-/** The row that opens the Chat appearance page: its name over the text size and the corners. */
-@Composable
-internal fun ChatAppearanceItem(
-    chat: ChatAppearance,
-    shapes: ListItemShapes,
-    onClick: () -> Unit,
-) {
-    val locale = LocalConfiguration.current.locales[0]
-    val percent =
-        remember(chat.textScale, locale) {
-            NumberFormat.getPercentInstance(locale).format(chat.textScale.toDouble())
-        }
-    SettingsRow(
-        title = stringResource(R.string.settings_chat_appearance),
-        shapes = shapes,
-        supportingContent = {
-            Text(
-                stringResource(
-                    R.string.settings_chat_appearance_summary,
-                    percent,
-                    chat.bubbleCorners.label(),
-                ),
-            )
-        },
-        onClick = onClick,
-    )
 }
 
 /**

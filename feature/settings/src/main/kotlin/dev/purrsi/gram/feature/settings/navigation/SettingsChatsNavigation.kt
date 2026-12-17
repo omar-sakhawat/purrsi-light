@@ -2,7 +2,6 @@ package dev.purrsi.gram.feature.settings.navigation
 
 import androidx.navigation.NavGraphBuilder
 import dev.purrsi.gram.core.navigation.AppearanceRoute
-import dev.purrsi.gram.core.navigation.ChatAppearanceRoute
 import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
 import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
@@ -18,7 +17,6 @@ import dev.purrsi.gram.feature.settings.ui.chats.ChatsPagePages
 import dev.purrsi.gram.feature.settings.ui.chats.ChatsPageRoute
 import dev.purrsi.gram.feature.settings.ui.wallpaper.WallpaperPageRoute
 import dev.purrsi.gram.feature.settings.ui.AppearanceRoute as AppearanceScreenRoute
-import dev.purrsi.gram.feature.settings.ui.ChatAppearanceRoute as ChatAppearanceScreenRoute
 import dev.purrsi.gram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
 import dev.purrsi.gram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.cleanup.CleanupRoute as CleanupScreenRoute
@@ -38,7 +36,7 @@ internal fun NavGraphBuilder.appearanceAndChatPages(
     chatPages(onOpen, onBack)
 }
 
-/** Appearance and the pages it opens with [onOpen]: the Theme page, Chat appearance and the wallpaper page. */
+/** Appearance and the pages it opens with [onOpen]: the Theme page and the wallpaper page. */
 private fun NavGraphBuilder.appearancePages(
     onOpen: (route: Any) -> Unit,
     onBack: () -> Unit,
@@ -46,15 +44,11 @@ private fun NavGraphBuilder.appearancePages(
     settingsPage<AppearanceRoute> {
         AppearanceScreenRoute(
             onOpenColorTheme = { onOpen(ColorThemeRoute) },
-            onOpenChatAppearance = { onOpen(ChatAppearanceRoute) },
             onOpenWallpaper = { onOpen(WallpaperRoute) },
             onBack = onBack,
         )
     }
     settingsPage<ColorThemeRoute> { ColorThemeScreenRoute(onBack = onBack) }
-    settingsPage<ChatAppearanceRoute> {
-        ChatAppearanceScreenRoute(onOpenWallpaper = { onOpen(WallpaperRoute) }, onBack = onBack)
-    }
     settingsPage<WallpaperRoute> { WallpaperPageRoute(chatId = null, onBack = onBack) }
 }
 

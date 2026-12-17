@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <!-- Persian (fa) — Purrsi Gram -->
-    <string name="settings_title">تنظیمات</string>
     <string name="settings_frozen_title">حساب شما منجمد شده</string>
     <string name="settings_frozen_text">تلگرام حساب شما را برای نقض شرایط استفاده‌اش منجمد کرد. می‌توانید گفتگوهایتان را بخوانید، اما نمی‌توانید پیام بفرستید. اگر اعتراضی پذیرفته نشود، تلگرام حساب را در %1$s حذف می‌کند.</string>
     <string name="settings_frozen_text_no_date">تلگرام حساب شما را برای نقض شرایط استفاده‌اش منجمد کرد. می‌توانید گفتگوهایتان را بخوانید، اما تا وقتی اعتراضی پذیرفته شود نمی‌توانید پیام بفرستید.</string>
@@ -17,23 +16,21 @@
     <string name="settings_add_account">افزودن حساب</string>
     <string name="settings_profile_saved">نمایه ذخیره شد</string>
     <string name="settings_appearance">تنظیمات گفتگو</string>
-    <string name="settings_appearance_summary">والپیپر، حالت شب، انیمیشن‌ها</string>
+    <string name="settings_appearance_summary">پس‌زمینه، حالت شب، انیمیشن‌ها</string>
     <string name="settings_chats">گفتگوها</string>
     <string name="settings_chats_summary">فرستادن، پیام‌های صوتی و کشیدن</string>
     <string name="settings_section_voice_messages">پیام‌های صوتی</string>
     <string name="settings_language">زبان</string>
     <string name="settings_language_summary">زبان خود پِرسی گرام</string>
-    <string name="settings_data_storage">داده و حافظه</string>
-    <string name="settings_data_storage_summary">بارگیری رسانه‌ها</string>
+    <string name="settings_data_storage">داده‌ها و ذخیره‌سازی</string>
+    <string name="settings_data_storage_summary">تنظیمات دانلود رسانه</string>
     <string name="settings_about">درباره</string>
     <string name="settings_about_summary">نسخه، کد منبع، پروانه</string>
     <string name="settings_privacy_security">حریم خصوصی و امنیت</string>
     <string name="settings_privacy_security_summary">آخرین بازدید، دستگاه‌ها، کلیدهای عبور</string>
     <string name="settings_notifications">اعلان‌ها</string>
-    <string name="settings_notifications_summary">صداها، تماس‌ها، نشان‌ها</string>
+    <string name="settings_notifications_summary">صداها، تماس‌ها، نشانگرها</string>
     <string name="settings_log_out">خروج از حساب</string>
-    <string name="settings_log_out_summary">برداشتن این حساب از پِرسی گرام روی این دستگاه</string>
-    <string name="settings_logging_out">خروج از حساب</string>
     <string name="settings_log_out_dialog_title">از حساب خارج می‌شوید؟</string>
     <string name="settings_log_out_dialog_text">پِرسی گرام داده‌های این حساب را از این دستگاه حذف می‌کند، از جمله گفتگوهای محرمانه که فقط اینجا وجود دارند. دیگر گفتگوهایتان در حساب تلگرامتان می‌مانند و هر زمان می‌توانید دوباره وارد شوید.</string>
     <string name="settings_log_out_dialog_confirm">خروج</string>
@@ -45,9 +42,7 @@
     <string name="settings_amoled">سیاه AMOLED</string>
     <string name="settings_amoled_summary">پس‌زمینه‌های کاملاً سیاه در پوستهٔ تیره</string>
     <string name="settings_section_colors">رنگ‌ها</string>
-    <string name="settings_chat_appearance">ظاهر گفتگو</string>
     <string name="settings_section_chats">گفتگوها</string>
-    <string name="settings_chat_appearance_summary">متن %1$s · %2$s</string>
     <string name="settings_chat_wallpaper_row">تصویر پس‌زمینهٔ گفتگو</string>
     <string name="settings_chat_section_messages">پیام‌ها</string>
     <string name="settings_group_bubbles">حباب‌های گروه</string>
@@ -104,7 +99,6 @@
     <string name="settings_chat_wallpaper_blur_summary">عکس پشت پیام‌هایتان را نرم می‌کند</string>
     <string name="settings_chat_wallpaper_dimming">تیره‌کردن در پوستهٔ تیره</string>
     <string name="settings_chat_wallpaper_title">تصویر پس‌زمینه برای این گفتگو</string>
-    <string name="settings_chat_wallpaper_footer">تصاویر پس‌زمینهٔ تلگرام و عکس‌های شما در حساب تلگرامتان ذخیره می‌شوند، جدا برای پوستهٔ روشن و تیره، و در دیگر برنامه‌های تلگرامتان هم نشان داده می‌شوند. رنگ‌ها روی این گوشی می‌مانند.</string>
     <string name="settings_wallpaper_title">تصویر پس‌زمینه</string>
     <string name="settings_wallpaper_title_chat">تصویر پس‌زمینه برای %1$s</string>
     <string name="settings_wallpaper_reset">بازنشانی به پیش‌فرض</string>
@@ -219,7 +213,7 @@
     <string name="settings_call_data_saving_always">همیشه</string>
     <string name="settings_photos_original">فرستادن عکس‌ها با کیفیت اصلی</string>
     <string name="settings_photos_original_summary">عکس‌ها و ویدیوهای گالری به‌صورت فایل، با اندازه و کیفیت کامل و بدون جزئیات موقعیت و دوربین فرستاده می‌شوند. هنگام فرستادن می‌توانید تغییرش دهید.</string>
-    <string name="settings_power_saving">صرفه‌جویی انرژی</string>
+    <string name="settings_power_saving">ذخیره انرژی</string>
     <string name="settings_power_saving_summary">کاهش مصرف باتری هنگام شارژ کم</string>
     <string name="settings_power_saving_section_mode">روشن‌کردن</string>
     <string name="settings_power_saving_off">خاموش</string>
@@ -688,7 +682,6 @@
         <item quantity="other">تا %1$d گفتگو برگزینید</item>
     </plurals>
     <string name="settings_leave_demo">خروج از نمایش</string>
-    <string name="settings_leave_demo_summary">آنچه در آن کردید حذف می‌کند و به آغاز برمی‌گردد</string>
     <string name="settings_leave_demo_dialog_title">از نمایش خارج می‌شوید؟</string>
     <string name="settings_leave_demo_dialog_text">آنچه در نمایش کردید حذف می‌شود و پِرسی گرام به صفحهٔ نخستش برمی‌گردد.</string>
     <string name="settings_leave_demo_dialog_confirm">خروج</string>
@@ -723,7 +716,6 @@
     <string name="settings_home_qr_summary">اشتراک‌گذاری نمایه‌تان به‌صورت کد QR</string>
     <string name="settings_home_show_phone">نمایش شمارهٔ تلفن</string>
     <string name="settings_home_hide_phone">پنهان‌کردن شمارهٔ تلفن</string>
-    <string name="settings_home_switch_account">تعویض یا افزودن حساب</string>
     <string name="settings_home_search">جستجوی تنظیمات</string>
     <string name="settings_home_search_close">بستن جستجو</string>
     <string name="settings_home_search_clear">پاک‌کردن جستجو</string>
@@ -1407,7 +1399,7 @@
     <string name="settings_delete_account_dialog_text">حساب شما و هر چه در آن است روی هر دستگاه، برای همیشه حذف می‌شود. بازگشت‌پذیر نیست.</string>
     <string name="settings_delete_account_dialog_confirm">حذف حساب</string>
     <string name="settings_chat_folders">پوشه‌های گفتگو</string>
-    <string name="settings_chat_folders_summary">گفتگوها را در پوشه‌ها مرتب کنید</string>
+    <string name="settings_chat_folders_summary">مرتب‌سازی گفتگوها در پوشه‌ها</string>
     <string name="settings_chat_folders_loading">بارگیری پوشه‌های شما</string>
     <string name="settings_chat_folders_section_yours">پوشه‌های شما</string>
     <string name="settings_chat_folders_footer">پوشه‌ها به‌صورت زبانه بالای گفتگوهایتان نشان داده می‌شوند. برای جابه‌جایی، پوشه‌ای را نگه دارید یا دسته‌اش را بکشید.</string>
@@ -1719,6 +1711,9 @@
     <string name="settings_network_usage_amount">فرستاده %1$s · گرفته %2$s</string>
     <string name="settings_network_usage_messages">پیام‌ها و دیگر داده‌ها</string>
     <string name="settings_network_usage_photos">عکس‌ها</string>
-    <string name="settings_home_account">حساب</string>
+    <string name="settings_accounts">حساب‌های کاربری</string>
+    <string name="settings_home_devices_summary">مدیریت دستگاه‌های متصل</string>
+    <string name="settings_home_more">گزینه‌های بیشتر</string>
+    <string name="settings_home_account">حساب کاربری</string>
     <string name="settings_home_account_summary">شماره، نام کاربری، بیوگرافی</string>
 </resources>

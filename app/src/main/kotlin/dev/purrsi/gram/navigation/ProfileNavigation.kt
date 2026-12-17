@@ -8,6 +8,8 @@ import androidx.navigation.toRoute
 import dev.purrsi.gram.core.navigation.ChatInfoRoute
 import dev.purrsi.gram.core.navigation.ChatRoute
 import dev.purrsi.gram.core.navigation.ChatsRoute
+import dev.purrsi.gram.core.navigation.EditProfileRoute
+import dev.purrsi.gram.core.navigation.MyQrCodeRoute
 import dev.purrsi.gram.core.navigation.ProfileRoute
 import dev.purrsi.gram.feature.chat.navigation.navigateToChatExport
 import dev.purrsi.gram.feature.chats.navigation.addMembersScreen
@@ -56,6 +58,10 @@ internal fun NavGraphBuilder.profile(
         // Deleting the chat with a deleted account takes the conversation below with it.
         onChatDeleted = { navController.popBackStackToChats() },
         onOpenMiniApp = navController::navigateToMiniApp,
+        onSetProfilePhoto = { navController.navigate(EditProfileRoute) { launchSingleTop = true } },
+        onEditProfile = { navController.navigate(EditProfileRoute) { launchSingleTop = true } },
+        onOpenSettings = { navController.navigateToTopLevelDestination(TopLevelDestination.Settings) },
+        onOpenQrCode = { navController.navigate(MyQrCodeRoute) { launchSingleTop = true } },
     )
 }
 

@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import dev.purrsi.gram.core.domain.repository.FolderTabStyle
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.folderIconDrawable
 import dev.purrsi.gram.core.ui.component.rememberTabScroll
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
@@ -111,28 +112,33 @@ internal fun FolderTabs(
         }
     // The floating navigation bar's color, a tonal step above the sheet (docs/DESIGN_SYSTEM.md §13.3).
     val barColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    Surface(
-        modifier = modifier,
-        shape = CircleShape,
-        color = barColor,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        // The floating navigation bar's elevation, so the two floating bars match.
-        shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
-    ) {
-        // The chips' 40 dp containers 8 dp inside the bar, which sits spacing.small in, so the first starts on the
-        // window margin (docs/DESIGN_SYSTEM.md §7); spacing.extraSmall above and below their 48 dp touch targets.
-        Row(
-            modifier =
-                Modifier.padding(horizontal = MaterialTheme.spacing.small, vertical = MaterialTheme.spacing.extraSmall),
-            verticalAlignment = Alignment.CenterVertically,
+    LeftToRightLayout {
+        Surface(
+            modifier = modifier,
+            shape = CircleShape,
+            color = barColor,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            // The floating navigation bar's elevation, so the two floating bars match.
+            shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
         ) {
-            // As wide as its chips, or the room left beside "Edit folders", then scrolling.
-            Box(Modifier.weight(1f, fill = false).folderTabMenuContainer(menu)) {
-                FolderButtonGroup(tabs, selectedFolderId, onSelect, tabMenu, barColor = barColor)
-                if (enabled) FolderTabMenuAnchor(menu, tabs, canEditFolders, onAction)
-            }
-            if (onEditFolder != null && LocalChatSwipes.current.editFoldersButton) {
-                EditFoldersButton(onClick = { onEditFolder(null) }, enabled = enabled)
+            // The chips' 40 dp containers 8 dp inside the bar, which sits spacing.small in, so the first starts on the
+            // window margin (docs/DESIGN_SYSTEM.md §7); spacing.extraSmall above and below their 48 dp touch targets.
+            Row(
+                modifier =
+                    Modifier.padding(
+                        horizontal = MaterialTheme.spacing.small,
+                        vertical = MaterialTheme.spacing.extraSmall,
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // As wide as its chips, or the room left beside "Edit folders", then scrolling.
+                Box(Modifier.weight(1f, fill = false).folderTabMenuContainer(menu)) {
+                    FolderButtonGroup(tabs, selectedFolderId, onSelect, tabMenu, barColor = barColor)
+                    if (enabled) FolderTabMenuAnchor(menu, tabs, canEditFolders, onAction)
+                }
+                if (onEditFolder != null && LocalChatSwipes.current.editFoldersButton) {
+                    EditFoldersButton(onClick = { onEditFolder(null) }, enabled = enabled)
+                }
             }
         }
     }

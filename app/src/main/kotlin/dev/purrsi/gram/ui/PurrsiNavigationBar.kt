@@ -56,6 +56,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.R
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.animateColorProducer
 import dev.purrsi.gram.core.ui.component.floatingNavigationBarHeight
 import dev.purrsi.gram.core.ui.component.revealHorizontally
@@ -168,21 +169,23 @@ internal fun PurrsiNavigationBar(
 ) {
     val gap = MaterialTheme.spacing.small
     val buttonWidth = MaterialTheme.sizes.floatingNavigationBar
-    BoxWithConstraints(modifier.padding(horizontal = FloatingToolbarDefaults.ScreenOffset)) {
-        // The labels' room: the whole width, on every tab alike, so changing tabs never switches labels and
-        // icons. The New chat button no longer counts here (the Chats FAB floats above the bar): the pill moves
-        // aside for the Contacts button instead (see [PillAndButton]).
-        val showLabels = labelsFit(maxWidth)
-        PillAndButton(gap, buttonWidth) {
-            Surface(
-                shape = FloatingToolbarDefaults.ContainerShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
-            ) {
-                NavigationTabs(selected, onSelect, showLabels, accountMenu)
+    LeftToRightLayout {
+        BoxWithConstraints(modifier.padding(horizontal = FloatingToolbarDefaults.ScreenOffset)) {
+            // The labels' room: the whole width, on every tab alike, so changing tabs never switches labels and
+            // icons. The New chat button no longer counts here (the Chats FAB floats above the bar): the pill moves
+            // aside for the Contacts button instead (see [PillAndButton]).
+            val showLabels = labelsFit(maxWidth)
+            PillAndButton(gap, buttonWidth) {
+                Surface(
+                    shape = FloatingToolbarDefaults.ContainerShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
+                ) {
+                    NavigationTabs(selected, onSelect, showLabels, accountMenu)
+                }
+                newChat?.invoke()
             }
-            newChat?.invoke()
         }
     }
 }

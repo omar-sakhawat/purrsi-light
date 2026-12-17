@@ -6,8 +6,9 @@ import androidx.compose.ui.graphics.Color
 import dev.purrsi.gram.core.domain.model.Contrast
 
 /**
- * A category color (`docs/DESIGN_SYSTEM.md` §2.2): a light [container] and its [content] in a deep shade of the same
- * hue in light theme, the other way round in dark theme, e.g. the circle behind a settings row's icon and the icon.
+ * A row's icon colors (`docs/DESIGN_SYSTEM.md` §2.2): its [content] glyph on its [container]. Settings home's rows
+ * take Telegram 12.4's solid gradient squares ([SolidIconHue], white glyph on the hue's gradient); the pages above
+ * them a tonal pair, e.g. a destructive row's `errorContainer` circle.
  */
 @Immutable
 data class CategoryColors(
@@ -16,28 +17,42 @@ data class CategoryColors(
 )
 
 /**
- * The category hues, in the order a page's groups take them ([CategoryPalette.get] by index), so neighbours differ.
- * [cam16Hue] is the hue before harmonizing, [chroma] what its container asks for: as colorful as a tonal palette's key
- * color, teal less, as sRGB holds far more of it than of the others at the lightest tones and it would outshine them.
- * The content takes as much chroma as sRGB holds at its tone.
+ * The solid Settings icon hues, in the order Telegram 12.4's Settings rows take them (`IconBackgroundColors` in
+ * `org.telegram.ui.Components`): blue, orange, green, red, blue deep, blue alt, cyan, orange deep, purple, gray. Each
+ * is a vertical gradient, [top] to [bottom], behind a white glyph.
+ *
+ * Telegram's own values, as its source sets them (0xAARRGGBB); the purple and the gray are this app's additions for
+ * the rows Telegram has no hue for. White on these fills is below 3:1 in the lighter hues, as Telegram ships them
+ * (owner decision 2026-12-16: the exact colors, with no contrast rule for these badges — `ThemeContrastTest`).
  */
-enum class CategoryHue(
-    internal val cam16Hue: Double,
-    internal val chroma: Double = CATEGORY_CHROMA,
+enum class SolidIconHue(
+    private val topArgb: Long,
+    private val bottomArgb: Long,
 ) {
-    Pink(cam16Hue = 350.0),
-    Green(cam16Hue = 145.0),
-    Orange(cam16Hue = 55.0),
-    Blue(cam16Hue = 265.0),
-    Purple(cam16Hue = 305.0),
-    Teal(cam16Hue = 190.0, chroma = TEAL_CHROMA),
+    Blue(0xFF1CA5ED, 0xFF1488E1),
+    BlueAlt(0xFF1CA5ED, 0xFF1387E1),
+    BlueDeep(0xFF4F85F6, 0xFF3568E8),
+    Orange(0xFFF09F1B, 0xFFE18A11),
+    OrangeDeep(0xFFF28B31, 0xFFE26314),
+    Green(0xFF55CA47, 0xFF27B434),
+    Red(0xFFF45255, 0xFFDF3955),
+    Cyan(0xFF32C0CE, 0xFF1D9CC6),
+    Purple(0xFFC46EF4, 0xFF9F55DF),
+    Gray(0xFF8699AA, 0xFF6E8397),
+    ;
+
+    /** The gradient's color at the top of the square. */
+    val top: Color get() = Color(topArgb)
+
+    /** The gradient's color at the bottom of the square. */
+    val bottom: Color get() = Color(bottomArgb)
 }
 
 /**
- * The category colors of the theme in use (`docs/DESIGN_SYSTEM.md` §2.2, owner decisions 2026-11-18 and 2026-11-19):
- * each [CategoryHue] harmonized toward `primary`, as `online` is: a container at tone 90 in light theme and 80 in dark
- * theme and AMOLED black, bright in both, and its content at tone 30 in both (20 with high contrast) in the hue's full
- * chroma, so the icon reads as the deep shade of the circle's color rather than a grey.
+ * The tonal category palette (`docs/DESIGN_SYSTEM.md` §2.2, owner decision 2026-11-18): pairs that tell groups apart
+ * — a light [CategoryColors.container] and its deep [CategoryColors.content] in light theme, the other way round in
+ * dark theme. Since Telegram 12.4's Settings redesign (phase 5, 2026-12-16) nothing on screen reads it: Settings home's
+ * icons are [SolidIconHue] gradient squares. It is kept for the destructive row's badge.
  */
 @Immutable
 class CategoryPalette internal constructor(
@@ -46,14 +61,11 @@ class CategoryPalette internal constructor(
     /** How many category colors there are. */
     val size: Int get() = pairs.size
 
-    /** The colors of [hue]. */
-    operator fun get(hue: CategoryHue): CategoryColors = pairs[hue.ordinal]
-
-    /** The colors at [index] in [CategoryHue]'s order, from the start again after the last. */
+    /** The colors at [index], from the start again after the last. */
     operator fun get(index: Int): CategoryColors = pairs[index.mod(pairs.size)]
 }
 
-/** The [CategoryPalette] of [colorScheme], [dark] or not, at [contrast]. */
+/** The [CategoryPalette] of [colorScheme], [dark] or not, at [contrast]; harmonized toward `primary`. */
 internal fun categoryPalette(
     colorScheme: ColorScheme,
     dark: Boolean,
@@ -62,18 +74,23 @@ internal fun categoryPalette(
     val containerTone = if (dark) DARK_CONTAINER_TONE else LIGHT_CONTAINER_TONE
     val contentTone = if (contrast == Contrast.High) HIGH_CONTRAST_CONTENT_TONE else CONTENT_TONE
     return CategoryPalette(
-        CategoryHue.entries.map { hue ->
+        TONAL_HUES.map { hue ->
             CategoryColors(
-                container = harmonizedHueAtTone(hue.cam16Hue, hue.chroma, containerTone, colorScheme.primary),
-                content = harmonizedHueAtTone(hue.cam16Hue, FULL_CHROMA, contentTone, colorScheme.primary),
+                container = harmonizedHueAtTone(hue, CATEGORY_CHROMA, containerTone, colorScheme.primary),
+                content = harmonizedHueAtTone(hue, FULL_CHROMA, contentTone, colorScheme.primary),
             )
         },
     )
 }
 
+/**
+ * The tonal palette's hues (CAM16 hue): pink, green, orange, blue, purple, teal.
+ * Listed in the order used by a page's groups.
+ */
+private val TONAL_HUES = listOf(350.0, 145.0, 55.0, 265.0, 305.0, 190.0)
+
 // The chroma a hue's container asks for; sRGB caps it at the lightest tones.
 private const val CATEGORY_CHROMA = 40.0
-private const val TEAL_CHROMA = 24.0
 
 // More than sRGB holds at any tone, so the content takes all it can.
 private const val FULL_CHROMA = 150.0

@@ -19,7 +19,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import dev.purrsi.gram.core.ui.component.CallButtonMenu
@@ -38,6 +37,8 @@ internal fun ProfileTopBarActions(
     actions: ProfileActions,
     collapsed: Boolean,
     onEvent: (ProfileEvent) -> Unit,
+    onEditProfile: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
 ) {
     val calls = LocalCallStarter.current
     val callUserId = actions.callUserId
@@ -58,17 +59,32 @@ internal fun ProfileTopBarActions(
             }
         }
     }
-    if (actions.canStartSecretChat) MoreOptions(actions, onEvent)
+    val hasMoreOptions =
+        actions.canStartSecretChat || (actions.isSelf && (onEditProfile != null || onOpenSettings != null))
+    if (hasMoreOptions) {
+        MoreOptions(
+            actions,
+            onEvent,
+            onEditProfile = onEditProfile,
+            onOpenSettings = onOpenSettings,
+        )
+    }
 }
 
-/** "More options" (⋮) and its menu: "Secret chat", waiting while one is being started. */
+/** "More options" (⋮): "Secret chat" for another user, profile shortcuts for oneself. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MoreOptions(
     actions: ProfileActions,
     onEvent: (ProfileEvent) -> Unit,
+    onEditProfile: (() -> Unit)?,
+    onOpenSettings: (() -> Unit)?,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
+    val count =
+        (if (actions.canStartSecretChat) 1 else 0) +
+            (if (actions.isSelf && onEditProfile != null) 1 else 0) +
+            (if (actions.isSelf && onOpenSettings != null) 1 else 0)
     Box {
         IconButton(onClick = { open = true }, shapes = IconButtonDefaults.shapes()) {
             Icon(
@@ -77,17 +93,42 @@ private fun MoreOptions(
             )
         }
         DropdownMenuPopup(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = 1)) {
-                DropdownMenuItem(
-                    onClick = {
-                        open = false
-                        onEvent(ProfileEvent.StartSecretChat)
-                    },
-                    text = { Text(stringResource(R.string.profile_action_secret_chat)) },
-                    leadingIcon = { Icon(painterResource(UiR.drawable.ic_lock), contentDescription = null) },
-                    enabled = !actions.isStartingSecretChat,
-                    shape = MenuDefaults.itemShape(0, 1).shape,
-                )
+            DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = count)) {
+                var index = 0
+                if (actions.canStartSecretChat) {
+                    DropdownMenuItem(
+                        onClick = {
+                            open = false
+                            onEvent(ProfileEvent.StartSecretChat)
+                        },
+                        text = { Text(stringResource(R.string.profile_action_secret_chat)) },
+                        leadingIcon = { Icon(painterResource(UiR.drawable.ic_lock), contentDescription = null) },
+                        enabled = !actions.isStartingSecretChat,
+                        shape = MenuDefaults.itemShape(index++, count).shape,
+                    )
+                }
+                if (actions.isSelf && onEditProfile != null) {
+                    DropdownMenuItem(
+                        onClick = {
+                            open = false
+                            onEditProfile()
+                        },
+                        text = { Text(stringResource(R.string.profile_action_edit_info)) },
+                        leadingIcon = { Icon(painterResource(UiR.drawable.ic_edit), contentDescription = null) },
+                        shape = MenuDefaults.itemShape(index++, count).shape,
+                    )
+                }
+                if (actions.isSelf && onOpenSettings != null) {
+                    DropdownMenuItem(
+                        onClick = {
+                            open = false
+                            onOpenSettings()
+                        },
+                        text = { Text(stringResource(R.string.profile_action_settings)) },
+                        leadingIcon = { Icon(painterResource(UiR.drawable.ic_settings), contentDescription = null) },
+                        shape = MenuDefaults.itemShape(index, count).shape,
+                    )
+                }
             }
         }
     }

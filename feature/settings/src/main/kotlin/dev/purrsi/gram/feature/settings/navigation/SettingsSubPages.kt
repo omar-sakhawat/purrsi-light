@@ -5,7 +5,6 @@ import dev.purrsi.gram.core.domain.model.PrivacySetting
 import dev.purrsi.gram.core.navigation.AutoDeleteRoute
 import dev.purrsi.gram.core.navigation.AutoDownloadRoute
 import dev.purrsi.gram.core.navigation.BlockedUsersRoute
-import dev.purrsi.gram.core.navigation.ChatAppearanceRoute
 import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
 import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
@@ -40,7 +39,6 @@ internal val SettingsSubPage.route: Any
     get() =
         when (this) {
             SettingsSubPage.ColorTheme -> ColorThemeRoute
-            SettingsSubPage.ChatAppearance -> ChatAppearanceRoute
             SettingsSubPage.ChatWallpaper -> WallpaperRoute
             SettingsSubPage.DoubleTapReaction -> QuickReactionRoute
             SettingsSubPage.SwipeActions -> SwipeActionsRoute

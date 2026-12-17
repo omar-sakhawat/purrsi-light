@@ -96,7 +96,7 @@ class AccountCardScreenshotTest {
                         Modifier
                             .background(settingsPageColor())
                             .padding(MaterialTheme.spacing.large),
-                    ) { AccountCard(account, onQrCode = {}, switcher = null) }
+                    ) { AccountCard(account) }
                 }
             }
         }

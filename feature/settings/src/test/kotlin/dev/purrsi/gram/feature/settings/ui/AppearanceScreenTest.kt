@@ -7,6 +7,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
@@ -25,8 +26,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import dev.purrsi.gram.core.domain.model.AccountWallpapers
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
+import dev.purrsi.gram.core.domain.model.BubbleCorners
 import dev.purrsi.gram.core.domain.model.ChatAppearance
 import dev.purrsi.gram.core.domain.model.ChatHeaderStyle
 import dev.purrsi.gram.core.domain.model.ChatWallpaper
@@ -66,7 +69,6 @@ class AppearanceScreenTest {
 
     private val events = mutableListOf<AppearanceEvent>()
     private var themeOpened = 0
-    private var chatAppearanceOpened = 0
     private var wallpaperOpened = 0
     private val performedHaptics = mutableListOf<HapticFeedbackType>()
     private val haptics =
@@ -99,7 +101,6 @@ class AppearanceScreenTest {
                         pages =
                             AppearancePages(
                                 onOpenColorTheme = { themeOpened++ },
-                                onOpenChatAppearance = { chatAppearanceOpened++ },
                                 onOpenWallpaper = { wallpaperOpened++ },
                             ),
                         wallpaperSchemes = wallpaperSchemes,
@@ -157,7 +158,7 @@ class AppearanceScreenTest {
     fun `choosing another theme mode saves it with a segment tick`() {
         setScreen()
 
-        node(R.string.settings_theme_light).performClick()
+        node(R.string.settings_theme_light).performScrollTo().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetThemeMode(ThemeMode.Light)), events)
         assertEquals(listOf(HapticFeedbackType.SegmentTick), performedHaptics)
@@ -167,7 +168,7 @@ class AppearanceScreenTest {
     fun `the AMOLED row toggles AMOLED black with a toggle-on haptic`() {
         setScreen()
 
-        switchRow(R.string.settings_amoled).assertIsOff().performClick()
+        switchRow(R.string.settings_amoled).performScrollTo().assertIsOff().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetAmoled(true)), events)
         assertEquals(listOf(HapticFeedbackType.ToggleOn), performedHaptics)
@@ -260,18 +261,34 @@ class AppearanceScreenTest {
     }
 
     @Test
-    fun `the Chat appearance row sums up the text size and corners, leaving the wallpaper to its own row`() {
-        setScreen(AppearanceSettings(chat = ChatAppearance(textScale = 1.2f, wallpaper = ChatWallpaper.Primary)))
-        val row = hasText(string(R.string.settings_chat_appearance))
+    fun `the message text size slider names its step and moves through the steps`() {
+        setScreen(AppearanceSettings(chat = ChatAppearance(textScale = 1.2f)))
 
-        composeRule.onNode(row and hasText("120% text", substring = true)).performScrollTo().assertExists()
         composeRule
-            .onNode(row and hasText(string(R.string.settings_chat_wallpaper_primary), substring = true))
-            .assertDoesNotExist()
-        node(R.string.settings_chat_appearance).performScrollTo().performClick()
+            .onNodeWithContentDescription(string(R.string.settings_chat_text_size))
+            .performScrollTo()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "120%"))
+            // The last step: 130%.
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(LAST_TEXT_STEP) }
 
-        assertEquals(1, chatAppearanceOpened)
-        assertTrue(events.isEmpty())
+        assertEquals(listOf(AppearanceEvent.SetTextScale(ChatAppearance.MAX_TEXT_SCALE)), events)
+    }
+
+    @Test
+    fun `the bubble corners slider names its step and saves the corner it reaches`() {
+        setScreen(AppearanceSettings(chat = ChatAppearance(bubbleCorners = BubbleCorners.Large)))
+
+        composeRule
+            .onNodeWithContentDescription(string(R.string.settings_chat_bubble_corners))
+            .performScrollTo()
+            .assert(
+                SemanticsMatcher.expectValue(
+                    SemanticsProperties.StateDescription,
+                    string(R.string.settings_chat_corners_large),
+                ),
+            ).performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+
+        assertEquals(listOf(AppearanceEvent.SetBubbleCorners(BubbleCorners.Medium)), events)
     }
 
     @Test
@@ -286,7 +303,6 @@ class AppearanceScreenTest {
             .performClick()
 
         assertEquals(1, wallpaperOpened)
-        assertEquals(0, chatAppearanceOpened)
         assertTrue(events.isEmpty())
     }
 
@@ -306,7 +322,7 @@ class AppearanceScreenTest {
     fun `choosing a contrast level saves it`() {
         setScreen()
 
-        node(R.string.settings_contrast_high).assertIsEnabled().performClick()
+        node(R.string.settings_contrast_high).performScrollTo().assertIsEnabled().performClick()
 
         assertEquals(listOf(AppearanceEvent.SetContrast(Contrast.High)), events)
     }
@@ -365,13 +381,13 @@ class AppearanceScreenTest {
     }
 
     @Test
-    fun `the page holds only looks, with the text size on Chat appearance and the folder tabs on Chat folders`() {
+    fun `the page keeps chat appearance controls and leaves chat behavior and folder tabs elsewhere`() {
         setScreen()
 
+        node(R.string.settings_chat_text_size).performScrollTo().assertExists()
         node(R.string.settings_chat_type_icons).performScrollTo().assertExists()
         node(R.string.settings_group_bubbles).performScrollTo().assertExists()
         for (moved in listOf(
-            R.string.settings_chat_text_size,
             R.string.settings_double_tap,
             R.string.settings_snippets,
             R.string.settings_enter_sends_hardware,
@@ -389,5 +405,8 @@ class AppearanceScreenTest {
 
     private companion object {
         val PHOTO = Wallpaper.Photo(1, WallpaperImage(FileRef(10, 0)), isBlurred = false)
+
+        /** The index of 130% among 75%, 80%, …, 130%. */
+        const val LAST_TEXT_STEP = 11f
     }
 }

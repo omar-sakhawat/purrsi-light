@@ -9,6 +9,8 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.model.AccountWallpapers
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
+import dev.purrsi.gram.core.domain.model.BubbleCorners
+import dev.purrsi.gram.core.domain.model.ChatAppearance
 import dev.purrsi.gram.core.domain.model.ChatHeaderStyle
 import dev.purrsi.gram.core.domain.model.ColorSource
 import dev.purrsi.gram.core.domain.model.Contrast
@@ -88,6 +90,18 @@ sealed interface AppearanceEvent {
         val show: Boolean,
     ) : AppearanceEvent
 
+    /**
+     * Message text's scale, put on its nearest step (moved into Chat Settings from the Chat appearance page, phase 5).
+     */
+    data class SetTextScale(
+        val scale: Float,
+    ) : AppearanceEvent
+
+    /** How round the bubbles' corners are (moved into Chat Settings, phase 5). */
+    data class SetBubbleCorners(
+        val corners: BubbleCorners,
+    ) : AppearanceEvent
+
     /** "Reset": the look's settings back to their defaults ([AppearanceSettings]'s). */
     data object Reset : AppearanceEvent
 
@@ -144,16 +158,53 @@ class AppearanceViewModel
         /** Saves an [event] that changes how the app looks, or answers null for one that does not. */
         private suspend fun saveLook(event: AppearanceEvent): Outcome<Unit>? =
             when (event) {
-                AppearanceEvent.Reset -> reset()
-                AppearanceEvent.UndoReset -> beforeReset?.let { apply(it) }.also { beforeReset = null }
-                is AppearanceEvent.SetThemeMode -> appearanceRepository.setThemeMode(event.themeMode)
-                is AppearanceEvent.SetAmoled -> appearanceRepository.setAmoled(event.enabled)
-                is AppearanceEvent.SetContrast -> appearanceRepository.setContrast(event.contrast)
-                is AppearanceEvent.SetGroupBubbles -> appearanceRepository.setGroupBubbles(event.bubbles)
-                is AppearanceEvent.SetChatHeaderStyle -> appearanceRepository.setChatHeaderStyle(event.style)
-                is AppearanceEvent.SetShouts -> appearanceRepository.setShouts(event.show)
-                is AppearanceEvent.SetColorTheme -> saveColorTheme(event.option)
-                else -> null
+                AppearanceEvent.Reset -> {
+                    reset()
+                }
+
+                AppearanceEvent.UndoReset -> {
+                    beforeReset?.let { apply(it) }.also { beforeReset = null }
+                }
+
+                is AppearanceEvent.SetThemeMode -> {
+                    appearanceRepository.setThemeMode(event.themeMode)
+                }
+
+                is AppearanceEvent.SetAmoled -> {
+                    appearanceRepository.setAmoled(event.enabled)
+                }
+
+                is AppearanceEvent.SetContrast -> {
+                    appearanceRepository.setContrast(event.contrast)
+                }
+
+                is AppearanceEvent.SetGroupBubbles -> {
+                    appearanceRepository.setGroupBubbles(event.bubbles)
+                }
+
+                is AppearanceEvent.SetChatHeaderStyle -> {
+                    appearanceRepository.setChatHeaderStyle(event.style)
+                }
+
+                is AppearanceEvent.SetShouts -> {
+                    appearanceRepository.setShouts(event.show)
+                }
+
+                is AppearanceEvent.SetTextScale -> {
+                    appearanceRepository.setChatTextScale(ChatAppearance.textScaleOf(event.scale))
+                }
+
+                is AppearanceEvent.SetBubbleCorners -> {
+                    appearanceRepository.setBubbleCorners(event.corners)
+                }
+
+                is AppearanceEvent.SetColorTheme -> {
+                    saveColorTheme(event.option)
+                }
+
+                else -> {
+                    null
+                }
             }
 
         private suspend fun saveColorTheme(option: ColorThemeOption): Outcome<Unit> =

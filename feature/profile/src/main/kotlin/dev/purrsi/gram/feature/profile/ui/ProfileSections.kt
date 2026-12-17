@@ -1,10 +1,8 @@
 package dev.purrsi.gram.feature.profile.ui
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
@@ -38,6 +36,7 @@ import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.style.TextAlign
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.ui.component.CallButtonMenu
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.LocalCallStarter
 import dev.purrsi.gram.core.ui.link.rememberAppLinkListener
 import dev.purrsi.gram.core.ui.text.bidiIsolated
@@ -63,12 +62,42 @@ import dev.purrsi.gram.core.ui.R as UiR
  * or `ToggleOff` haptic. Pills that do not apply are left out; a deleted account's one pill is "Delete chat", which
  * asks first.
  */
+@Suppress("LongMethod", "CyclomaticComplexMethod") // A single action row maps the profile's available actions.
 @Composable
 internal fun ProfileActionsRow(
     actions: ProfileActions,
     onEvent: (ProfileEvent) -> Unit,
     modifier: Modifier = Modifier,
+    onSetProfilePhoto: (() -> Unit)? = null,
+    onEditProfile: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
 ) {
+    if (actions.isSelf) {
+        LeftToRightLayout {
+            ActionPillRow(modifier) {
+                ActionPill(
+                    icon = UiR.drawable.ic_photo_camera_filled,
+                    label = stringResource(R.string.profile_action_set_photo),
+                    onClick = onSetProfilePhoto ?: {},
+                    enabled = onSetProfilePhoto != null,
+                )
+                ActionPill(
+                    icon = UiR.drawable.ic_edit,
+                    label = stringResource(R.string.profile_action_edit_info),
+                    onClick = onEditProfile ?: {},
+                    enabled = onEditProfile != null,
+                )
+                ActionPill(
+                    icon = UiR.drawable.ic_settings,
+                    label = stringResource(R.string.profile_action_settings),
+                    onClick = onOpenSettings ?: {},
+                    enabled = onOpenSettings != null,
+                )
+            }
+        }
+        return
+    }
+
     val haptics = LocalHapticFeedback.current
     val isMuted = actions.isMuted
     val calls = LocalCallStarter.current
@@ -308,7 +337,7 @@ private fun UsernameRow(
     ) {
         Text(
             stringResource(R.string.profile_username_value, username),
-            style = MaterialTheme.typography.bodyLarge.userContent,
+            style = MaterialTheme.typography.bodyLarge.numericContent,
         )
     }
 }

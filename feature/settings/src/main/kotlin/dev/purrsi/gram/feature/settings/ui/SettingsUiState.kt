@@ -109,7 +109,6 @@ enum class SettingsSubPage(
     val parent: SettingsPage,
 ) {
     ColorTheme(SettingsPage.Appearance),
-    ChatAppearance(SettingsPage.Appearance),
     ChatWallpaper(SettingsPage.Appearance),
     DoubleTapReaction(SettingsPage.Chats),
     SwipeActions(SettingsPage.Chats),

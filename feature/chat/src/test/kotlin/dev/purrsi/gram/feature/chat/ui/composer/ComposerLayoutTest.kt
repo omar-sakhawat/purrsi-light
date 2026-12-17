@@ -138,10 +138,10 @@ class ComposerLayoutTest {
     }
 
     @Test
-    fun `right to left, the emoji button is on the right and the attach button on the left`() {
+    fun `chrome stays left to right in a right to left locale`() {
         setComposer(direction = LayoutDirection.Rtl)
 
-        assertTrue(centreX(R.string.panel_open) > centreX(R.string.attach))
+        assertTrue(centreX(R.string.panel_open) < centreX(R.string.attach))
     }
 
     private fun centreX(

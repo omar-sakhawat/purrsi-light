@@ -26,7 +26,7 @@ import dev.purrsi.gram.core.domain.model.Document
 import dev.purrsi.gram.core.domain.model.FileState
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.isViewableImage
-import dev.purrsi.gram.core.ui.text.userContent
+import dev.purrsi.gram.core.ui.text.numericContent
 import dev.purrsi.gram.core.ui.theme.BubbleColors
 import dev.purrsi.gram.core.ui.theme.purrsiColors
 import dev.purrsi.gram.core.ui.theme.spacing
@@ -95,7 +95,7 @@ internal fun MessageDocument(
                 color = colors.content,
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
-                style = MaterialTheme.typography.titleSmall.userContent,
+                style = MaterialTheme.typography.titleSmall.numericContent,
             )
             Text(
                 text =

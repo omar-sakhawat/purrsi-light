@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -54,6 +55,10 @@ class ProfileScreenTest {
     private val opened = mutableListOf<String>()
     private var editedContacts = 0
     private var wallpapersOpened = 0
+    private var photoEditorOpened = 0
+    private var profileEditorOpened = 0
+    private var settingsOpened = 0
+    private var qrOpened = 0
 
     private fun setScreen(
         state: ProfileUiState = ProfilePreviewData.content,
@@ -84,6 +89,10 @@ class ProfileScreenTest {
                         stories = stories,
                         profileMusic = profileMusic,
                         onChatWallpaper = if (withChatWallpaper) ({ wallpapersOpened++ }) else null,
+                        onSetProfilePhoto = { photoEditorOpened++ },
+                        onEditProfile = { profileEditorOpened++ },
+                        onOpenSettings = { settingsOpened++ },
+                        onOpenQrCode = { qrOpened++ },
                         notes = notes,
                     )
                 }
@@ -106,6 +115,41 @@ class ProfileScreenTest {
         assertFalse(hasLocalNotes(ProfilePreviewData.withNote))
         assertFalse(hasLocalNotes(ProfilePreviewData.content.copy(actions = ProfileActions(isSelf = true))))
         assertFalse(hasLocalNotes(ProfilePreviewData.deleted))
+    }
+
+    @Test
+    fun `own profile routes its photo, edit, settings, and QR actions`() {
+        val self =
+            ProfilePreviewData.content.copy(
+                info = ProfilePreviewData.content.info.copy(personalChannel = PersonalChannel(42L, "BOSS TEAM")),
+                actions = ProfilePreviewData.content.actions.copy(isSelf = true),
+            )
+        setScreen(state = self)
+
+        composeRule.onNodeWithText(string(R.string.profile_action_set_photo)).performScrollTo().performClick()
+        composeRule.onNodeWithText(string(R.string.profile_action_edit_info)).performScrollTo().performClick()
+        composeRule.onNodeWithText(string(R.string.profile_action_settings)).performScrollTo().performClick()
+        composeRule
+            .onNode(hasClickAction() and hasContentDescription(string(R.string.profile_open_qr_code)))
+            .performClick()
+        composeRule
+            .onNode(hasClickAction() and hasContentDescription(string(R.string.profile_action_set_photo)))
+            .performClick()
+        composeRule.onNodeWithText("BOSS TEAM").performScrollTo().performClick()
+        scrollTo(string(R.string.profile_posts_empty_title))
+        composeRule.onNodeWithText(string(R.string.profile_posts_empty_title)).assertIsDisplayed()
+        scrollTo(string(R.string.profile_posts_archived))
+        composeRule.onNodeWithText(string(R.string.profile_posts_archived)).assertIsDisplayed()
+        scrollTo(string(R.string.profile_posts_tab))
+        composeRule.onNodeWithText(string(R.string.profile_posts_tab)).assertIsDisplayed()
+        scrollTo(string(R.string.profile_posts_add))
+        composeRule.onNodeWithText(string(R.string.profile_posts_add)).assertIsNotEnabled()
+
+        assertEquals(2, photoEditorOpened)
+        assertEquals(1, profileEditorOpened)
+        assertEquals(1, settingsOpened)
+        assertEquals(1, qrOpened)
+        assertTrue(ProfileEvent.OpenPersonalChannel(42L) in events)
     }
 
     private fun string(

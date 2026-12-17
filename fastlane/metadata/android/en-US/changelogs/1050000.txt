@@ -1,0 +1,1 @@
+Redesigned Settings and Appearance toward Telegram 12.4, with a refined RTL layout. The signed-in profile now includes account actions, information rows, a personal-channel card, and post/archive empty states. Post creation is not available yet.

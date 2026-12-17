@@ -42,6 +42,10 @@ fun NavGraphBuilder.profileScreen(
     profileMusic: ProfileMusicSlot? = null,
     onChatDeleted: (() -> Unit)? = null,
     onOpenMiniApp: ((MiniAppRoute) -> Unit)? = null,
+    onSetProfilePhoto: (() -> Unit)? = null,
+    onEditProfile: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
+    onOpenQrCode: (() -> Unit)? = null,
 ) {
     composable<ProfileRoute> { entry ->
         val userId = entry.toRoute<ProfileRoute>().userId
@@ -61,6 +65,10 @@ fun NavGraphBuilder.profileScreen(
                 profileMusic = profileMusic,
                 onChatDeleted = onChatDeleted,
                 onOpenMiniApp = onOpenMiniApp,
+                onSetProfilePhoto = onSetProfilePhoto,
+                onEditProfile = onEditProfile,
+                onOpenSettings = onOpenSettings,
+                onOpenQrCode = onOpenQrCode,
             )
         }
     }
@@ -82,6 +90,10 @@ fun NavGraphBuilder.profileScreen(
                 profileMusic = profileMusic,
                 onChatDeleted = onChatDeleted,
                 onOpenMiniApp = onOpenMiniApp,
+                onSetProfilePhoto = onSetProfilePhoto,
+                onEditProfile = onEditProfile,
+                onOpenSettings = onOpenSettings,
+                onOpenQrCode = onOpenQrCode,
             )
         }
     }
