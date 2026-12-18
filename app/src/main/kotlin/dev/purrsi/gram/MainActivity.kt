@@ -181,6 +181,11 @@ class MainActivity : ComponentActivity() {
         powerSaving.inEffect.map { !it.noAutoplay && !gifsOff }
     }
 
+    /** Whether power saving asks for calmer interface motion ([LocalPowerSavingReducedMotion]). */
+    private val reducedMotion by lazy {
+        powerSaving.inEffect.map { it.reduceInterfaceMotion }
+    }
+
     /** What the call buttons call through ([LocalCallStarter]): `feature:calls`' call screen. */
     @Inject
     lateinit var calls: Calls
@@ -446,9 +451,7 @@ class MainActivity : ComponentActivity() {
             val background = MaterialTheme.colorScheme.background
             LaunchedEffect(background) { window.setBackgroundDrawable(background.toArgb().toDrawable()) }
             val gifsMove by autoplay.collectAsStateWithLifecycle(initialValue = false)
-            val powerSavingMotion by powerSaving.inEffect
-                .map { it.reduceInterfaceMotion }
-                .collectAsStateWithLifecycle(initialValue = false)
+            val powerSavingMotion by reducedMotion.collectAsStateWithLifecycle(initialValue = false)
             CompositionLocalProvider(
                 LocalAutoplay provides gifsMove,
                 LocalPowerSavingReducedMotion provides powerSavingMotion,
