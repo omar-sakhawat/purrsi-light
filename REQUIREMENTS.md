@@ -37,7 +37,7 @@ apps or design.)
 | Item | Decision |
 |---|---|
 | App name | **Purrsi** |
-| Repository | `purrsi-android` |
+| Repository | [`omar-sakhawat/purrsi-light`](https://github.com/omar-sakhawat/purrsi-light) |
 | `applicationId` | `dev.purrsi.gram` (debug builds: `dev.purrsi.gram.debug`) |
 | Kotlin package root | `dev.purrsi.gram` |
 | License | **GPL-3.0-or-later** with an additional permission (GPL §7) to combine Purrsi with Google's Play services and Firebase libraries for the `gms` flavor (`LICENSE-EXCEPTION.md`, owner decision 2026-10-21, `docs/adr/0010-gpl-additional-permission-for-play-services.md`); TDLib is Boost 1.0 |
@@ -53,7 +53,7 @@ apps or design.)
 |---|---|---|
 | `minSdk` | 26 (Android 8.0) | Notification channels, adaptive icons, modern APIs; ~97% coverage |
 | `targetSdk` | 36 (Android 16) or the latest Play requirement | Play requires targeting recent APIs; edge-to-edge is enforced from 35 |
-| `compileSdk` | 37 | Required by the libraries: Compose 1.12 (`ui`, `foundation`), material3 1.5.0-beta02 and navigation-compose 2.10.2 declare `minCompileSdk=37` in their AAR metadata (checked 2026-10-20); compiling against a newer SDK does not change runtime behaviour |
+| `compileSdk` | 37 | Required by the pinned AndroidX/Compose AAR metadata; compiling against a newer SDK does not change runtime behaviour |
 | ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` (+ universal APK) | x86 32-bit dropped |
 | 16 KB page size | Required — 64-bit TDLib native libs must be built 16 KB-aligned (NDK r28+) | Play requirement for apps targeting Android 15+ |
 | Language | Kotlin 2.x, Compose compiler plugin | |
