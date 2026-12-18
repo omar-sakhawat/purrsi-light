@@ -16,11 +16,12 @@ internal fun syntheticWebm(
                 video,
         )
     val tracks = element(0x1654AE6B, track)
-    val frames = ByteArray(0).let {
-        (0 until frameCount).fold(it) { content, index ->
-            content + if (transparent) transparentBlock(index) else simpleBlock(index)
+    val frames =
+        ByteArray(0).let {
+            (0 until frameCount).fold(it) { content, index ->
+                content + if (transparent) transparentBlock(index) else simpleBlock(index)
+            }
         }
-    }
     val cluster = element(0x1F43B675, element(0xE7, uint(0)) + frames)
     val header = element(0x1A45DFA3, byteArrayOf())
     return header + element(0x18538067, info + tracks + cluster)
@@ -38,8 +39,7 @@ private fun transparentBlock(index: Int): ByteArray {
     return element(0xA0, block + reference + additions)
 }
 
-private fun blockPayload(index: Int): ByteArray =
-    byteArrayOf(0x81.toByte(), (index shr 8).toByte(), index.toByte())
+private fun blockPayload(index: Int): ByteArray = byteArrayOf(0x81.toByte(), (index shr 8).toByte(), index.toByte())
 
 private fun vp9Frame(index: Int): ByteArray = byteArrayOf(0x80.toByte(), index.toByte())
 

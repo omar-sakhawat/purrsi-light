@@ -123,9 +123,13 @@ class PurrsiNavigationBarTest {
         val bar = navigationBarBounds()
         val root = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
         assertEquals(root.width, bar.width, 1f)
-        val tabWidths = TopLevelDestination.entries.map { destination ->
-            composeRule.onNodeWithTag("nav_${destination.name.lowercase()}").fetchSemanticsNode().boundsInRoot.width
-        }
+        val tabWidths =
+            TopLevelDestination.entries.map { destination ->
+                composeRule
+                    .onNodeWithTag("nav_${destination.name.lowercase()}")
+                    .fetchSemanticsNode()
+                    .boundsInRoot.width
+            }
         assertTrue("Uneven tab widths: $tabWidths", tabWidths.max() - tabWidths.min() < 1f)
     }
 

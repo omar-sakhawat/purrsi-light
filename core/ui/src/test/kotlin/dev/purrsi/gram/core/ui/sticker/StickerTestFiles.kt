@@ -21,7 +21,8 @@ internal fun pulseTgs(directory: File): File =
         GZIPOutputStream(outputStream()).use { it.write(PULSE_JSON.toByteArray()) }
     }
 
-private const val PULSE_JSON = """
+private const val PULSE_JSON =
+    """
 {
   "v": "5.7.0",
   "fr": 60,
@@ -315,7 +316,7 @@ private const val PULSE_JSON = """
     }
   ]
 }
-""".trimIndent()
+    """.trimIndent()
 
 /** Files whose state the test sets ([state]), one for every id; records downloads. */
 internal class FakeStickerFiles : FileRepository {
