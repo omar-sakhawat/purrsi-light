@@ -22,9 +22,7 @@ class StickerFileDecoderTest {
     fun `sends WebM files to the video decoder and the others to the animated one`() {
         val webm =
             File(folder.root, "sticker.webm").apply {
-                writeBytes(
-                    requireNotNull(StickerFileDecoderTest::class.java.getResource("/sticker/opaque.webm")).readBytes(),
-                )
+                writeBytes(syntheticWebm())
             }
         val tgs = pulseTgs(folder.root)
         val short = File(folder.root, "short").apply { writeBytes(byteArrayOf(0x1A, 0x45)) }

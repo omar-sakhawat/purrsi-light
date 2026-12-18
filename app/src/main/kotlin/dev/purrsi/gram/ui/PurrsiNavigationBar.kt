@@ -28,10 +28,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
-import dev.purrsi.gram.core.ui.trace.CloseChatTrace
-import dev.purrsi.gram.navigation.TopLevelDestination
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
+import dev.purrsi.gram.core.ui.trace.CloseChatTrace
+import dev.purrsi.gram.navigation.TopLevelDestination
 import kotlinx.coroutines.launch
 
 /**
