@@ -156,11 +156,12 @@ class DemoTdlibClient internal constructor(
             val source = File(input.path)
             if (!source.isFile || source.canonicalPath.startsWith(sent.canonicalPath)) return@walk
             val copy = sent.resolve(UUID.randomUUID().toString()).resolve(source.name)
-            runCatching {
-                copy.parentFile?.mkdirs()
-                source.copyTo(copy)
-                input.path = copy.path
-            }
+            val _ =
+                runCatching {
+                    copy.parentFile?.mkdirs()
+                    source.copyTo(copy)
+                    input.path = copy.path
+                }
         }
     }
 
@@ -207,7 +208,9 @@ class DemoTdlibClient internal constructor(
         val target = directory.resolve(file.fileName)
         val written =
             withContext(io) {
-                if (download && !target.isFile) runCatching { fileWriter.write(file, target) }
+                if (download && !target.isFile) {
+                    val _ = runCatching { fileWriter.write(file, target) }
+                }
                 target.isFile
             }
         val state = DemoFiles.state(file, target.takeIf { written })
