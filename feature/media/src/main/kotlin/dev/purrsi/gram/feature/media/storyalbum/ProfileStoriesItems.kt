@@ -174,7 +174,7 @@ internal fun LazyGridScope.profileStories(
                 fullSpan(
                     NEW_ALBUM,
                     motion,
-                ) { newAlbumButton(actions.onNewAlbum, Modifier.padding(horizontal = margin)) }
+                ) { NewAlbumButton(actions.onNewAlbum, Modifier.padding(horizontal = margin)) }
             }
             if (state.albums.isNotEmpty()) {
                 fullSpan(ALBUMS, motion) {
@@ -328,7 +328,7 @@ private fun StoryModeTab(
 }
 
 @Composable
-private fun newAlbumButton(
+private fun NewAlbumButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
