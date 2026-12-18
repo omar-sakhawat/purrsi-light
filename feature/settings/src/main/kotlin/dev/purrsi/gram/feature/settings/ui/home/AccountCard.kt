@@ -48,8 +48,8 @@ import dev.purrsi.gram.core.ui.R as UiR
  * name under it as a heading, and the phone number with the username in one line beneath, as "+888 992 911 • @alice"
  * reads, the number masked with the eye button that shows it on this screen (while "Hide phone numbers" is on it stays
  * masked, without the button). In the demo a "Demo" label stands in the number's place, and a Telegram Premium
- * subscriber's line says "Premium" below the number. "Edit profile" is the home's first row; the QR code is the top
- * bar's button and the other accounts the card below ([AccountsCard]).
+ * subscriber's line says "Premium" below the number. "Edit profile" is the home's first row; the QR code is on the
+ * Profile tab and the other accounts are in the card below ([AccountsCard]).
  */
 @Composable
 internal fun AccountCard(

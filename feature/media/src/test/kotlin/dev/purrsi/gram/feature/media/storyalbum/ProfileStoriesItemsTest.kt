@@ -49,7 +49,7 @@ class ProfileStoriesItemsTest {
     private val events = mutableListOf<ProfileStoriesEvent>()
     private val opened = mutableListOf<String>()
     private val actions =
-        ProfileStoriesActions({ events += it }, { opened += "story $it" }, { opened += "album $it" })
+        ProfileStoriesActions({ events += it }, { storyId, _ -> opened += "story $storyId" }, { opened += "album $it" })
 
     private fun setTab(state: ProfileStoriesUiState) =
         composeRule.setContent { PurrsiTheme(dynamicColor = false) { ProfileStoriesGrid(state, actions) } }
@@ -72,7 +72,7 @@ class ProfileStoriesItemsTest {
             PurrsiTheme(dynamicColor = false) {
                 ProfileStoriesGrid(
                     StoryAlbumPreviewData.profileStories.copy(canCreateAlbum = true),
-                    ProfileStoriesActions({}, {}, {}, onNewAlbum = { newAlbum++ }),
+                    ProfileStoriesActions({}, { _, _ -> }, {}, onNewAlbum = { newAlbum++ }),
                 )
             }
         }
@@ -81,6 +81,20 @@ class ProfileStoriesItemsTest {
 
         assertEquals(1, newAlbum)
         composeRule.assertAccessible()
+    }
+
+    @Test
+    fun `self profile can switch to archived stories`() {
+        var selected: Boolean? = null
+        composeRule.setContent {
+            PurrsiTheme(dynamicColor = false) {
+                ProfileStoriesGrid(ProfileStoriesUiState.Empty, isSelf = true, onSelectArchived = { selected = it })
+            }
+        }
+
+        composeRule.onNodeWithText("Archived Stories").performClick()
+
+        assertEquals(true, selected)
     }
 
     @Test

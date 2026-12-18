@@ -53,12 +53,18 @@ class ProfileStoriesViewModel internal constructor(
     val uiState: StateFlow<ProfileStoriesUiState> = state.asStateFlow()
 
     private var chatId: Long? = null
+    private var archived = false
+    private var requestGeneration = 0
 
-    /** Reads chat [chatId]'s albums and first stories, once per chat. */
-    fun start(chatId: Long) {
-        if (this.chatId == chatId) return
+    /** Reads the selected profile-story list once per chat and mode. */
+    fun start(
+        chatId: Long,
+        archived: Boolean = false,
+    ) {
+        if (this.chatId == chatId && this.archived == archived) return
         this.chatId = chatId
-        load(chatId)
+        this.archived = archived
+        load(chatId, archived = archived)
     }
 
     fun onEvent(event: ProfileStoriesEvent) {
@@ -87,12 +93,20 @@ class ProfileStoriesViewModel internal constructor(
     private fun load(
         chatId: Long,
         quietly: Boolean = false,
+        archived: Boolean = this.archived,
     ) {
+        val generation = ++requestGeneration
         if (!quietly) state.value = ProfileStoriesUiState.Loading
         viewModelScope.launch {
             coroutineScope {
-                val tiles = async { albumTiles(chatId) }
-                val page = albums.profileStories(chatId, fromStoryId = 0, limit = PAGE_SIZE)
+                val tiles = async { if (archived) persistentListOf<StoryAlbumTile>() else albumTiles(chatId) }
+                val page =
+                    if (archived) {
+                        albums.archivedStories(chatId, fromStoryId = 0, limit = PAGE_SIZE)
+                    } else {
+                        albums.profileStories(chatId, fromStoryId = 0, limit = PAGE_SIZE)
+                    }
+                if (generation != requestGeneration) return@coroutineScope
                 state.value =
                     when (page) {
                         is Outcome.Failure -> {
@@ -109,7 +123,8 @@ class ProfileStoriesViewModel internal constructor(
                                     stories = mapped(page.value.stories),
                                     totalCount = page.value.totalCount,
                                     // A private chat's id is its user's: the user's own profile.
-                                    canCreateAlbum = users.myUserId.value == chatId && page.value.stories.isNotEmpty(),
+                                    canCreateAlbum =
+                                        !archived && users.myUserId.value == chatId && page.value.stories.isNotEmpty(),
                                 )
                             }
                         }
@@ -138,13 +153,21 @@ class ProfileStoriesViewModel internal constructor(
         chatId: Long,
         retry: Boolean = false,
     ) {
+        val generation = requestGeneration
+        val archivedMode = archived
         val content = state.value as? ProfileStoriesUiState.Content ?: return
         val waiting = content.moreError != null && !retry
         if (content.loadingMore || content.endReached || waiting) return
         state.value = content.copy(loadingMore = true, moreError = null)
         viewModelScope.launch {
             val after = content.stories.lastOrNull()?.id ?: 0
-            val page = albums.profileStories(chatId, fromStoryId = after, limit = PAGE_SIZE)
+            val page =
+                if (archivedMode) {
+                    albums.archivedStories(chatId, fromStoryId = after, limit = PAGE_SIZE)
+                } else {
+                    albums.profileStories(chatId, fromStoryId = after, limit = PAGE_SIZE)
+                }
+            if (generation != requestGeneration) return@launch
             state.update { current ->
                 val shown = current as? ProfileStoriesUiState.Content ?: return@update current
                 when (page) {

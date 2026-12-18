@@ -3,6 +3,7 @@ package dev.purrsi.gram.feature.chat.ui
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
@@ -15,5 +16,5 @@ internal fun BoxScope.MessagesBottom(
     typing: TypingBubble?,
     contentPadding: PaddingValues,
 ) {
-    TypingRowSlot(typing, contentPadding, Modifier.align(Alignment.BottomStart))
+    TypingRowSlot(typing, contentPadding, Modifier.align(AbsoluteAlignment.BottomLeft))
 }

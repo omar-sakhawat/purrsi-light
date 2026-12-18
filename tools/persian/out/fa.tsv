@@ -3780,9 +3780,7 @@ feature/settings	settings_home_stickers_emoji	استیکرها و ایموجی
 feature/settings	settings_home_devices	دستگاه‌ها
 feature/settings	settings_home_devices_summary	نشست‌های واردشده به حساب شما
 feature/settings	settings_home_devices_count	one=%1$s نشست فعال	other=%1$s نشست فعال
-feature/settings	settings_home_qr_code	کد QR
 feature/settings	settings_home_edit_profile_summary	عکس، نام، نام کاربری و بیوگرافی شما
-feature/settings	settings_home_qr_summary	اشتراک‌گذاری نمایه‌تان به‌صورت کد QR
 feature/settings	settings_home_show_phone	نمایش شمارهٔ تلفن
 feature/settings	settings_home_hide_phone	پنهان‌کردن شمارهٔ تلفن
 feature/settings	settings_home_switch_account	تعویض یا افزودن حساب
@@ -4686,3 +4684,12 @@ feature/settings	settings_network_usage_total	کل
 feature/settings	settings_network_usage_amount	فرستاده %1$s · گرفته %2$s
 feature/settings	settings_network_usage_messages	پیام‌ها و دیگر داده‌ها
 feature/settings	settings_network_usage_photos	عکس‌ها
+feature/profile	profile_action_set_photo	تنظیم عکس
+feature/profile	profile_action_edit_info	ویرایش اطلاعات
+feature/profile	profile_action_settings	تنظیمات
+feature/profile	profile_open_qr_code	کد QR من
+feature/media	profile_stories_tab	استوری‌ها
+feature/media	profile_stories_archived	استوری‌های بایگانی‌شده
+feature/media	profile_stories_archived_empty	هنوز استوری بایگانی‌شده‌ای نیست
+feature/media	profile_stories_archived_empty_body	استوری‌هایی که بایگانی کنید اینجا نمایش داده می‌شوند.
+feature/settings	settings_home_more	گزینه‌های بیشتر

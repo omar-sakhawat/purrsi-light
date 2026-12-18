@@ -7,73 +7,69 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * [WebmReader] on two video stickers made with ffmpeg and libvpx: `sticker/transparent.webm`, 64 × 64 at 30 fps for
- * a second, a disc on transparent corners (alpha in BlockAdditions), and `sticker/opaque.webm`, the same without alpha
- * (SimpleBlocks).
- */
+/** [WebmReader] on compact, generated Matroska samples; no binary video assets are stored in the repository. */
 class WebmReaderTest {
     @Test
-    fun `reads a sticker's size, frame rate and frames in order`() {
-        val video = read("transparent.webm")
+    fun `reads a sticker's dimensions, frame rate and timestamps`() {
+        val video = read(transparent = true)
 
         assertEquals(listOf(64, 64, 30), listOf(video.width, video.height, video.frames.size))
         assertEquals(33_333L, video.frameDurationUs)
-        assertEquals(listOf(0L, 33_000L, 967_000L), listOf(0, 1, 29).map { video.frames[it].timeUs })
+        assertEquals(listOf(0L, 1_000L, 29_000L), listOf(0, 1, 29).map { video.frames[it].timeUs })
     }
 
     @Test
-    fun `gives each frame of a transparent sticker its alpha stream`() {
-        val video = read("transparent.webm")
+    fun `gives each transparent frame its alpha stream`() {
+        val video = read(transparent = true)
 
         assertTrue(video.hasAlpha)
         assertTrue(video.frames.all { it.alpha != null })
-        assertEquals(listOf(1_752, 522), listOf(video.frames[0].data.size, video.frames[0].alpha?.size))
+        assertArrayEquals(byteArrayOf(0x80.toByte(), 0), requireNotNull(video.frames.first().alpha))
     }
 
     @Test
-    fun `reads an opaque sticker without alpha`() {
-        val video = read("opaque.webm")
+    fun `reads opaque frames without alpha`() {
+        val video = read(transparent = false)
 
         assertFalse(video.hasAlpha)
-        assertEquals(listOf(30, 1_729), listOf(video.frames.size, video.frames[0].data.size))
+        assertEquals(30, video.frames.size)
+        assertNull(video.frames.first().alpha)
+        assertArrayEquals(byteArrayOf(0x80.toByte(), 0), video.frames.first().data)
     }
 
     @Test
-    fun `marks only the first frame as a keyframe, from block flags or the absence of a reference`() {
-        for (name in listOf("transparent.webm", "opaque.webm")) {
-            val frames = read(name).frames
-            assertEquals(name, listOf(0), frames.indices.filter { frames[it].keyframe })
+    fun `marks only the first frame as a keyframe`() {
+        for (transparent in listOf(false, true)) {
+            val frames = read(transparent).frames
+            assertEquals(listOf(0), frames.indices.filter { frames[it].keyframe })
         }
     }
 
     @Test
-    fun `hands over each frame and alpha stream from the start of its VP9 frame`() {
-        val frames = read("transparent.webm").frames
-
-        // Every VP9 frame begins with the frame marker, binary 10, in its first two bits.
-        val payloads = frames.map { it.data } + frames.mapNotNull { it.alpha }
+    fun `hands over each generated VP9 frame and alpha payload intact`() {
+        val video = read(transparent = true)
+        val payloads = video.frames.map { it.data } + video.frames.mapNotNull { it.alpha }
         val markers = payloads.map { it[0].toInt() and FRAME_MARKER_BITS }.toIntArray()
+
         assertArrayEquals(IntArray(payloads.size) { VP9_FRAME_MARKER }, markers)
+        assertEquals(60, payloads.size)
     }
 
     @Test
     fun `reads a damaged file as null`() {
-        val bytes = bytes("transparent.webm")
+        val bytes = syntheticWebm(transparent = true)
 
         assertNull(WebmReader.read(bytes.copyOf(bytes.size / 2)))
     }
 
     @Test
     fun `reads a file that is not WebM as null`() {
-        assertNull(WebmReader.read(bytes("pulse.json")))
+        assertNull(WebmReader.read("not a WebM".toByteArray()))
         assertNull(WebmReader.read(ByteArray(0)))
     }
 
-    private fun read(name: String): WebmVideo = requireNotNull(WebmReader.read(bytes(name))) { "$name read as null" }
-
-    private fun bytes(name: String): ByteArray =
-        requireNotNull(WebmReaderTest::class.java.getResource("/sticker/$name")) { "missing $name" }.readBytes()
+    private fun read(transparent: Boolean): WebmVideo =
+        requireNotNull(WebmReader.read(syntheticWebm(transparent))) { "generated WebM read as null" }
 
     private companion object {
         const val FRAME_MARKER_BITS = 0xC0

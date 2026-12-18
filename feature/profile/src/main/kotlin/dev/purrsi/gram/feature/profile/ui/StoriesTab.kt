@@ -15,6 +15,9 @@ import androidx.compose.runtime.setValue
 internal class StoriesTab(
     val selected: Boolean,
     val onSelect: (Boolean) -> Unit,
+    val archived: Boolean,
+    val isSelf: Boolean,
+    val onSelectArchived: (Boolean) -> Unit,
     val items: ProfileStoriesItems,
 )
 
@@ -26,8 +29,17 @@ internal class StoriesTab(
 internal fun rememberStoriesTab(
     chatId: Long?,
     slot: ProfileStoriesSlot?,
+    isSelf: Boolean = false,
 ): StoriesTab? {
-    var selected by rememberSaveable { mutableStateOf(false) }
+    var selected by rememberSaveable(chatId, isSelf) { mutableStateOf(isSelf) }
+    var archived by rememberSaveable(chatId, isSelf) { mutableStateOf(false) }
     if (slot == null || chatId == null) return null
-    return StoriesTab(selected, onSelect = { selected = it }, items = slot(chatId, selected))
+    return StoriesTab(
+        selected = selected,
+        onSelect = { selected = it },
+        archived = archived,
+        isSelf = isSelf,
+        onSelectArchived = { archived = it },
+        items = slot(chatId, selected, archived, isSelf),
+    )
 }

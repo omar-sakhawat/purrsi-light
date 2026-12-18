@@ -1,28 +1,14 @@
-<div align="center">
+# Purrsi
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_full_dark.svg">
-  <img src="art/logo_full.svg" alt="Purrsi" width="280">
-</picture>
+### An open-source Telegram client for Android, built with Kotlin and Material 3 Expressive.
 
-<h3>A fast, private Telegram client for Android, in Material 3 Expressive.</h3>
+**Downloads:** [GitHub releases](https://github.com/omar-sakhawat/purrsi-light/releases/latest) ·
+[Huawei AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW) ·
+[Install with Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/omar-sakhawat/purrsi-light)
 
-<a href="https://play.google.com/store/apps/details?id=dev.purrsi.gram"><img src="docs/images/google-play-badge.png" height="54" alt="Get it on Google Play"></a>
-<a href="https://github.com/omar-sakhawat/purrsi-light/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
-<a href="https://url.cloud.huawei.com/CXKdcPQ1DW"><img src="docs/images/appgallery-badge.png" height="54" alt="Explore it on AppGallery"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/omar-sakhawat/purrsi-light"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
-
-<sub><a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> ·
-<a href="#download-and-install">Download</a> · <a href="CHANGELOG.md">What's new</a> ·
-<a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://hosted.weblate.org/engage/purrsi/">Translate</a></sub>
-
-<!-- Generated from the Roborazzi goldens; regenerate with tools/readme/screenshots.sh -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.webp">
-  <img src="docs/screenshots/hero-light.webp" alt="Purrsi's chat list, a chat in its wallpaper's colors, a group chat in each person's color, and Settings" width="100%">
-</picture>
-
-</div>
+[Highlights](#highlights) · [Download and install](#download-and-install) ·
+[What's new](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) ·
+[Translate](https://hosted.weblate.org/engage/purrsi/)
 
 Purrsi (پرسی, a cat — the Persian cat the name and mascot come from) is an open-source Telegram client for
 Android, written from scratch in Kotlin and Jetpack Compose on
@@ -32,6 +18,23 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 > [!NOTE]
 > Purrsi is an independent project, **not** affiliated with Telegram. It uses Telegram's official client library
 > and follows the [Telegram API Terms of Service](https://core.telegram.org/api/terms).
+
+## Project specifications
+
+| Item | Specification |
+|---|---|
+| GitHub repository | [`omar-sakhawat/purrsi-light`](https://github.com/omar-sakhawat/purrsi-light) |
+| Platform | Android 8.0+ (minimum API 26) |
+| Application ID | `dev.purrsi.gram` |
+| SDK levels | Compile SDK 37 · target SDK 36 |
+| Main stack | Kotlin 2.4.21 · Jetpack Compose · Material 3 Expressive 1.5.0 |
+| Telegram library | TDLib 1.8.70 |
+| Distribution builds | `foss` is the default, without Google services; `gms` is an optional FCM-enabled flavor |
+| License | GPL-3.0-or-later, with the project's additional permission for Google Play services and Firebase |
+
+The currently published GitHub and AppGallery APKs are the FOSS build. The optional GMS flavor needs the project's
+Firebase configuration before it can be included in a release. See the [release setup](docs/OWNER_SETUP.md) and
+[license exception](LICENSE-EXCEPTION.md).
 
 ## Highlights
 
@@ -67,20 +70,20 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
       streams.
     </td>
     <td width="50%" valign="top">
-      <b>Fast on purpose</b><br>
-      Start-up, scrolling and opening a chat are measured on a real phone against
-      <a href="docs/PERFORMANCE.md">performance budgets</a> before every release.
+      <b>Performance tracked</b><br>
+      Startup, scrolling and opening a chat have documented budgets and are checked against
+      <a href="docs/PERFORMANCE.md">device performance baselines</a> during release preparation.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b>Mini Apps</b><br>
-      <i>New in 2.7.</i> Bots' own apps open from their buttons, menus and links once you turn them on. Your
-      phone number, location and files reach a bot only when you allow it.
+      Bots' own apps open from their buttons, menus and links once you turn them on. Your phone number, location and
+      files reach a bot only when you allow it.
     </td>
     <td width="50%" valign="top">
       <b>UnifiedPush</b><br>
-      <i>New in 2.7.</i> Without Google's services, new messages wake Purrsi through a push app such as
+      Without Google's services, new messages can wake Purrsi through a compatible push app such as
       ntfy, instead of a connection kept open.
     </td>
   </tr>
@@ -120,8 +123,8 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 
 #### Calls and notifications
 
-- End-to-end encrypted voice and video calls with the four emojis to compare; they ring like phone calls, on the lock
-  screen too, and work with your headset, car and watch.
+- End-to-end encrypted voice and video calls with the four emojis to compare; they ring on the lock screen and use
+  Android's audio routing for speaker, wired and Bluetooth headsets. Android Auto is not supported.
 - Picture-in-picture, screen sharing, group voice chats with video, live streams, and group calls by link.
 - Notifications per chat with reply and mark as read, settings and exceptions per kind of chat, a test notification,
   and a quiet daily digest of your unread chats, mentions and reminders.
@@ -142,8 +145,8 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 
 #### The rest of Android
 
-- A floating navigation bar on phones, a navigation rail with list-detail on larger screens, edge-to-edge, predictive
-  back, and layouts that hold up at 200% font size and with TalkBack.
+- A full-width bottom navigation bar on phones, adaptive navigation and list-detail layouts on larger screens,
+  edge-to-edge display, predictive back, and layouts designed for 200% font size and TalkBack.
 - Telegram links (`tg://`, `t.me` and more) open in Purrsi; QR codes for login, joining and your own profile;
   sharing into Purrsi from other apps; a recent chats widget and app shortcuts.
 - Sign in with your phone number (every code type), two-step verification, QR code login or a new account.
@@ -152,117 +155,18 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 
 </details>
 
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/chats-dark.png">
-        <img src="docs/screenshots/chats-light.png" alt="The chat list with folder tabs, pinned chats, unread counts and mentions" width="300">
-      </picture>
-      <br><sub>Chats and folders</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/chat-dark.png">
-        <img src="docs/screenshots/chat-light.png" alt="A group chat with a pinned message, a forwarded post, a link preview and reactions, each person in their own color" width="300">
-      </picture>
-      <br><sub>Group chats in each person's color</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/wallpaper-chat-dark.png">
-        <img src="docs/screenshots/wallpaper-chat-light.png" alt="A conversation whose bubbles, bars and composer take their colors from its warm wallpaper" width="300">
-      </picture>
-      <br><sub>Chats in their wallpaper's colors</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/channel-dark.png">
-        <img src="docs/screenshots/channel-light.png" alt="Channel with a post, an unread divider and a group of files" width="300">
-      </picture>
-      <br><sub>Channels and files</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/search-dark.png">
-        <img src="docs/screenshots/search-light.png" alt="Search with the people you write to most, filter chips with counts and results" width="300">
-      </picture>
-      <br><sub>Search across chats and messages</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/appearance-dark.png">
-        <img src="docs/screenshots/appearance-light.png" alt="Appearance settings: a live preview, light and dark modes, AMOLED black, color themes, contrast" width="300">
-      </picture>
-      <br><sub>Themes and contrast</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/contacts-dark.png">
-        <img src="docs/screenshots/contacts-light.png" alt="Contacts with who is online now and alphabetical sections" width="300">
-      </picture>
-      <br><sub>Contacts and who's online</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/settings-dark.png">
-        <img src="docs/screenshots/settings-light.png" alt="Settings: your profile, Reminders, Focus, Keyword alerts, Backup and restore, Appearance and Chats" width="300">
-      </picture>
-      <br><sub>Settings and your profile</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/wallpaper-dark.png">
-        <img src="docs/screenshots/wallpaper-light.png" alt="The wallpaper page: a large preview of the conversation, light and dark theme, and the wallpapers" width="300">
-      </picture>
-      <br><sub>Wallpapers with a live preview</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/welcome-dark.png">
-        <img src="docs/screenshots/welcome-light.png" alt="Welcome screen" width="300">
-      </picture>
-      <br><sub>Welcome</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/tablet-dark.png">
-        <img src="docs/screenshots/tablet-light.png" alt="Chat list and conversation side by side on a tablet" width="100%">
-      </picture>
-      <br><sub>Chat list and chat side by side on tablets and foldables</sub>
-    </td>
-  </tr>
-</table>
-
-<sub>From the app's screenshot tests, with sample data and in the brand colors; on Android 12+ the app takes its colors
-from your phone's wallpaper by default. They follow your GitHub light or dark theme.</sub>
-
 ## Download and install
 
 Purrsi needs Android 8.0 or newer and installs alongside other Telegram apps.
 
-| Get it from | New messages while Purrsi is closed |
-|---|---|
-| **[Google Play](https://play.google.com/store/apps/details?id=dev.purrsi.gram)**<br>For phones with Google Play services | Google's push service, as other apps use; nothing to set up |
-| **[GitHub](https://github.com/omar-sakhawat/purrsi-light/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
-| **[GitHub](https://github.com/omar-sakhawat/purrsi-light/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
-| **[AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)**<br>For Huawei phones | The plain build: UnifiedPush or Keep connected |
-| **[Obtainium](https://github.com/ImranR98/Obtainium)**<br>Updates straight from GitHub | The build its APK filter picks: `arm64-v8a\.apk$` plain, `arm64-v8a-gms\.apk$` with Google's push |
+| Source | Available build | Push while Purrsi is closed |
+|---|---|---|
+| **[GitHub Releases](https://github.com/omar-sakhawat/purrsi-light/releases/latest)** | FOSS APKs; no Google services | Set up UnifiedPush with a compatible push app such as [ntfy](https://ntfy.sh), or enable **Keep connected** |
+| **[Huawei AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)** | FOSS build | UnifiedPush or **Keep connected** |
+| **[Obtainium](https://github.com/ImranR98/Obtainium)** | Track updates from this GitHub repository | Install the FOSS APK for your device's ABI |
 
-- The plain and `-gms` APKs are the same app: one replaces the other and keeps your data.
-- Use `-universal.apk` unless you know your phone's ABI, and check it against `SHA256SUMS.txt`.
+- Use the `-universal.apk` if you are unsure which ABI your device supports, and verify it with `SHA256SUMS.txt`.
+- The optional `gms` flavor uses Firebase Cloud Messaging, but it is not included in the currently published APK assets.
 - AppGallery offers Purrsi in every country it serves except India.
 
 ## Translations
@@ -275,7 +179,7 @@ the app is translated; [docs/TRANSLATING.md](docs/TRANSLATING.md) explains how t
 ```bash
 cp secrets.properties.example secrets.properties   # add your api_id / api_hash from my.telegram.org
 ./gradlew assembleFossDebug                        # APK in app/build/outputs/apk/foss/debug/
-./gradlew check                                    # ktlint, detekt, lint, unit and screenshot tests
+./gradlew check                                    # static checks, unit tests, and screenshot verification when goldens exist
 ```
 
 Requirements: JDK 17+, an Android SDK with platform 37 (compileSdk), Android Studio (latest stable).

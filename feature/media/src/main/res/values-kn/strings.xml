@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">ಸ್ಟೋರಿಗಳು</string>
+    <string name="profile_stories_archived">ಆರ್ಕೈವ್ ಮಾಡಿದ ಸ್ಟೋರಿಗಳು</string>
+    <string name="profile_stories_archived_empty">ಇನ್ನೂ ಆರ್ಕೈವ್ ಮಾಡಿದ ಸ್ಟೋರಿಗಳಿಲ್ಲ</string>
+    <string name="profile_stories_archived_empty_body">ನೀವು ಆರ್ಕೈವ್ ಮಾಡಿದ ಸ್ಟೋರಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
 </resources>

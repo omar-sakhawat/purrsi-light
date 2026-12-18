@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,7 +34,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.R
 import dev.purrsi.gram.core.ui.text.bidiIsolated
@@ -49,14 +47,13 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import kotlin.math.abs
 import dev.purrsi.gram.feature.chats.R as ChatsR
 import dev.purrsi.gram.feature.contacts.R as ContactsR
 
 /**
- * [PurrsiNavigationBar]: tabs with labels where they fit, icons named by their label where they do not, and the
- * round New chat button beside the pill; [FloatingNavigationBar] hiding and showing it. A plain [Application] keeps app
- * start-up work out of UI tests.
+ * [PurrsiNavigationBar]: full-width Material tabs with persistent labels, a separate compact action slot and the
+ * Settings account menu; [FloatingNavigationBar] hiding and showing it. A plain [Application] keeps app start-up work
+ * out of UI tests.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp-xxhdpi")
@@ -81,93 +78,59 @@ class PurrsiNavigationBarTest {
     }
 
     @Test
-    fun `New chat is a circle as tall as the pill`() {
+    fun `New chat remains a 56 dp circular action alongside the 80 dp bottom bar`() {
         setBar(selected = TopLevelDestination.Chats, newChat = { BarNewChatButton(shown = true, onClick = {}) })
 
-        val pill = labeledTab(R.string.nav_chats).fetchSemanticsNode().boundsInRoot
         val newChat =
             composeRule
                 .onNode(hasContentDescription(string(ChatsR.string.new_chat)) and hasClickAction())
                 .fetchSemanticsNode()
                 .boundsInRoot
-        val barHeight = with(composeRule.density) { NAVIGATION_BAR_HEIGHT.toPx() }
-        assertEquals(barHeight, newChat.height, 1f)
+        val actionSize = with(composeRule.density) { ACTION_SIZE.toPx() }
+        assertEquals(actionSize, newChat.height, 1f)
         assertEquals(newChat.width, newChat.height, 1f)
-        // The tab's touch target is the pill's whole height, the same as the button's.
-        assertEquals(pill.height, newChat.height, 1f)
+        assertEquals(with(composeRule.density) { BAR_HEIGHT.toPx() }, navigationBarBounds().height, 1f)
     }
 
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
-    fun `on a narrow phone at a large font scale the other tabs show icons named by their labels`() {
+    fun `on a narrow phone at a large font scale all destinations keep visible labels`() {
         RuntimeEnvironment.setFontScale(LARGE_FONT_SCALE)
         setBar(selected = TopLevelDestination.Settings)
 
         composeRule.onNode(hasText(string(R.string.nav_settings)) and isSelectable()).assertIsSelected()
-        iconTab(R.string.nav_chats).assertIsNotSelected()
-        iconTab(R.string.nav_contacts).assertIsNotSelected()
-        composeRule.onNode(hasText(string(R.string.nav_chats))).assertDoesNotExist()
+        composeRule.onNode(hasText(string(R.string.nav_chats)) and isSelectable()).assertIsNotSelected()
+        composeRule.onNode(hasText(string(R.string.nav_contacts)) and isSelectable()).assertIsNotSelected()
+        composeRule.onNode(hasText(string(R.string.nav_profile)) and isSelectable()).assertIsNotSelected()
     }
 
-    @Test
-    fun `the labels are measured off the first frame as the first frame asks for them, then never again`() {
-        NavigationLabelWidths.clear()
-        NavigationLabelWidths.warmUp(RuntimeEnvironment.getApplication())
-        var key: NavigationLabelWidths.Key? = null
-        var measured = 0
-        composeRule.setContent {
-            PurrsiTheme(dynamicColor = false) {
-                val firstFrame = rememberNavigationLabelsKey()
-                val measurer = rememberTextMeasurer()
-                key = firstFrame
-                measured = remember { NavigationLabelWidths.measure(firstFrame, measurer) }
-            }
-        }
-        composeRule.waitForIdle()
-        val firstFrame = checkNotNull(key)
-
-        // The first frame's key is the warm-up's, with the width it would have measured itself.
-        assertEquals(measured, NavigationLabelWidths.cached(firstFrame))
-        assertEquals(measured, NavigationLabelWidths.widthPx(firstFrame) { error("measured again") })
-    }
-
-    // A medium window: on a phone the four labels plus the in-bar button do not fit side by side (the Chats
-// tab's New chat floats above the bar instead, so its pill is centred there; see the shell's FAB).
     @Test
     @Config(qualifiers = "w500dp-h900dp-xxhdpi")
-    fun `the pill stays centred with New chat beside it, or moves toward the start by what the button misses`() {
+    fun `the bottom bar spans the window and keeps its four tabs evenly distributed`() {
         composeRule.setContent {
             PurrsiTheme(dynamicColor = false) {
                 Box(Modifier.fillMaxSize()) {
                     PurrsiNavigationBar(
                         selected = TopLevelDestination.Chats,
                         onSelect = {},
-                        newChat = { BarNewChatButton(shown = true, onClick = {}) },
                         modifier = Modifier.align(Alignment.BottomCenter),
+                        newChat = { BarAddContactButton(shown = true, onClick = {}) },
                     )
                 }
             }
         }
         composeRule.waitForIdle()
-        val window = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
-        val chats = labeledTab(R.string.nav_chats).fetchSemanticsNode().boundsInRoot
-        // The pill spans every tab; Profile is the last of the four.
-        val profile = labeledTab(R.string.nav_profile).fetchSemanticsNode().boundsInRoot
-        val newChat =
-            composeRule
-                .onNode(hasContentDescription(string(ChatsR.string.new_chat)) and hasClickAction())
-                .fetchSemanticsNode()
-                .boundsInRoot
-
-        // Centred, or as near the centre as leaves the button its room before the window's margin.
-        val pillCentre = (chats.left + profile.right) / 2
-        val tolerance = with(composeRule.density) { PILL_PADDING_TOLERANCE.toPx() }
-        val margin = with(composeRule.density) { FloatingToolbarDefaults.ScreenOffset.toPx() }
-        val centred = abs(pillCentre - window.center.x) < tolerance
-        val atTheMargin = abs(newChat.right - (window.right - margin)) < tolerance
-        assertTrue("$pillCentre vs ${window.center.x}, ${newChat.right}", centred || atTheMargin)
-        assertTrue("${newChat.left} > ${profile.right}", newChat.left > profile.right)
-        assertTrue("${newChat.right} <= ${window.right}", newChat.right <= window.right)
+        val bar = navigationBarBounds()
+        val root = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
+        assertEquals(root.width, bar.width, 1f)
+        val tabWidths =
+            TopLevelDestination.entries.map { destination ->
+                composeRule
+                    .onNodeWithTag("nav_${destination.name.lowercase()}")
+                    .fetchSemanticsNode()
+                    .boundsInRoot.width
+            }
+        assertTrue("Uneven tab widths: $tabWidths", tabWidths.max() - tabWidths.min() < 1f)
     }
 
     @Test
@@ -190,27 +153,25 @@ class PurrsiNavigationBarTest {
     }
 
     @Test
-    fun `the pill sits in the same place with and without the New chat button`() {
-        var withButton by mutableStateOf(true)
+    fun `the bottom bar stays full width when the trailing action changes`() {
+        var withAction by mutableStateOf(true)
         composeRule.setContent {
             PurrsiTheme(dynamicColor = false) {
-                Box(Modifier.fillMaxSize()) {
-                    PurrsiNavigationBar(
-                        selected = TopLevelDestination.Chats,
-                        onSelect = {},
-                        newChat = if (withButton) ({ BarNewChatButton(shown = true, onClick = {}) }) else null,
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
-                }
+                PurrsiNavigationBar(
+                    selected = TopLevelDestination.Chats,
+                    onSelect = {},
+                    newChat = if (withAction) ({ BarAddContactButton(shown = false, onClick = {}) }) else null,
+                    modifier = Modifier,
+                )
             }
         }
         composeRule.waitForIdle()
-        val with = barLeft()
+        val before = navigationBarBounds().width
 
-        withButton = false
+        withAction = false
         composeRule.waitForIdle()
 
-        assertEquals(with, barLeft(), 1f)
+        assertEquals(before, navigationBarBounds().width, 1f)
     }
 
     @Test
@@ -460,11 +421,10 @@ class PurrsiNavigationBarTest {
         composeRule.waitForIdle()
     }
 
-    /** The pill's start, by its first tab's: the bar itself is as wide as the window. */
-    private fun barLeft(): Float =
-        labeledTab(R.string.nav_chats)
-            .fetchSemanticsNode()
-            .boundsInRoot.left
+    /** The navigation container's bounds, used to assert the full-width compact bar. */
+    private fun navigationBarBounds() = composeRule.onNodeWithTag("navigation_bar").fetchSemanticsNode().boundsInRoot
+
+    private fun barLeft(): Float = labeledTab(R.string.nav_chats).fetchSemanticsNode().boundsInRoot.left
 
     private fun setBar(
         selected: TopLevelDestination,
@@ -492,10 +452,6 @@ class PurrsiNavigationBarTest {
         @StringRes label: Int,
     ) = composeRule.onNode((hasText(string(label)) or hasContentDescription(string(label))) and isSelectable())
 
-    private fun iconTab(
-        @StringRes label: Int,
-    ) = composeRule.onNode(hasContentDescription(string(label)) and isSelectable())
-
     private fun string(
         @StringRes id: Int,
         vararg args: Any,
@@ -515,8 +471,11 @@ class PurrsiNavigationBarTest {
         const val CHANGED_TABS = 2
         const val LARGE_FONT_SCALE = 2f
 
-        /** `sizes.floatingNavigationBar`: the pill's height and the round button's diameter (§6.1). */
-        val NAVIGATION_BAR_HEIGHT = 56.dp
+        /** Material NavigationBar's container height. */
+        val BAR_HEIGHT = 80.dp
+
+        /** The compact action buttons keep their independent 56 dp token. */
+        val ACTION_SIZE = 56.dp
 
         /** Enough frames for the tabs' springs to play out. */
         const val SWITCH_FRAMES = 40
@@ -526,10 +485,7 @@ class PurrsiNavigationBarTest {
 
         const val FLOATING_BAR_TAG = "floating_bar"
 
-        /** How far the fast spatial spring's overshoot may widen the bar, half of it on each side. */
+        /** Rounding of animated item bounds between frames. */
         val OVERSHOOT_TOLERANCE = 3.dp
-
-        /** Rounding of the pill's place in the window. */
-        val PILL_PADDING_TOLERANCE = 2.dp
     }
 }

@@ -82,7 +82,14 @@ internal fun ProfilePanes(
     SupportingPanes(
         main = { ProfilePage(page, onBack, snackbarHostState, Modifier, rememberLazyGridState(), withMedia = false) },
         supporting = {
-            SharedMediaPane(page.media, page.onMediaEvent, page.mediaActions, gridState, stories = page.stories)
+            SharedMediaPane(
+                page.media,
+                page.onMediaEvent,
+                page.mediaActions,
+                gridState,
+                stories = page.stories,
+                selfProfile = (page.state as? ProfileUiState.Content)?.actions?.isSelf == true,
+            )
         },
         modifier = modifier,
     )
@@ -139,6 +146,7 @@ internal fun SharedMediaPane(
     gridState: LazyGridState,
     @StringRes emptyBody: Int = R.string.profile_media_empty_body,
     stories: StoriesTab? = null,
+    selfProfile: Boolean = false,
 ) {
     Scaffold(
         containerColor = profilePageColor(),
@@ -146,7 +154,7 @@ internal fun SharedMediaPane(
             TopAppBar(
                 title = {
                     Text(
-                        stringResource(R.string.profile_section_media),
+                        stringResource(if (selfProfile) R.string.profile_stories else R.string.profile_section_media),
                         modifier = Modifier.semantics { heading() },
                         style = MaterialTheme.typography.titleLargeEmphasized,
                     )
@@ -159,7 +167,7 @@ internal fun SharedMediaPane(
             )
         },
     ) { innerPadding ->
-        SharedMediaPaneBody(media, onMediaEvent, mediaActions, innerPadding, gridState, emptyBody, stories)
+        SharedMediaPaneBody(media, onMediaEvent, mediaActions, innerPadding, gridState, emptyBody, stories, selfProfile)
     }
 }
 
@@ -173,6 +181,7 @@ private fun SharedMediaPaneBody(
     gridState: LazyGridState,
     @StringRes emptyBody: Int,
     stories: StoriesTab? = null,
+    selfProfile: Boolean = false,
 ) {
     val margin = windowMargin()
     val sizes = MaterialTheme.sizes
@@ -198,6 +207,7 @@ private fun SharedMediaPaneBody(
                 motion,
                 emptyBody = emptyBody,
                 stories = stories,
+                selfProfile = selfProfile,
             )
         }
     }

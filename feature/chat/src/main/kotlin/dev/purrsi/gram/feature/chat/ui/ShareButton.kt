@@ -13,8 +13,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
 import kotlin.math.max
@@ -58,12 +60,13 @@ internal fun shareAction(
     }
 
 /**
- * [bubble] with the share button on its far side (the end for incoming messages, the start for outgoing ones),
+ * [bubble] with the share button on its far side (after incoming messages, before outgoing ones; mirrored right to
+ * left),
  * `spacing.small` from it, the button's circle level with the bubble's bottom ([bubbleBottom], above its reaction
  * badges): a small `FilledIconButton` in `surfaceContainerHighest` / `onSurfaceVariant`, as the swipe-to-reply circle,
  * with the forward icon and its press morph, which opens the forward sheet through [onShare]. The bubble is measured
- * first, as without the button, which takes the room it leaves (a bubble is at most 80% of the row): so the bubble
- * stays where it would be, and the lifted copy of the message ([LiftedBubble]), which has no button, lines up with it.
+ * first, as without the button, which takes the room it leaves (a bubble is at most 80% of the row): its width stays
+ * unchanged, and the lifted copy of the message ([LiftedBubble]), which has no button, lines up with it.
  * The button's 48 dp touch target reaches past the row where the bubble is shorter. One layout
  * (`docs/PERFORMANCE.md` §4); the row keeps the bubble's bottom, which the sender's avatar lines up with.
  */
@@ -77,6 +80,7 @@ internal fun WithShareButton(
 ) {
     val gap = MaterialTheme.spacing.small
     val circle = IconButtonDefaults.smallContainerSize().width
+    val buttonOnLeft = isOutgoing xor (LocalLayoutDirection.current == LayoutDirection.Rtl)
     val button: @Composable () -> Unit = {
         FilledIconButton(onClick = onShare, shapes = IconButtonDefaults.shapes(), colors = style.colors) {
             Icon(painter = style.icon, contentDescription = style.label)
@@ -96,12 +100,12 @@ internal fun WithShareButton(
         val width = (bubblePlaceable.width + side).coerceAtMost(constraints.maxWidth)
         val bottom = bubblePlaceable.bubbleBottom()
         layout(width, bubblePlaceable.height, mapOf(BubbleBottom to bottom)) {
-            // From the start; placeRelative mirrors both in right-to-left layouts.
-            val bubbleX = if (isOutgoing) width - bubblePlaceable.width else 0
-            val circleX = if (isOutgoing) bubbleX - side else bubbleX + bubblePlaceable.width + gap.roundToPx()
+            // Reserve the button beside the bubble on its far side; RTL mirrors the pair without changing its width.
+            val bubbleX = if (buttonOnLeft) side else 0
+            val circleX = if (buttonOnLeft) 0 else bubblePlaceable.width + gap.roundToPx()
             val buttonX = circleX - inset
-            bubblePlaceable.placeRelative(bubbleX, 0)
-            buttonPlaceable.placeRelative(buttonX, bottom - buttonPlaceable.height + inset)
+            bubblePlaceable.place(bubbleX, 0)
+            buttonPlaceable.place(buttonX, bottom - buttonPlaceable.height + inset)
         }
     }
 }

@@ -1,30 +1,21 @@
-# Owner setup — what you (the human) need to do
+# Owner setup
 
-Claude Code can write every line of app code, but these steps require your accounts, your
-phone, or your secrets. Do them in order; each takes a few minutes.
+This checklist covers account-, device- and secret-dependent setup for the existing public repository
+[`omar-sakhawat/purrsi-light`](https://github.com/omar-sakhawat/purrsi-light). Do not create a second repository,
+reinitialize Git, or replace the project's license to follow these steps.
 
-## 1. Create the GitHub repository
+## 1. Verify repository settings
 
-1. Create `purrsi-android` (public). Do **not** initialize with a README; push this folder.
-2. Add a license: **Settings → Add file → Create new file → `LICENSE`** and pick
-   **GNU GPLv3** from GitHub's license picker (or Apache-2.0 if you decide so; update
-   `REQUIREMENTS.md` §2 accordingly). GitHub inserts the full text for you.
-3. Push:
-   ```bash
-   git init && git add . && git commit -s -m "chore: project scaffold and docs"
-   git branch -M main
-   git remote add origin git@github.com:<you>/purrsi-android.git
-   git push -u origin main
-   ```
-4. **Settings → General**: enable "Automatically delete head branches"; disable Wiki; enable
-   Issues and Discussions.
-5. **Settings → Branches → Add rule** for `main`: require PR, require status checks
-   (`CI / build`), require linear history, block force pushes.
-6. **Settings → Actions → General**: Workflow permissions → "Read and write permissions"
-   (needed so `release.yml` and `tdlib.yml` can create releases).
-7. Edit `.github/CODEOWNERS` and replace `@OWNER` with your GitHub username.
-8. (Optional) Settings → Security → enable Dependabot alerts and security updates;
-   `dependabot.yml` is already included for Gradle and Actions.
+- The repository already has its `main` branch and `GPL-3.0-or-later` license, with the additional permission in
+  `LICENSE-EXCEPTION.md` for the GMS build. Keep those project settings unless the owner deliberately changes them.
+- In GitHub Actions settings, allow read/write workflow permissions where needed: `release.yml` and `tdlib.yml` create
+  GitHub Releases. The workflows otherwise use the least permissions declared in their YAML.
+- If you enable branch protection for `main`, require pull requests and the CI checks shown on the PR; see
+  `docs/TESTING.md` for the current gate. Avoid pinning an obsolete check name from an earlier workflow layout.
+- `.github/CODEOWNERS` currently assigns ownership to `@yamtee`. Change it only if the repository's code-owner policy
+  changes; do not replace a placeholder that is not present.
+- Optional: enable Dependabot alerts and security updates. The repository already includes Gradle and Actions
+  Dependabot configuration.
 
 ## 2. Get Telegram API credentials
 

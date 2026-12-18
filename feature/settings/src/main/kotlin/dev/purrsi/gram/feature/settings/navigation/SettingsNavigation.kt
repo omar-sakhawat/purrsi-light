@@ -274,7 +274,7 @@ private fun NavGraphBuilder.devicePages(
     settingsPage<MyQrCodeRoute> {
         MyQrCodeScreenRoute(
             onScan = { onScanQrCode(false) },
-            onEditProfile = { onOpen(EditProfileRoute) },
+            onEditProfile = { onOpen(EditProfileRoute()) },
             onBack = onBack,
         )
     }
@@ -349,7 +349,7 @@ private const val TWO_STEP_VERIFICATION_RESULT = "settings.twoStepVerificationRe
 internal val SettingsPage.route: Any
     get() =
         when (this) {
-            SettingsPage.EditProfile -> EditProfileRoute
+            SettingsPage.EditProfile -> EditProfileRoute()
             SettingsPage.Appearance -> AppearanceRoute
             SettingsPage.Chats -> SettingsChatsRoute
             SettingsPage.ChatFolders -> ChatFoldersRoute

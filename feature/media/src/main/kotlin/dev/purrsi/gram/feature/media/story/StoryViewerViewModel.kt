@@ -393,7 +393,11 @@ class StoryViewerViewModel internal constructor(
                 if (albumId != null) {
                     albums.stories(chatId, albumId, offset = 0, limit = ALBUM_STORY_LIMIT)
                 } else {
-                    albums.profileStories(chatId, fromStoryId = 0, limit = ALBUM_STORY_LIMIT)
+                    if (route.archivedProfileStories) {
+                        albums.archivedStories(chatId, fromStoryId = 0, limit = ALBUM_STORY_LIMIT)
+                    } else {
+                        albums.profileStories(chatId, fromStoryId = 0, limit = ALBUM_STORY_LIMIT)
+                    }
                 }
             emit(
                 page.map { found ->

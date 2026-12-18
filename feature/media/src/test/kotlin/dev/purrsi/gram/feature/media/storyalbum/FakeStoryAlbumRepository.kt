@@ -27,6 +27,10 @@ internal class FakeStoryAlbumRepository : StoryAlbumRepository {
     var profile: List<Story> = emptyList()
     val profileRequests = mutableListOf<Pair<Int, Int>>()
 
+    /** The chat owner's archived stories, paged by the story id requested. */
+    var archived: List<Story> = emptyList()
+    val archivedRequests = mutableListOf<Pair<Int, Int>>()
+
     /** Makes the next profile page fail. */
     var profileFailure: Outcome.Failure? = null
 
@@ -71,6 +75,16 @@ internal class FakeStoryAlbumRepository : StoryAlbumRepository {
         }
         val page = profile.dropWhile { fromStoryId != 0 && it.id != fromStoryId }.drop(if (fromStoryId == 0) 0 else 1)
         return Outcome.Success(StoryAlbumPage(profile.size, page.take(limit).toImmutableList()))
+    }
+
+    override suspend fun archivedStories(
+        chatId: Long,
+        fromStoryId: Int,
+        limit: Int,
+    ): Outcome<StoryAlbumPage> {
+        archivedRequests += fromStoryId to limit
+        val page = archived.dropWhile { fromStoryId != 0 && it.id != fromStoryId }.drop(if (fromStoryId == 0) 0 else 1)
+        return Outcome.Success(StoryAlbumPage(archived.size, page.take(limit).toImmutableList()))
     }
 
     override suspend fun createAlbum(
