@@ -130,7 +130,7 @@ class WallpaperPageScreenTest {
             .onNodeWithContentDescription(string(R.string.settings_chat_wallpaper_dimming))
             .performScrollTo()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "30%"))
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(LAST_DIMMING_STEP) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(LAST_DIMMING_STEP) }
 
         assertEquals(
             listOf(
