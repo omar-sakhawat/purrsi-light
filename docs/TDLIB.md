@@ -34,7 +34,7 @@ per pinned commit in CI and reuse the AAR everywhere.
      from `SHA256SUMS.txt` of the release). Until a release exists it is `"unpinned"` (version
      catalogs allow no empty value), and the build fails with instructions.
    - When `:core:tdlib` is configured, the AAR is downloaded from
-     `https://github.com/kyra-labs/purrsi-android/releases/download/tdlib-<short-sha>/tdlib-<short-sha>.aar`
+     `https://github.com/omar-sakhawat/purrsi-light/releases/download/tdlib-<short-sha>/tdlib-<short-sha>.aar`
      if it is missing or does not match the pin, verified, and installed as `org.drinkless:tdlib:<sha>`
      in a file-based Maven repository, `core/tdlib/libs/maven/` (git-ignored; delete it any time).
      `settings.gradle.kts` declares that repository for the group `org.drinkless` only, and

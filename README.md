@@ -23,7 +23,7 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 
 | Item | Specification |
 |---|---|
-| Maintainer | [@omar-sakhawat](https://github.com/omar-sakhawat) |
+| GitHub repository | [`omar-sakhawat/purrsi-light`](https://github.com/omar-sakhawat/purrsi-light) |
 | Platform | Android 8.0+ (minimum API 26) |
 | Application ID | `dev.purrsi.gram` |
 | SDK levels | Compile SDK 37 · target SDK 36 |
