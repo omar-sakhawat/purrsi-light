@@ -57,7 +57,7 @@ internal fun ChatInfoRoute(
             SharedMediaActions(
                 onOpenMedia = { chatId, messageId -> currentNavigation.onOpenMedia(chatId, messageId) },
                 onOpenMessage = { chatId, messageId -> currentNavigation.onOpenMessage(chatId, messageId) },
-                onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+                onOpenUrl = { url -> val _ = runCatching { uriHandler.openUri(url) } },
             )
         }
     ChatInfoEffects(viewModel.effects, snackbarHostState, navigation)

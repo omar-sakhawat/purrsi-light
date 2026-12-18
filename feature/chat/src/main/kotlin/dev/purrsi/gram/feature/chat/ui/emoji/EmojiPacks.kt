@@ -62,7 +62,7 @@ internal fun EmojiPackEffects(
         viewModel.effects.collect { effect ->
             when (effect) {
                 is EmojiPackEffect.Open -> {
-                    openUri(effect.link)
+                    val _ = openUri(effect.link)
                 }
 
                 is EmojiPackEffect.Failed -> {

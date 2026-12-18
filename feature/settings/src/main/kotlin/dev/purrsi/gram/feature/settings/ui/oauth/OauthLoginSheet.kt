@@ -83,13 +83,13 @@ internal fun OauthLoginRoute(
     val haptics = LocalHapticFeedback.current
     val uriHandler = rememberAppUriHandler()
     val currentOnClose by rememberUpdatedState(onClose)
-    val close = { scope.launch { sheetState.hide() }.invokeOnCompletion { currentOnClose() } }
+    val close = { val _ = scope.launch { sheetState.hide() }.invokeOnCompletion { currentOnClose() } }
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
             when (effect) {
                 is OauthLoginEffect.OpenUrl -> {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                    runCatching { uriHandler.openUri(effect.url) }
+                    val _ = runCatching { uriHandler.openUri(effect.url) }
                 }
 
                 OauthLoginEffect.Close -> {

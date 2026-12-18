@@ -17,7 +17,7 @@ internal fun rememberLinkOpener(): LinkInteractionListener {
     return remember(openUri) {
         LinkInteractionListener { link ->
             val url = (link as? LinkAnnotation.Url)?.url ?: return@LinkInteractionListener
-            openUri(url)
+            val _ = openUri(url)
         }
     }
 }

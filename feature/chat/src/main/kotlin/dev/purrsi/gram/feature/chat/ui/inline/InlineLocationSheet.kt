@@ -61,7 +61,10 @@ internal fun InlineLocationBottomSheet(
     val scope = rememberCoroutineScope()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val answer = { share: Boolean ->
-        scope.launch { sheetState.hide() }.invokeOnCompletion { currentOnEvent(InlineBotEvent.AnswerLocation(share)) }
+        val _ =
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                val _ = currentOnEvent(InlineBotEvent.AnswerLocation(share))
+            }
     }
     val permission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answer(true) }
