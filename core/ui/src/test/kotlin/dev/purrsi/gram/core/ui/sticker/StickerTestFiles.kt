@@ -13,15 +13,310 @@ import java.io.File
 import java.util.zip.GZIPOutputStream
 
 /**
- * A TGS file in [directory]: `sticker/pulse.json` (a yellow dot in a blue ring that grows over a second at 60 frames
- * per second, Purrsi's own test artwork) gzipped, as Telegram sends animated stickers.
+ * A generated TGS file: Purrsi's minimal test animation, gzipped as Telegram sends animated stickers. The JSON stays
+ * in source so no standalone test-media resource is needed.
  */
-internal fun pulseTgs(directory: File): File {
-    val json = checkNotNull(StickerTestFiles::class.java.getResourceAsStream("/sticker/pulse.json")).readBytes()
-    return File(directory, "pulse.tgs").apply { GZIPOutputStream(outputStream()).use { it.write(json) } }
-}
+internal fun pulseTgs(directory: File): File =
+    File(directory, "pulse.tgs").apply {
+        GZIPOutputStream(outputStream()).use { it.write(PULSE_JSON.toByteArray()) }
+    }
 
-private object StickerTestFiles
+private val PULSE_JSON =
+    """
+{
+  "v": "5.7.0",
+  "fr": 60,
+  "ip": 0,
+  "op": 60,
+  "w": 512,
+  "h": 512,
+  "nm": "pulse",
+  "ddd": 0,
+  "assets": [],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "dot",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            256,
+            256,
+            0
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "dot",
+          "it": [
+            {
+              "ty": "el",
+              "nm": "circle",
+              "d": 1,
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  160,
+                  160
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "fill",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.95,
+                  0.75,
+                  0.2,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "ring",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            256,
+            256,
+            0
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                60,
+                60,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.4
+                ],
+                "y": [
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.6
+                ],
+                "y": [
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                120,
+                120,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "ring",
+          "it": [
+            {
+              "ty": "el",
+              "nm": "circle",
+              "d": 1,
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  360,
+                  360
+                ]
+              }
+            },
+            {
+              "ty": "st",
+              "nm": "stroke",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.13,
+                  0.34,
+                  0.77,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "w": {
+                "a": 0,
+                "k": 40
+              },
+              "lc": 2,
+              "lj": 2
+            },
+            {
+              "ty": "tr",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    }
+  ]
+}
+    """.trimIndent()
 
 /** Files whose state the test sets ([state]), one for every id; records downloads. */
 internal class FakeStickerFiles : FileRepository {

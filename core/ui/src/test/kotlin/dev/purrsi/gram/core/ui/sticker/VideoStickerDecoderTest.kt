@@ -7,7 +7,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** [VideoStickerDecoder] on the test stickers of [WebmReaderTest], with decoders that are never opened. */
+/** [VideoStickerDecoder] on generated WebM samples, with decoders that are never opened. */
 class VideoStickerDecoderTest {
     @get:Rule
     val folder = TemporaryFolder()
@@ -16,7 +16,7 @@ class VideoStickerDecoderTest {
 
     @Test
     fun `decodes a video sticker into its frames at its frame rate`() {
-        val animation = requireNotNull(decoder.decode(fixture("transparent.webm")))
+        val animation = requireNotNull(decoder.decode(videoFixture()))
 
         assertEquals(30, animation.frameCount)
         assertEquals(30f, animation.frameRate, 0.01f)
@@ -24,7 +24,7 @@ class VideoStickerDecoderTest {
 
     @Test
     fun `counts the frames and alpha streams it holds as its size`() {
-        val file = fixture("transparent.webm")
+        val file = videoFixture()
         val video = requireNotNull(WebmReader.read(file.readBytes()))
 
         val animation = requireNotNull(decoder.decode(file))
@@ -36,12 +36,12 @@ class VideoStickerDecoderTest {
     fun `decodes nothing where video stickers cannot play, so each shows its still`() {
         val decoder = VideoStickerDecoder(playable = { false }, open = { _, _ -> error("not opened") })
 
-        assertNull(decoder.decode(fixture("transparent.webm")))
+        assertNull(decoder.decode(videoFixture()))
     }
 
     @Test
     fun `decodes nothing from a file that is not a video sticker`() {
-        assertNull(decoder.decode(fixture("pulse.json")))
+        assertNull(decoder.decode(pulseTgs(folder.root)))
         assertNull(decoder.decode(File(folder.root, "missing.webm")))
         assertNull(decoder.decode(folder.newFile("empty.webm")))
     }
@@ -57,8 +57,6 @@ class VideoStickerDecoderTest {
         assertEquals(25f, animation.frameRate, 0.01f)
     }
 
-    private fun fixture(name: String): File =
-        File(folder.root, name).apply {
-            writeBytes(requireNotNull(VideoStickerDecoderTest::class.java.getResource("/sticker/$name")).readBytes())
-        }
+    private fun videoFixture(): File =
+        File(folder.root, "sticker.webm").apply { writeBytes(syntheticWebm(transparent = true)) }
 }
