@@ -21,7 +21,7 @@ internal fun pulseTgs(directory: File): File =
         GZIPOutputStream(outputStream()).use { it.write(PULSE_JSON.toByteArray()) }
     }
 
-private const val PULSE_JSON =
+private val PULSE_JSON =
     """
 {
   "v": "5.7.0",
