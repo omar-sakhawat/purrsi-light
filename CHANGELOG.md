@@ -9,7 +9,15 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
-## [1.5.0] - 2026-12-13
+### Changed
+
+- **The UI audit's last round** (`docs/audit/`): the bottom navigation bar is Material's full-width 80 dp bar with
+  persistent tab labels, the new-chat action floating above its trailing edge; the Settings top bar keeps search and the
+  ⋮ menu with "Log out", and the account QR code moved to the self-profile header; Power Saving can now also reduce
+  interface animations («ذخیرهٔ انرژی» in Persian); story albums show on profiles. The build moved to Kotlin 2.5,
+  AGP 9.5.3, ksp 2.3.15 and CameraX 1.7 (compose-bom waits for the compileSdk 37.1 decision).
+
+## [1.5.0] - 2026-12-17
 
 ### Changed
 
