@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,9 +27,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import dev.purrsi.gram.core.ui.component.floatingNavigationBarHeight
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
-import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.trace.CloseChatTrace
 import dev.purrsi.gram.navigation.TopLevelDestination
@@ -122,7 +123,7 @@ internal fun PurrsiNavigationBar(
 ) {
     Box(modifier.fillMaxWidth()) {
         NavigationBar(
-            modifier = Modifier.fillMaxWidth().testTag("navigation_bar"),
+            modifier = Modifier.fillMaxWidth().height(floatingNavigationBarHeight()).testTag("navigation_bar"),
             windowInsets = WindowInsets(0, 0, 0, 0),
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -135,7 +136,7 @@ internal fun PurrsiNavigationBar(
             Box(
                 Modifier
                     .align(Alignment.BottomEnd)
-                    .offset(y = -(MaterialTheme.sizes.floatingNavigationBar + MaterialTheme.spacing.medium)),
+                    .offset(y = -(floatingNavigationBarHeight() + MaterialTheme.spacing.medium)),
             ) { it() }
         }
     }
