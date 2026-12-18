@@ -22,7 +22,8 @@ internal fun syntheticWebm(
         }
     }
     val cluster = element(0x1F43B675, element(0xE7, uint(0)) + frames)
-    return element(0x18538067, info + tracks + cluster)
+    val header = element(0x1A45DFA3, byteArrayOf())
+    return header + element(0x18538067, info + tracks + cluster)
 }
 
 private fun simpleBlock(index: Int): ByteArray =
