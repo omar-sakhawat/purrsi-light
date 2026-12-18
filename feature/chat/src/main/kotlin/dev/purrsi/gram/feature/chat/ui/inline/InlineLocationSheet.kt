@@ -51,6 +51,8 @@ import kotlinx.coroutines.launch
  * access itself. "Not now", the scrim, dragging and back answer no ([InlineBotEvent.AnswerLocation]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
+// The unused-return checker misreads invokes of Unit function values as non-Unit (RETURN_VALUE_NOT_USED_COERCION).
+@Suppress("RETURN_VALUE_NOT_USED_COERCION")
 @Composable
 internal fun InlineLocationBottomSheet(
     sheet: InlineLocationSheet,
@@ -61,30 +63,18 @@ internal fun InlineLocationBottomSheet(
     val scope = rememberCoroutineScope()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val answer = { share: Boolean ->
-        val _ =
-            scope.launch { sheetState.hide() }.invokeOnCompletion {
-                @Suppress("RETURN_VALUE_NOT_USED_COERCION")
-                currentOnEvent(InlineBotEvent.AnswerLocation(share))
-            }
+        scope.launch { sheetState.hide() }.invokeOnCompletion { currentOnEvent(InlineBotEvent.AnswerLocation(share)) }
     }
     val permission =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            val _ = answer(true)
-        }
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answer(true) }
     PurrsiBottomSheet(
         onDismissRequest = { currentOnEvent(InlineBotEvent.AnswerLocation(share = false)) },
         sheetState = sheetState,
     ) {
         InlineLocationContent(
             sheet = sheet,
-            onNotNow = { val _ = answer(false) },
-            onShare = {
-                if (sheet.needsPermission) {
-                    permission.launch(LOCATION_PERMISSIONS)
-                } else {
-                    val _ = answer(true)
-                }
-            },
+            onNotNow = { answer(false) },
+            onShare = { if (sheet.needsPermission) permission.launch(LOCATION_PERMISSIONS) else answer(true) },
         )
     }
 }
