@@ -61,20 +61,30 @@ internal fun InlineLocationBottomSheet(
     val scope = rememberCoroutineScope()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val answer = { share: Boolean ->
-        scope.launch { sheetState.hide() }.invokeOnCompletion {
-            val _ = currentOnEvent(InlineBotEvent.AnswerLocation(share))
-        }
+        val _ =
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                @Suppress("RETURN_VALUE_NOT_USED_COERCION")
+                currentOnEvent(InlineBotEvent.AnswerLocation(share))
+            }
     }
     val permission =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answer(true) }
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            val _ = answer(true)
+        }
     PurrsiBottomSheet(
         onDismissRequest = { currentOnEvent(InlineBotEvent.AnswerLocation(share = false)) },
         sheetState = sheetState,
     ) {
         InlineLocationContent(
             sheet = sheet,
-            onNotNow = { answer(false) },
-            onShare = { if (sheet.needsPermission) permission.launch(LOCATION_PERMISSIONS) else answer(true) },
+            onNotNow = { val _ = answer(false) },
+            onShare = {
+                if (sheet.needsPermission) {
+                    permission.launch(LOCATION_PERMISSIONS)
+                } else {
+                    val _ = answer(true)
+                }
+            },
         )
     }
 }

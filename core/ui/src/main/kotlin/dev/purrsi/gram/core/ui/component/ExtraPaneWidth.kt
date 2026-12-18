@@ -169,11 +169,7 @@ fun ExtraPaneDragHandle(
                             )
                     },
                 ).handleSemantics(widthName) {
-                    val _ =
-                        settle(
-                            anchors.firstOrNull { it > state.width + AnchorTolerance } ?: anchors.first(),
-                            0f,
-                        )
+                    val _ = settle(anchors.firstOrNull { it > state.width + AnchorTolerance } ?: anchors.first(), 0f)
                 },
             contentAlignment = Alignment.Center,
         ) {

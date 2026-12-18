@@ -155,7 +155,7 @@ class ProfileActionPillsTest {
         labels.forEach { label ->
             val layouts = mutableListOf<TextLayoutResult>()
             val node = composeRule.onNodeWithText(label, useUnmergedTree = true).fetchSemanticsNode()
-            node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+            val _ = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
             val line = layouts.single()
             val textWidth = line.getLineRight(0) - line.getLineLeft(0)
             val lineHeight = line.getLineBottom(0) - line.getLineTop(0)

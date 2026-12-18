@@ -93,7 +93,7 @@ class OpenChatTraceTest {
         composeRule.setContent {
             MarkWhen(MARK, condition)
             // Recomposes the caller while the condition stays as it is.
-            other.toString()
+            val _ = other.toString()
         }
         composeRule.waitForIdle()
         assertEquals(0, marks())

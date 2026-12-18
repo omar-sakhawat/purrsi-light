@@ -269,7 +269,7 @@ class CoverTeardownTest {
                     viewModel(rememberViewModelStoreOwner()) { Probe { clearedAt = frame } }
                     DisposableEffect(Unit) { onDispose { disposedAt = frame } }
                     val playback = LocalSurfacePlayback.current()
-                    SideEffect { playbackAt.getOrPut(playback) { frame } }
+                    SideEffect { val _ = playbackAt.getOrPut(playback) { frame } }
                     val paused = LocalAnimationsPaused.current()
                     SideEffect { if (paused && pausedAt == null) pausedAt = frame }
                     Box(Modifier.fillMaxSize()) { Text(COVER_TEXT) }
