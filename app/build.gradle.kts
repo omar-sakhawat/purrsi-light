@@ -157,6 +157,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     kspTest(libs.hilt.compiler)
+    // Temporary (google/dagger#5415): let the Hilt test processors read Kotlin 2.5 class metadata.
+    kspTest(libs.kotlin.metadata.jvm)
 }
 
 // Uploading the gms bundle to Google Play's internal track (docs/PLAY_STORE.md §7): only when release.yml's optional

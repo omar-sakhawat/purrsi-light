@@ -164,6 +164,9 @@ junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform
 # Runs JUnit 4 tests (Robolectric) on the JUnit Platform; version from junit-bom.
 junit-vintage-engine = { group = "org.junit.vintage", name = "junit-vintage-engine" }
 junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
+# Temporary (google/dagger#5415): Hilt's bundled kotlin-metadata-jvm reads only Kotlin 2.4 metadata, so the Hilt KSP
+# processors take Kotlin's own reader (the [kotlin] version) until a Dagger release bundles one that reads 2.5.
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
 kotlinx-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinxCollectionsImmutable" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 # Task.await() for Firebase's tasks (gms only); firebase-messaging brings it at this version anyway.
