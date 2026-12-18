@@ -85,10 +85,10 @@ class AutoDownloadScreenTest {
 
         val videoLimit = slider(R.string.settings_auto_download_video_limit)
         videoLimit.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Up to 10 MB"))
-        videoLimit.performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
+        videoLimit.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(4f) }
         slider(
             R.string.settings_auto_download_file_limit,
-        ).performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        ).performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 
         assertEquals(
             listOf(wifi.copy(videoSizeLimit = 15_000_000), wifi.copy(fileSizeLimit = 1_000_000))

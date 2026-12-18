@@ -83,7 +83,7 @@ class ArchivePageTopBarTest {
             .fetchSemanticsNodes()
             .map { node ->
                 val results = mutableListOf<TextLayoutResult>()
-                node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+                val _ = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
                 results.single().layoutInput.style
             }.also { assertTrue("one title per row", it.isNotEmpty()) }
 

@@ -101,11 +101,12 @@ internal class DemoCamera(
         val callback =
             object : CameraCaptureSession.StateCallback() {
                 override fun onConfigured(session: CameraCaptureSession) {
-                    runCatching {
-                        val request = device.createCaptureRequest(CameraDevice.TEMPLATE_RECORD)
-                        request.addTarget(reader.surface)
-                        session.setRepeatingRequest(request.build(), null, handler)
-                    }
+                    val _ =
+                        runCatching {
+                            val request = device.createCaptureRequest(CameraDevice.TEMPLATE_RECORD)
+                            request.addTarget(reader.surface)
+                            session.setRepeatingRequest(request.build(), null, handler)
+                        }
                 }
 
                 override fun onConfigureFailed(session: CameraCaptureSession) = session.close()

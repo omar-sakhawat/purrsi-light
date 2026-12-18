@@ -108,7 +108,7 @@ class TracedDisposalTest {
     @Test
     fun `a section traces its block, ended even when the block throws`() {
         val inside = TeardownTrace.section(SECTION) { ShadowTrace.getCurrentSections().toList() }
-        runCatching { TeardownTrace.section(SECTION) { error("thrown") } }
+        val _ = runCatching { TeardownTrace.section(SECTION) { error("thrown") } }
 
         assertEquals(listOf(SECTION), inside.filter { it == SECTION })
         assertEquals(emptyList<String>(), ShadowTrace.getCurrentSections().toList())

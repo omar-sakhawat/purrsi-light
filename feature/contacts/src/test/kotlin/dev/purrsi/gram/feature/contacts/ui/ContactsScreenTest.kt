@@ -132,7 +132,7 @@ class ContactsScreenTest {
         val grace = composeRule.onNode(hasContentDescription("Grace Hopper", substring = true) and hasClickAction())
 
         val actions = grace.fetchSemanticsNode().config[SemanticsActions.CustomActions]
-        actions.first { it.label == string(R.string.contacts_delete) }.action()
+        val _ = actions.first { it.label == string(R.string.contacts_delete) }.action()
 
         assertEquals(listOf(string(R.string.contacts_edit), string(R.string.contacts_delete)), actions.map { it.label })
         assertEquals(listOf<ContactsEvent>(ContactsEvent.Delete(4)), events)
@@ -170,7 +170,7 @@ class ContactsScreenTest {
         val index = composeRule.onNodeWithContentDescription(string(R.string.contacts_index))
         index.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "A"))
 
-        index.performSemanticsAction(SemanticsActions.SetProgress) { it(SECTION_F.toFloat()) }
+        index.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(SECTION_F.toFloat()) }
         composeRule.waitForIdle()
 
         assertEquals(headerOf(SECTION_F), listState.firstVisibleItemIndex)

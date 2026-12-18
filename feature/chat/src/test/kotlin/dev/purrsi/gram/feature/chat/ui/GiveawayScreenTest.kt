@@ -95,14 +95,14 @@ class GiveawayScreenTest {
                 ?.joinToString()
                 .orEmpty()
         val custom = giveaway.config.getOrNull(SemanticsActions.CustomActions).orEmpty()
-        custom.first { it.label == string(R.string.giveaway_open_channel, "Kotlin Daily") }.action()
-        custom.first { it.label == string(R.string.giveaway_learn_more) }.action()
+        val _ = custom.first { it.label == string(R.string.giveaway_open_channel, "Kotlin Daily") }.action()
+        val _ = custom.first { it.label == string(R.string.giveaway_learn_more) }.action()
         val winners =
             composeRule
                 .onNode(hasContentDescription(string(R.string.giveaway_winners_title), substring = true))
                 .fetchSemanticsNode()
         val winnerActions = winners.config.getOrNull(SemanticsActions.CustomActions).orEmpty()
-        winnerActions.first { it.label == string(R.string.giveaway_open_winner, "Ravi K") }.action()
+        val _ = winnerActions.first { it.label == string(R.string.giveaway_open_winner, "Ravi K") }.action()
 
         assertTrue(description, description.contains(string(R.string.giveaway_prize_premium)))
         assertTrue(description, description.contains("Android Devs Weekly"))

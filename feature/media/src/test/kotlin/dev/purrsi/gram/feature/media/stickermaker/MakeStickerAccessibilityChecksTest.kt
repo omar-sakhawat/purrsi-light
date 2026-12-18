@@ -66,13 +66,13 @@ class MakeStickerAccessibilityChecksTest {
         composeRule.onNodeWithText("Next").assertIsEnabled().performClick()
         val emoji = composeRule.onNodeWithContentDescription("Emoji: 😴").fetchSemanticsNode()
         val remove = emoji.config[SemanticsActions.CustomActions].single { it.label == "Remove" }
-        remove.action()
+        val _ = remove.action()
         val photo = composeRule.onNodeWithContentDescription("Sticker photo. Drag to move it, pinch to zoom.")
         val zoomIn =
             photo.fetchSemanticsNode().config[SemanticsActions.CustomActions].single {
                 it.label == "Zoom in"
             }
-        zoomIn.action()
+        val _ = zoomIn.action()
 
         assertEquals(MakeStickerEvent.AddText, events[0])
         assertEquals(MakeStickerEvent.AddEmoji, events[1])

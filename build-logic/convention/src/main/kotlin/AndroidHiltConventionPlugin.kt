@@ -13,6 +13,8 @@ class AndroidHiltConventionPlugin : Plugin<Project> {
             dependencies {
                 "implementation"(libs.findLibrary("hilt-android").get())
                 "ksp"(libs.findLibrary("hilt-compiler").get())
+                // Temporary (google/dagger#5415): let the Hilt processors read Kotlin 2.5 class metadata.
+                "ksp"(libs.findLibrary("kotlin-metadata-jvm").get())
             }
         }
     }

@@ -138,7 +138,7 @@ class PinnedMessagesBarTest {
                 .orEmpty()
         assertEquals(listOf("All pinned messages", "Hide pinned messages"), actions.map { it.label })
         bar.performSemanticsAction(SemanticsActions.OnClick)
-        actions.forEach { it.action() }
+        actions.forEach { val _ = it.action() }
 
         assertEquals(listOf(PinnedEvent.ShowCurrent, PinnedEvent.OpenList, PinnedEvent.Close), events)
     }

@@ -67,6 +67,14 @@ object SpdxLicenses {
                 name = "NTgCalls third-party notices",
                 url = "https://github.com/pytgcalls/ntgcalls/blob/master/THIRD_PARTY_NOTICES.md",
             ),
+            // org.checkerframework:checker-qual, in Kotlin's dependency graph since 2.5.
+            SpdxLicense(
+                id = "MIT",
+                name = "MIT License",
+                url = "https://opensource.org/licenses/MIT",
+                names = listOf("The MIT License", "MIT License"),
+                urls = listOf("http://opensource.org/licenses/MIT"),
+            ),
             // Google Sans Flex (config/licenses/extra.json).
             SpdxLicense(
                 id = "OFL-1.1",

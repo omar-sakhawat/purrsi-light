@@ -93,7 +93,7 @@ class CatchUpSwipeTest {
         setScreen()
         val actions = card.fetchSemanticsNode().config[SemanticsActions.CustomActions]
 
-        actions.forEach { it.action() }
+        actions.forEach { val _ = it.action() }
 
         assertEquals(listOf("Mark as read", "Skip"), actions.map { it.label })
         assertEquals(listOf(CatchUpEvent.MarkAsRead, CatchUpEvent.Skip), events)

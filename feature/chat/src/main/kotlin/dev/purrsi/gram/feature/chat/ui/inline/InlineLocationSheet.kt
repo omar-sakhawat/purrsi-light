@@ -51,6 +51,8 @@ import kotlinx.coroutines.launch
  * access itself. "Not now", the scrim, dragging and back answer no ([InlineBotEvent.AnswerLocation]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
+// The unused-return checker misreads invokes of Unit function values as non-Unit (RETURN_VALUE_NOT_USED_COERCION).
+@Suppress("RETURN_VALUE_NOT_USED_COERCION")
 @Composable
 internal fun InlineLocationBottomSheet(
     sheet: InlineLocationSheet,

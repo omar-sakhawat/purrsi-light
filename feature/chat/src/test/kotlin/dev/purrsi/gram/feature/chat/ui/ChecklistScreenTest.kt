@@ -148,7 +148,7 @@ class ChecklistScreenTest {
                 .orEmpty()
         val custom = bubble.config.getOrNull(SemanticsActions.CustomActions).orEmpty()
         val mark = custom.first { it.label == string(R.string.checklist_mark_done, "Run the TDLib upgrade tests") }
-        mark.action()
+        val _ = mark.action()
 
         assertTrue(description, description.contains(string(R.string.checklist_kicker)))
         assertTrue(

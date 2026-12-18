@@ -78,7 +78,7 @@ class SettingsTopBarTest {
             .fetchSemanticsNodes()
             .map { node ->
                 val results = mutableListOf<TextLayoutResult>()
-                node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+                val _ = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
                 results.single().layoutInput.style
             }.also { assertEquals("one title per row", true, it.isNotEmpty()) }
 

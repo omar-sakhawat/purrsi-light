@@ -272,7 +272,7 @@ private suspend fun AwaitPointerEventScope.consumeUntilUp(
         val moved =
             dragFrom != null && event.changes.firstOrNull()?.movedFrom(dragFrom, viewConfiguration.touchSlop) == true
         if (drag != null && moved) {
-            drag()
+            val _ = drag()
             drag = null
         }
     } while (event.changes.any { it.pressed })

@@ -183,7 +183,7 @@ class TopicManagementScreenTest {
             listOf("Edit name", "Close topic", "Unpin", "Delete topic", "Move down"),
             actions.map { it.label },
         )
-        actions.first { it.label == "Move down" }.action.invoke()
+        val _ = actions.first { it.label == "Move down" }.action.invoke()
 
         assertEquals(
             listOf<ForumTopicsEvent>(ForumTopicsEvent.Move(5, up = false)),

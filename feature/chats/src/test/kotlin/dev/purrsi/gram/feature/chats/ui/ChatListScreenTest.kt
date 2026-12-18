@@ -169,7 +169,7 @@ class ChatListScreenTest {
                 .map(::string),
             actions.map { it.label },
         )
-        actions.last().action()
+        val _ = actions.last().action()
         assertEquals(listOf(ChatListEvent.RowAction(ADA_ID, ChatRowAction.Delete)), events)
     }
 

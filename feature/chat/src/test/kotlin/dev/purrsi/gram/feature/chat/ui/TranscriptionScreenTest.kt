@@ -112,7 +112,7 @@ class TranscriptionScreenTest {
                 .fetchSemanticsNodes()
                 .flatMap { node -> node.config.getOrNull(SemanticsActions.CustomActions).orEmpty() }
         val transcribe = actions.first { it.label == string(R.string.transcription_transcribe) }
-        transcribe.action.invoke()
+        val _ = transcribe.action.invoke()
         assertEquals(listOf(TranscriptionEvent.Transcribe(2)), events)
     }
 

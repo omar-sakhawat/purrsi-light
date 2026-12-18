@@ -269,7 +269,7 @@ class AppearanceScreenTest {
             .performScrollTo()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "120%"))
             // The last step: 130%.
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(LAST_TEXT_STEP) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(LAST_TEXT_STEP) }
 
         assertEquals(listOf(AppearanceEvent.SetTextScale(ChatAppearance.MAX_TEXT_SCALE)), events)
     }
@@ -286,7 +286,7 @@ class AppearanceScreenTest {
                     SemanticsProperties.StateDescription,
                     string(R.string.settings_chat_corners_large),
                 ),
-            ).performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+            ).performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 
         assertEquals(listOf(AppearanceEvent.SetBubbleCorners(BubbleCorners.Medium)), events)
     }

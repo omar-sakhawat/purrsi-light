@@ -50,7 +50,9 @@ internal fun FrozenAccountBanner(
             deletion?.let { stringResource(R.string.settings_frozen_text, it) }
                 ?: stringResource(R.string.settings_frozen_text_no_date),
         button = stringResource(R.string.settings_frozen_appeal),
-        onClick = { freeze.appealLink.takeIf { it.isNotBlank() }?.let { runCatching { uriHandler.openUri(it) } } },
+        onClick = {
+            val _ = freeze.appealLink.takeIf { it.isNotBlank() }?.let { runCatching { uriHandler.openUri(it) } }
+        },
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
 }

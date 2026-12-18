@@ -161,14 +161,11 @@ fun ExtraPaneDragHandle(
                     orientation = Orientation.Horizontal,
                     interactionSource = interactionSource,
                     onDragStopped = { velocity ->
-                        val widening = with(density) { velocity.toDp() }.value
-                        settle(
-                            anchors.minBy { (it - state.width).value.absoluteValue },
-                            if (rtl) widening else -widening,
-                        )
+                        val widening = with(density) { velocity.toDp() }.value * if (rtl) 1 else -1
+                        val _ = settle(anchors.minBy { (it - state.width).value.absoluteValue }, widening)
                     },
                 ).handleSemantics(widthName) {
-                    settle(anchors.firstOrNull { it > state.width + AnchorTolerance } ?: anchors.first(), 0f)
+                    val _ = settle(anchors.firstOrNull { it > state.width + AnchorTolerance } ?: anchors.first(), 0f)
                 },
             contentAlignment = Alignment.Center,
         ) {

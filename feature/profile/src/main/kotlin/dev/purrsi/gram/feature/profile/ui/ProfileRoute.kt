@@ -92,7 +92,7 @@ internal fun ProfileRoute(
             SharedMediaActions(
                 onOpenMedia = { chatId, messageId -> currentOnOpenMedia(chatId, messageId) },
                 onOpenMessage = { chatId, messageId -> currentOnOpenMessage(chatId, messageId) },
-                onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+                onOpenUrl = { url -> val _ = runCatching { uriHandler.openUri(url) } },
             )
         }
     ProfileEffects(

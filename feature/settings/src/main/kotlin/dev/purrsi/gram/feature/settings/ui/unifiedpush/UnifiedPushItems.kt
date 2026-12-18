@@ -70,7 +70,7 @@ internal fun SettingsGroupScope.unifiedPushItems(
     if (state.needsDistributor && !state.enabled) {
         item(key = GET_NTFY) { shapes ->
             val uris = rememberAppUriHandler()
-            SettingsListItem(onClick = { runCatching { uris.openUri(NTFY_ON_F_DROID) } }, shapes = shapes) {
+            SettingsListItem(onClick = { val _ = runCatching { uris.openUri(NTFY_ON_F_DROID) } }, shapes = shapes) {
                 Text(stringResource(R.string.settings_unified_push_get_ntfy))
             }
         }
