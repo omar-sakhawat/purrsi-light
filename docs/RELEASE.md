@@ -47,9 +47,9 @@
 | `purrsi-X.Y.Z-arm64-v8a.apk` | 64-bit ARM (most phones since 2017) |
 | `purrsi-X.Y.Z-armeabi-v7a.apk` | 32-bit ARM (old devices) |
 | `purrsi-X.Y.Z-x86_64.apk` | emulators / Chromebooks |
-| `purrsi-X.Y.Z-<abi>-gms.apk` | the same four for the `gms` flavor (push notifications through Firebase) |
-| `SHA256SUMS.txt` | checksums for all of the above |
-| `purrsi-X.Y.Z-fossRelease.aab`, `-gmsRelease.aab` | Play bundles (workflow artifact only, not attached to the release); the `gms` one also alone as `purrsi-X.Y.Z-play`, the one to upload to Play (`docs/PLAY_STORE.md` §7) |
+| `purrsi-X.Y.Z-<abi>-gms.apk` | Optional; included only when `GOOGLE_SERVICES_JSON_BASE64` is configured |
+| `SHA256SUMS.txt` | Checksums for the APKs attached to that release |
+| `purrsi-X.Y.Z-fossRelease.aab`, optional `-gmsRelease.aab` | Workflow artifact only, not attached to the GitHub Release; the GMS bundle is also uploaded separately for Play when configured (`docs/PLAY_STORE.md` §7) |
 | `mapping.txt` | R8 mapping (workflow artifact, 90 days) |
 
 The per-ABI APKs come from ABI splits configured in `AndroidApplicationConventionPlugin`. AGP cannot
@@ -59,11 +59,11 @@ the bundle in two separate invocations. Native code for other ABIs (32-bit x86, 
 AndroidX libraries ship, is left out of every APK and the bundle, so devices with those ABIs are refused
 at install instead of crashing when TDLib loads.
 
-Every release builds both flavors: `foss` first, then `gms`, for which the workflow writes `google-services.json` from
-the secret `GOOGLE_SERVICES_JSON_BASE64` (`docs/OWNER_SETUP.md` §8b), so `foss` never sees Firebase's configuration.
-Without the secret the release fails before anything is published. `foss` stays the default download (the plain file
-names); `gms` APKs carry a `-gms` suffix. Both share the application id and the signing key, so one replaces the other
-on a phone with its data kept. Distributing `gms` is allowed by `LICENSE-EXCEPTION.md`
+Every release builds the `foss` flavor. If the optional `GOOGLE_SERVICES_JSON_BASE64` secret is configured, the
+workflow also writes `google-services.json` under `app/src/gms/` and builds the `gms` flavor; otherwise it warns and
+publishes the FOSS APKs only. The FOSS flavor never sees Firebase configuration. `foss` stays the default download
+(the plain file names); GMS APKs carry a `-gms` suffix when present. Both flavors share the application ID and signing
+key, so one replaces the other on a phone with its data kept. Distributing `gms` is allowed by `LICENSE-EXCEPTION.md`
 (`docs/adr/0010-gpl-additional-permission-for-play-services.md`).
 
 ## Channel uploads
