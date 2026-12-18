@@ -96,7 +96,7 @@ class MessageContentInteractionTest {
 
         composeRule
             .onNode(hasContentDescription("Voice message, 0:00 / 0:42", substring = true))
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(0.5f) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0.5f) }
 
         assertEquals(listOf("seek 0.5"), calls)
     }
