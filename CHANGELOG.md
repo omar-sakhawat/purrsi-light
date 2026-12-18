@@ -9,6 +9,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-18
+
 ### Changed
 
 - **The UI audit's last round** (`docs/audit/`): the bottom navigation bar is Material's full-width 80 dp bar with
@@ -2219,7 +2221,8 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/omar-sakhawat/purrsi-light/releases/tag/v1.3.0
