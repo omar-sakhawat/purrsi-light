@@ -41,6 +41,7 @@ class DefaultPowerSavingPolicyTest {
                 assertEquals(true, inEffect.stillStickers)
                 assertEquals(false, inEffect.noAutoplay)
                 assertEquals(true, inEffect.stillCalls)
+                assertEquals(true, inEffect.reduceInterfaceMotion)
             }
         }
 

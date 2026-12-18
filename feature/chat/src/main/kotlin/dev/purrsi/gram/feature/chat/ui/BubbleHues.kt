@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -223,7 +224,7 @@ internal fun ShoutBubble(
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
-        horizontalAlignment = Alignment.Start,
+        horizontalAlignment = if (bubble.isOutgoing) AbsoluteAlignment.Right else AbsoluteAlignment.Left,
     ) {
         BubbleHeader(bubble, colors, onEvent)
         Text(

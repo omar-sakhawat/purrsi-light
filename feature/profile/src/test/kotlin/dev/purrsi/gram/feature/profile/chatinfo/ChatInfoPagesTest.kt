@@ -100,9 +100,9 @@ class ChatInfoPagesTest {
             onMediaEvent = {},
             onBack = {},
             mediaActions = SharedMediaActions({ _, _ -> }, { _, _ -> }, {}),
-            stories = { chatId, active ->
+            stories = { chatId, active, _, _ ->
                 asked += chatId to active
-                { _, _ -> item(key = "stories") { Text("Stories of $chatId") } }
+                { _, _, _, _, _ -> item(key = "stories") { Text("Stories of $chatId") } }
             },
         )
     }

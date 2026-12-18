@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">സ്റ്റോറികൾ</string>
+    <string name="profile_stories_archived">ആർക്കൈവ് ചെയ്ത സ്റ്റോറികൾ</string>
+    <string name="profile_stories_archived_empty">ആർക്കൈവ് ചെയ്ത സ്റ്റോറികളൊന്നുമില്ല</string>
+    <string name="profile_stories_archived_empty_body">നിങ്ങൾ ആർക്കൈവ് ചെയ്യുന്ന സ്റ്റോറികൾ ഇവിടെ കാണാം.</string>
 </resources>

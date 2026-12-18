@@ -27370,21 +27370,9 @@
  ],
  [
   "feature/settings",
-  "settings_home_qr_code",
-  "string",
-  "QR code"
- ],
- [
-  "feature/settings",
   "settings_home_edit_profile_summary",
   "string",
   "Your photo, name, username and bio"
- ],
- [
-  "feature/settings",
-  "settings_home_qr_summary",
-  "string",
-  "Share your profile as a QR code"
  ],
  [
   "feature/settings",
@@ -28843,5 +28831,59 @@
   "backup_restore_not_backup",
   "string",
   "This file isn\\'t a Purrsi backup, or it\\'s damaged."
+ ],
+ [
+  "feature/profile",
+  "profile_action_set_photo",
+  "string",
+  "Set photo"
+ ],
+ [
+  "feature/profile",
+  "profile_action_edit_info",
+  "string",
+  "Edit info"
+ ],
+ [
+  "feature/profile",
+  "profile_action_settings",
+  "string",
+  "Settings"
+ ],
+ [
+  "feature/profile",
+  "profile_open_qr_code",
+  "string",
+  "My QR code"
+ ],
+ [
+  "feature/media",
+  "profile_stories_tab",
+  "string",
+  "Stories"
+ ],
+ [
+  "feature/media",
+  "profile_stories_archived",
+  "string",
+  "Archived Stories"
+ ],
+ [
+  "feature/media",
+  "profile_stories_archived_empty",
+  "string",
+  "No archived stories yet"
+ ],
+ [
+  "feature/media",
+  "profile_stories_archived_empty_body",
+  "string",
+  "Stories you archive will appear here."
+ ],
+ [
+  "feature/settings",
+  "settings_home_more",
+  "string",
+  "More options"
  ]
 ]

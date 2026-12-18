@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_action_set_photo">புகைப்படத்தை அமை</string>
+    <string name="profile_action_edit_info">தகவலைத் திருத்து</string>
+    <string name="profile_action_settings">அமைப்புகள்</string>
+    <string name="profile_open_qr_code">எனது QR குறியீடு</string>
+    <string name="profile_stories">ஸ்டோரிகள்</string>
     </resources>

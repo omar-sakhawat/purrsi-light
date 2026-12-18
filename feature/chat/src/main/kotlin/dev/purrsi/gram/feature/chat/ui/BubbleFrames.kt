@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,8 +56,9 @@ import kotlin.math.max
 // the label under it, for MessageBubble.
 
 /**
- * [bubble] with its reaction [badges] on its bottom corner on the far side (the end for incoming messages, the start
- * for outgoing ones), overlapping it by [overlap] and hanging below it. As wide as the wider of the two: badges wider
+ * [bubble] with its reaction [badges] on its bottom corner on the far side (physical right for incoming messages,
+ * physical left for outgoing ones), overlapping it by [overlap] and hanging below it. As wide as the wider of the two:
+ * badges wider
  * than the bubble reach past its other side. One layout (`docs/PERFORMANCE.md` §4).
  */
 @Composable
@@ -78,7 +80,7 @@ internal fun WithReactionBadges(
         val width = max(bubblePlaceable.width, badgesPlaceable.width)
         val height = bubblePlaceable.height + badgesPlaceable.height - overlapPx
         layout(width, height, mapOf(BubbleBottom to bubblePlaceable.height)) {
-            // From the start; placeRelative mirrors both in right-to-left layouts.
+            // Keep outgoing bubbles on the physical right and incoming bubbles on the physical left in every locale.
             val bubbleX = if (isOutgoing) width - bubblePlaceable.width else 0
             val badgesX =
                 if (isOutgoing) {
@@ -86,8 +88,8 @@ internal fun WithReactionBadges(
                 } else {
                     (bubbleX + bubblePlaceable.width - badgesPlaceable.width).coerceAtLeast(0)
                 }
-            bubblePlaceable.placeRelative(bubbleX, 0)
-            badgesPlaceable.placeRelative(badgesX, bubblePlaceable.height - overlapPx)
+            bubblePlaceable.place(bubbleX, 0)
+            badgesPlaceable.place(badgesX, bubblePlaceable.height - overlapPx)
         }
     }
 }
@@ -182,7 +184,7 @@ private fun KeyboardAndThread(
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        horizontalAlignment = if (isOutgoing) Alignment.End else Alignment.Start,
+        horizontalAlignment = if (isOutgoing) AbsoluteAlignment.Right else AbsoluteAlignment.Left,
     ) {
         if (suggestedPost != null) SuggestedPostCard(suggestedPost, onEvent)
         if (keyboard != null) {
@@ -194,7 +196,8 @@ private fun KeyboardAndThread(
 
 /**
  * [bubble] (with its reaction badges) and [footer] below it, a gap of `spacing.extraSmall` apart, on the bubble's side
- * (the end for outgoing messages, the start for incoming ones). It keeps the bubble's bottom ([bubbleBottom]), which
+ * (physical right for outgoing messages, physical left for incoming ones). It keeps the bubble's bottom
+ * ([bubbleBottom]), which
  * the sender's avatar lines up with. One layout (`docs/PERFORMANCE.md` §4).
  */
 @Composable
@@ -215,9 +218,9 @@ internal fun WithFooter(
         val width = max(bubblePlaceable.width, footerPlaceable.width)
         val footerY = bubblePlaceable.height + gap.roundToPx()
         layout(width, footerY + footerPlaceable.height, mapOf(BubbleBottom to bubblePlaceable.bubbleBottom())) {
-            // From the start; placeRelative mirrors both in right-to-left layouts.
-            bubblePlaceable.placeRelative(if (isOutgoing) width - bubblePlaceable.width else 0, 0)
-            footerPlaceable.placeRelative(if (isOutgoing) width - footerPlaceable.width else 0, footerY)
+            // Outgoing bubbles and their footer stay on the physical right, incoming ones on the left.
+            bubblePlaceable.place(if (isOutgoing) width - bubblePlaceable.width else 0, 0)
+            footerPlaceable.place(if (isOutgoing) width - footerPlaceable.width else 0, footerY)
         }
     }
 }
@@ -238,7 +241,7 @@ internal fun EmojiBubble(
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
-        horizontalAlignment = if (bubble.isOutgoing) Alignment.End else Alignment.Start,
+        horizontalAlignment = if (bubble.isOutgoing) AbsoluteAlignment.Right else AbsoluteAlignment.Left,
     ) {
         BubbleHeader(bubble, colors, onEvent)
         val renderer = LocalCustomEmoji.current?.takeIf { bubble.text.entities.isNotEmpty() }
@@ -282,7 +285,7 @@ internal fun BareBubble(
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
-        horizontalAlignment = if (bubble.isOutgoing) Alignment.End else Alignment.Start,
+        horizontalAlignment = if (bubble.isOutgoing) AbsoluteAlignment.Right else AbsoluteAlignment.Left,
     ) {
         BubbleHeader(bubble, colors, onEvent)
         Box {
@@ -337,13 +340,15 @@ internal fun RowScope.SenderAvatarColumn(
 }
 
 /**
- * A vivid bubble ([bubble]) with its sender's [name] above it (`docs/DESIGN_SYSTEM.md` §13.6), both from the start,
- * telling the row where the bubble ends ([BubbleBottom]) itself: below the name, the bubble's own bottom. A `Column`
+ * A vivid bubble ([bubble]) with its sender's [name] above it (`docs/DESIGN_SYSTEM.md` §13.6), both aligned to its
+ * physical side, telling the row where the bubble ends ([BubbleBottom]) itself: below the name, the bubble's own
+ * bottom. A `Column`
  * would merge the line from its children, which makes Compose place them while the row is still being measured, and
  * a bubble's text drawn with blocks (code, chips) then fails to place there.
  */
 @Composable
 internal fun WithNameAbove(
+    isOutgoing: Boolean,
     modifier: Modifier,
     name: @Composable () -> Unit,
     bubble: @Composable () -> Unit,
@@ -355,8 +360,10 @@ internal fun WithNameAbove(
         val width = max(namePlaceable.width, bubblePlaceable.width)
         val height = namePlaceable.height + bubblePlaceable.height
         layout(width, height, mapOf(BubbleBottom to namePlaceable.height + bubblePlaceable.bubbleBottom())) {
-            namePlaceable.placeRelative(0, 0)
-            bubblePlaceable.placeRelative(0, namePlaceable.height)
+            val x = if (isOutgoing) width - bubblePlaceable.width else 0
+            val nameX = if (isOutgoing) width - namePlaceable.width else 0
+            namePlaceable.place(nameX, 0)
+            bubblePlaceable.place(x, namePlaceable.height)
         }
     }
 }

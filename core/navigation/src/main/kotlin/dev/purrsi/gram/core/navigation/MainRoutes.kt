@@ -49,7 +49,9 @@ data object SettingsRoute
  * `:feature:settings`, pushed above the Settings tab.
  */
 @Serializable
-data object EditProfileRoute
+data class EditProfileRoute(
+    val openPhotoPicker: Boolean = false,
+)
 
 /**
  * Changing the account's phone number (`REQUIREMENTS.md` FR-S1): what it does, the new number, the code Telegram sends
@@ -536,6 +538,7 @@ data class StoryViewerRoute(
     val storyId: Int? = null,
     val albumId: Int? = null,
     val fromProfile: Boolean = false,
+    val archivedProfileStories: Boolean = false,
 )
 
 /**

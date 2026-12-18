@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">మరిన్ని ఎంపికలు</string>
+    <string name="settings_home_search">సెట్టింగ్‌లలో వెతకండి</string>
+    <string name="settings_home_search_clear">వెతుకులాటను తీసివేయండి</string>
+    <string name="settings_home_search_close">వెతుకులాటను మూసివేయండి</string>
+    <string name="settings_my_qr_title">నా QR కోడ్</string>
         <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

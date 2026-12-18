@@ -61,6 +61,7 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.core.ui.theme.isDark
 import dev.purrsi.gram.core.ui.theme.themeWallpaperSeeds
 import dev.purrsi.gram.core.ui.transition.LocalAutoplay
+import dev.purrsi.gram.core.ui.transition.LocalPowerSavingReducedMotion
 import dev.purrsi.gram.feature.calls.Calls
 import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
 import dev.purrsi.gram.feature.chats.ui.focus.FocusSwitcherRequests
@@ -178,6 +179,11 @@ class MainActivity : ComponentActivity() {
         // A constant false outside the benchmarks' builds, where the compiler leaves the intent's read out.
         val gifsOff = if (BuildConfig.BENCHMARK_OVERRIDES) BenchmarkOverrides.noInlineGifs(intent) else false
         powerSaving.inEffect.map { !it.noAutoplay && !gifsOff }
+    }
+
+    /** Whether power saving asks for calmer interface motion ([LocalPowerSavingReducedMotion]). */
+    private val reducedMotion by lazy {
+        powerSaving.inEffect.map { it.reduceInterfaceMotion }
     }
 
     /** What the call buttons call through ([LocalCallStarter]): `feature:calls`' call screen. */
@@ -445,7 +451,12 @@ class MainActivity : ComponentActivity() {
             val background = MaterialTheme.colorScheme.background
             LaunchedEffect(background) { window.setBackgroundDrawable(background.toArgb().toDrawable()) }
             val gifsMove by autoplay.collectAsStateWithLifecycle(initialValue = false)
-            CompositionLocalProvider(LocalAutoplay provides gifsMove, content = content)
+            val powerSavingMotion by reducedMotion.collectAsStateWithLifecycle(initialValue = false)
+            CompositionLocalProvider(
+                LocalAutoplay provides gifsMove,
+                LocalPowerSavingReducedMotion provides powerSavingMotion,
+                content = content,
+            )
         }
     }
 

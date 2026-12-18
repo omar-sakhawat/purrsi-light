@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">القصص</string>
+    <string name="profile_stories_archived">القصص المؤرشفة</string>
+    <string name="profile_stories_archived_empty">لا توجد قصص مؤرشفة بعد</string>
+    <string name="profile_stories_archived_empty_body">ستظهر القصص التي تؤرشفها هنا.</string>
 </resources>

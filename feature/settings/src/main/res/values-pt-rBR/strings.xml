@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">Mais opções</string>
+    <string name="settings_home_search">Pesquisar configurações</string>
+    <string name="settings_home_search_clear">Limpar pesquisa</string>
+    <string name="settings_home_search_close">Fechar pesquisa</string>
+    <string name="settings_my_qr_title">Meu código QR</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

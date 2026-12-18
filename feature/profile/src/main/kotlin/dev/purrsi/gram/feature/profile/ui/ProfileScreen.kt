@@ -112,7 +112,7 @@ internal fun ProfileScreen(
 ) {
     val person = (state as? ProfileUiState.Content)?.takeUnless { it.actions.isBot || it.isDeletedAccount }
     // Bots and deleted accounts keep no stories.
-    val storiesTab = rememberStoriesTab(media.chatId.takeIf { person != null }, stories)
+    val storiesTab = rememberStoriesTab(state, media, stories)
     val page =
         ProfilePageParts(
             state,
@@ -168,11 +168,20 @@ private fun rememberStoriesTab(
     media: SharedMediaUiState,
     slot: ProfileStoriesSlot?,
 ): StoriesTab? {
-    var selected by rememberSaveable { mutableStateOf(false) }
     val person = (state as? ProfileUiState.Content)?.takeUnless { it.actions.isBot || it.isDeletedAccount }
     val chatId = media.chatId
+    val isSelf = person?.actions?.isSelf == true
+    var selected by rememberSaveable(chatId, isSelf) { mutableStateOf(isSelf) }
+    var archived by rememberSaveable(chatId, isSelf) { mutableStateOf(false) }
     if (slot == null || chatId == null || person == null) return null
-    return StoriesTab(selected, onSelect = { selected = it }, items = slot(chatId, selected))
+    return StoriesTab(
+        selected = selected,
+        onSelect = { selected = it },
+        archived = archived,
+        isSelf = isSelf,
+        onSelectArchived = { archived = it },
+        items = slot(chatId, selected, archived, isSelf),
+    )
 }
 
 /** Whether the window has room for the supporting pane beside the profile: expanded and wider. */
@@ -298,9 +307,13 @@ private fun ProfileGrid(
                 ) { innerPadding.withTop(0.dp).plusBottom(spacing.extraLarge) },
         ) {
             profileItems(state, page, inset, motion, spacing)
-            if (withMedia && !state.actions.isSelf && page.media.chatId != null) {
-                fullWidth(key = MEDIA_HEADER, inset = inset, motion = motion, top = spacing.extraLarge) {
-                    ProfileSectionHeader(stringResource(R.string.profile_section_media))
+            val hasMediaChat = page.media.chatId != null
+            val canShowMedia = if (state.actions.isSelf) page.stories != null else true
+            if (withMedia && hasMediaChat && canShowMedia) {
+                if (!state.actions.isSelf) {
+                    fullWidth(key = MEDIA_HEADER, inset = inset, motion = motion, top = spacing.extraLarge) {
+                        ProfileSectionHeader(stringResource(R.string.profile_section_media))
+                    }
                 }
                 sharedMediaItems(
                     page.media,
@@ -310,6 +323,7 @@ private fun ProfileGrid(
                     inset,
                     motion,
                     stories = page.stories,
+                    selfProfile = state.actions.isSelf,
                 )
             }
         }
@@ -411,11 +425,6 @@ private fun LazyGridScope.profileItems(
             )
         }
     }
-    if (actions.isSelf) {
-        fullWidth(key = POSTS, inset = inset, motion = motion, top = spacing.extraLarge) {
-            ProfilePostsEmpty()
-        }
-    }
 }
 
 /**
@@ -491,5 +500,4 @@ private const val PHOTOS = "photos"
 private const val NOTES = "notes"
 private const val INFO = "info"
 private const val MORE = "more"
-private const val POSTS = "posts"
 private const val MEDIA_HEADER = "media-header"

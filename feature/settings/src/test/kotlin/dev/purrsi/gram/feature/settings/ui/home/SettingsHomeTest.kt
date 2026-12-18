@@ -103,16 +103,6 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `search finds pages beyond the groups, such as the QR code`() {
-        show()
-        search("qr")
-
-        composeRule.onNode(hasText(string(R.string.settings_my_qr_title)) and hasClickAction()).performClick()
-
-        assertEquals(listOf(SettingsPage.MyQrCode), opened)
-    }
-
-    @Test
     fun `search finds a page above a page and opens it there`() {
         show()
         search("blocked")
@@ -304,15 +294,13 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `the Account row opens Edit profile and the card's QR icon the QR code`() {
+    fun `the Account row opens Edit profile and QR is not offered from Settings`() {
         show()
 
         composeRule.onNode(hasText(string(R.string.settings_home_account)) and hasClickAction()).performClick()
-        composeRule
-            .onNode(hasContentDescription(string(R.string.settings_home_qr_code)) and hasClickAction())
-            .performClick()
+        composeRule.onAllNodes(hasContentDescription(string(R.string.settings_my_qr_title))).assertCountEquals(0)
 
-        assertEquals(listOf(SettingsPage.EditProfile, SettingsPage.MyQrCode), opened)
+        assertEquals(listOf(SettingsPage.EditProfile), opened)
     }
 
     @Test

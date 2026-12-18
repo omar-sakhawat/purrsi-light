@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳು</string>
+    <string name="settings_home_search">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="settings_home_search_clear">ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="settings_home_search_close">ಹುಡುಕಾಟ ಮುಚ್ಚಿ</string>
+    <string name="settings_my_qr_title">ನನ್ನ QR ಕೋಡ್</string>
         <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
 </resources>

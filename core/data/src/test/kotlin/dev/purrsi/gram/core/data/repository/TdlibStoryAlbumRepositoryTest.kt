@@ -101,6 +101,22 @@ class TdlibStoryAlbumRepositoryTest {
         }
 
     @Test
+    fun `pages archived stories from TDLib`() =
+        runTest {
+            client.on(
+                TdApi.GetChatArchivedStories::class,
+                TdResult.Success(TdApi.Stories(2, arrayOf(story(id = 12), story(id = 11)), intArrayOf())),
+            )
+
+            val page = (repository.archivedStories(CHAT_ID, fromStoryId = 13, limit = 40) as Outcome.Success).value
+
+            val sent = client.sentOf<TdApi.GetChatArchivedStories>().single()
+            assertEquals(listOf(CHAT_ID, 13L, 40L), listOf(sent.chatId, sent.fromStoryId.toLong(), sent.limit.toLong()))
+            assertEquals(2, page.totalCount)
+            assertEquals(listOf(12, 11), page.stories.map { it.id })
+        }
+
+    @Test
     fun `creates, renames, fills, empties and deletes an album`() =
         runTest {
             val album = TdApi.StoryAlbum(7, "Hampi", null, null)

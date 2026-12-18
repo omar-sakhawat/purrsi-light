@@ -42,9 +42,9 @@ class ProfileStoriesViewModelTest {
     @AfterEach
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun TestScope.started(): ProfileStoriesViewModel {
+    private fun TestScope.started(archived: Boolean = false): ProfileStoriesViewModel {
         val viewModel = ProfileStoriesViewModel(albums, users, FakeWallClock(NOW), FakeTimePatterns()) { Locale.US }
-        viewModel.start(CHAT)
+        viewModel.start(CHAT, archived)
         runCurrent()
         return viewModel
     }
@@ -100,6 +100,28 @@ class ProfileStoriesViewModelTest {
             viewModel.onEvent(ProfileStoriesEvent.LoadMore)
             runCurrent()
             assertEquals(2, albums.profileRequests.size)
+        }
+
+    @Test
+    fun `archived mode reads and pages archived stories without albums or create actions`() =
+        runTest(dispatcher) {
+            users.myUserId.value = CHAT
+            albums.profile = listOf(story(99, OCT_3))
+            albums.archived = (35 downTo 1).map { story(it, LAST_YEAR) }
+            val viewModel = started(archived = true)
+
+            assertEquals(30, viewModel.content.stories.size)
+            assertTrue(viewModel.content.albums.isEmpty())
+            assertFalse(viewModel.content.canCreateAlbum)
+            assertEquals(listOf(0 to 30), albums.archivedRequests)
+            assertTrue(albums.profileRequests.isEmpty())
+
+            viewModel.onEvent(ProfileStoriesEvent.LoadMore)
+            runCurrent()
+
+            assertEquals(listOf(0 to 30, 6 to 30), albums.archivedRequests)
+            assertEquals(35, viewModel.content.stories.size)
+            assertTrue(viewModel.content.endReached)
         }
 
     @Test

@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">ஸ்டோரிகள்</string>
+    <string name="profile_stories_archived">காப்பகப்படுத்திய ஸ்டோரிகள்</string>
+    <string name="profile_stories_archived_empty">காப்பகப்படுத்திய ஸ்டோரிகள் இன்னும் இல்லை</string>
+    <string name="profile_stories_archived_empty_body">நீங்கள் காப்பகப்படுத்தும் ஸ்டோரிகள் இங்கே தோன்றும்.</string>
     </resources>

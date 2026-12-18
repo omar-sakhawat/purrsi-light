@@ -7,12 +7,11 @@ import dev.purrsi.gram.feature.settings.ui.SettingsSubPage
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
- * What settings search looks through (`docs/DESIGN_SYSTEM.md` §13.9): every group's entries, Edit profile and the
- * user's QR code, the pages above them ([SubPageEntries]), then single settings found by their own names
- * ([SettingEntries]).
+ * What settings search looks through (`docs/DESIGN_SYSTEM.md` §13.9): every group's entries, the pages above one
+ * ([SubPageEntries]), then single settings found by their own names ([SettingEntries]).
  */
 internal val SearchEntries: List<HomeEntry> by lazy {
-    HomeGroups.flatMap { it.entries } + AccountEntries + SubPageEntries + SettingEntries
+    HomeGroups.flatMap { it.entries } + SubPageEntries + SettingEntries
 }
 
 /**
@@ -56,17 +55,6 @@ private fun setting(
     return HomeEntry(HomeDestination.Page(page), title, parent.title, parent.icon)
 }
 
-/** The user's QR code, which the account card opens rather than a group; Edit profile is a row of the home. */
-private val AccountEntries: List<HomeEntry> =
-    listOf(
-        page(
-            SettingsPage.MyQrCode,
-            R.string.settings_my_qr_title,
-            R.string.settings_home_qr_summary,
-            UiR.drawable.ic_qr_code,
-        ),
-    )
-
 /**
  * The pages above Settings home's pages that search finds, one per [SettingsSubPage]: each with its own title, its
  * parent page's title as its summary (where it is) and its parent's icon, so a word of the parent ("privacy") finds
@@ -81,7 +69,7 @@ internal val SubPageEntries: List<HomeEntry> by lazy {
 
 /** The entry of Settings home, or of the account card, that opens [page]. */
 private fun parentEntry(page: SettingsPage): HomeEntry =
-    (HomeGroups.flatMap { it.entries } + AccountEntries).first { it.destination == HomeDestination.Page(page) }
+    HomeGroups.flatMap { it.entries }.first { it.destination == HomeDestination.Page(page) }
 
 @StringRes
 private fun subPageTitle(subPage: SettingsSubPage): Int =

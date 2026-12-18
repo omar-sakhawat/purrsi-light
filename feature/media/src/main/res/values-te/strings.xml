@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">స్టోరీలు</string>
+    <string name="profile_stories_archived">ఆర్కైవ్ చేసిన స్టోరీలు</string>
+    <string name="profile_stories_archived_empty">ఇంకా ఆర్కైవ్ చేసిన స్టోరీలు లేవు</string>
+    <string name="profile_stories_archived_empty_body">మీరు ఆర్కైవ్ చేసిన స్టోరీలు ఇక్కడ కనిపిస్తాయి.</string>
 </resources>

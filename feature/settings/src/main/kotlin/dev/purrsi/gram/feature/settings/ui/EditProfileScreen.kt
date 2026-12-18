@@ -20,8 +20,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -54,6 +57,7 @@ internal fun EditProfileRoute(
     onBack: () -> Unit,
     onSaved: () -> Unit,
     modifier: Modifier = Modifier,
+    openPhotoPicker: Boolean = false,
     onChangeNumber: () -> Unit = {},
     onOpenBirthdatePrivacy: () -> Unit = {},
     onOpenPersonalChannel: () -> Unit = {},
@@ -88,6 +92,13 @@ internal fun EditProfileRoute(
         rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
             if (uri != null) viewModel.onEvent(EditProfileEvent.PhotoPicked(uri.toString()))
         }
+    var photoPickerRequested by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(openPhotoPicker) {
+        if (openPhotoPicker && !photoPickerRequested) {
+            photoPickerRequested = true
+            photoPicker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
+        }
+    }
     EditProfileScreen(
         state = state,
         onEvent = viewModel::onEvent,

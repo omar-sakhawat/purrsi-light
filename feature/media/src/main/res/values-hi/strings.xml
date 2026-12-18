@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_stories_tab">स्टोरीज़</string>
+    <string name="profile_stories_archived">आर्काइव की गई स्टोरीज़</string>
+    <string name="profile_stories_archived_empty">अभी कोई आर्काइव की गई स्टोरी नहीं</string>
+    <string name="profile_stories_archived_empty_body">आपकी आर्काइव की गई स्टोरीज़ यहाँ दिखाई देंगी।</string>
 </resources>

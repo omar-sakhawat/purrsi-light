@@ -38,6 +38,13 @@ interface StoryAlbumRepository {
         limit: Int,
     ): Outcome<StoryAlbumPage>
 
+    /** At most [limit] of chat [chatId]'s archived stories, newest first, from [fromStoryId]. */
+    suspend fun archivedStories(
+        chatId: Long,
+        fromStoryId: Int,
+        limit: Int,
+    ): Outcome<StoryAlbumPage>
+
     /** Creates album [name] of chat [chatId] holding [storyIds], in that order. */
     suspend fun createAlbum(
         chatId: Long,

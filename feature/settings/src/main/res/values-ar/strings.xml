@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_home_more">خيارات أخرى</string>
     <string name="settings_frozen_title">تم تجميد حسابك</string>
     <string name="settings_frozen_text">جمّد Telegram حسابك لمخالفته شروط الخدمة. يمكنك قراءة دردشاتك لكن لا يمكنك إرسال الرسائل. ما لم ينجح الاستئناف، سيحذف Telegram الحساب في %1$s.</string>
     <string name="settings_frozen_text_no_date">جمّد Telegram حسابك لمخالفته شروط الخدمة. يمكنك قراءة دردشاتك لكن لا يمكنك إرسال الرسائل إلى أن ينجح الاستئناف.</string>
@@ -1422,8 +1423,6 @@
     <string name="reminders_empty_title">لا توجد تذكيرات بعد</string>
     <string name="reminders_empty_body">اضغط مطولًا على أي رسالة واختر ذكّرني. تعود إليك عندما تحتاجها، حتى لو كانت الدردشة مكتومة. وتبقى على هذا الهاتف. ولا تُرسل إلى Telegram.</string>
     <string name="settings_home_stickers_emoji">الملصقات والإيموجي</string>
-    <string name="settings_home_qr_code">رمز QR</string>
-    <string name="settings_home_qr_summary">شارك ملفك الشخصي كرمز QR</string>
     <string name="settings_home_show_phone">إظهار رقم الهاتف</string>
     <string name="settings_home_hide_phone">إخفاء رقم الهاتف</string>
     <string name="settings_home_search">البحث في الإعدادات</string>

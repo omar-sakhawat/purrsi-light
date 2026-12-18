@@ -21,9 +21,9 @@ import org.gradle.kotlin.dsl.withType
  * Roborazzi screenshot tests of Compose UI on Robolectric (`docs/TESTING.md`). Apply after
  * `purrsi.android.compose`.
  *
- * Goldens live in `src/test/snapshots`. `check` compares against them through `verifyRoborazziDebug`
- * (`verifyRoborazzi<Flavor>Debug` for each flavor of `:app`); `recordRoborazziDebug` (`:app:recordRoborazziFossDebug`)
- * re-records them. Plain unit test runs skip the captures.
+ * Goldens, when present, live in `src/test/snapshots`; `check` compares them through `verifyRoborazziDebug`
+ * (`verifyRoborazzi<Flavor>Debug` for each flavor of `:app`). `recordRoborazziDebug` (`:app:recordRoborazziFossDebug`)
+ * re-records them. With no goldens, check skips screenshot verification and plain unit tests skip the captures.
  */
 class AndroidRoborazziConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -78,7 +78,9 @@ class AndroidRoborazziConventionPlugin : Plugin<Project> {
                 val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
                 // Every debug variant, i.e. both flavors of :app. `check` runs their unit tests anyway; verifying
                 // only switches those runs to compare mode, it adds none.
-                if (variant.buildType == "debug") {
+                val hasGoldens =
+                    fileTree("src/test/snapshots").matching { include("**/*.png") }.files.isNotEmpty()
+                if (variant.buildType == "debug" && hasGoldens) {
                     tasks.named("check") { dependsOn("verifyRoborazzi$variantName") }
                 }
                 val robolectricConfig =

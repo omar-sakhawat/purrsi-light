@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="profile_action_set_photo">ఫోటోను సెట్ చేయండి</string>
+    <string name="profile_action_edit_info">సమాచారాన్ని సవరించండి</string>
+    <string name="profile_action_settings">సెట్టింగ్‌లు</string>
+    <string name="profile_open_qr_code">నా QR కోడ్</string>
+    <string name="profile_stories">స్టోరీలు</string>
 </resources>

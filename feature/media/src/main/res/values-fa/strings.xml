@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="profile_stories_tab">استوری‌ها</string>
+    <string name="profile_stories_archived">استوری‌های بایگانی‌شده</string>
+    <string name="profile_stories_archived_empty">هنوز استوری بایگانی‌شده‌ای نیست</string>
+    <string name="profile_stories_archived_empty_body">استوری‌هایی که بایگانی کنید اینجا نمایش داده می‌شوند.</string>
     <!-- Persian (fa) — Purrsi Gram -->
     <string name="media_back">بستن</string>
     <string name="media_position">%1$d از %2$d</string>

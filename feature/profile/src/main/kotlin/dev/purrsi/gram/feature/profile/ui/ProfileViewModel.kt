@@ -200,6 +200,9 @@ class ProfileViewModel internal constructor(
     /** The open note dialog; null while none is. */
     val noteEditor: StateFlow<ProfileNoteEditor?> = note.editor
 
+    // Opening choice: the account owner's profile starts on Stories when available; other profiles start at Photos and
+    // videos.
+    // A chosen shared-media tab is saved below so it remains the user's choice after process death.
     private val sharedMedia =
         ProfileSharedMedia(
             repository = sharedMediaRepository,
@@ -630,7 +633,7 @@ class ProfileViewModel internal constructor(
                                 isPersonOtherThanMe(user)
                         },
                     birthday = info?.birthdate?.let(::birthday),
-                    personalChannel = personalChannel?.let { PersonalChannel(it.id, it.title) },
+                    personalChannel = personalChannel?.let { PersonalChannel(it.id, it.title, it.photo) },
                     birthdaySuggestion = info?.let { birthdaySuggestionOf(user, it, overlay) },
                     note = info?.let { contactNoteOf(user, it) },
                     // The chat's "Disable sharing" (Telegram Premium), as it is: forwarding, copying and saving off.
