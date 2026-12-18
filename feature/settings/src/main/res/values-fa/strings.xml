@@ -227,6 +227,8 @@
     <string name="settings_power_saving_autoplay_summary">ویدیوها و GIF‌ها منتظر زدن پخش توسط شما می‌مانند</string>
     <string name="settings_power_saving_calls">توقف پویانمایی صفحهٔ تماس</string>
     <string name="settings_power_saving_calls_summary">تصویر نمایهٔ تماس در حال زنگ و حلقه‌های صحبت بی‌حرکت می‌مانند</string>
+    <string name="settings_power_saving_motion">کاهش حرکت‌های رابط</string>
+    <string name="settings_power_saving_motion_summary">هنگام روشن‌بودن ذخیرهٔ انرژی، از انتقال‌های ساده‌تر استفاده می‌شود و حرکت‌های تزئینی متوقف می‌شوند</string>
     <string name="settings_power_saving_now">همین حالا</string>
     <string name="settings_power_saving_card_battery_saver_on">ذخیره‌ساز باتری روشن است</string>
     <string name="settings_power_saving_card_battery_saver_off">ذخیره‌ساز باتری خاموش است</string>
