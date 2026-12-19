@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
@@ -122,13 +126,29 @@ internal fun PurrsiNavigationBar(
     newChat: (@Composable () -> Unit)? = null,
 ) {
     Box(modifier.fillMaxWidth()) {
-        NavigationBar(
-            modifier = Modifier.fillMaxWidth().height(floatingNavigationBarHeight()).testTag("navigation_bar"),
-            windowInsets = WindowInsets(0, 0, 0, 0),
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        // Telegram 12.4's floating glass bar: inset from the window's edges on the shape scale's largest corners, the
+        // sheet's tonal step a breath translucent so the list shows through, floating on the folder bar's elevation
+        // (docs/DESIGN_SYSTEM.md §13.3, the two floating bars match).
+        Surface(
+            modifier =
+                Modifier
+                    .padding(horizontal = MaterialTheme.spacing.medium)
+                    .fillMaxWidth()
+                    .height(floatingNavigationBarHeight())
+                    .testTag("navigation_bar"),
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
         ) {
-            NavigationTabs(selected, onSelect, accountMenu)
+            NavigationBar(
+                modifier = Modifier.fillMaxWidth().height(floatingNavigationBarHeight()),
+                windowInsets = WindowInsets(0, 0, 0, 0),
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ) {
+                NavigationTabs(selected, onSelect, accountMenu)
+            }
         }
         // Keep all four destinations evenly distributed across the entire bar. The contextual Add contact action
         // floats above its trailing edge, just like New chat on the Chats tab, instead of consuming a fifth nav slot.
