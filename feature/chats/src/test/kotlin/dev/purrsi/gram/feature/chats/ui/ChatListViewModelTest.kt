@@ -279,7 +279,7 @@ class ChatListViewModelTest : ChatListViewModelHarness() {
 
             send(viewModel, ChatListEvent.SelectFolder(1))
 
-            // The folder beside "All chats" loads its first page ahead, and nothing more until its end comes near.
+            // The folder beside "All" loads its first page ahead, and nothing more until its end comes near.
             assertEquals(
                 listOf(ChatListType.Main to 20, ChatListType.Folder(1) to 20, ChatListType.Main to PAGE),
                 chats.loadRequests,

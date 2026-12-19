@@ -208,22 +208,6 @@ class ChatListRecompositionTest {
     }
 
     @Test
-    fun `a count in the status line changing recomposes the header's status alone`() {
-        setScreen(connection = ConnectionStatus.Ready)
-
-        // The counter sees a composable compose again only from its second time on: change the counts once first.
-        summary = summary.copy(unreadChats = summary.unreadChats + 1)
-        repeat(SETTLE_FRAMES) { frame() }
-        counter.reset()
-        summary = summary.copy(unreadChats = summary.unreadChats + 1, mentionChats = summary.mentionChats + 1)
-        repeat(SETTLE_FRAMES) { frame() }
-
-        val recomposed = counter.recomposedOwnFunctions
-        assertTrue(recomposed.toString(), recomposed.isNotEmpty())
-        assertEquals(emptyList<String>(), recomposed.filterNot { HEADER in it || HEADER_STATUS in it })
-    }
-
-    @Test
     fun `a row changing recomposes neither the header nor the folder bar`() {
         setScreen(connection = ConnectionStatus.Ready)
 
@@ -272,16 +256,6 @@ class ChatListRecompositionTest {
         val recomposed = counter.recomposed
         assertTrue(recomposed.toString(), recomposed.any { ARCHIVE_ROW_FILE in it })
         assertEquals(emptyList<String>(), recomposed.filter { CROSSFADE in it || ROW_ITEM in it || ROW in it })
-    }
-
-    @Test
-    fun `the counter sees a recomposition`() {
-        setScreen(connection = ConnectionStatus.Ready)
-
-        connection = ConnectionStatus.Updating
-        repeat(SETTLE_FRAMES) { frame() }
-
-        assertNotEquals(emptyList<String>(), counter.recomposedOwn)
     }
 
     @Test

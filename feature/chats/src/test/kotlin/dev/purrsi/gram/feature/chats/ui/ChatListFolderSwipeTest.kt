@@ -49,7 +49,7 @@ class ChatListFolderSwipeTest {
 
     private val events = mutableListOf<ChatListEvent>()
 
-    // Work, between "All chats" and Family.
+    // Work, between "All" and Family.
     private var state by mutableStateOf(ChatListPreviewData.contentWithFolders.copy(selectedFolderId = WORK))
 
     /** Each folder its own chats ([folderState]) once set, so the lists sliding against each other tell apart. */
@@ -299,7 +299,7 @@ class ChatListFolderSwipeTest {
         const val ADA = "Ada Lovelace"
         const val ANALYTICAL = "Analytical Engine Club"
         const val KATHERINE = "Katherine Johnson"
-        const val ALL_CHATS = "All chats"
+        const val ALL_CHATS = "All"
         const val WORK_FROM = 2
         const val FAMILY_FROM = 5
         const val FOLDER_SIZE = 3
