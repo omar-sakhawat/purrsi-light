@@ -25,7 +25,7 @@ internal enum class TopLevelDestination(
     @DrawableRes val selectedIcon: Int,
 ) {
     Chats(ChatsRoute, R.string.nav_chats, UiR.drawable.ic_chat, UiR.drawable.ic_chat_filled),
-    Contacts(ContactsRoute, R.string.nav_contacts, UiR.drawable.ic_contacts, UiR.drawable.ic_contacts_filled),
+    Contacts(ContactsRoute, R.string.nav_contacts, UiR.drawable.ic_person_filled, UiR.drawable.ic_person_filled),
     Settings(SettingsRoute, R.string.nav_settings, UiR.drawable.ic_settings, UiR.drawable.ic_settings_filled),
 
     // Own profile, as Telegram's fourth tab; the person glyph filled in both states until an outline twin lands.

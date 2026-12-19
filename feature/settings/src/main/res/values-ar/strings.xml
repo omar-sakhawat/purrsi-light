@@ -1310,11 +1310,6 @@
     <string name="settings_edit_folders_button_summary">يعرض زرًا في نهاية تبويبات المجلدات</string>
     <string name="settings_chat_type_icons">أيقونات نوع الدردشة</string>
     <string name="settings_chat_type_icons_summary">يعرض رمزًا قبل أسماء المجموعات والقنوات</string>
-    <string name="settings_folder_tabs">تبويبات المجلدات</string>
-    <string name="settings_folder_tabs_summary">ما يعرضه كل تبويب مجلد. مع الأيقونات فقط، يظل المجلد المفتوح يعرض اسمه.</string>
-    <string name="settings_folder_tabs_text">الأسماء</string>
-    <string name="settings_folder_tabs_icon_and_text">الأيقونات والأسماء</string>
-    <string name="settings_folder_tabs_icon">الأيقونات</string>
     <string name="settings_swipe_actions">إجراءات السحب</string>
     <string name="settings_swipe_actions_loading">جارٍ تحميل إجراءات السحب</string>
     <string name="settings_swipe_actions_summary">اليمين: %1$s · اليسار: %2$s</string>

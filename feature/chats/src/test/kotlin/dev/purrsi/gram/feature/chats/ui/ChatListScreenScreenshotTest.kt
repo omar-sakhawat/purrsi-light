@@ -5,7 +5,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -86,20 +85,6 @@ class ChatListScreenScreenshotTest(
         capture(ScreenshotVariant.Light, "withoutChatTypeIcons", ChatSwipes(chatTypeIcons = false))
     }
 
-    /** The folder bar with Appearance → Chat list → "Folder tabs" at "Icons and names". */
-    @Test
-    fun folderTabsWithIcons() {
-        assumeTrue(stateName == "contentWithFolders")
-        capture(ScreenshotVariant.Light, "folderTabsWithIcons", ChatSwipes(folderTabStyle = FolderTabStyle.IconAndText))
-    }
-
-    /** The folder bar with "Folder tabs" at "Icons": the selected tab keeps its name, the others their count. */
-    @Test
-    fun folderTabsIconsOnly() {
-        assumeTrue(stateName == "contentWithFolders")
-        capture(ScreenshotVariant.Dark, "folderTabsIconsOnly", ChatSwipes(folderTabStyle = FolderTabStyle.Icon))
-    }
-
     /** The folder bar with "Unread counters" off (REQUIREMENTS.md FR-X10): names only, light and dark. */
     @Test
     fun folderTabsWithoutCountersLight() {
@@ -111,17 +96,6 @@ class ChatListScreenScreenshotTest(
     fun folderTabsWithoutCountersDark() {
         assumeTrue(stateName == "contentWithFolders")
         capture(ScreenshotVariant.Dark, "folderTabsWithoutCountersDark", ChatSwipes(folderCounters = false))
-    }
-
-    /** The folder bar with "Folder tabs" at "Icons" and no counters: no badges on the icons. */
-    @Test
-    fun folderTabsIconsOnlyWithoutCounters() {
-        assumeTrue(stateName == "contentWithFolders")
-        capture(
-            ScreenshotVariant.Light,
-            "folderTabsIconsOnlyWithoutCounters",
-            ChatSwipes(folderTabStyle = FolderTabStyle.Icon, folderCounters = false),
-        )
     }
 
     /**

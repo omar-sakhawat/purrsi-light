@@ -31,6 +31,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
+import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.floatingNavigationBarHeight
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
@@ -182,7 +184,15 @@ private fun androidx.compose.foundation.layout.RowScope.NavigationTabs(
             NavigationBarItem(
                 selected = isSelected,
                 onClick = { onSelect(destination) },
-                icon = { Icon(painter = painterResource(icon), contentDescription = null) },
+                icon = {
+                    val me = accountMenu?.state?.accounts?.firstOrNull { it.isActive }
+                    // Telegram's look (owner decision 2026-12-19): the Profile tab carries the signed-in avatar.
+                    if (destination == TopLevelDestination.Profile && me != null) {
+                        Avatar(photo = me.photo, name = me.name, id = me.userId, size = 24.dp)
+                    } else {
+                        Icon(painter = painterResource(icon), contentDescription = null)
+                    }
+                },
                 label = { Text(label, maxLines = 1) },
                 alwaysShowLabel = true,
                 modifier = trigger.testTag("nav_${destination.name.lowercase()}"),

@@ -87,7 +87,6 @@ class ChatFoldersViewModel
                 is ChatFoldersEvent.Reorder -> reorder(event.folderIds)
                 is ChatFoldersEvent.Move -> move(event.id, event.up)
                 is ChatFoldersEvent.AddRecommended -> addRecommended(event.key)
-                is ChatFoldersEvent.SetFolderTabStyle -> saveTabs { setFolderTabStyle(event.style) }
                 is ChatFoldersEvent.SetShowEditFoldersButton -> saveTabs { setShowEditFoldersButton(event.show) }
                 is ChatFoldersEvent.SetShowFolderTabCounters -> saveTabs { setShowFolderTabCounters(event.show) }
             }

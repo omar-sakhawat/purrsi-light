@@ -12,7 +12,6 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.domain.repository.SwipeAction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -44,7 +43,6 @@ class DataStoreChatListSettingsRepository
                         swipeChangesFolder = preferences[SWIPE_CHANGES_FOLDER] ?: defaults.swipeChangesFolder,
                         showEditFoldersButton = preferences[EDIT_FOLDERS_BUTTON] ?: defaults.showEditFoldersButton,
                         showChatTypeIcons = preferences[CHAT_TYPE_ICONS] ?: defaults.showChatTypeIcons,
-                        folderTabStyle = folderTabStyleOf(preferences[FOLDER_TAB_STYLE]) ?: defaults.folderTabStyle,
                         catchUpIncludesMuted = preferences[CATCH_UP_INCLUDES_MUTED] ?: defaults.catchUpIncludesMuted,
                         showFolderTabCounters = preferences[FOLDER_TAB_COUNTERS] ?: defaults.showFolderTabCounters,
                         showDraftsButton = preferences[DRAFTS_BUTTON] ?: defaults.showDraftsButton,
@@ -72,9 +70,6 @@ class DataStoreChatListSettingsRepository
         override suspend fun setShowChatTypeIcons(show: Boolean): Outcome<Unit> =
             dataStore.save { it[CHAT_TYPE_ICONS] = show }
 
-        override suspend fun setFolderTabStyle(style: FolderTabStyle): Outcome<Unit> =
-            dataStore.save { it[FOLDER_TAB_STYLE] = style.name }
-
         override suspend fun setCatchUpIncludesMuted(include: Boolean): Outcome<Unit> =
             dataStore.save { it[CATCH_UP_INCLUDES_MUTED] = include }
 
@@ -101,8 +96,6 @@ private suspend fun DataStore<Preferences>.save(change: (MutablePreferences) -> 
 
 private fun swipeActionOf(name: String?): SwipeAction? = SwipeAction.entries.firstOrNull { it.name == name }
 
-private fun folderTabStyleOf(name: String?): FolderTabStyle? = FolderTabStyle.entries.firstOrNull { it.name == name }
-
 // The keys in the settings file; renaming one loses what users saved under it.
 private val SHOW_STORIES = booleanPreferencesKey("chat_list.show_stories")
 private val START_SWIPE = stringPreferencesKey("chat_list.swipe_start")
@@ -110,7 +103,6 @@ private val END_SWIPE = stringPreferencesKey("chat_list.swipe_end")
 private val SWIPE_CHANGES_FOLDER = booleanPreferencesKey("chat_list.swipe_changes_folder")
 private val EDIT_FOLDERS_BUTTON = booleanPreferencesKey("chat_list.edit_folders_button")
 private val CHAT_TYPE_ICONS = booleanPreferencesKey("chat_list.chat_type_icons")
-private val FOLDER_TAB_STYLE = stringPreferencesKey("chat_list.folder_tab_style")
 private val CATCH_UP_INCLUDES_MUTED = booleanPreferencesKey("chat_list.catch_up_includes_muted")
 private val FOLDER_TAB_COUNTERS = booleanPreferencesKey("chat_list.folder_tab_counters")
 private val DRAFTS_BUTTON = booleanPreferencesKey("chat_list.drafts_button")

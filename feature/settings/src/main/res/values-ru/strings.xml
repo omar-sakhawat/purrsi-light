@@ -1246,11 +1246,6 @@
     <string name="settings_edit_folders_button_summary">Показывает кнопку в конце вкладок папок</string>
     <string name="settings_chat_type_icons">Значки типов чатов</string>
     <string name="settings_chat_type_icons_summary">Показывает значок перед названиями групп и каналов</string>
-    <string name="settings_folder_tabs">Вкладки папок</string>
-    <string name="settings_folder_tabs_summary">Что показывает каждая вкладка папки. Если только значки, открытая папка всё равно показывает своё название.</string>
-    <string name="settings_folder_tabs_text">Названия</string>
-    <string name="settings_folder_tabs_icon_and_text">Значки и названия</string>
-    <string name="settings_folder_tabs_icon">Значки</string>
     <string name="settings_swipe_actions">Жесты смахивания</string>
     <string name="settings_swipe_actions_loading">Загрузка жестов смахивания</string>
     <string name="settings_swipe_actions_summary">Вправо: %1$s · Влево: %2$s</string>

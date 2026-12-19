@@ -6,19 +6,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -37,7 +33,6 @@ import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -47,9 +42,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
-import dev.purrsi.gram.core.ui.component.folderIconDrawable
 import dev.purrsi.gram.core.ui.component.rememberTabScroll
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
@@ -266,11 +259,9 @@ private fun FolderButton(
 }
 
 /**
- * The button of a [FolderButton], as Appearance → Chat list → "Folder tabs" asks ([ChatSwipes.folderTabStyle]): its
- * label, its icon before its label, or its icon alone, and its unread count in a badge unless "Unread counters" is off
- * ([ChatSwipes.folderCounters]). With icons alone the selected
- * tab still shows its name, as a tab's long press opens its menu rather than a tooltip, and the others carry their
- * count on the icon ([BadgedBox]); screen readers hear every tab's name ([FolderButton]).
+ * The button of a [FolderButton]: its label, Telegram 12.4's look (owner decision 2026-12-19), and its unread count
+ * in a round badge after the name unless "Unread counters" is off ([ChatSwipes.folderCounters]); screen readers hear
+ * every tab's name ([FolderButton]).
  */
 @Suppress("LongParameterList") // The tab, its label and state, and the group's shapes, colors and interactions.
 @Composable
@@ -284,7 +275,6 @@ private fun FolderToggleButton(
     colors: ToggleButtonColors,
     interactionSource: MutableInteractionSource,
 ) {
-    val style = LocalChatSwipes.current.folderTabStyle
     val unread = if (LocalChatSwipes.current.folderCounters) tab.unreadCount else 0
     ToggleButton(
         checked = selected,
@@ -294,48 +284,18 @@ private fun FolderToggleButton(
         colors = colors,
         interactionSource = interactionSource,
     ) {
-        val showsLabel = style != FolderTabStyle.Icon || selected
+        // Telegram 12.4's look (owner decision 2026-12-19): the folder tabs carry their names and a round count
+        // badge alone, with no symbol beside the name.
         val badge = tabBadgeColors(selected, colors)
-        if (style != FolderTabStyle.Text) {
-            if (showsLabel) {
-                TabIcon(tab)
-            } else {
-                BadgedBox(badge = { TabBadge(unread, badge.first, badge.second, inline = false) }) { TabIcon(tab) }
-            }
-        }
-        if (showsLabel) {
-            if (style != FolderTabStyle.Text) {
-                Spacer(Modifier.width(ButtonDefaults.iconSpacingFor(ToggleButtonDefaults.MinHeight)))
-            }
-            val typography = MaterialTheme.typography
-            Text(
-                text = label,
-                modifier = Modifier.clearAndSetSemantics {},
-                maxLines = 1,
-                style = if (selected) typography.labelLargeEmphasized else typography.labelLarge,
-            )
-            TabBadge(count = unread, containerColor = badge.first, contentColor = badge.second, inline = true)
-        }
+        val typography = MaterialTheme.typography
+        Text(
+            text = label,
+            modifier = Modifier.clearAndSetSemantics {},
+            maxLines = 1,
+            style = if (selected) typography.labelLargeEmphasized else typography.labelLarge,
+        )
+        TabBadge(count = unread, containerColor = badge.first, contentColor = badge.second, inline = true)
     }
-}
-
-/**
- * The folder's symbol (`core:ui`'s `folderIconDrawable`; "All chats" takes Telegram's "All", "Keyword alerts" the
- * keyword match bar's tag), decorative.
- */
-@Composable
-private fun TabIcon(tab: FolderTab) {
-    val icon =
-        when (tab) {
-            is FolderTab.AllChats -> folderIconDrawable(ALL_CHATS_ICON)
-            is FolderTab.Folder -> folderIconDrawable(tab.iconName)
-            is FolderTab.KeywordAlerts -> UiR.drawable.ic_sell
-        }
-    Icon(
-        painter = painterResource(icon),
-        contentDescription = null,
-        modifier = Modifier.size(ButtonDefaults.iconSizeFor(ToggleButtonDefaults.MinHeight)),
-    )
 }
 
 /** The badge's container and content colors: on the selected button's container the badge inverts them. */
@@ -352,9 +312,6 @@ private fun tabBadgeColors(
         scheme.primary to scheme.onPrimary
     }
 }
-
-/** TDLib's icon name of the main list, the "All chats" tab's symbol. */
-private const val ALL_CHATS_ICON = "All"
 
 /**
  * A tab's unread count, [inline] after its name or on its icon (audit MM-07): it pops in and out ([popIn], [popOut]),
