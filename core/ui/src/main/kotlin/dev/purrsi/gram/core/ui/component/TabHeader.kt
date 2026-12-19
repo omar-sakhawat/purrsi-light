@@ -43,10 +43,10 @@ import dev.purrsi.gram.core.ui.theme.spacing
  * which [scrollBehavior] (`exitUntilCollapsedScrollBehavior`) collapses as the content scrolls, in the layout and draw
  * phases.
  *
- * - **Expanded**: the [title] in `displaySmallEmphasized` ([pageTitleStyle], §13.2), and under it
- *   the [subtitle] where there is one (the Chats tab's status line), the bar as tall as both at the current font
- *   scale ([tabHeaderExpandedHeight]), the subtitle's line at least [subtitleMinHeight] tall (the Chats tab's
- *   Catch-up chip).
+ * - **Expanded**: the [title] in `headlineSmallEmphasized` ([pageTitleStyle], §13.2, Telegram 12.4's reduced
+ *   header), and under it the [subtitle] where there is one (the Chats tab's status line), the bar as tall as both at
+ *   the current font scale ([tabHeaderExpandedHeight]), the subtitle's line at least [subtitleMinHeight] tall (the
+ *   Chats tab's Catch-up chip).
  * - **Collapsed**: the dense bar's height (`sizes.denseTopAppBar`, §7) with the [title] in `titleLargeEmphasized`; the
  *   [subtitle] gets `expanded = false` to say what it shows there, if anything.
  * - [subtitleExtraHeight] makes the expanded bar taller for what the [subtitle] shows below its line (the Chats tab's
@@ -186,19 +186,21 @@ fun TabHeaderTitle(
 }
 
 /**
- * The style of a tab's or a settings page's title (`docs/DESIGN_SYSTEM.md` §13.2, §13.10): `displaySmallEmphasized` on
- * the [expanded] row, `titleLargeEmphasized` on the collapsed one, at the normal width, with the emphasized roundness
- * and weight, so a long title or a translation keeps its line.
+ * The style of a tab's or a settings page's title (`docs/DESIGN_SYSTEM.md` §13.2, §13.10): `headlineSmallEmphasized`
+ * on the [expanded] row (Telegram 12.4's reduced header, well under the old `displaySmallEmphasized`),
+ * `titleLargeEmphasized` on the collapsed one, at the normal width, with the emphasized roundness and weight, so a
+ * long title or a translation keeps its line.
  */
 @Composable
 @ReadOnlyComposable
 fun pageTitleStyle(expanded: Boolean): TextStyle =
-    if (expanded) MaterialTheme.typography.displaySmallEmphasized else MaterialTheme.typography.titleLargeEmphasized
+    if (expanded) MaterialTheme.typography.headlineSmallEmphasized else MaterialTheme.typography.titleLargeEmphasized
 
 /**
- * [TabHeader]'s expanded height: the collapsed row, then the title's line in `displaySmall`'s line height, then
- * [withSubtitle] a line as tall as `labelLarge`'s (the Chats tab's status line, or the connection pill in its place)
- * and at least [subtitleMinHeight], and the room below them, in the current font scale.
+ * [TabHeader]'s expanded height: the collapsed row, then the title's line in `headlineSmallEmphasized`'s line
+ * height, then [withSubtitle] a line as tall as `labelLarge`'s (the Chats tab's status line, or the connection pill
+ * in its place) and at least [subtitleMinHeight], and the room below them, in the current font scale. The title's
+ * line is `headlineSmallEmphasized`'s (Telegram 12.4's reduced header).
  */
 @Composable
 fun tabHeaderExpandedHeight(
@@ -209,7 +211,7 @@ fun tabHeaderExpandedHeight(
     val spacing = MaterialTheme.spacing
     val lines =
         with(LocalDensity.current) {
-            val title = typography.displaySmallEmphasized.lineHeight.toDp()
+            val title = typography.headlineSmallEmphasized.lineHeight.toDp()
             if (withSubtitle) {
                 title + maxOf(typography.labelLarge.lineHeight.toDp() + spacing.extraSmall * 2, subtitleMinHeight)
             } else {
