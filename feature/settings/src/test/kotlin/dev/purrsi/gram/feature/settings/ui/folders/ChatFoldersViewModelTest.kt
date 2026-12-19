@@ -6,7 +6,6 @@ import dev.purrsi.gram.core.data.repository.OpenChats
 import dev.purrsi.gram.core.data.repository.TdlibChatFolderRepository
 import dev.purrsi.gram.core.data.repository.TdlibChatRepository
 import dev.purrsi.gram.core.domain.model.ChatFolderIncludedType
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.tdlib.TdError
 import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.testing.FakeChatListSettingsRepository
@@ -234,32 +233,29 @@ class ChatFoldersViewModelTest {
         }
 
     @Test
-    fun `the folder tabs show names, the Edit folders button and counters at first`() =
+    fun `the Edit folders button and counters are on at first`() =
         runTest {
             answerFolders()
             val viewModel = viewModel()
             runCurrent()
 
             val tabs = requireNotNull(viewModel.tabs.value)
-            assertEquals(FolderTabStyle.Text, tabs.folderTabStyle)
             assertTrue(tabs.showEditFoldersButton)
             assertTrue(tabs.showFolderTabCounters)
         }
 
     @Test
-    fun `each folder tabs' setting saves and shows`() =
+    fun `each folder tabs' switch saves and shows`() =
         runTest {
             answerFolders()
             val viewModel = viewModel()
             runCurrent()
 
-            viewModel.onEvent(ChatFoldersEvent.SetFolderTabStyle(FolderTabStyle.Icon))
             viewModel.onEvent(ChatFoldersEvent.SetShowEditFoldersButton(false))
             viewModel.onEvent(ChatFoldersEvent.SetShowFolderTabCounters(false))
             runCurrent()
 
             val tabs = requireNotNull(viewModel.tabs.value)
-            assertEquals(FolderTabStyle.Icon, tabs.folderTabStyle)
             assertFalse(tabs.showEditFoldersButton)
             assertFalse(tabs.showFolderTabCounters)
             assertEquals(tabs, chatListSettings.settings.value)

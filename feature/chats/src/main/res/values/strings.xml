@@ -483,7 +483,7 @@
     <string name="create_not_added_share">Share invite link</string>
     <string name="create_not_added_ok">OK</string>
     <!-- Story rings above the chat list. -->
-    <string name="stories_your_story">Your story</string>
+    <string name="stories_your_story">My story</string>
     <string name="stories_add_story">Add a story</string>
     <!-- The user's own ring while their stories are being posted (board 10c): "Posting 62%". -->
     <string name="stories_posting_percent">Posting %1$d%%</string>

@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
@@ -54,6 +55,7 @@ import dev.purrsi.gram.core.navigation.LockedChatsRoute
 import dev.purrsi.gram.core.navigation.NewChatRoute
 import dev.purrsi.gram.core.navigation.PinnedMessagesRoute
 import dev.purrsi.gram.core.navigation.SearchRoute
+import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.HideNavigationBar
 import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
 import dev.purrsi.gram.core.ui.component.LocalChatLauncher
@@ -481,11 +483,20 @@ private fun PurrsiNavigationItems(
                 navController.selectTab(destination, currentDestination.topLevelDestination(), tabReselection)
             },
             icon = {
-                Icon(
-                    painter = painterResource(if (selected) destination.selectedIcon else destination.unselectedIcon),
-                    // The label below names the item for accessibility services.
-                    contentDescription = null,
-                )
+                val me = accountMenu?.state?.accounts?.firstOrNull { it.isActive }
+                // Telegram's look (owner decision 2026-12-19): the Profile tab carries the signed-in avatar.
+                if (destination == TopLevelDestination.Profile && me != null) {
+                    Avatar(photo = me.photo, name = me.name, id = me.userId, size = 24.dp)
+                } else {
+                    Icon(
+                        painter =
+                            painterResource(
+                                if (selected) destination.selectedIcon else destination.unselectedIcon,
+                            ),
+                        // The label below names the item for accessibility services.
+                        contentDescription = null,
+                    )
+                }
                 if (menu != null) AccountMenuPopup(menu, menuExpanded, accountMenu.onSwitch, accountMenu.onAdd)
             },
             label = { Text(stringResource(destination.label)) },

@@ -14,7 +14,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.COMPACT
@@ -70,16 +69,6 @@ class ChatFoldersScreenTest {
     )
 
     private fun on() = SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On)
-
-    @Test
-    fun `picking what the tabs show saves it`() {
-        setScreen()
-
-        scrollTo("tabStyle")
-        composeRule.onNodeWithText(string(R.string.settings_folder_tabs_icon)).performClick()
-
-        assertEquals(listOf(ChatFoldersEvent.SetFolderTabStyle(FolderTabStyle.Icon)), events)
-    }
 
     @Test
     fun `the Edit folders button row is a switch, on at first, whose tap turns the button off`() {

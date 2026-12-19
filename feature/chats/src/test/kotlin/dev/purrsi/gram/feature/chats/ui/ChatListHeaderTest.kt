@@ -93,7 +93,7 @@ class ChatListHeaderTest {
         )
 
     @Test
-    fun `scrolling the list collapses the header to its title and buttons`() {
+    fun `scrolling the list keeps the header on its title and buttons`() {
         show()
 
         collapse()

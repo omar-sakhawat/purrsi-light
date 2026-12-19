@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
  * the folder instead ([ChatListSettings.swipeChangesFolder], off by default), whether the folder tabs end in an
  * "Edit folders" button ([ChatListSettings.showEditFoldersButton], on by default), whether the rows show the kind of
  * chat before its name ([ChatListSettings.showChatTypeIcons], on by default), and how the folder tabs show their
- * folders ([ChatListSettings.folderTabStyle], their names by default), whether Catch-up takes muted chats and
+ * folders (their names alone), whether Catch-up takes muted chats and
  * channels too ([ChatListSettings.catchUpIncludesMuted], off by default), and whether the folder tabs show their
  * unread counts ([ChatListSettings.showFolderTabCounters], on by default), and whether the Chats tab's header offers
  * the drafts ([ChatListSettings.showDraftsButton], on by default) and Catch-up ([ChatListSettings.showCatchUp], on by
@@ -38,9 +38,6 @@ interface ChatListSettingsRepository {
     /** Saves whether a chat's kind shows before its name; fails as [setShowStories] does. */
     suspend fun setShowChatTypeIcons(show: Boolean): Outcome<Unit>
 
-    /** Saves how the folder tabs show their folders; fails as [setShowStories] does. */
-    suspend fun setFolderTabStyle(style: FolderTabStyle): Outcome<Unit>
-
     /** Saves whether Catch-up takes muted chats and channels; fails as [setShowStories] does. */
     suspend fun setCatchUpIncludesMuted(include: Boolean): Outcome<Unit>
 
@@ -60,8 +57,8 @@ interface ChatListSettingsRepository {
  * With [swipeChangesFolder] a horizontal swipe moves the whole list to the folder tab beside the selected one instead,
  * and rows do not swipe; [startSwipe] and [endSwipe] are kept for when it is turned off. While
  * [showEditFoldersButton] is off, the folder row ends at the tabs; their menus keep "Edit folders". While
- * [showChatTypeIcons] is off, the rows show no group or channel symbol before the chat's name. [folderTabStyle] is what
- * each folder tab shows: its name, its icon and name, or its icon alone. Catch-up (`docs/DESIGN_SYSTEM.md` §6
+ * [showChatTypeIcons] is off, the rows show no group or channel symbol before the chat's name. The folder tabs show
+ * their names alone (Telegram 12.4's look, owner decision 2026-12-19). Catch-up (`docs/DESIGN_SYSTEM.md` §6
  * "Catch-up") leaves muted chats and channels out unless [catchUpIncludesMuted]. While [showFolderTabCounters] is
  * off, the folder tabs show no unread counts (`REQUIREMENTS.md` FR-X10). While [showDraftsButton] is off, the Chats
  * tab's header has no Drafts button (FR-X16). While [showCatchUp] is off, the header has no Catch-up chip, however
@@ -74,23 +71,11 @@ data class ChatListSettings(
     val swipeChangesFolder: Boolean = false,
     val showEditFoldersButton: Boolean = true,
     val showChatTypeIcons: Boolean = true,
-    val folderTabStyle: FolderTabStyle = FolderTabStyle.Text,
     val catchUpIncludesMuted: Boolean = false,
     val showFolderTabCounters: Boolean = true,
     val showDraftsButton: Boolean = true,
     val showCatchUp: Boolean = true,
 )
-
-/**
- * What a folder tab shows (Appearance → Chat list → "Folder tabs"): its name ([Text], the default), its icon before its
- * name ([IconAndText]), or its icon alone ([Icon]), where the selected tab still shows its name and every tab its
- * unread count (unless [ChatListSettings.showFolderTabCounters] is off).
- */
-enum class FolderTabStyle {
-    Text,
-    IconAndText,
-    Icon,
-}
 
 /**
  * What swiping a chat row does. Each acts as its row allows: [Read] marks a chat as read, or as unread with nothing

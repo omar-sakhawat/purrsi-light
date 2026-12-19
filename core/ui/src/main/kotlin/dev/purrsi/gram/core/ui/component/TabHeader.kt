@@ -7,15 +7,16 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.TopAppBarState
-import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Stable
@@ -37,25 +38,18 @@ import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 
 /**
- * The large header of a top-level tab (`docs/DESIGN_SYSTEM.md` §3.3, §6 "Chat list top bar", "Contacts list",
- * "Settings rows"; owner decisions 2026-11-06 and 2026-11-07), the one the Chats, Contacts and Settings tabs share:
- * Material's large flexible top bar built from its parts ([TwoRowsTopAppBar]), transparent on the screen's color,
- * which [scrollBehavior] (`exitUntilCollapsedScrollBehavior`) collapses as the content scrolls, in the layout and draw
- * phases.
+ * The header of a top-level tab (`docs/DESIGN_SYSTEM.md` §3.3, §6 "Chat list top bar", "Contacts list"; owner
+ * decision 2026-12-19, Telegram 12.4's look): one row carries the [title] in `titleLargeEmphasized`
+ * ([pageTitleStyle]) beside the [actions], transparent on the screen's color, and what the [subtitle] shows (the
+ * Chats tab's pills) grows the bar below that row alone.
  *
- * - **Expanded**: the [title] in `headlineSmallEmphasized` ([pageTitleStyle], §13.2, Telegram 12.4's reduced
- *   header), and under it the [subtitle] where there is one (the Chats tab's status line), the bar as tall as both at
- *   the current font scale ([tabHeaderExpandedHeight]), the subtitle's line at least [subtitleMinHeight] tall (the
- *   Chats tab's Catch-up chip).
- * - **Collapsed**: the dense bar's height (`sizes.denseTopAppBar`, §7) with the [title] in `titleLargeEmphasized`; the
- *   [subtitle] gets `expanded = false` to say what it shows there, if anything.
- * - [subtitleExtraHeight] makes the expanded bar taller for what the [subtitle] shows below its line (the Chats tab's
- *   Focus pill).
+ * - The subtitle's line is at least [subtitleMinHeight] tall, and [subtitleExtraHeight] makes the room taller for
+ *   what it shows below its line (the Chats tab's Focus pill); without a subtitle the bar is the one row.
  * - [navigationIcon] at the start (selection mode's close) and [actions] at the end: 48 dp tonal circles
  *   ([tabHeaderActionSize]), `spacing.small` apart, the last ending on the window margin as the title starts on it.
  *
- * It keeps the window margin ([windowMargin]), so its title lines up with the rows' content on wide windows, and is at
- * most `contentMaxWidth` wide, centred. [title] gets the style of the row it fills; [TabHeaderTitle] is the plain one.
+ * It keeps the window margin ([windowMargin]), so its title lines up with the rows' content on wide windows, and is
+ * at most `contentMaxWidth` wide, centred. [title] gets the row's style; [TabHeaderTitle] is the plain one.
  */
 @Composable
 fun TabHeader(
@@ -68,57 +62,59 @@ fun TabHeader(
     actions: @Composable RowScope.() -> Unit = {},
     subtitleExtraHeight: Dp = 0.dp,
 ) {
-    val expandedStyle = pageTitleStyle(expanded = true)
-    val collapsedStyle = pageTitleStyle(expanded = false)
+    // Telegram 12.4's header (owner decision 2026-12-19): one row carries the title and the actions, the title in
+    // the dense bar's style, and what the subtitle shows grows the bar below that row alone.
+    val style = pageTitleStyle(expanded = false)
     // The bar insets its title by the compact margin itself; on wider windows it moves in with the content's.
     val extraMargin = windowMargin() - MaterialTheme.spacing.windowMarginCompact
     val titles = rememberTwoRowTitles(scrollBehavior)
-    // The expanded row's subtitle only while that row shows: collapsed, the row has no height. The collapsed row's
-    // stays, as Material sizes that row to what it holds.
-    val shownSubtitle: (@Composable (expanded: Boolean) -> Unit)? =
-        subtitle?.let { content ->
-            { expanded -> if (!expanded || titles.shows(expanded = true)) content(expanded) }
-        }
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        TwoRowsTopAppBar(
-            title = { expanded ->
-                val style = if (expanded) expandedStyle else collapsedStyle
-                if (titles.shows(expanded)) title(style) else HiddenTitle(style)
-            },
-            modifier =
-                Modifier
-                    .widthIn(max = MaterialTheme.sizes.contentMaxWidth)
-                    .padding(horizontal = extraMargin),
-            subtitle = shownSubtitle,
-            navigationIcon = navigationIcon,
-            actions = {
-                // The 48 dp circles have no touch target around them: they keep `spacing.small` apart, and the last
-                // ends on the compact window margin, mirroring the title, past the bar's own `spacing.extraSmall`.
-                Row(
-                    modifier =
-                        Modifier.padding(
-                            end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
-                        ),
-                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = actions,
-                )
-            },
-            collapsedHeight = MaterialTheme.sizes.denseTopAppBar,
-            expandedHeight =
-                tabHeaderExpandedHeight(withSubtitle = subtitle != null, subtitleMinHeight) + subtitleExtraHeight,
-            colors =
-                TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent,
-                ),
-            scrollBehavior = scrollBehavior,
-        )
+        Column(
+            Modifier
+                .widthIn(max = MaterialTheme.sizes.contentMaxWidth)
+                .padding(horizontal = extraMargin),
+        ) {
+            TopAppBar(
+                title = { title(style) },
+                navigationIcon = navigationIcon,
+                actions = {
+                    // The 48 dp circles have no touch target around them: they keep `spacing.small` apart, and the
+                    // last ends on the compact window margin, mirroring the title, past the bar's own
+                    // `spacing.extraSmall`.
+                    Row(
+                        modifier =
+                            Modifier.padding(
+                                end = MaterialTheme.spacing.windowMarginCompact - MaterialTheme.spacing.extraSmall,
+                            ),
+                        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+                        verticalAlignment = Alignment.CenterVertically,
+                        content = actions,
+                    )
+                },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent,
+                        scrolledContainerColor = Color.Transparent,
+                    ),
+                scrollBehavior = scrollBehavior,
+            )
+            // The subtitle (the Chats tab's pills) takes a line of its own under the title's row, at least
+            // [subtitleMinHeight] tall, taller by [subtitleExtraHeight] for what it shows below its line.
+            if (subtitle != null && titles.shows(expanded = true)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = subtitleMinHeight + subtitleExtraHeight),
+                ) {
+                    subtitle(true)
+                }
+            }
+        }
     }
 }
 
 /**
- * Which titles of a two-row top app bar ([TwoRowsTopAppBar]) can show, as [scrollBehavior] collapses it
+ * Which titles of a header ([TabHeader]) can show, as [scrollBehavior] collapses it
  * (`docs/PERFORMANCE.md`, "Overdraw"): Material composes both rows' titles all the time, the collapsed one at alpha 0
  * while the bar is expanded and the expanded one in a row of no height once it is collapsed. Each is composed only
  * while it can show; the answers change only when the bar starts to collapse or ends collapsed, not as it scrolls.
