@@ -106,7 +106,7 @@ class PurrsiNavigationBarTest {
 
     @Test
     @Config(qualifiers = "w500dp-h900dp-xxhdpi")
-    fun `the bottom bar spans the window and keeps its four tabs evenly distributed`() {
+    fun `the bottom bar floats inset from the window and keeps its four tabs evenly distributed`() {
         composeRule.setContent {
             PurrsiTheme(dynamicColor = false) {
                 Box(Modifier.fillMaxSize()) {
@@ -122,7 +122,8 @@ class PurrsiNavigationBarTest {
         composeRule.waitForIdle()
         val bar = navigationBarBounds()
         val root = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
-        assertEquals(root.width, bar.width, 1f)
+        // Telegram 12.4's bar floats: inset from both window edges rather than spanning them.
+        assertTrue("The bar should float inset: ${bar.width} vs ${root.width}", bar.width < root.width)
         val tabWidths =
             TopLevelDestination.entries.map { destination ->
                 composeRule

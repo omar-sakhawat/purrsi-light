@@ -192,6 +192,7 @@ fun TabHeaderTitle(
  */
 @Composable
 @ReadOnlyComposable
+@Suppress("UnusedParameter") // Both rows share the reduced style; the parameter keeps the callers' contract.
 fun pageTitleStyle(expanded: Boolean): TextStyle = MaterialTheme.typography.titleLargeEmphasized
 
 /**
