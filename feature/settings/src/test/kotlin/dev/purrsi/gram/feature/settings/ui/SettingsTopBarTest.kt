@@ -39,13 +39,13 @@ class SettingsTopBarTest {
     private lateinit var typography: Typography
 
     @Test
-    fun `at rest the title is laid out once, on the expanded row in displaySmallEmphasized`() {
+    fun `at rest the title is laid out once, on the expanded row in headlineSmallEmphasized`() {
         setPage()
 
         val styles = titleStyles()
 
         assertEquals(1, styles.size)
-        assertTrue("$styles", styles.single().matches(typography.displaySmallEmphasized))
+        assertTrue("$styles", styles.single().matches(typography.headlineSmallEmphasized))
     }
 
     @Test
