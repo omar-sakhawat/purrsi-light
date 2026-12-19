@@ -511,16 +511,19 @@ private fun ConnectedAnnouncement(
     modifier: Modifier = Modifier,
 ) {
     val ready = connection == ConnectionStatus.Ready
-    // Read only by the effect, so it composes nothing again.
     var wasDisconnected by remember { mutableStateOf(false) }
     var announcing by remember { mutableStateOf(false) }
-    LaunchedEffect(ready) {
-        if (!ready) {
-            wasDisconnected = true
-            announcing = false
-        } else if (wasDisconnected) {
-            wasDisconnected = false
-            announcing = true
+    // Settled in the composition itself, so the word leaves in the very recomposition that sees the connection
+    // drop (FR-L5 "at once"), and the delay only ever ends the word while the connection stays ready.
+    if (!ready) {
+        wasDisconnected = true
+        announcing = false
+    } else if (wasDisconnected) {
+        wasDisconnected = false
+        announcing = true
+    }
+    if (announcing) {
+        LaunchedEffect(connection) {
             delay(CONNECTED_ANNOUNCEMENT_MILLIS)
             announcing = false
         }
