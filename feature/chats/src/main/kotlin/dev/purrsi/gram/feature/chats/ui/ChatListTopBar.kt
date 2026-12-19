@@ -194,12 +194,12 @@ internal fun ChatListTopBar(
                                 expanded = expanded,
                                 expandedRowShows = expandedRowShows,
                                 focus = focus,
-                                onCatchUp = { actions?.openCatchUp?.invoke() },
                             )
                         }
                     },
-                    // The Catch-up chip's line (owner decision 2026-11-15), whether it shows or not, so nothing moves.
-                    subtitleMinHeight = ButtonDefaults.ExtraSmallContainerHeight,
+                    // The status line and its Catch-up chip are gone from the header (Telegram 12.4's look, owner
+                    // decision 2026-12-19): Catch-up lives behind the `⋮` menu ([HeaderOverflowMenu]).
+                    subtitleMinHeight = 0.dp,
                     navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
                     actions = {
                         if (selectedCount == null) {
@@ -358,6 +358,24 @@ private fun HeaderOverflowMenu(
                     actions?.openMentions?.invoke()
                 },
             )
+            val catchUp = summary().catchUpChats
+            if (summary().offersCatchUp) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.catch_up_title)) },
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_bolt), contentDescription = null) },
+                    trailingIcon = {
+                        Text(
+                            text = unreadCountText(catchUp),
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        actions?.openCatchUp?.invoke()
+                    },
+                )
+            }
             OverflowMenuTail(summary, actions) { expanded = false }
         }
     }
