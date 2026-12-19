@@ -117,7 +117,6 @@ internal val BackedUpSettings: Set<String> =
         "chat_list.swipe_changes_folder",
         "chat_list.edit_folders_button",
         "chat_list.chat_type_icons",
-        "chat_list.folder_tab_style",
         "chat_list.catch_up_includes_muted",
         "chat_list.folder_tab_counters",
         "chat_list.drafts_button",

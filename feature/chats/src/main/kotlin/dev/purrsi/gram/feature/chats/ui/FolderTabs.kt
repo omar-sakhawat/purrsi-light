@@ -313,9 +313,6 @@ private fun tabBadgeColors(
     }
 }
 
-/** TDLib's icon name of the main list, the "All chats" tab's symbol. */
-private const val ALL_CHATS_ICON = "All"
-
 /**
  * A tab's unread count, [inline] after its name or on its icon (audit MM-07): it pops in and out ([popIn], [popOut]),
  * beside the name with the tab's width growing and shrinking with it, and the count rolls ([RollingCount]). At rest
