@@ -291,8 +291,9 @@ class MainActivity : ComponentActivity() {
                     val locked = lock == LockState.Locked
                     val secureRequests = remember { SecureWindowRequests() }
                     val lockedChatGate = remember { lockedChatGate(chatLock.get().hiddenChatIds) }
-                    // The app opens again when the demo turns on or off (AccountRestart): read once per activity.
-                    val isDemo = remember { accounts.isDemo.value }
+                    // The app opens again when the demo turns on or off (AccountRestart); observing the state
+                    // anyway keeps the composition honest if that restart is ever delayed or skipped.
+                    val isDemo by accounts.isDemo.collectAsStateWithLifecycle()
                     SecureWindowEffect(locked = locked, hideContent = hideContent, requests = secureRequests)
                     AppTheme(settings) {
                         CompositionLocalProvider(
