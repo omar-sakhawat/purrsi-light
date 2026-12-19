@@ -9,6 +9,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-19
+
 ### Changed
 
 - Chats screen follows Telegram 12.4's look (owner decision 2026-12-19): chat rows rest on the sheet with no card
