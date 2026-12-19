@@ -1,11 +1,3 @@
-## [Unreleased]
-
-### Changed
-
-- **The main screen on Telegram 12.4's look** (February 2026): the tab header is the reduced size on every tab, the
-  search field is the full search bar, the folder tabs are rounded pills, and the navigation bar floats on
-  translucent glass with its four tabs.
-
 # Changelog
 
 All notable changes to Purrsi are documented here. The format follows
@@ -14,6 +6,21 @@ All notable changes to Purrsi are documented here. The format follows
 
 The release workflow copies the section for the tagged version into the GitHub Release notes,
 so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
+
+## [Unreleased]
+
+## [1.7.0] - 2026-12-19
+
+### Changed
+
+- **The main screen on Telegram 12.4's look** (February 2026): the tab header is the reduced size on every tab, the
+  search field is the full search bar, the folder tabs are rounded pills, and the navigation bar floats on
+  translucent glass with its four tabs.
+
+### Fixed
+
+- The demo state is observed instead of read once per activity, so a delayed account restart can no longer leave the
+  interface on a stale demo state.
 
 ## [1.6.0] - 2026-12-18
 
@@ -2227,7 +2234,8 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.3.0...v1.4.0
