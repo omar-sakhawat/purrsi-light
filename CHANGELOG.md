@@ -1,3 +1,11 @@
+## [Unreleased]
+
+### Changed
+
+- **The main screen on Telegram 12.4's look** (February 2026): the tab header is the reduced size on every tab, the
+  search field is the full search bar, the folder tabs are rounded pills, and the navigation bar floats on
+  translucent glass with its four tabs.
+
 # Changelog
 
 All notable changes to Purrsi are documented here. The format follows
@@ -6,8 +14,6 @@ All notable changes to Purrsi are documented here. The format follows
 
 The release workflow copies the section for the tagged version into the GitHub Release notes,
 so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
-
-## [Unreleased]
 
 ## [1.6.0] - 2026-12-18
 
