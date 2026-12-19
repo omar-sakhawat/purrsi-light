@@ -69,8 +69,7 @@ class ConnectedAnnouncementTest {
         connectedNodes().assertCountEquals(1)
 
         connection = ConnectionStatus.WaitingForNetwork
-        frames()
-        composeRule.mainClock.advanceTimeBy(FRAME_MILLIS * 20)
+        composeRule.waitUntil(1_000) { connectedNodes().fetchSemanticsNodes().isEmpty() }
 
         connectedNodes().assertCountEquals(0)
     }
