@@ -135,7 +135,7 @@ import dev.purrsi.gram.core.ui.R as UiR
  *   and reads as selected ([ChatListItem]); not in selection mode, whose own selection the toolbar acts on.
  * - **Header**: [header] shows at the top of the sheet, above the list, which does not scroll it away: the request to
  *   allow notifications ([NotificationPromptHost]) on the Chats tab.
- * - **Stories**: [stories], where there are any, is the list's first row, above the archive row, and scrolls away with
+ * - **Stories**: [stories] shows in the top bar, above the search (Telegram 12.4 look); the rows begin at the
  *   the chats: the story rings on the Chats tab (`StoryRingsRow`). One item of the list, so scrolling the chats costs
  *   what it did. A row that appears above the first one while the list shows its top is scrolled into view.
  * - **Archive row**: full or compact, its menu and swipe set its style ([ChatListEvent.SetArchiveRowStyle]); hidden,
@@ -156,11 +156,11 @@ internal fun ChatListScreen(
     onBack: () -> Unit = {},
     openChatId: Long? = null,
     header: @Composable () -> Unit = {},
-    stories: (@Composable (Modifier) -> Unit)? = null,
     onEditFolder: ((folderId: Int?) -> Unit)? = null,
     summary: () -> ChatListSummary = { ChatListSummary() },
     headerActions: ChatListHeaderActions? = null,
     neighbours: () -> FolderNeighbourLists = { FolderNeighbourLists() },
+    stories: (@Composable (Modifier) -> Unit)? = null,
 ) {
     val selection = state.selection
     HideNavigationBar(hidden = selection != null)
@@ -183,7 +183,7 @@ internal fun ChatListScreen(
             containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             topBar = {
-                ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions)
+                ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, stories)
             },
             snackbarHost = {
                 SnackbarHost(snackbarHostState) { data ->
@@ -205,7 +205,6 @@ internal fun ChatListScreen(
                 folderSwitch,
                 neighbours,
                 header,
-                stories,
                 onEditFolder,
             )
         }
@@ -266,12 +265,11 @@ private fun ChatListBody(
     folderSwitch: FolderSwitch,
     neighbours: () -> FolderNeighbourLists,
     header: @Composable () -> Unit,
-    stories: (@Composable (Modifier) -> Unit)?,
     onEditFolder: ((folderId: Int?) -> Unit)?,
 ) {
     val state = rememberShownList(uiState, listStates, folderSwitch)
-    val hasStories = stories != null
-    val shownListState = listStates.of(state, folderSwitch.positions, hasStories)
+    // The stories row lives in the top bar now (Telegram 12.4 look): the lists start at the first chat.
+    val shownListState = listStates.of(state, folderSwitch.positions, false)
     ScrollToTopOnReselect(ChatsRoute, shownListState, enabled = state.kind == ChatListKind.Chats)
     val folderLists = remember { FolderLists() }
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -298,7 +296,7 @@ private fun ChatListBody(
                             state = state,
                             listState = shownListState,
                             contentPadding = listPadding,
-                            stories = stories,
+                            stories = null,
                             openChatId = openChatId,
                             onEvent = onEvent,
                             active = true,
@@ -312,9 +310,9 @@ private fun ChatListBody(
                         folderLists.of(companion.selectedFolderId)(
                             FolderListArgs(
                                 state = companion,
-                                listState = listStates.of(companion, folderSwitch.positions, hasStories),
+                                listState = listStates.of(companion, folderSwitch.positions, false),
                                 contentPadding = listPadding,
-                                stories = stories,
+                                stories = null,
                                 openChatId = openChatId,
                                 onEvent = onEvent,
                                 active = false,

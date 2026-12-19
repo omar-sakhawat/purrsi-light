@@ -9,6 +9,13 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- Chats screen follows Telegram 12.4's look (owner decision 2026-12-19): chat rows rest on the sheet with no card
+  under the pinned group, the stories row sits in the header above the search, the folder tabs show names with round
+  unread badges and a pill only under the selected tab, the search hint is "Search chats", the new-chat button carries
+  a plus, the nav's last tab reads "Profile", and the Catch-up chip left the header for the `⋮` menu.
+
 ## [1.7.0] - 2026-12-19
 
 ### Changed

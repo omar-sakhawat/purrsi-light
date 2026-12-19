@@ -4,7 +4,7 @@
     <string name="nav_chats">گفتگوها</string>
     <string name="nav_contacts">مخاطبان</string>
     <string name="nav_settings">تنظیمات</string>
-    <string name="nav_profile">نمایه</string>
+    <string name="nav_profile">پروفایل</string>
     <string name="account_menu_switch">تغییر به %1$s</string>
     <string name="account_menu_add">افزودن حساب</string>
     <string name="account_menu_current">حساب کنونی</string>

@@ -96,6 +96,7 @@ internal fun ChatListScreenTopBar(
     onBack: () -> Unit,
     summary: () -> ChatListSummary = { ChatListSummary() },
     headerActions: ChatListHeaderActions? = null,
+    stories: (@Composable (Modifier) -> Unit)? = null,
 ) {
     val clearSelection = { onEvent(ChatListEvent.ClearSelection) }
     when (state.kind) {
@@ -107,6 +108,7 @@ internal fun ChatListScreenTopBar(
                 onOpenArchive = { onEvent(ChatListEvent.OpenArchive) },
                 summary = summary,
                 actions = headerActions,
+                stories = stories,
             )
         }
 
@@ -149,6 +151,7 @@ internal fun ChatListTopBar(
     onOpenArchive: () -> Unit = {},
     summary: () -> ChatListSummary = { ChatListSummary() },
     actions: ChatListHeaderActions? = null,
+    stories: (@Composable (Modifier) -> Unit)? = null,
 ) {
     val selectedCount = state.selectedCount
     val connection = state.connection
@@ -190,16 +193,15 @@ internal fun ChatListTopBar(
                         if (selectedCount == null) {
                             HeaderSubtitle(
                                 connection = connection,
-                                summary = summary,
                                 expanded = expanded,
                                 expandedRowShows = expandedRowShows,
                                 focus = focus,
-                                onCatchUp = { actions?.openCatchUp?.invoke() },
                             )
                         }
                     },
-                    // The Catch-up chip's line (owner decision 2026-11-15), whether it shows or not, so nothing moves.
-                    subtitleMinHeight = ButtonDefaults.ExtraSmallContainerHeight,
+                    // The status line and its Catch-up chip are gone from the header (Telegram 12.4's look, owner
+                    // decision 2026-12-19): Catch-up lives behind the `⋮` menu ([HeaderOverflowMenu]).
+                    subtitleMinHeight = 0.dp,
                     navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
                     actions = {
                         if (selectedCount == null) {
@@ -212,6 +214,9 @@ internal fun ChatListTopBar(
                 )
                 // The search field under the title while it shows, as Telegram's chat list has it.
                 if (selectedCount == null) {
+                    // The stories row under the title and above the search (Telegram 12.4 look, owner decision
+                    // 2026-12-19): it leaves with the expanded header on a collapse.
+                    if (titles.shows(expanded = true)) stories?.invoke(Modifier)
                     HeaderSearchPill(actions, shown = titles.shows(expanded = true))
                 }
             }
@@ -358,6 +363,24 @@ private fun HeaderOverflowMenu(
                     actions?.openMentions?.invoke()
                 },
             )
+            val catchUp = summary().catchUpChats
+            if (summary().offersCatchUp) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.catch_up_title)) },
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_bolt), contentDescription = null) },
+                    trailingIcon = {
+                        Text(
+                            text = unreadCountText(catchUp),
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        actions?.openCatchUp?.invoke()
+                    },
+                )
+            }
             OverflowMenuTail(summary, actions) { expanded = false }
         }
     }

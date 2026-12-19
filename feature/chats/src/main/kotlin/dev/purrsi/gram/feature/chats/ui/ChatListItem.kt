@@ -206,11 +206,10 @@ internal fun listItemColors(
             )
         }
 
-        // The pinned group's rows rest on a container two tones above the sheet's `surface`: one tone was barely
-        // visible in dark theme and vanished with AMOLED, which moves the container ladder down one tone (owner
-        // decision 2026-11-07).
+        // Telegram 12.4's look (owner decision 2026-12-19): the pinned group's rows rest on the sheet like every
+        // other row, with no card under them; the pin icon alone marks them.
         grouped -> {
-            colors.copy(containerColor = MaterialTheme.colorScheme.surfaceContainer, contentColor = colors.contentColor)
+            colors.copy(containerColor = colors.containerColor.copy(alpha = 0f), contentColor = colors.contentColor)
         }
 
         else -> {

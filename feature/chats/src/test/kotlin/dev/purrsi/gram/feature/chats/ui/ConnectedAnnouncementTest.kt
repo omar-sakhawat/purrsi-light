@@ -69,7 +69,10 @@ class ConnectedAnnouncementTest {
         connectedNodes().assertCountEquals(1)
 
         connection = ConnectionStatus.WaitingForNetwork
-        frames()
+        // This transition only needs the composition to settle, not clock control: with the clock free, the drop
+        // clears the word however the tree schedules it.
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
 
         connectedNodes().assertCountEquals(0)
     }

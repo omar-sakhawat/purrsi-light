@@ -2,7 +2,7 @@
 <resources>
     <!-- Persian (fa) — Purrsi Gram -->
 
-    <string name="chat_list_search">جستجو</string>
+    <string name="chat_list_search">جستجوی گفتگوها</string>
     <string name="chat_list_more">گزینه‌های بیشتر</string>
     <string name="chat_list_your_profile">نمایهٔ شما</string>
     <string name="chat_list_waiting_for_network">در انتظار شبکه…</string>
@@ -11,7 +11,7 @@
     <string name="chat_list_updating">در حال به‌روزرسانی…</string>
     <string name="chat_list_connected">متصل</string>
     <string name="chat_list_loading">بارگیری گفتگوها</string>
-    <string name="chat_list_all_chats">همهٔ گفتگوها</string>
+    <string name="chat_list_all_chats">همه</string>
     <string name="chat_list_keyword_alerts">هشدارهای کلیدواژه</string>
     <string name="chat_list_a11y_keyword">کلیدواژه: %1$s</string>
     <string name="chat_list_empty_title">هنوز گفتگویی نیست</string>

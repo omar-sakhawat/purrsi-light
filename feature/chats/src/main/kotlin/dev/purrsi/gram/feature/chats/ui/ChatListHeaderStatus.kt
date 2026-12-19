@@ -33,40 +33,33 @@ import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.feature.chats.navigation.HeaderPage
 import dev.purrsi.gram.feature.chats.navigation.headerButtonTransform
 import dev.purrsi.gram.feature.chats.navigation.opensHeaderPage
-import dev.purrsi.gram.feature.chats.ui.catchup.CatchUpChip
 import dev.purrsi.gram.feature.chats.ui.focus.ChatListFocus
 import dev.purrsi.gram.feature.chats.ui.focus.FocusPillChip
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
- * Under the title: on the [expanded] row the connection pill while not connected, else the status line while
- * something is unread, and below them the Focus pill while a profile is on ([focus]); on the collapsed row only the
- * connection's state, in one line. [summary] is read here alone. While the collapsed bar hides the expanded row
- * ([expandedRowShows] false), the pill there keeps its place but its indicator stands still.
+ * Under the title: on the [expanded] row the connection pill while not connected, and below it the Focus pill while
+ * a profile is on ([focus]); on the collapsed row only the connection's state, in one line. The unread/mentions
+ * status line and the Catch-up chip are gone from the header (Telegram 12.4's look, owner decision 2026-12-19):
+ * Catch-up lives behind the `⋮` menu. While the collapsed bar
+ * hides the expanded row ([expandedRowShows] false), the pill there keeps its place but its indicator stands still.
  */
 @Composable
 internal fun HeaderSubtitle(
     connection: ConnectionStatus,
-    summary: () -> ChatListSummary,
     expanded: Boolean,
     expandedRowShows: Boolean = true,
     focus: ChatListFocus? = null,
-    onCatchUp: () -> Unit = {},
 ) {
     val notConnected = connection != ConnectionStatus.Ready
     when {
         expanded -> {
             Column {
-                // One slot for both, so the pill and the status line take each other's place, its size on the scheme.
-                StateCrossfade(targetState = notConnected, label = "headerSubtitle") { pill ->
-                    if (pill) {
-                        ConnectionPill(
-                            connection,
-                            animated = expandedRowShows,
-                        )
-                    } else {
-                        StatusLine(summary(), onCatchUp)
-                    }
+                if (notConnected) {
+                    ConnectionPill(
+                        connection,
+                        animated = expandedRowShows,
+                    )
                 }
                 if (focus != null) FocusPillSlot(focus)
             }
@@ -80,31 +73,6 @@ internal fun HeaderSubtitle(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodySmall,
-            )
-        }
-    }
-}
-
-/**
- * The Catch-up chip ([CatchUpChip], owner decision 2026-11-15) while there are chats to catch up on: [onCatchUp]
- * opens Catch-up, which grows out of the chip ([headerButtonTransform]). Nothing while nothing offers it. The
- * unread/mentions status line it used to sit beside is gone: Telegram's header has none.
- */
-@Composable
-private fun StatusLine(
-    summary: ChatListSummary,
-    onCatchUp: () -> Unit,
-) {
-    if (!summary.offersCatchUp) return
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (summary.offersCatchUp) {
-            CatchUpChip(
-                summary.catchUpChats,
-                opensHeaderPage(HeaderPage.CatchUp, onCatchUp),
-                Modifier.headerButtonTransform(HeaderPage.CatchUp),
             )
         }
     }

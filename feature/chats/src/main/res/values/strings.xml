@@ -4,7 +4,7 @@
     <!-- The header's title: the app's own name, as Telegram's header shows its own. -->
     <string name="chat_list_title" translatable="false">پِرسی گرام</string>
     <!-- The header's search button and field, for its tooltip and screen readers. -->
-    <string name="chat_list_search">Search</string>
+    <string name="chat_list_search">Search chats</string>
     <!-- The header's overflow menu button, for its tooltip and screen readers. -->
     <string name="chat_list_more">More options</string>
     <!-- The header's avatar of the signed-in user, which opens Settings, for its tooltip and screen readers. -->
@@ -18,7 +18,7 @@
     <string name="chat_list_connected">Connected</string>
     <string name="chat_list_loading">Loading chats</string>
     <!-- The folder tab of the main chat list. -->
-    <string name="chat_list_all_chats">All chats</string>
+    <string name="chat_list_all_chats">All</string>
     <!-- The chat list tab of the chats with a match of the user's keyword alerts (board 30). -->
     <string name="chat_list_keyword_alerts">Keyword alerts</string>
     <!-- Screen readers, after a chat's preview on the "Keyword alerts" tab: the word it matched. -->

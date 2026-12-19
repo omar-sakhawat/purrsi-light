@@ -57,21 +57,6 @@ class ChatListHeaderTest {
         )
 
     @Test
-    fun `with nothing unread there is no status line`() {
-        show(summary = ChatListSummary())
-
-        composeRule.onNodeWithText("unread", substring = true).assertDoesNotExist()
-    }
-
-    @Test
-    fun `the connection's state takes the status line's place while not connected`() {
-        show(state = ChatListPreviewData.connecting)
-
-        composeRule.onNodeWithText("Connecting…").assertExists()
-        composeRule.onNodeWithText("12 unread", substring = true).assertDoesNotExist()
-    }
-
-    @Test
     fun `while the animations around it are paused, the pill's indicator is held, moving again the frame they go on`() {
         var paused by mutableStateOf(true)
         composeRule.mainClock.autoAdvance = false

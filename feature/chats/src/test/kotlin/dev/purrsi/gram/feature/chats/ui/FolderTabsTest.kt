@@ -46,7 +46,7 @@ class FolderTabsTest {
         setTabs(LONG_TABS)
 
         tab("Archive of old projects").performScrollTo().assertIsDisplayed().performClick()
-        tab("All chats").performScrollTo().assertIsDisplayed()
+        tab("All").performScrollTo().assertIsDisplayed()
 
         assertEquals(listOf<Int?>(5), selected)
     }
@@ -58,7 +58,7 @@ class FolderTabsTest {
 
         selectedFolderId = null
         composeRule.waitForIdle()
-        tab("All chats").assertIsDisplayed()
+        tab("All").assertIsDisplayed()
 
         selectedFolderId = 3
         composeRule.waitForIdle()
@@ -92,7 +92,7 @@ class FolderTabsTest {
         setTabs(persistentListOf(FolderTab.AllChats(0), FolderTab.Folder(id = 1, title = "Work", unreadCount = 0)))
 
         tab("Work").performClick()
-        tab("All chats").performClick()
+        tab("All").performClick()
 
         assertEquals(listOf(1, null), selected)
     }
@@ -107,11 +107,11 @@ class FolderTabsTest {
         tab("Work")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
             .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ToggleableState))
-        tab("All chats").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, false))
+        tab("All").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, false))
 
         selectedFolderId = null
         composeRule.waitForIdle()
-        tab("All chats").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
+        tab("All").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
         tab("Work").assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, false))
     }
 
@@ -136,8 +136,7 @@ class FolderTabsTest {
                 SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab),
         )
 
-    private fun widths(): List<Int> =
-        listOf("All chats", "Work", "Family").map { tab(it).fetchSemanticsNode().size.width }
+    private fun widths(): List<Int> = listOf("All", "Work", "Family").map { tab(it).fetchSemanticsNode().size.width }
 
     private companion object {
         /** Six folders with long names: more than a compact window shows. */

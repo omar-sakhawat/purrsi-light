@@ -6,28 +6,29 @@ import androidx.compose.material3.ToggleButtonColors
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 // The folder tabs' colors and chip shapes (FolderTabs, docs/DESIGN_SYSTEM.md §13.3).
 
 /**
  * The tabs' colors in the floating bar, as the floating navigation bar's tabs (`docs/DESIGN_SYSTEM.md` §13.3), on
- * Telegram 12.4's rounded pills: every label sits in a subtle `surfaceContainerHighest` pill on the bar's
- * `surfaceContainerHigh`, the selected pill tinted `secondaryContainer` / `onSecondaryContainer`.
+ * Telegram 12.4's look: an unselected label sits on the bar without a container, the selected one in a subtle
+ * `surfaceContainerHighest` pill.
  */
 @Composable
 internal fun folderButtonColors(): ToggleButtonColors {
     val scheme = MaterialTheme.colorScheme
     return ToggleButtonDefaults.colors(
-        containerColor = scheme.surfaceContainerHighest,
+        containerColor = Color.Transparent,
         contentColor = scheme.onSurfaceVariant,
-        checkedContainerColor = scheme.secondaryContainer,
-        checkedContentColor = scheme.onSecondaryContainer,
+        checkedContainerColor = scheme.surfaceContainerHighest,
+        checkedContentColor = scheme.onSurface,
     )
 }
 
 /**
- * The folder chips (`docs/DESIGN_SYSTEM.md` §13.3): apart rather than connected, each a full pill (Telegram 12.4's
- * rounded folder labels), the selected one tinted ([folderButtonColors]).
+ * The folder chips (`docs/DESIGN_SYSTEM.md` §13.3): apart rather than connected, the selected one a full pill
+ * (Telegram 12.4's rounded folder labels), the rest without a shape to show.
  */
 @Composable
 internal fun chipShapes(): ToggleButtonShapes =
