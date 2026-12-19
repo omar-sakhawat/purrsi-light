@@ -66,7 +66,7 @@ internal fun BarNewChatButton(
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
             Icon(
-                painter = painterResource(UiR.drawable.ic_edit),
+                painter = painterResource(UiR.drawable.ic_add),
                 contentDescription = stringResource(ChatsR.string.new_chat),
             )
         }
