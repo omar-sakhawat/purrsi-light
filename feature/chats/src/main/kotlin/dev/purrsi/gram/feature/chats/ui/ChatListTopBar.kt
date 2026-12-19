@@ -193,7 +193,6 @@ internal fun ChatListTopBar(
                         if (selectedCount == null) {
                             HeaderSubtitle(
                                 connection = connection,
-                                summary = summary,
                                 expanded = expanded,
                                 expandedRowShows = expandedRowShows,
                                 focus = focus,
