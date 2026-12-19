@@ -70,6 +70,7 @@ class ConnectedAnnouncementTest {
 
         connection = ConnectionStatus.WaitingForNetwork
         frames()
+        composeRule.mainClock.advanceTimeBy(FRAME_MILLIS * 20)
 
         connectedNodes().assertCountEquals(0)
     }
