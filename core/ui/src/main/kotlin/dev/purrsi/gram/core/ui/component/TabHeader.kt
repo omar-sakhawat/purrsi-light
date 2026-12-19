@@ -43,10 +43,10 @@ import dev.purrsi.gram.core.ui.theme.spacing
  * which [scrollBehavior] (`exitUntilCollapsedScrollBehavior`) collapses as the content scrolls, in the layout and draw
  * phases.
  *
- * - **Expanded**: the [title] in `headlineSmallEmphasized` ([pageTitleStyle], §13.2, Telegram 12.4's reduced header), and
- *   under it the [subtitle] where there is one (the Chats tab's status line), the bar as tall as both at the current
- *   font scale ([tabHeaderExpandedHeight]), the subtitle's line at least [subtitleMinHeight] tall (the Chats tab's
- *   Catch-up chip).
+ * - **Expanded**: the [title] in `headlineSmallEmphasized` ([pageTitleStyle], §13.2, Telegram 12.4's reduced
+ *   header), and under it the [subtitle] where there is one (the Chats tab's status line), the bar as tall as both at
+ *   the current font scale ([tabHeaderExpandedHeight]), the subtitle's line at least [subtitleMinHeight] tall (the
+ *   Chats tab's Catch-up chip).
  * - **Collapsed**: the dense bar's height (`sizes.denseTopAppBar`, §7) with the [title] in `titleLargeEmphasized`; the
  *   [subtitle] gets `expanded = false` to say what it shows there, if anything.
  * - [subtitleExtraHeight] makes the expanded bar taller for what the [subtitle] shows below its line (the Chats tab's
@@ -197,10 +197,10 @@ fun pageTitleStyle(expanded: Boolean): TextStyle =
     if (expanded) MaterialTheme.typography.headlineSmallEmphasized else MaterialTheme.typography.titleLargeEmphasized
 
 /**
- * [TabHeader]'s expanded height: the collapsed row, then the title's line in `headlineSmallEmphasized`'s line height, then
- * [withSubtitle] a line as tall as `labelLarge`'s (the Chats tab's status line, or the connection pill in its place)
- * and at least [subtitleMinHeight], and the room below them, in the current font scale. The title's line is
- * `headlineSmallEmphasized`'s (Telegram 12.4's reduced header).
+ * [TabHeader]'s expanded height: the collapsed row, then the title's line in `headlineSmallEmphasized`'s line
+ * height, then [withSubtitle] a line as tall as `labelLarge`'s (the Chats tab's status line, or the connection pill
+ * in its place) and at least [subtitleMinHeight], and the room below them, in the current font scale. The title's
+ * line is `headlineSmallEmphasized`'s (Telegram 12.4's reduced header).
  */
 @Composable
 fun tabHeaderExpandedHeight(
