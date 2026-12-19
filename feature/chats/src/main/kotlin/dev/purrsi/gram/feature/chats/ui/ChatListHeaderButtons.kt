@@ -64,9 +64,10 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 }
 
 /**
- * The header's search field (Telegram 12.4): a full-width pill under the title while the bar is expanded, opening
- * global search ([ChatListHeaderActions.openSearch]) on a tap, gone once the bar collapses (where the search button
- * shows instead). [shown] comes from the bar's own titles, so it flips only when collapse starts or ends.
+ * The header's search field (Telegram 12.4's full search bar): a full-width pill under the title while the bar is
+ * expanded, opening global search ([ChatListHeaderActions.openSearch]) on a tap, gone once the bar collapses (where
+ * the search button shows instead). [shown] comes from the bar's own titles, so it flips only when collapse starts or
+ * ends.
  */
 @Composable
 internal fun HeaderSearchPill(
@@ -94,7 +95,7 @@ internal fun HeaderSearchPill(
                         .clickable { actions?.openSearch?.invoke() }
                         .padding(
                             horizontal = MaterialTheme.spacing.medium,
-                            vertical = MaterialTheme.spacing.small,
+                            vertical = MaterialTheme.spacing.medium,
                         ),
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
                 verticalAlignment = Alignment.CenterVertically,
