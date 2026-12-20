@@ -11,6 +11,11 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+- The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00.
+
+
+### Changed
+
 - The chats and contacts headers follow Telegram 12.4's one-row look (owner decision 2026-12-19): the title sits
   beside the actions with no tall empty header, the folder tabs carry names and round badges alone (the "Folder tabs"
   style setting is gone), the new-chat button is a dark translucent circle with a light plus, the nav's Contacts tab
