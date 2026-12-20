@@ -617,11 +617,6 @@
     <string name="settings_folder_tab_counters_summary">روی هر زبانهٔ پوشه نشان می‌دهد چند گفتگو خوانده‌نشده است</string>
     <string name="settings_chat_type_icons">نمادهای نوع گفتگو</string>
     <string name="settings_chat_type_icons_summary">پیش از نام گروه‌ها و کانال‌ها نمادی نشان می‌دهد</string>
-    <string name="settings_folder_tabs">زبانه‌های پوشه</string>
-    <string name="settings_folder_tabs_summary">هر زبانهٔ پوشه چه نشان می‌دهد. با فقط نمادها، پوشهٔ باز همچنان نامش را نشان می‌دهد.</string>
-    <string name="settings_folder_tabs_text">نام‌ها</string>
-    <string name="settings_folder_tabs_icon_and_text">نمادها و نام‌ها</string>
-    <string name="settings_folder_tabs_icon">نمادها</string>
     <string name="settings_swipe_actions">کارهای کشیدن</string>
     <string name="settings_swipe_actions_loading">بارگیری کارهای کشیدن</string>
     <string name="settings_swipe_actions_summary">به‌راست: %1$s · به‌چپ: %2$s</string>

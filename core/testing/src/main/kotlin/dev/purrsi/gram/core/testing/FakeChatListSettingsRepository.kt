@@ -4,7 +4,6 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import dev.purrsi.gram.core.domain.repository.SwipeAction
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -46,12 +45,6 @@ class FakeChatListSettingsRepository(
     override suspend fun setShowChatTypeIcons(show: Boolean): Outcome<Unit> {
         failure?.let { return Outcome.Failure(it) }
         settings.value = settings.value.copy(showChatTypeIcons = show)
-        return Outcome.Success(Unit)
-    }
-
-    override suspend fun setFolderTabStyle(style: FolderTabStyle): Outcome<Unit> {
-        failure?.let { return Outcome.Failure(it) }
-        settings.value = settings.value.copy(folderTabStyle = style)
         return Outcome.Success(Unit)
     }
 

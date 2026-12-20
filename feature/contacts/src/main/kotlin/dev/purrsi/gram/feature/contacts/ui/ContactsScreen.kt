@@ -132,7 +132,7 @@ internal fun ContactsScreen(
             ContactsCallbacks(onEvent, onAddContact, onEditContact, onSyncEvent, onOpenBirthdays)
         }
     val searchFocus = callbacks.searchFocus
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         // The sheet paints the top bar's container around itself (ContentSheet), so nothing lies under it; the content

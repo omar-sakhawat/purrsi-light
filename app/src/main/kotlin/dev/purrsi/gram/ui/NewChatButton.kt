@@ -61,9 +61,10 @@ internal fun BarNewChatButton(
             onClick = onClick,
             modifier = transform.size(size),
             shape = shape,
-            // Purrsi's own blue, the app accent, as the FAB above the bar.
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            // Telegram 12.4's look (owner decision 2026-12-19): a dark translucent circle with a light plus,
+            // the same glass as the floating bar under it.
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Icon(
                 painter = painterResource(UiR.drawable.ic_add),
@@ -87,7 +88,7 @@ internal fun RailNewChatButton(
     onClick: () -> Unit,
 ) {
     val expanded = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
-    val icon = painterResource(UiR.drawable.ic_edit)
+    val icon = painterResource(UiR.drawable.ic_add)
     val label = stringResource(ChatsR.string.new_chat)
     val shape = CircleShape
     NewChatButtonSlot(

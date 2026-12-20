@@ -93,26 +93,26 @@ class ChatListHeaderTest {
         )
 
     @Test
-    fun `scrolling the list collapses the header to its title and buttons`() {
+    fun `scrolling the list keeps the header on its title and buttons`() {
         show()
 
         collapse()
 
         composeRule.onNodeWithText("12 unread · 3 mentions").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription(string(R.string.chat_list_search)).assertExists()
+        composeRule.onNodeWithText(string(R.string.chat_list_search)).assertExists()
     }
 
     @Test
-    fun collapsedLight() = captureCollapsed(ScreenshotVariant.Light, "collapsed.light")
+    fun scrolledLight() = captureScrolled(ScreenshotVariant.Light, "scrolled.light")
 
     @Test
-    fun collapsedDark() = captureCollapsed(ScreenshotVariant.Dark, "collapsed.dark")
+    fun scrolledDark() = captureScrolled(ScreenshotVariant.Dark, "scrolled.dark")
 
     @Test
-    fun collapsedConnecting() =
-        captureCollapsed(ScreenshotVariant.Light, "collapsedConnecting.light", ChatListPreviewData.connecting)
+    fun scrolledConnecting() =
+        captureScrolled(ScreenshotVariant.Light, "scrolledConnecting.light", ChatListPreviewData.connecting)
 
-    private fun captureCollapsed(
+    private fun captureScrolled(
         variant: ScreenshotVariant,
         name: String,
         state: ChatListUiState = ChatListPreviewData.contentWithFolders,

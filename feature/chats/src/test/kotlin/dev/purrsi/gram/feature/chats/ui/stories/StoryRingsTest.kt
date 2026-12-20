@@ -55,7 +55,7 @@ class StoryRingsTest {
     fun `the user's ring while posting says how far it is and shows the upload`() {
         setRings(StoryRingsPreviewData.posting)
 
-        composeRule.onNodeWithContentDescription("Your story, Posting 62%").performClick()
+        composeRule.onNodeWithContentDescription("My story, Posting 62%").performClick()
 
         assertEquals(1, uploadsShown)
         assertEquals(emptyList<Long>(), opened)
@@ -75,7 +75,7 @@ class StoryRingsTest {
         setRings()
 
         composeRule
-            .onNodeWithContentDescription("Your story, 1 story, not seen")
+            .onNodeWithContentDescription("My story, 1 story, not seen")
             .assertHasClickAction()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
         composeRule.onNodeWithContentDescription("Purrsi News, 2 stories, seen").assertHasClickAction()

@@ -13,7 +13,7 @@ import androidx.compose.ui.test.swipeUp
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.purrsi.gram.feature.contacts.R
 import dev.purrsi.gram.feature.contacts.ui.preview.ContactsPreviewData
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExternalResource
@@ -45,28 +45,28 @@ class ContactsHeaderTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun `scrolling the list collapses the header, which keeps naming the tab as a heading`() {
+    fun `scrolling the list keeps the header, still naming the tab as a heading`() {
         show(ScreenshotVariant.Light)
         val title = composeRule.onNode(hasText(string(R.string.contacts_title)) and isHeading())
         val expanded = title.fetchSemanticsNode().boundsInRoot.height
 
         collapse()
 
-        val collapsed =
+        val afterScroll =
             title
                 .assertIsDisplayed()
                 .fetchSemanticsNode()
                 .boundsInRoot.height
-        assertTrue("$collapsed < $expanded", collapsed < expanded)
+        assertEquals(expanded, afterScroll)
     }
 
     @Test
-    fun collapsedLight() = captureCollapsed(ScreenshotVariant.Light, "collapsedLight")
+    fun scrolledLight() = captureScrolled(ScreenshotVariant.Light, "scrolledLight")
 
     @Test
-    fun collapsedDark() = captureCollapsed(ScreenshotVariant.Dark, "collapsedDark")
+    fun scrolledDark() = captureScrolled(ScreenshotVariant.Dark, "scrolledDark")
 
-    private fun captureCollapsed(
+    private fun captureScrolled(
         variant: ScreenshotVariant,
         name: String,
     ) {

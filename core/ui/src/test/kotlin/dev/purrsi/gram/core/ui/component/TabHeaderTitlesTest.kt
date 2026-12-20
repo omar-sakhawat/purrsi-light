@@ -35,38 +35,25 @@ class TabHeaderTitlesTest {
     private lateinit var scrollBehavior: TopAppBarScrollBehavior
 
     @Test
-    fun `at rest only the expanded title is composed`() {
+    fun `the title wears the bar's one style at every point of the collapse`() {
         setHeader()
-
-        assertEquals(setOf(EXPANDED), composed)
-    }
-
-    @Test
-    fun `while the bar collapses both titles are composed`() {
-        setHeader()
+        assertEquals(setOf(COLLAPSED), composed)
 
         collapse(fraction = 0.5f)
-
-        assertEquals(setOf(EXPANDED, COLLAPSED), composed)
-    }
-
-    @Test
-    fun `collapsed only the collapsed title is composed`() {
-        setHeader()
+        assertEquals(setOf(COLLAPSED), composed)
 
         collapse(fraction = 1f)
-
         assertEquals(setOf(COLLAPSED), composed)
     }
 
     @Test
-    fun `collapsed the expanded row's subtitle is not composed, and the collapsed row's is`() {
+    fun `the subtitle shows the pills while the bar is up, nothing once it collapses`() {
         setHeader()
-        assertEquals(setOf(true, false), subtitles)
+        assertEquals(setOf(true), subtitles)
 
         collapse(fraction = 1f)
 
-        assertEquals(setOf(false), subtitles)
+        assertEquals(emptySet<Boolean>(), subtitles)
     }
 
     private fun setHeader() {

@@ -396,7 +396,6 @@ class AppearanceScreenTest {
             R.string.settings_skip_silence,
             R.string.settings_swipe_actions,
             R.string.shown_first_title,
-            R.string.settings_folder_tabs,
             R.string.settings_edit_folders_button,
         )) {
             node(moved).assertDoesNotExist()

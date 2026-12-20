@@ -1181,11 +1181,6 @@
     <string name="settings_edit_folders_button_summary">கோப்புறைத் தாவல்களின் முடிவில் ஒரு பொத்தானைக் காட்டும்</string>
     <string name="settings_chat_type_icons">அரட்டை வகை ஐகான்கள்</string>
     <string name="settings_chat_type_icons_summary">குழுக்கள் மற்றும் சேனல்களின் பெயர்களுக்கு முன் ஒரு சின்னத்தைக் காட்டும்</string>
-    <string name="settings_folder_tabs">கோப்புறைத் தாவல்கள்</string>
-    <string name="settings_folder_tabs_summary">ஒவ்வொரு கோப்புறைத் தாவலும் எதைக் காட்டுகிறது. ஐகான்கள் மட்டும் எனில், திறந்த கோப்புறை தன் பெயரைக் காட்டும்.</string>
-    <string name="settings_folder_tabs_text">பெயர்கள்</string>
-    <string name="settings_folder_tabs_icon_and_text">ஐகான்களும் பெயர்களும்</string>
-    <string name="settings_folder_tabs_icon">ஐகான்கள்</string>
     <string name="settings_swipe_actions">ஸ்வைப் செயல்கள்</string>
     <string name="settings_swipe_actions_loading">ஸ்வைப் செயல்கள் ஏற்றப்படுகின்றன</string>
     <string name="settings_swipe_actions_summary">வலது: %1$s · இடது: %2$s</string>

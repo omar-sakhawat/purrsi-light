@@ -390,7 +390,7 @@
     <string name="create_not_added_text_channel">تنظیمات حریم خصوصی‌شان نمی‌گذارد به کانال‌ها بیفزاییدشان. می‌توانید به‌جایش پیوند دعوت بفرستید.</string>
     <string name="create_not_added_share">اشتراک‌گذاری پیوند دعوت</string>
     <string name="create_not_added_ok">باشه</string>
-    <string name="stories_your_story">استوری شما</string>
+    <string name="stories_your_story">استوری من</string>
     <string name="stories_add_story">افزودن استوری</string>
     <string name="stories_posting_percent">انتشار %1$d%%</string>
     <string name="stories_posting">در حال انتشار…</string>

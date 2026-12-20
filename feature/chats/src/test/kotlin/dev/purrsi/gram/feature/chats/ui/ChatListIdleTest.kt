@@ -21,6 +21,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -103,17 +104,13 @@ class ChatListIdleTest {
     }
 
     @Test
-    fun `with the header collapsed, the hidden connection pill draws no frames`() {
+    fun `the live connection pill draws frames while the connection moves and none once it settles`() {
         setScreen()
-        composeRule.onNodeWithTag(CHAT_LIST_TAG).performTouchInput {
-            swipeUp(startY = bottom * SWIPE_FROM, endY = top, durationMillis = SWIPE_MILLIS)
-        }
         repeat(SETTLE_FRAMES) { frame() }
 
-        // The collapsed bar shows "Connecting…" as still text; the expanded row's pill is out of sight.
-        assertIdle("connecting")
-        connection = ConnectionStatus.Updating
-        assertIdle("updating")
+        // The pill is one pinned row's business now (owner decision 2026-12-19): its live indicator draws frames
+        // while the connection moves, and stops once it settles.
+        assertTrue("the live indicator keeps drawing frames", framePending())
         catchUp()
         assertIdle("connected")
     }

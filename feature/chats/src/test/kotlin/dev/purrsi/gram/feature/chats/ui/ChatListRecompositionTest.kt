@@ -129,7 +129,7 @@ class ChatListRecompositionTest {
     }
 
     @Test
-    fun `dragging the list collapses the header, restyling only its title once`() {
+    fun `dragging the list keeps the header put and recomposes nothing but the bar`() {
         setScreen(connection = ConnectionStatus.Ready)
         val list = composeRule.onNodeWithTag(CHAT_LIST_TEST_TAG)
         val barBottom = list.fetchSemanticsNode().boundsInRoot.top
@@ -142,12 +142,12 @@ class ChatListRecompositionTest {
         list.performTouchInput { up() }
         repeat(SETTLE_FRAMES) { frame() }
 
-        assertTrue(list.fetchSemanticsNode().boundsInRoot.top < barBottom)
-        assertOnlyTitleRestyled(counter.recomposedOwnFunctions)
+        assertEquals(barBottom, list.fetchSemanticsNode().boundsInRoot.top)
+        assertOnlyTheBarRecomposed(counter.recomposedOwnFunctions)
     }
 
     @Test
-    fun `dragging the list collapses the header and recomposes only that restyle, the list nothing`() {
+    fun `dragging the list recomposes nothing but the bar, the list nothing`() {
         setScreen(connection = ConnectionStatus.Connecting)
         val list = composeRule.onNodeWithTag(CHAT_LIST_TEST_TAG)
         val barBottom = list.fetchSemanticsNode().boundsInRoot.top
@@ -160,12 +160,11 @@ class ChatListRecompositionTest {
         list.performTouchInput { up() }
         repeat(SETTLE_FRAMES) { frame() }
 
-        // The header collapsed, so the list starts higher, and the list scrolled under it.
-        assertTrue(list.fetchSemanticsNode().boundsInRoot.top < barBottom)
+        // The header stays put (Telegram 12.4's pinned row) and the list scrolled under it.
+        assertEquals(barBottom, list.fetchSemanticsNode().boundsInRoot.top)
         assertTrue("${listState.firstVisibleItemIndex}", listState.firstVisibleItemIndex > 0)
-        // The header takes the scroll through its scroll behavior, read in the layout and draw phases; only its
-        // title's restyle (the two-row style switching with the collapse) may recompose, once, never per frame.
-        assertOnlyTitleRestyled(counter.recomposedOwnFunctions)
+        // The header's title never restyles with a pinned bar; only the bar's gates may recompose, never per frame.
+        assertOnlyTheBarRecomposed(counter.recomposedOwnFunctions)
     }
 
     @Test
@@ -332,12 +331,13 @@ class ChatListRecompositionTest {
     }
 
     /**
-     * The drag's only allowed recompositions: the bar and its title when the title's style switches with the
-     * collapse (once, not per frame). Everything else staying on screen must skip ([docs/PERFORMANCE.md] §4).
+     * The drag's only allowed recompositions: the bar at most (owner decision 2026-12-19: the header is one pinned
+     * row, Telegram 12.4's look, so its title never restyles). Everything else staying on screen must skip
+     * ([docs/PERFORMANCE.md] §4).
      */
-    private fun assertOnlyTitleRestyled(recomposed: List<String>) {
-        val restyled = recomposed.all { it.endsWith("ChatListTopBar") || it.endsWith("SelectionTitle") }
-        assertTrue(recomposed.toString(), restyled && recomposed.size <= 4)
+    private fun assertOnlyTheBarRecomposed(recomposed: List<String>) {
+        val allowed = recomposed.all { it.endsWith("ChatListTopBar") || it.endsWith("SelectionTitle") }
+        assertTrue(recomposed.toString(), allowed && recomposed.size <= 4)
     }
 
     private fun setScreen(

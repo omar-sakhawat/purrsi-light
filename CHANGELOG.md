@@ -9,6 +9,13 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- The chats and contacts headers follow Telegram 12.4's one-row look (owner decision 2026-12-19): the title sits
+  beside the actions with no tall empty header, the folder tabs carry names and round badges alone (the "Folder tabs"
+  style setting is gone), the new-chat button is a dark translucent circle with a light plus, the nav's Contacts tab
+  wears a person icon and its Profile tab the signed-in avatar, and the story row reads "My story" / «استوری من».
+
 ## [1.8.0] - 2026-12-19
 
 ### Changed

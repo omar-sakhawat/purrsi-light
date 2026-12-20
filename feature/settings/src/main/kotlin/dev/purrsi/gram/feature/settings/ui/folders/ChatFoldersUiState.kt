@@ -3,7 +3,6 @@ package dev.purrsi.gram.feature.settings.ui.folders
 import androidx.compose.runtime.Immutable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.ChatFolderIncludedType
-import dev.purrsi.gram.core.domain.repository.FolderTabStyle
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
@@ -71,11 +70,6 @@ sealed interface ChatFoldersEvent {
     /** Create the suggested folder [key]. */
     data class AddRecommended(
         val key: Int,
-    ) : ChatFoldersEvent
-
-    /** A "Folder tabs" style picked. */
-    data class SetFolderTabStyle(
-        val style: FolderTabStyle,
     ) : ChatFoldersEvent
 
     /** "Edit folders button" turned on or off. */
