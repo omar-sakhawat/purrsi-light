@@ -50,8 +50,9 @@ data class FolderNeighbourLists(
 /**
  * How the chat list moves between folders (`docs/DESIGN_SYSTEM.md` §5, §6 "Folder tabs", "Swipe actions"; owner
  * decision 2026-11-07): like a pager, the list shown and the folder's list it slides against ([FolderCompanion]) move
- * together, side by side, [position] being the shown list's place toward the end, the companion a list's width away on
- * its [side]. Read in the draw phase ([folderSlide]), so neither a drag nor a slide recomposes; only the companion
+ * together, side by side, [position] being the shown list's place toward the right, the companion a list's width away
+ * on its [side] (the lists run left to right like the folder tab strip, whichever way the layout reads; owner's review
+ * 2026-12-20). Read in the draw phase ([folderSlide]), so neither a drag nor a slide recomposes; only the companion
  * coming, going or changing sides composes.
  *
  * Each folder's list keeps its own composition and list state ([FolderListStates], the screen's movable content per
@@ -77,8 +78,8 @@ internal class FolderSwitch {
     var width = 0
 
     /**
-     * Where the companion is: -1 a width toward the start of the list shown (the folder before it, which a swipe toward
-     * the end brings), 1 toward the end, 0 none.
+     * Where the companion is: -1 a width toward the left of the list shown (the folder before it, whose tab is there,
+     * which a swipe toward the right brings), 1 toward the right (the folder after it), 0 none.
      */
     var side by mutableIntStateOf(0)
 
@@ -118,12 +119,13 @@ internal class FolderSwitch {
     }
 
     /**
-     * Puts the newly selected folder's list where it comes in from, with [outgoing], the folder's list shown before, as
-     * the companion it slides against, which stays where it is: after a swipe ([swiped]) where the companion showed it,
-     * the old list taking the companion's side; after a tap a width toward the side of its tab ([toward]: 1 the end, -1
-     * the start) from wherever the old list is, so a tap while a slide runs carries on from there; in place, without a
-     * companion, for neither (reduced motion, a tab that is gone). It does not suspend while no slide runs (the caller
-     * stops it first), so it changes everything in one frame.
+     * Puts the newly selected folder's list where it comes in from, with [outgoing], the folder's list
+     * shown before, as the companion it slides against, which stays where it is: after a swipe
+     * ([swiped]) where the companion showed it, the old list taking the companion's side; after a tap
+     * a width toward the side of its tab ([toward]: 1 the right, -1 the left) from wherever the old
+     * list is, so a tap while a slide runs carries on from there; in place, without a companion, for
+     * neither (reduced motion, a tab that is gone). It does not suspend while no slide runs (the
+     * caller stops it first), so it changes everything in one frame.
      */
     suspend fun bringIn(
         outgoing: ChatListUiState,
@@ -155,13 +157,12 @@ internal class FolderSwitch {
  */
 internal fun Modifier.folderSlide(
     folderSwitch: FolderSwitch,
-    isRtl: Boolean,
     side: Int = 0,
 ): Modifier =
     graphicsLayer {
         alpha = folderSwitch.alpha.value
         val x = folderSwitch.position + side * folderSwitch.width
-        translationX = if (isRtl) -x else x
+        translationX = x
         compositingStrategy = CompositingStrategy.ModulateAlpha
     }
 
@@ -176,7 +177,6 @@ internal fun Modifier.folderSlide(
 internal fun FolderCompanion(
     folderSwitch: FolderSwitch,
     neighbours: () -> FolderNeighbourLists,
-    isRtl: Boolean,
     shownFolderId: Int?,
     content: @Composable (state: ChatListUiState, modifier: Modifier) -> Unit,
 ) {
@@ -186,7 +186,7 @@ internal fun FolderCompanion(
             0 -> null
             else -> folderSwitch.fixed ?: neighbours().let { if (side < 0) it.previous else it.next }?.state
         }?.takeIf { it.selectedFolderId != shownFolderId }
-    if (state != null) content(state, Modifier.folderSlide(folderSwitch, isRtl, side).clearAndSetSemantics {})
+    if (state != null) content(state, Modifier.folderSlide(folderSwitch, side).clearAndSetSemantics {})
 }
 
 /**
@@ -232,8 +232,9 @@ internal class FolderListStates(
 
 /**
  * The state whose list shows: [state], with the list of the folder before it sliding away beside it after a folder
- * was selected ([FolderSwitch]). The selected folder's list comes in from the side of its tab (from the end for a tab
- * after the one shown, mirrored right to left) while the old one leaves toward the other, both on the motion scheme's
+ * was selected ([FolderSwitch]). The selected folder's list comes in from the side of its tab (from the right for a tab
+ * after the one shown, the folder tabs running left to right like the folder tab strip in both layouts) while the old
+ * one leaves toward the other, both on the motion scheme's
  * default spatial spring; after a swipe the selected list is already beside the old one, where the finger left it, and
  * settles from there. It shows where the user left it ([FolderPositions]). The tabs follow the selection at once.
  * Selecting yet another folder meanwhile carries on from there. Where the tab shown before is gone the lists
@@ -295,7 +296,7 @@ internal fun rememberShownList(
 
 /**
  * Which side the tab of [state]'s selected folder lies on from the tab of the folder [from]: 1 after it (the new list
- * comes in from the end), -1 before it, 0 where either tab is gone.
+ * comes in from the right, the strip's end in both layouts), -1 before it, 0 where either tab is gone.
  */
 private fun tabDirection(
     state: ChatListUiState,

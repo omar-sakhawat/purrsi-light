@@ -13,8 +13,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.abs
 import kotlin.math.sign
 
@@ -25,8 +23,10 @@ internal data class FolderTarget(
 )
 
 /**
- * The folder tabs beside the selected one, which swiping the list shows: [previous] for a swipe toward the end (right,
- * left to right), [next] for one toward the start; null at either end of the tabs and without tabs.
+ * The folder tabs beside the selected one, which swiping the list shows: [previous] for a swipe toward the right (its
+ * tab and list on the left), [next] for one toward the left (on the right); null at either end of the tabs and without
+ * tabs. The folder tabs run left to right in both layouts, like the folder tab strip, so each list comes in from the
+ * side of its tab.
  */
 @Immutable
 internal data class FolderNeighbours(
@@ -76,18 +76,24 @@ internal fun Modifier.folderSwipe(
 }
 
 /**
- * Swiping the whole list sideways to the folder tab beside the selected one ([ChatSwipes.changesFolder]), like a pager
- * (owner decision 2026-11-07): the list follows the finger and the folder's list beside it comes in with it
- * ([FolderSwitch.position], [FolderCompanion] from [neighbourLists], whose first page is loaded ahead), both drawn in
- * their graphics layers, so a drag never recomposes the list. Toward the end it shows the tab before the selected one
- * ([FolderNeighbours.previous]), toward the start the one after it, mirrored right to left; where there is no such tab
- * the list gives only a little. Released past [COMMIT_FRACTION] of the width (a fling counts where it would land),
- * [onSelect] selects the neighbour's tab at once, and the two settle on the default spatial spring from the release's
- * speed, as a tab tap moves them (`docs/DESIGN_SYSTEM.md` §5.1, Q-07): the selected list takes the neighbour's place
- * without a frame between ([rememberShownList]), and a finger that catches it on its way keeps the folder it chose.
- * Otherwise they spring back on the default spatial spring. A `TextHandleMove` haptic marks each change of what a
- * release would do, as the finger crosses the threshold and, for a fling that lands on the other side of it, at the
- * release. Screen readers and keyboards switch folders with the tabs.
+ * Swiping the whole list sideways to the folder tab beside the selected one
+ * ([ChatSwipes.changesFolder]), like a pager (owner decision 2026-11-07): the list follows the
+ * finger and the folder's list beside it comes in with it ([FolderSwitch.position],
+ * [FolderCompanion] from [neighbourLists], whose first page is loaded ahead), both drawn in their
+ * graphics layers, so a drag never recomposes the list. Toward the right it shows the tab before the
+ * selected one ([FolderNeighbours.previous]), toward the left the one after it, each list coming in
+ * from the side of its tab as the folder tabs run left to right in both layouts like the folder tab
+ * strip (owner's review 2026-12-20: the lists mirrored right to left once, while the strip has run
+ * left to right since 1.5.0, so the folders came in from the opposite side of their tabs); where
+ * there is no such tab the list gives only a little. Released past [COMMIT_FRACTION] of the width (a
+ * fling counts where it would land), [onSelect] selects the neighbour's tab at once, and the two
+ * settle on the default spatial spring from the release's speed, as a tab tap moves them
+ * (`docs/DESIGN_SYSTEM.md` §5.1, Q-07): the selected list takes the neighbour's place without a
+ * frame between ([rememberShownList]), and a finger that catches it on its way keeps the folder it
+ * chose. Otherwise they spring back on the default spatial spring. A `TextHandleMove` haptic marks
+ * each change of what a release would do, as the finger crosses the threshold and, for a fling that
+ * lands on the other side of it, at the release. Screen readers and keyboards switch folders with
+ * the tabs.
  */
 @Composable
 internal fun Modifier.folderSwipe(
@@ -97,7 +103,6 @@ internal fun Modifier.folderSwipe(
     neighbourLists: () -> FolderNeighbourLists,
     onSelect: (folderId: Int?) -> Unit,
 ): Modifier {
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val gesture = remember(folderSwitch) { FolderSwipeGesture(folderSwitch) }
     gesture.neighbours = neighbours
     gesture.neighbourLists = neighbourLists
@@ -110,8 +115,8 @@ internal fun Modifier.folderSwipe(
             state = dragState,
             orientation = Orientation.Horizontal,
             enabled = enabled,
-            // Positive toward the end in both directions: right in left-to-right layouts, left in right-to-left.
-            reverseDirection = isRtl,
+            // Positive toward the right in both layouts: the finger's own direction, as the folder tabs and their lists
+            // run left to right whatever the layout (the folder tab strip's LeftToRightLayout).
             onDragStarted = { gesture.start() },
             onDragStopped = { velocity -> gesture.release(velocity) },
         )
