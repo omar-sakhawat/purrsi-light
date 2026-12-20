@@ -26,7 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -275,7 +275,7 @@ internal fun PasswordField(
         enabled = state.canSubmit,
         label = { Text(stringResource(R.string.settings_passcode_label)) },
         isError = state.message != null,
-        inputTransformation = InputTransformation.maxLength(PasscodeType.Password.maxLength),
+        inputTransformation = InputTransformation.maxLengthTrim(PasscodeType.Password.maxLength),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
         onKeyboardAction = { onSubmit() },
     )

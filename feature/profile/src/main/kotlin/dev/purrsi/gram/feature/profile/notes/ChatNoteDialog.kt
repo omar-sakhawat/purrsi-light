@@ -14,7 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialogDefaults
@@ -177,7 +177,7 @@ private fun NoteField(
             )
         },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-        inputTransformation = InputTransformation.maxLength(max),
+        inputTransformation = InputTransformation.maxLengthTrim(max),
         lineLimits = lines,
     )
 }

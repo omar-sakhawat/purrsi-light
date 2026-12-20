@@ -11,7 +11,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -112,7 +112,7 @@ internal fun SnippetEditorContent(
             textStyle = MaterialTheme.typography.bodyLarge.userContent,
             label = { Text(stringResource(R.string.settings_snippets_text_label)) },
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            inputTransformation = InputTransformation.maxLength(Snippet.MAX_TEXT_LENGTH),
+            inputTransformation = InputTransformation.maxLengthTrim(Snippet.MAX_TEXT_LENGTH),
             lineLimits =
                 TextFieldLineLimits.MultiLine(
                     minHeightInLines = MIN_TEXT_LINES,
@@ -154,7 +154,7 @@ private fun NameField(
                 autoCorrectEnabled = false,
                 imeAction = ImeAction.Next,
             ),
-        inputTransformation = InputTransformation.maxLength(Snippet.MAX_NAME_LENGTH),
+        inputTransformation = InputTransformation.maxLengthTrim(Snippet.MAX_NAME_LENGTH),
         lineLimits = TextFieldLineLimits.SingleLine,
     )
 }
