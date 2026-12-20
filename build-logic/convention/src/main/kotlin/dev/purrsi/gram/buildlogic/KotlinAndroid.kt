@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 /** SDK levels from `REQUIREMENTS.md` §3. Ask the owner before changing any of them. */
 object PurrsiAndroid {
     const val COMPILE_SDK = 37
+    const val COMPILE_SDK_MINOR = 1
     const val TARGET_SDK = 36
     const val MIN_SDK = 26
     const val NAMESPACE_ROOT = "dev.purrsi.gram"
@@ -49,6 +50,7 @@ internal fun Project.configureKotlinAndroid(extension: CommonExtension) {
 internal fun Project.configureAndroidCompilation(extension: CommonExtension) {
     extension.apply {
         compileSdk = PurrsiAndroid.COMPILE_SDK
+        compileSdkMinor = PurrsiAndroid.COMPILE_SDK_MINOR
         defaultConfig.minSdk = PurrsiAndroid.MIN_SDK
         compileOptions.sourceCompatibility = PurrsiAndroid.JAVA_VERSION
         compileOptions.targetCompatibility = PurrsiAndroid.JAVA_VERSION
