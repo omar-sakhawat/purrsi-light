@@ -119,12 +119,13 @@ internal class FolderSwitch {
     }
 
     /**
-     * Puts the newly selected folder's list where it comes in from, with [outgoing], the folder's list shown before, as
-     * the companion it slides against, which stays where it is: after a swipe ([swiped]) where the companion showed it,
-     * the old list taking the companion's side; after a tap a width toward the side of its tab ([toward]: 1 the right,
-     * -1 the left) from wherever the old list is, so a tap while a slide runs carries on from there; in place, without a
-     * companion, for neither (reduced motion, a tab that is gone). It does not suspend while no slide runs (the caller
-     * stops it first), so it changes everything in one frame.
+     * Puts the newly selected folder's list where it comes in from, with [outgoing], the folder's list
+     * shown before, as the companion it slides against, which stays where it is: after a swipe
+     * ([swiped]) where the companion showed it, the old list taking the companion's side; after a tap
+     * a width toward the side of its tab ([toward]: 1 the right, -1 the left) from wherever the old
+     * list is, so a tap while a slide runs carries on from there; in place, without a companion, for
+     * neither (reduced motion, a tab that is gone). It does not suspend while no slide runs (the
+     * caller stops it first), so it changes everything in one frame.
      */
     suspend fun bringIn(
         outgoing: ChatListUiState,
