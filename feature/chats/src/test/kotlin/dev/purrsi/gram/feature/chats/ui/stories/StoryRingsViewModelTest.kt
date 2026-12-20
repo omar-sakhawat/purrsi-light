@@ -287,7 +287,8 @@ class StoryRingsViewModelTest {
                 assertEquals(0.3f, upload?.progress)
 
                 viewModel.onEvent(StoryRingsEvent.CancelUploads)
-                assertEquals(null, awaitRings { it.first().upload == null }.first().upload)
+                // With the upload gone and no stories left, the strip hides (owner decision 2026-12-20).
+                assertEquals(emptyList<StoryRing>(), awaitRings { it.isEmpty() })
             }
             assertEquals(listOf(listOf(-1, -2)), posts.cancelled)
         }
