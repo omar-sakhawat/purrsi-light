@@ -142,6 +142,7 @@ internal fun SettingsSearchBar(
  * is typed. A tap opens the entry ([onOpen]).
  */
 @Composable
+@Suppress("DEPRECATION") // Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
 internal fun SettingsSearchResults(
     query: String,
     summaries: SettingsHomeSummaries,

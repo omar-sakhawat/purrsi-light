@@ -121,6 +121,7 @@ internal fun StyleChips(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Suppress("DEPRECATION") // Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
 internal fun LanguageField(
     language: String,
     languages: ImmutableList<String>,
