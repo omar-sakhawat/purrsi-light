@@ -11,6 +11,24 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [1.9.0] - 2026-12-20
+
+### Changed
+
+- **The chats list on the reference client's look** (owner decisions 2026-12-20): the header's title keeps the Latin
+  wordmark "PurrsiGram", the row clock times stay in English ("2:04 PM") whatever the language, the folder chips'
+  labels read at full brightness, the story strip hides itself while no one has a story, the archive row gains its
+  names line and count pill on a round tile, the bottom navigation runs left to right with Chats leftmost and the
+  unread chats in a badge at a compact height, and the new-chat button wears the bubble-plus symbol.
+
+### Fixed
+
+- The folder swipe follows the tab strip in right-to-left: each folder's list comes in from the side of its tab, and a
+  swipe toward a side shows the folder whose tab is on that side, the way the tab strip has run since 1.5.0.
+
+## [1.8.1] - 2026-12-20
+
+### Changed
 - The chats and contacts headers follow Telegram 12.4's one-row look (owner decision 2026-12-19): the title sits
   beside the actions with no tall empty header, the folder tabs carry names and round badges alone (the "Folder tabs"
   style setting is gone), the new-chat button is a dark translucent circle with a light plus, the nav's Contacts tab

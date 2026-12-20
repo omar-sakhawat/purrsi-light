@@ -67,7 +67,7 @@ internal fun BarNewChatButton(
             contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             Icon(
-                painter = painterResource(UiR.drawable.ic_add),
+                painter = painterResource(UiR.drawable.ic_new_chat),
                 contentDescription = stringResource(ChatsR.string.new_chat),
             )
         }
@@ -88,7 +88,7 @@ internal fun RailNewChatButton(
     onClick: () -> Unit,
 ) {
     val expanded = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
-    val icon = painterResource(UiR.drawable.ic_add)
+    val icon = painterResource(UiR.drawable.ic_new_chat)
     val label = stringResource(ChatsR.string.new_chat)
     val shape = CircleShape
     NewChatButtonSlot(

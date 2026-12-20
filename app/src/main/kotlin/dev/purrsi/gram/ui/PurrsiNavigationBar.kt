@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.component.floatingNavigationBarHeight
 import dev.purrsi.gram.core.ui.preview.PurrsiPreview
 import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
@@ -40,6 +43,7 @@ import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.trace.CloseChatTrace
 import dev.purrsi.gram.navigation.TopLevelDestination
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
 
 /**
  * [PurrsiNavigationBar] while [visible] (`docs/DESIGN_SYSTEM.md` §6.1): it slides in from below by its own height on
@@ -149,7 +153,11 @@ internal fun PurrsiNavigationBar(
                 containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             ) {
-                NavigationTabs(selected, onSelect, accountMenu)
+                // The tabs run left to right in both layouts, Chats leftmost, as the folder tab strip's order and the
+                // reference client's bar (owner decision 2026-12-20, like the lists of `docs/DESIGN_SYSTEM.md` §5.1).
+                LeftToRightLayout {
+                    NavigationTabs(selected, onSelect, accountMenu)
+                }
             }
         }
         // Keep all four destinations evenly distributed across the entire bar. The contextual Add contact action
@@ -189,6 +197,11 @@ private fun androidx.compose.foundation.layout.RowScope.NavigationTabs(
                     // Telegram's look (owner decision 2026-12-19): the Profile tab carries the signed-in avatar.
                     if (destination == TopLevelDestination.Profile && me != null) {
                         Avatar(photo = me.photo, name = me.name, id = me.userId, size = 24.dp)
+                    } else if (destination == TopLevelDestination.Chats && me != null && me.unreadChats > 0) {
+                        // The Chats tab's unread chats as a badge on its icon (owner decision 2026-12-20).
+                        BadgedBox(badge = { ChatsTabBadge(me.unreadChats) }) {
+                            Icon(painter = painterResource(icon), contentDescription = null)
+                        }
                     } else {
                         Icon(painter = painterResource(icon), contentDescription = null)
                     }
@@ -200,6 +213,33 @@ private fun androidx.compose.foundation.layout.RowScope.NavigationTabs(
         }
     }
 }
+
+/**
+ * The Chats tab's unread badge ([TopLevelDestination]): the account's unread chats, capped at "999+", in the device's
+ * digits (the reference client's tab badge; owner decision 2026-12-20).
+ */
+@Composable
+private fun ChatsTabBadge(unreadChats: Int) {
+    val number = NumberFormat.getIntegerInstance()
+    Badge(
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Text(
+            text =
+                if (unreadChats >
+                    MAX_UNREAD_SHOWN
+                ) {
+                    "${number.format(MAX_UNREAD_SHOWN)}+"
+                } else {
+                    number.format(unreadChats)
+                },
+            maxLines = 1,
+        )
+    }
+}
+
+private const val MAX_UNREAD_SHOWN = 999
 
 @PurrsiPreviews
 @Composable

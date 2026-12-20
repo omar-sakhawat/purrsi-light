@@ -102,7 +102,7 @@ class FocusSwitchScreenTest {
         composeRule.onNodeWithContentDescription("Focus:", substring = true).assertDoesNotExist()
         // The header still shows its title (the unread/mentions status line went with the account button,
         // owner decision in phase 1: Telegram's header has none).
-        composeRule.onNodeWithText("پِرسی گرام").assertExists()
+        composeRule.onNodeWithText("PurrsiGram").assertExists()
     }
 
     @Test

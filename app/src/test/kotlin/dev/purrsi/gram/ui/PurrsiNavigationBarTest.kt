@@ -78,7 +78,7 @@ class PurrsiNavigationBarTest {
     }
 
     @Test
-    fun `New chat remains a 56 dp circular action alongside the 80 dp bottom bar`() {
+    fun `New chat remains a 56 dp circular action alongside the 64 dp bottom bar`() {
         setBar(selected = TopLevelDestination.Chats, newChat = { BarNewChatButton(shown = true, onClick = {}) })
 
         val newChat =
@@ -473,7 +473,7 @@ class PurrsiNavigationBarTest {
         const val LARGE_FONT_SCALE = 2f
 
         /** Material NavigationBar's container height. */
-        val BAR_HEIGHT = 80.dp
+        val BAR_HEIGHT = 64.dp
 
         /** The compact action buttons keep their independent 56 dp token. */
         val ACTION_SIZE = 56.dp
