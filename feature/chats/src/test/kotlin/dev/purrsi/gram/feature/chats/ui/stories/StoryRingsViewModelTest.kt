@@ -126,6 +126,19 @@ class StoryRingsViewModelTest {
         }
 
     @Test
+    fun `the strip hides itself while no one has a story`() =
+        runTest {
+            users.myUserId.value = ChatListFixtures.ME
+            users.setUsers(ChatListFixtures.user(ChatListFixtures.ME, firstName = "Me"))
+            chats.setChats(ChatListType.Main, ChatListFixtures.chat(id = ChatListFixtures.ME, title = "Me"))
+
+            viewModel().uiState.test {
+                assertTrue(awaitItem().rings.isEmpty())
+                expectNoEvents()
+            }
+        }
+
+    @Test
     fun `without a story of their own, the user's ring comes first for posting one`() =
         runTest {
             users.myUserId.value = ChatListFixtures.ME

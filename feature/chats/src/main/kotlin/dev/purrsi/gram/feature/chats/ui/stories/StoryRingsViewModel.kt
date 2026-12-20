@@ -119,7 +119,9 @@ sealed interface StoryRingsEvent {
  * - **Posting** (board 10c): the user's own ring carries the stories [StoryPostRepository] is still posting
  *   ([StoryRing.upload]), which [StoryRingsEvent.CancelUploads] stops.
  * - **Hidden**: while Appearance → "Show stories" is off ([ChatListSettingsRepository]), there are no rings and nothing
- *   loads; turned on again, the rings load as at the first collection.
+ *   loads; turned on again, the rings load as at the first collection. The strip also hides itself while no one has a
+ *   story (or one is posting), as the reference client's list shows no story row without stories (owner decision
+ *   2026-12-20); the own ring then does not keep it open.
  *
  * Nothing to restore after process death: everything is read again.
  */
@@ -152,7 +154,15 @@ class StoryRingsViewModel
                 }.combine(myself(userRepository)) { rings, me -> withOwnRing(rings, me) }
                 .combine(storyPosts.uploads) { rings, uploads ->
                     val upload = uploadOf(uploads)
-                    rings.map { if (it.isMine) it.copy(upload = upload) else it }.toImmutableList()
+                    val withUploads = rings.map { if (it.isMine) it.copy(upload = upload) else it }
+                    // The strip hides itself while no one has a story to show (owner decision 2026-12-20, like the
+                    // reference client, whose list shows no story row at all without stories): the own ring without
+                    // stories no longer keeps it open, and nothing shows until a story appears or one is posting.
+                    if (withUploads.any { it.storyCount > 0 || it.upload != null }) {
+                        withUploads.toImmutableList()
+                    } else {
+                        persistentListOf()
+                    }
                 }.combine(cancel) { rings, cancel -> StoryRingsUiState(rings, cancel) }
                 .distinctUntilChanged()
                 .onStart { viewModelScope.launch { storyRepository.loadActiveStories(StoryList.Main) } }

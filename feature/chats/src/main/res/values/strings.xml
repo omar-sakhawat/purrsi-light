@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Chat list (ChatListScreen) -->
-    <!-- The header's title: the app's own name, as Telegram's header shows its own. -->
-    <string name="chat_list_title" translatable="false">پِرسی گرام</string>
+    <!-- The header's title: the app's own name, as Telegram's header shows its own. Latin, like the reference
+         client's wordmark (owner decision 2026-12-20). -->
+    <string name="chat_list_title" translatable="false">PurrsiGram</string>
     <!-- The header's search button and field, for its tooltip and screen readers. -->
     <string name="chat_list_search">Search chats</string>
     <!-- The header's overflow menu button, for its tooltip and screen readers. -->
