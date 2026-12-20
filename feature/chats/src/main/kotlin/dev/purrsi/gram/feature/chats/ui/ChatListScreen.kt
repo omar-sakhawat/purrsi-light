@@ -60,14 +60,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.navigation.ChatsRoute
 import dev.purrsi.gram.core.ui.component.ContentSheet
@@ -272,7 +270,6 @@ private fun ChatListBody(
     val shownListState = listStates.of(state, folderSwitch.positions, false)
     ScrollToTopOnReselect(ChatsRoute, shownListState, enabled = state.kind == ChatListKind.Chats)
     val folderLists = remember { FolderLists() }
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val showsTabs = uiState.kind == ChatListKind.Chats && uiState.folderTabs.isNotEmpty()
     val folderBar = remember { FolderBarSpace() }
     ContentSheet(innerPadding, Modifier.consumeWindowInsets(innerPadding)) { sheetPadding ->
@@ -300,10 +297,10 @@ private fun ChatListBody(
                             openChatId = openChatId,
                             onEvent = onEvent,
                             active = true,
-                            modifier = Modifier.folderSlide(folderSwitch, isRtl).fillMaxSize(),
+                            modifier = Modifier.folderSlide(folderSwitch).fillMaxSize(),
                         ),
                     )
-                    FolderCompanion(folderSwitch, neighbours, isRtl, shownFolderId = state.selectedFolderId) {
+                    FolderCompanion(folderSwitch, neighbours, shownFolderId = state.selectedFolderId) {
                         companion,
                         modifier,
                         ->
