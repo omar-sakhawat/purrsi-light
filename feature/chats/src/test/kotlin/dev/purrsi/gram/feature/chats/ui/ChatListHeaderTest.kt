@@ -99,7 +99,7 @@ class ChatListHeaderTest {
         collapse()
 
         composeRule.onNodeWithText("12 unread · 3 mentions").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription(string(R.string.chat_list_search)).assertExists()
+        composeRule.onNodeWithText(string(R.string.chat_list_search)).assertExists()
     }
 
     @Test

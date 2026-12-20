@@ -61,12 +61,12 @@ class ContactsHeaderTest {
     }
 
     @Test
-    fun collapsedLight() = captureCollapsed(ScreenshotVariant.Light, "collapsedLight")
+    fun scrolledLight() = captureScrolled(ScreenshotVariant.Light, "scrolledLight")
 
     @Test
-    fun collapsedDark() = captureCollapsed(ScreenshotVariant.Dark, "collapsedDark")
+    fun scrolledDark() = captureScrolled(ScreenshotVariant.Dark, "scrolledDark")
 
-    private fun captureCollapsed(
+    private fun captureScrolled(
         variant: ScreenshotVariant,
         name: String,
     ) {
