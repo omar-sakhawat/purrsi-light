@@ -168,7 +168,7 @@ internal fun ChatListScreen(
     // The Chats tab's header collapses as the list scrolls and comes back at its top; the archive's bar stays.
     val scrollBehavior =
         when (state.kind) {
-            ChatListKind.Chats -> TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+            ChatListKind.Chats -> TopAppBarDefaults.pinnedScrollBehavior()
             ChatListKind.Archive -> TopAppBarDefaults.pinnedScrollBehavior()
         }
     val folderSwitch = remember { FolderSwitch() }
