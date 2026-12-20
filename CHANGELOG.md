@@ -13,6 +13,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 - The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00.
 
+## [1.8.1] - 2026-12-20
 
 ### Changed
 
