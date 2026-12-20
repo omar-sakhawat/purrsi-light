@@ -11,12 +11,6 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
-<<<<<<< Updated upstream
-=======
-- The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now
-  prefetch through Compose's own `LazyLayoutCacheWindow` (the custom `AheadPrefetchStrategy` is gone with its
-  deprecated API), and `AvatarLazyInitials` measures through the locale-aware `TextMeasurer`.
-
 ## [1.9.0] - 2026-12-20
 
 ### Changed
@@ -35,8 +29,6 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 ## [1.8.1] - 2026-12-20
 
 ### Changed
-
->>>>>>> Stashed changes
 - The chats and contacts headers follow Telegram 12.4's one-row look (owner decision 2026-12-19): the title sits
   beside the actions with no tall empty header, the folder tabs carry names and round badges alone (the "Folder tabs"
   style setting is gone), the new-chat button is a dark translucent circle with a light plus, the nav's Contacts tab
