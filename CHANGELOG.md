@@ -11,7 +11,9 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
-- The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00.
+- The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now
+  prefetch through Compose's own `LazyLayoutCacheWindow` (the custom `AheadPrefetchStrategy` is gone with its
+  deprecated API), and `AvatarLazyInitials` measures through the locale-aware `TextMeasurer`.
 
 ## [1.8.1] - 2026-12-20
 

@@ -107,7 +107,14 @@ fun formatNationalNumber(
     return FormattedNumber(text.toString(), positions)
 }
 
-/** Shows the national number grouped by TDLib's format ([numberFormatOf]) while the state keeps digits only. */
+/**
+ * Shows the national number grouped by TDLib's format ([numberFormatOf]) while the state keeps digits only.
+ *
+ * `VisualTransformation` is deprecated for [OutputTransformation], which only the state-based text fields accept;
+ * moving these fields to `TextFieldState` changes who owns their text and needs a pass on device, so the deprecation
+ * waits here (see the migration guide "Migrate to state-based text fields") until that refactor.
+ */
+@Suppress("DEPRECATION")
 data class PhoneNumberVisualTransformation(
     private val format: String?,
 ) : VisualTransformation {
