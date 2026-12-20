@@ -113,7 +113,8 @@ internal fun TextStyleSheet(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-@Suppress("DEPRECATION") // Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
+// Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
+@Suppress("DEPRECATION")
 private fun StyleContent(
     state: TextStyleUiState.Content,
     onEvent: (TextStyleEvent) -> Unit,
