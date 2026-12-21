@@ -211,7 +211,7 @@ internal fun ChatListTopBar(
                             // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
                             // Beside them, the InstaView toggle (docs/INSTAVIEW.md), shown where the route supplies
                             // its state; screens mounted on a plain activity (tests) pass none and see no button.
-                            instaView?.let(InstaViewHeaderButton::invoke)
+                            instaView?.let { InstaViewHeaderButton(it) }
                             if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
                             HeaderOverflowMenu(state, summary, actions, onOpenArchive)
                         }
