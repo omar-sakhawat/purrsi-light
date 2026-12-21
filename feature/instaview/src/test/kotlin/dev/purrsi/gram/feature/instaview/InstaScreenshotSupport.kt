@@ -17,13 +17,13 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
 /** A compact phone in portrait (`docs/TESTING.md`). */
-internal const val COMPACT_QUALIFIERS = "w411dp-h891dp-xxhdpi"
+const val COMPACT_QUALIFIERS = "w411dp-h891dp-xxhdpi"
 
 /**
  * Declares [ComponentActivity] to Robolectric so the compose rule can launch it, without the platform action bar,
  * as the chat list's screenshot support does (`:feature:chats`).
  */
-internal class ComponentActivityRegistration : ExternalResource() {
+class ComponentActivityRegistration : ExternalResource() {
     override fun before() {
         val application = RuntimeEnvironment.getApplication()
         val packageManager = shadowOf(application.packageManager)
@@ -34,7 +34,7 @@ internal class ComponentActivityRegistration : ExternalResource() {
 }
 
 /** Where a golden of the shell's screenshot tests is recorded and verified, as Roborazzi names them. */
-internal fun instaGoldenPath(
+fun instaGoldenPath(
     testClass: Class<*>,
     name: String,
 ): String = "src/test/snapshots/${testClass.name}.$name.png"
@@ -50,7 +50,7 @@ internal fun instaProfileVm() = InstaProfileViewModel(FakeUserRepository(), Fake
 
 /** Shows [content] in the app's theme wearing the shell's palette, at [direction] (`InstaTheme`). */
 @Composable
-internal fun InstaScreenshotTheme(
+fun InstaScreenshotTheme(
     themeMode: ThemeMode,
     direction: LayoutDirection = LayoutDirection.Ltr,
     content: @Composable () -> Unit,

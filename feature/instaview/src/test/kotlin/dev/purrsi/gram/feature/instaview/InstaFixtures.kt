@@ -149,7 +149,7 @@ internal class FakeChatRepository(
         chats.firstOrNull { it.id == id }?.let { Outcome.Success(it) } ?: Outcome.Failure(DomainError.NotFound)
 
     override suspend fun privateChat(userId: Long): Outcome<Chat> =
-        chats.firstOrNull { it.type is ChatType.Private && it.type.userId == userId }?.let {
+        chats.firstOrNull { (it.type as? ChatType.Private)?.userId == userId }?.let {
             Outcome.Success(it)
         } ?: Outcome.Failure(DomainError.NotFound)
 
