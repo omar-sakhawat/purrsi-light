@@ -117,11 +117,12 @@ internal object InstaFixtures {
         caption: String,
         width: Int = 1080,
         height: Int = 660,
+        fileId: Int = 71,
     ): MessageContent =
         MessageContent.Photo(
             photo =
                 Photo(
-                    sizes = persistentListOf(PhotoSize("x", width, height, FileRef(id = 71, size = 4096L))),
+                    sizes = persistentListOf(PhotoSize("x", width, height, FileRef(id = fileId, size = 4096L))),
                     minithumbnail = null,
                 ),
             caption = text(caption),
@@ -135,6 +136,7 @@ internal object InstaFixtures {
         caption: String,
         width: Int = 1080,
         height: Int = 1920,
+        fileId: Int = 72,
     ): MessageContent =
         MessageContent.Video(
             video =
@@ -143,9 +145,9 @@ internal object InstaFixtures {
                     width = width,
                     height = height,
                     minithumbnail = null,
-                    thumbnail = Thumbnail(ThumbnailFormat.Jpeg, width, height, FileRef(id = 72, size = 2048L)),
+                    thumbnail = Thumbnail(ThumbnailFormat.Jpeg, width, height, FileRef(id = fileId, size = 2048L)),
                     supportsStreaming = true,
-                    file = FileRef(id = 73, size = 8192L),
+                    file = FileRef(id = fileId + 1, size = 8192L),
                 ),
             caption = text(caption),
             hasSpoiler = false,
