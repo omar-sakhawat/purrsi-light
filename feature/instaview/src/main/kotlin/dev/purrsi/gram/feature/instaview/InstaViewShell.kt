@@ -23,14 +23,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.dm.InstaDmTab
+import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedTab
+import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileTab
+import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsTab
+import dev.purrsi.gram.feature.instaview.reels.InstaReelsViewModel
 import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
 
 /**
@@ -44,16 +49,20 @@ fun InstaViewShell(
     onOpenStory: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
     modifier: Modifier = Modifier,
+    feedViewModel: InstaFeedViewModel = hiltViewModel(),
+    dmViewModel: InstaDmViewModel = hiltViewModel(),
+    reelsViewModel: InstaReelsViewModel = hiltViewModel(),
+    profileViewModel: InstaProfileViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
     var tab by rememberSaveable { mutableStateOf(InstaTab.Home) }
     Box(modifier.fillMaxSize().background(colors.page)) {
         when (tab) {
-            InstaTab.Home -> InstaFeedTab(onOpenStory = onOpenStory)
+            InstaTab.Home -> InstaFeedTab(onOpenStory = onOpenStory, viewModel = feedViewModel)
             InstaTab.Search -> InstaSearchTab()
-            InstaTab.Dm -> InstaDmTab(onOpenChat = onOpenChat)
-            InstaTab.Reels -> InstaReelsTab(onOpenMedia = onOpenMedia)
-            InstaTab.Profile -> InstaProfileTab()
+            InstaTab.Dm -> InstaDmTab(onOpenChat = onOpenChat, viewModel = dmViewModel)
+            InstaTab.Reels -> InstaReelsTab(onOpenMedia = onOpenMedia, viewModel = reelsViewModel)
+            InstaTab.Profile -> InstaProfileTab(viewModel = profileViewModel)
         }
         InstaBottomNav(
             selected = tab,
