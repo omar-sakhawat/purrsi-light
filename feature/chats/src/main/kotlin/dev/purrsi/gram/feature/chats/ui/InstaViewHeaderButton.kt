@@ -12,12 +12,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.repository.InstaViewRepository
+import dev.purrsi.gram.feature.chats.R
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
