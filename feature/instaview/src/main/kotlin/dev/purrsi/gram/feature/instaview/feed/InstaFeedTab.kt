@@ -113,18 +113,7 @@ private fun InstaStoriesTray(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.padding(start = dim.large),
             ) {
-                Box(
-                    Modifier
-                        .size(dim.storyRing)
-                        .clip(CircleShape)
-                        .background(colors.ring)
-                        .padding(dim.ringPadding)
-                        .clip(CircleShape)
-                        .background(colors.page),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge)
-                }
+                InstaStoryRing { Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge) }
                 Text(
                     stringResource(R.string.insta_your_story),
                     color = colors.text,
@@ -138,15 +127,7 @@ private fun InstaStoriesTray(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.clickable { onOpenStory(story.chatId) },
             ) {
-                Box(
-                    Modifier
-                        .size(dim.storyRing)
-                        .clip(CircleShape)
-                        .background(colors.ring)
-                        .padding(dim.ringPadding)
-                        .clip(CircleShape)
-                        .background(colors.page),
-                ) {
+                InstaStoryRing {
                     Avatar(
                         photo = story.photo,
                         name = story.title,
@@ -162,6 +143,28 @@ private fun InstaStoriesTray(
                 )
             }
         }
+    }
+}
+
+/**
+ * The story ring's frame: the ring-colored circle with the page-colored hole at its middle, where the story's own
+ * picture goes. The tray draws every story through it (docs/INSTAVIEW.md §2).
+ */
+@Composable
+private fun InstaStoryRing(content: @Composable () -> Unit) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Box(
+        Modifier
+            .size(dim.storyRing)
+            .clip(CircleShape)
+            .background(colors.ring)
+            .padding(dim.ringPadding)
+            .clip(CircleShape)
+            .background(colors.page),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
     }
 }
 
