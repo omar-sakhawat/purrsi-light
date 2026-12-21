@@ -237,7 +237,7 @@ internal fun InstaTaggedIcon(
         val shoulders =
             Path().apply {
                 moveTo(7.8f * u, 16.6f * u)
-                quadraticBezierTo(12f * u, 13.4f * u, 16.2f * u, 16.6f * u)
+                quadraticTo(12f * u, 13.4f * u, 16.2f * u, 16.6f * u)
             }
         drawPath(shoulders, color, style = stroke)
     }

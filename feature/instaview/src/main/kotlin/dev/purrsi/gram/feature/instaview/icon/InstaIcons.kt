@@ -80,8 +80,8 @@ internal fun InstaEyeIcon(
         val path =
             Path().apply {
                 moveTo(2.6f * u, 12f * u)
-                quadraticBezierTo(12f * u, 4.6f * u, 21.4f * u, 12f * u)
-                quadraticBezierTo(12f * u, 19.4f * u, 2.6f * u, 12f * u)
+                quadraticTo(12f * u, 4.6f * u, 21.4f * u, 12f * u)
+                quadraticTo(12f * u, 19.4f * u, 2.6f * u, 12f * u)
                 close()
             }
         drawPath(path, color, style = Stroke(width = 1.9f * u, cap = StrokeCap.Round))
