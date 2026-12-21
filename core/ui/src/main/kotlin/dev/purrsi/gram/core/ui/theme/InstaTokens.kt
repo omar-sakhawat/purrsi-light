@@ -44,12 +44,13 @@ val InstaDarkColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFF4A4A4A),
         divider = Color(0xFF262626),
-        ringGradient = listOf(
-            Color(0xFFFEDA75),
-            Color(0xFFFA7E1E),
-            Color(0xFFD62976),
-            Color(0xFF962FBF),
-        ),
+        ringGradient =
+            listOf(
+                Color(0xFFFEDA75),
+                Color(0xFFFA7E1E),
+                Color(0xFFD62976),
+                Color(0xFF962FBF),
+            ),
     )
 
 /** The light palette: `#FFFFFF` pages, `#737373` secondary text. */
@@ -64,12 +65,13 @@ val InstaLightColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFFDBDBDB),
         divider = Color(0xFFDBDBDB),
-        ringGradient = listOf(
-            Color(0xFFFEDA75),
-            Color(0xFFFA7E1E),
-            Color(0xFFD62976),
-            Color(0xFF962FBF),
-        ),
+        ringGradient =
+            listOf(
+                Color(0xFFFEDA75),
+                Color(0xFFFA7E1E),
+                Color(0xFFD62976),
+                Color(0xFF962FBF),
+            ),
     )
 
 /** The [InstaColors] of the enclosing [InstaTheme]. */

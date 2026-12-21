@@ -8,6 +8,9 @@ import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import dev.purrsi.gram.feature.instaview.captionText
+import dev.purrsi.gram.feature.instaview.photoRatio
+import dev.purrsi.gram.feature.instaview.thumbFileId
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
