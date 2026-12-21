@@ -5,11 +5,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.painterResource
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.repository.InstaViewRepository
@@ -23,12 +20,17 @@ import dev.purrsi.gram.core.ui.R as UiR
 /**
  * The InstaView toggle in the chat list's header (owner decision 2026-12-21, `docs/INSTAVIEW.md`): one tap dresses
  * the whole app as the photo-sharing client, or brings the usual UI back. Its own state, beside the search button.
+ *
+ * Pure UI: the route supplies the state and the flip ([InstaViewHeaderViewModel]), so tests that compose the screen
+ * on a plain activity never touch Hilt's view-model factory.
  */
 @Composable
-internal fun InstaViewHeaderButton(viewModel: InstaViewHeaderViewModel = hiltViewModel()) {
-    val enabled by viewModel.enabled.collectAsStateWithLifecycle()
+internal fun InstaViewHeaderButton(
+    enabled: Boolean,
+    onToggle: () -> Unit,
+) {
     IconButton(
-        onClick = { viewModel.toggle() },
+        onClick = onToggle,
         shapes = IconButtonDefaults.shapes(),
     ) {
         Icon(

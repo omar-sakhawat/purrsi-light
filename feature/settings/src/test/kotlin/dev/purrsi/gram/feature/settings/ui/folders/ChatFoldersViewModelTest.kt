@@ -233,14 +233,14 @@ class ChatFoldersViewModelTest {
         }
 
     @Test
-    fun `the Edit folders button and counters are on at first`() =
+    fun `the Edit folders button is off and the counters are on at first`() =
         runTest {
             answerFolders()
             val viewModel = viewModel()
             runCurrent()
 
             val tabs = requireNotNull(viewModel.tabs.value)
-            assertTrue(tabs.showEditFoldersButton)
+            assertFalse(tabs.showEditFoldersButton)
             assertTrue(tabs.showFolderTabCounters)
         }
 
@@ -285,10 +285,10 @@ class ChatFoldersViewModelTest {
             runCurrent()
 
             viewModel.effects.test {
-                viewModel.onEvent(ChatFoldersEvent.SetShowEditFoldersButton(false))
+                viewModel.onEvent(ChatFoldersEvent.SetShowEditFoldersButton(true))
                 runCurrent()
                 assertEquals(ChatFoldersEffect.ShowError(DomainError.Unknown(0, "Disk full")), awaitItem())
             }
-            assertTrue(requireNotNull(viewModel.tabs.value).showEditFoldersButton)
+            assertFalse(requireNotNull(viewModel.tabs.value).showEditFoldersButton)
         }
 }

@@ -70,17 +70,19 @@ class ChatFoldersScreenTest {
 
     private fun on() = SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.On)
 
+    private fun off() = SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, ToggleableState.Off)
+
     @Test
-    fun `the Edit folders button row is a switch, on at first, whose tap turns the button off`() {
+    fun `the Edit folders button row is a switch, off at first, whose tap turns the button on`() {
         setScreen()
 
         scrollTo("editFoldersButton")
         switchRow(R.string.settings_edit_folders_button)
-            .assert(on())
+            .assert(off())
             .assert(hasText(string(R.string.settings_edit_folders_button_summary)))
             .performClick()
 
-        assertEquals(listOf(ChatFoldersEvent.SetShowEditFoldersButton(false)), events)
+        assertEquals(listOf(ChatFoldersEvent.SetShowEditFoldersButton(true)), events)
     }
 
     @Test

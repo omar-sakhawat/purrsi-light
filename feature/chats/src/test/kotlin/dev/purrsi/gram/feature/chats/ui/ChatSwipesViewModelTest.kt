@@ -87,10 +87,10 @@ class ChatSwipesViewModelTest {
     fun `follows whether the folder tabs end in Edit folders`() =
         runTest {
             ChatSwipesViewModel(settings, compact).swipes.test {
-                assertEquals(true, awaitItem().editFoldersButton)
+                assertEquals(false, awaitItem().editFoldersButton)
 
-                settings.settings.value = ChatListSettings(showEditFoldersButton = false)
-                assertEquals(ChatSwipes(editFoldersButton = false), awaitItem())
+                settings.settings.value = ChatListSettings(showEditFoldersButton = true)
+                assertEquals(ChatSwipes(editFoldersButton = true), awaitItem())
             }
         }
 

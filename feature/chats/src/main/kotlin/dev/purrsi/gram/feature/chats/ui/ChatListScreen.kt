@@ -169,6 +169,8 @@ internal fun ChatListScreen(
     headerActions: ChatListHeaderActions? = null,
     neighbours: () -> FolderNeighbourLists = { FolderNeighbourLists() },
     stories: (@Composable (Modifier) -> Unit)? = null,
+    instaViewEnabled: Boolean = false,
+    onToggleInstaView: (() -> Unit)? = null,
 ) {
     val selection = state.selection
     HideNavigationBar(hidden = selection != null)
@@ -200,7 +202,17 @@ internal fun ChatListScreen(
             containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             topBar = {
-                ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot)
+                ChatListScreenTopBar(
+                    topBar,
+                    scrollBehavior,
+                    onEvent,
+                    onBack,
+                    summary,
+                    headerActions,
+                    storiesSlot,
+                    instaViewEnabled = instaViewEnabled,
+                    onToggleInstaView = onToggleInstaView,
+                )
             },
             snackbarHost = { ChatListSnackbarHost(snackbarHostState) },
             contentWindowInsets = insets,

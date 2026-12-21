@@ -77,11 +77,13 @@ class ThemeCrossfadeTest {
 
         change(ThemeMode.Dark)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_PART_MILLIS)
+        composeRule.waitForIdle()
 
         assertNotEquals(light.surface, surface)
         assertNotEquals(dark.surface, surface)
 
         composeRule.mainClock.advanceTimeBy(CROSSFADE_END_MILLIS)
+        composeRule.waitForIdle()
 
         assertEquals(dark.surface, surface)
     }
@@ -94,8 +96,10 @@ class ThemeCrossfadeTest {
 
         change(ThemeMode.Light)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_PART_MILLIS)
+        composeRule.waitForIdle()
         assertNotEquals(light.surface, surface)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_END_MILLIS)
+        composeRule.waitForIdle()
 
         assertEquals(light.surface, surface)
     }
