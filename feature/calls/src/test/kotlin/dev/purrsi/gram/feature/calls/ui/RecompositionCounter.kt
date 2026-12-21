@@ -127,7 +127,14 @@ class RecompositionCounter :
      * tell, so the call counts.
      */
     private fun RecomposeScope.skipped(): Boolean =
-        runCatching { javaClass.getMethod(SKIPPED_GETTER).invoke(this) as Boolean }.getOrDefault(false)
+        runCatching {
+            // The runtime mangles the internal getter's name with its module name, and the BOM's bump renamed the
+            // module (`getSkipped$runtime` → `getSkipped$androidx_compose_runtime_runtime`): find it whatever the
+            // suffix, so a future rename does not silently count every skip as a recomposition again.
+            javaClass.methods
+                .first { it.name.startsWith(SKIPPED_GETTER) && it.parameterCount == 0 }
+                .invoke(this) as Boolean
+        }.getOrDefault(false)
 
     private fun Any.field(
         type: Class<*>,
@@ -140,7 +147,7 @@ class RecompositionCounter :
         const val OWN_PACKAGE = "dev.purrsi.gram."
 
         /** `RecomposeScopeImpl.skipped`, internal to the Compose runtime. */
-        const val SKIPPED_GETTER = "getSkipped\$runtime"
+        const val SKIPPED_GETTER = "getSkipped"
 
         /** In the name of the class the JVM generates for a lambda. */
         const val LAMBDA_CLASS = "\$\$Lambda"
