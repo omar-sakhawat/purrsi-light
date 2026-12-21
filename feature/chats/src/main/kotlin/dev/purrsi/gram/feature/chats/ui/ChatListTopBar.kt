@@ -206,6 +206,8 @@ internal fun ChatListTopBar(
                     actions = {
                         if (selectedCount == null) {
                             // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
+                            // Beside them, the InstaView toggle (docs/INSTAVIEW.md).
+                            InstaViewHeaderButton()
                             if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
                             HeaderOverflowMenu(state, summary, actions, onOpenArchive)
                         }

@@ -41,6 +41,9 @@
     <string name="settings_theme_dark">تیره</string>
     <string name="settings_amoled">سیاه AMOLED</string>
     <string name="settings_amoled_summary">پس‌زمینه‌های کاملاً سیاه در پوستهٔ تیره</string>
+    <!-- پوستهٔ InstaView (docs/INSTAVIEW.md): کل برنامه به شکل اینستاگرام. -->
+    <string name="settings_instaview">پوستهٔ InstaView</string>
+    <string name="settings_instaview_summary">کل برنامه به شکل اینستاگرام درمیاد؛ همهٔ قابلیت‌های پرسی کار می‌کنن</string>
     <string name="settings_section_colors">رنگ‌ها</string>
     <string name="settings_section_chats">گفتگوها</string>
     <string name="settings_chat_wallpaper_row">تصویر پس‌زمینهٔ گفتگو</string>

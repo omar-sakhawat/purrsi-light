@@ -1,0 +1,168 @@
+package dev.purrsi.gram.feature.instaview.reels
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.VerticalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.feature.instaview.PersianCount
+import dev.purrsi.gram.feature.instaview.R
+import dev.purrsi.gram.feature.instaview.feed.InstaPost
+
+/**
+ * The InstaView reels tab (docs/INSTAVIEW.md §6, from the owner's screenshots): one reel per swipe with the action
+ * rail at the end (left), the follow button, the username and the avatar at the start (right), the audio line and
+ * the caption below. The reels are the account's real videos; double-tap to like one.
+ */
+@Composable
+internal fun InstaReelsTab(
+    modifier: Modifier = Modifier,
+    viewModel: InstaReelsViewModel = hiltViewModel(),
+) {
+    val colors = LocalInstaColors.current
+    val reels by viewModel.reels.collectAsStateWithLifecycle()
+    if (reels.isEmpty()) {
+        Box(modifier.fillMaxSize().background(colors.page), contentAlignment = Alignment.Center) {
+            Text(
+                stringResource(R.string.insta_empty_reels),
+                color = colors.secondary,
+                style = MaterialTheme.typography.bodyLarge,
+            )
+        }
+        return
+    }
+    val pagerState = rememberPagerState { reels.size }
+    val liked = remember { mutableStateMapOf<Long, Boolean>() }
+    VerticalPager(
+        state = pagerState,
+        modifier = modifier.fillMaxSize().background(colors.page),
+    ) { page ->
+        InstaReelCard(
+            reel = reels[page],
+            liked = liked[reels[page].messageId] ?: false,
+            onDoubleTap = { liked[reels[page].messageId] = true },
+        )
+    }
+}
+
+/** One reel: the video's area with the heart fly-over, the rail at the end (left), the info at the start (right). */
+@Composable
+private fun InstaReelCard(
+    reel: InstaPost,
+    liked: Boolean,
+    onDoubleTap: () -> Unit,
+) {
+    val colors = LocalInstaColors.current
+    val likes = reel.likeCount + if (liked) 1 else 0
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(colors.elevated)
+            .pointerInput(reel.messageId) {
+                detectTapGestures(onDoubleTap = { onDoubleTap() })
+            },
+    ) {
+        if (liked) {
+            Text(
+                "♥",
+                color = colors.heart,
+                style = MaterialTheme.typography.displayLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.align(Alignment.Center),
+            )
+        }
+        Column(
+            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            Text(
+                if (liked) "♥" else "♡",
+                color = if (liked) colors.heart else colors.text,
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Text(
+                PersianCount.format(likes),
+                color = colors.text,
+                style = MaterialTheme.typography.labelSmall,
+            )
+            Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+            Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+            Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+            Text("⋮", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        }
+        Column(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(16.dp)
+                    .fillMaxWidth(0.72f),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(colors.text)
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.insta_follow),
+                        color = colors.page,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                Spacer(Modifier.size(10.dp))
+                Text(
+                    reel.title,
+                    color = colors.text,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Spacer(Modifier.size(10.dp))
+                Avatar(photo = reel.photo, name = reel.title, id = reel.chatId, size = 32.dp)
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "♫ ${reel.title}",
+                color = colors.text,
+                style = MaterialTheme.typography.labelSmall,
+            )
+            if (reel.caption.isNotBlank()) {
+                Text(
+                    reel.caption,
+                    color = colors.text,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 2,
+                )
+            }
+        }
+    }
+}

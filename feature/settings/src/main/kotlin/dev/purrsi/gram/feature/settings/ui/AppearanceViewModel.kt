@@ -19,6 +19,7 @@ import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.domain.repository.AppearanceRepository
 import dev.purrsi.gram.core.domain.repository.ChatListSettings
 import dev.purrsi.gram.core.domain.repository.ChatListSettingsRepository
+import dev.purrsi.gram.core.domain.repository.InstaViewRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -43,6 +44,8 @@ sealed interface AppearanceUiState {
         val settings: AppearanceSettings,
         val chatList: ChatListSettings = ChatListSettings(),
         val wallpapers: AccountWallpapers = AccountWallpapers(),
+        /** Whether the InstaView shell shows (docs/INSTAVIEW.md); its own setting, kept beside the look's. */
+        val instaView: Boolean = false,
     ) : AppearanceUiState
 }
 
@@ -107,6 +110,11 @@ sealed interface AppearanceEvent {
 
     /** "Undo" after a reset: the settings as they were before it. */
     data object UndoReset : AppearanceEvent
+
+    /** The InstaView shell (docs/INSTAVIEW.md) turned on or off. */
+    data class SetInstaView(
+        val enabled: Boolean,
+    ) : AppearanceEvent
 }
 
 /** One-off side effects of [AppearanceViewModel], handled once by its route. */
@@ -132,15 +140,18 @@ class AppearanceViewModel
     constructor(
         private val appearanceRepository: AppearanceRepository,
         private val chatListSettingsRepository: ChatListSettingsRepository,
+        private val instaViewRepository: InstaViewRepository,
         wallpaperRepository: WallpaperRepository,
     ) : ViewModel() {
         val uiState: StateFlow<AppearanceUiState> =
-            combine<AppearanceSettings, ChatListSettings, AccountWallpapers, AppearanceUiState>(
+            combine<AppearanceSettings, ChatListSettings, AccountWallpapers, Boolean, AppearanceUiState>(
                 appearanceRepository.appearance,
                 chatListSettingsRepository.settings,
                 wallpaperRepository.defaults,
-            ) { settings, chatList, wallpapers -> AppearanceUiState.Content(settings, chatList, wallpapers) }
-                .stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceUiState.Loading)
+                instaViewRepository.enabled,
+            ) { settings, chatList, wallpapers, instaView ->
+                AppearanceUiState.Content(settings, chatList, wallpapers, instaView)
+            }.stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceUiState.Loading)
 
         private val effectChannel = Channel<AppearanceEffect>(Channel.BUFFERED)
         val effects: Flow<AppearanceEffect> = effectChannel.receiveAsFlow()
@@ -150,6 +161,13 @@ class AppearanceViewModel
 
         fun onEvent(event: AppearanceEvent) {
             viewModelScope.launch {
+                // The InstaView shell is its own setting (docs/INSTAVIEW.md), saved apart from the look's.
+                if (event is AppearanceEvent.SetInstaView) {
+                    instaViewRepository
+                        .setEnabled(event.enabled)
+                        .onFailure { effectChannel.trySend(AppearanceEffect.ShowError(it)) }
+                    return@launch
+                }
                 val saved = saveLook(event) ?: saveChatList(event)
                 saved?.onFailure { effectChannel.trySend(AppearanceEffect.ShowError(it)) }
             }

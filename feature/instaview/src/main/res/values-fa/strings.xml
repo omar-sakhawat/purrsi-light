@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- InstaView's own labels, Persian like the owner's screenshots (docs/INSTAVIEW.md §1). -->
+    <string name="insta_search">جستجو</string>
+    <string name="insta_primary">اصلی</string>
+    <string name="insta_general">عمومی</string>
+    <string name="insta_requests">درخواست‌ها</string>
+    <string name="insta_requests_count">۲ درخواست جدید</string>
+    <string name="insta_suggested">پیشنهادی</string>
+    <string name="insta_follow">دنبال‌کردن</string>
+    <string name="insta_your_story">داستان شما</string>
+    <string name="insta_photo">عکس</string>
+    <string name="insta_video">ویدیو</string>
+    <string name="insta_voice">پیام صوتی</string>
+    <string name="insta_video_note">ویدیو یادداشت</string>
+    <string name="insta_sticker">استیکر</string>
+    <string name="insta_document">فایل</string>
+    <string name="insta_animation">گیف</string>
+    <string name="insta_audio">صدا</string>
+    <string name="insta_empty_feed">هنوز پستی نیست</string>
+    <string name="insta_empty_reels">هنوز ویدیویی نیست</string>
+    <string name="insta_likes">پسند</string>
+    <string name="insta_edit_profile">ویرایش نمایه</string>
+    <string name="insta_share_profile">اشتراک‌گذاری نمایه</string>
+    <string name="insta_add_highlights">افزودن برجسته‌ها</string>
+    <string name="insta_posts">پست</string>
+    <string name="insta_followers">دنبال‌کنندگان</string>
+    <string name="insta_following">دنبال‌شونده</string>
+    <string name="insta_reels">ریلز</string>
+    <string name="insta_more">بیشتر</string>
+    <string name="insta_menu">فهرست</string>
+    <string name="insta_new_message">پیام جدید</string>
+    <string name="insta_video_call">تماس ویدیویی</string>
+    <string name="insta_tab_home">خانه</string>
+    <string name="insta_tab_search">جستجو</string>
+    <string name="insta_tab_dm">پیام‌ها</string>
+    <string name="insta_tab_reels">ریلز</string>
+    <string name="insta_tab_profile">نمایه</string>
+</resources>

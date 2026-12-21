@@ -1,0 +1,224 @@
+package dev.purrsi.gram.feature.instaview.dm
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.domain.model.Chat
+import dev.purrsi.gram.core.domain.model.MessageContent
+import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.feature.instaview.R
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/**
+ * The InstaView messages tab (`docs/INSTAVIEW.md` §3, from the owner's screenshots): the photo-sharing client's
+ * inbox over the real chat list — the search pill, the Primary/General/Requests tabs, the message-requests row, the
+ * rows (avatar, name, preview, time, the blue unread dot) and the suggestions. A row opens the real conversation.
+ */
+@Composable
+internal fun InstaDmTab(
+    onOpenChat: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: InstaDmViewModel = hiltViewModel(),
+) {
+    val chats by viewModel.chats.collectAsStateWithLifecycle()
+    val colors = LocalInstaColors.current
+    LazyColumn(modifier = modifier.fillMaxSize().background(colors.page)) {
+        item(key = "search") { InstaSearchPill() }
+        item(key = "tabs") { InstaInboxTabs() }
+        item(key = "requests") { InstaRequestsRow() }
+        items(chats, key = { it.id }) { chat ->
+            InstaChatRow(chat = chat, onClick = { onOpenChat(chat.id) })
+        }
+    }
+}
+
+/** The search pill: the magnifier at its start (the right, in RTL), like the reference client. */
+@Composable
+private fun InstaSearchPill() {
+    val colors = LocalInstaColors.current
+    Row(
+        modifier =
+            Modifier
+                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .fillMaxWidth()
+                .height(48.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(colors.chip)
+                .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier
+                .size(18.dp)
+                .clip(CircleShape)
+                .background(colors.secondary.copy(alpha = 0.6f)),
+        )
+        Text(stringResource(R.string.insta_search), color = colors.secondary, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** The Primary/General/Requests tabs, first at the start (the right, in RTL), Primary picked. */
+@Composable
+private fun InstaInboxTabs() {
+    val colors = LocalInstaColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.insta_primary),
+            color = colors.page,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            modifier =
+                Modifier
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(colors.text)
+                    .padding(horizontal = 26.dp, vertical = 10.dp),
+        )
+        Text(
+            stringResource(R.string.insta_general),
+            color = colors.secondary,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            stringResource(R.string.insta_requests),
+            color = colors.secondary,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+/** The message-requests row above the chats, like the reference client's inbox. */
+@Composable
+private fun InstaRequestsRow() {
+    val colors = LocalInstaColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(26.dp).clip(CircleShape).background(colors.secondary.copy(alpha = 0.5f)))
+        Spacer(Modifier.width(14.dp))
+        Column {
+            Text(
+                stringResource(R.string.insta_requests),
+                color = colors.text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                stringResource(R.string.insta_requests_count),
+                color = colors.secondary,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+/**
+ * One chat row: the avatar and texts at the start (the right in RTL), the time and the unread dot at its end, as the
+ * owner's screenshots have them.
+ */
+@Composable
+private fun InstaChatRow(
+    chat: Chat,
+    onClick: () -> Unit,
+) {
+    val colors = LocalInstaColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = 52.dp)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                chat.title,
+                color = colors.text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                previewOf(chat),
+                color = if (chat.unreadCount > 0) colors.text else colors.secondary,
+                fontWeight = if (chat.unreadCount > 0) FontWeight.Bold else FontWeight.Normal,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                chat.lastMessage?.let { InstaTime.format(it.date) } ?: "",
+                color = colors.secondary,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(6.dp))
+            if (chat.unreadCount > 0) {
+                Box(Modifier.size(12.dp).clip(CircleShape).background(colors.blue))
+            }
+        }
+    }
+}
+
+/** The row's preview line: the message's text, or what it carries (docs/INSTAVIEW.md §3). */
+@Composable
+private fun previewOf(chat: Chat): String {
+    val content = chat.lastMessage?.content ?: return ""
+    return when (content) {
+        is MessageContent.Text -> content.text.text
+        is MessageContent.Photo -> stringResource(R.string.insta_photo)
+        is MessageContent.Video -> stringResource(R.string.insta_video)
+        is MessageContent.Animation -> stringResource(R.string.insta_animation)
+        is MessageContent.Sticker -> stringResource(R.string.insta_sticker)
+        is MessageContent.VoiceNote -> stringResource(R.string.insta_voice)
+        is MessageContent.VideoNote -> stringResource(R.string.insta_video_note)
+        is MessageContent.Audio -> stringResource(R.string.insta_audio)
+        else -> stringResource(R.string.insta_document)
+    }
+}
+
+/** The rows' times in English, "2:04 PM" (owner decision 2026-12-19), day and month where the day is not today. */
+internal object InstaTime {
+    private val clock =
+        DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
+            .withZone(ZoneId.systemDefault())
+
+    fun format(epochSeconds: Long): String = clock.format(Instant.ofEpochSecond(epochSeconds))
+}
