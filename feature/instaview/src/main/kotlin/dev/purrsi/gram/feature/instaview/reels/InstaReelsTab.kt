@@ -116,7 +116,7 @@ private fun InstaReelCard(
             InstaHeartIcon(
                 color = colors.heart,
                 filled = true,
-                modifier = Modifier.align(Alignment.Center).size(REEL_LIKED_HEART),
+                modifier = Modifier.align(Alignment.Center).size(dim.heartSplash),
             )
         }
         InstaReelRail(reel, liked, Modifier.align(Alignment.BottomEnd))
@@ -188,7 +188,7 @@ private fun InstaReelInfo(
             Box(
                 Modifier
                     .clip(CircleShape)
-                    .border(FOLLOW_BORDER, colors.text, CircleShape)
+                    .border(dim.pillBorder, colors.text, CircleShape)
                     .padding(horizontal = dim.mediumPlus, vertical = dim.xSmall),
             ) {
                 Text(
@@ -216,9 +216,3 @@ private fun InstaReelInfo(
 
 /** How much of the reel's width its info takes ([InstaReelInfo]). */
 private const val CAPTION_WIDTH_FRACTION = 0.72f
-
-/** The double-tap heart's size over the reel. */
-private val REEL_LIKED_HEART = 96.dp
-
-/** The follow pill's outline width. */
-private val FOLLOW_BORDER = 1.dp

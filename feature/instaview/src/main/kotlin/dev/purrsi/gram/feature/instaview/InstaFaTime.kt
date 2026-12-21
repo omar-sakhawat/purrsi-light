@@ -16,7 +16,10 @@ internal object InstaClock {
  * The Persian relative times of InstaView («دیروز»، «۲ ساعت پیش»), as the reference client's post headers have
  * them (docs/INSTAVIEW.md §4, from the owner's screenshots).
  */
-internal object InstaFaTime {
+private internal const val MINUTES_IN_HOUR = 60L
+private const val HOURS_IN_DAY = 24L
+
+object InstaFaTime {
     private val zone: ZoneId = ZoneId.systemDefault()
 
     fun relative(epochSeconds: Long): String {
@@ -27,8 +30,8 @@ internal object InstaFaTime {
         val days = ChronoUnit.DAYS.between(then.atZone(zone).toLocalDate(), now.atZone(zone).toLocalDate())
         return when {
             minutes < 1 -> "همین حالا"
-            minutes < 60 -> fa(minutes.toInt()) + " دقیقه پیش"
-            hours < 24 -> fa(hours.toInt()) + " ساعت پیش"
+            minutes < MINUTES_IN_HOUR -> fa(minutes.toInt()) + " دقیقه پیش"
+            hours < HOURS_IN_DAY -> fa(hours.toInt()) + " ساعت پیش"
             days == 1L -> "دیروز"
             else -> fa(days.toInt()) + " روز پیش"
         }

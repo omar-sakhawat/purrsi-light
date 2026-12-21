@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.unit.dp
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 
 /**
  * The tab and chrome icons of the InstaView shell (docs/INSTAVIEW.md §3): the bottom bar's search, messages, reels
@@ -23,7 +23,7 @@ internal fun InstaSearchIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         drawCircle(color, 6.4f * u, Offset(10.6f * u, 10.6f * u), style = Stroke(width = 1.9f * u))
         drawLine(color, Offset(15.4f * u, 15.4f * u), Offset(20.2f * u, 20.2f * u), 1.9f * u, StrokeCap.Round)
@@ -37,7 +37,7 @@ internal fun InstaHomeIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         val roof =
@@ -73,7 +73,7 @@ internal fun InstaReelsIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         drawRoundRect(
             color = color,
@@ -100,7 +100,7 @@ internal fun InstaCameraIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         val body =
@@ -131,7 +131,7 @@ internal fun InstaPencilIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         val body =
@@ -155,7 +155,7 @@ internal fun InstaMenuIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         drawLine(color, Offset(4.2f * u, 7.4f * u), Offset(19.8f * u, 7.4f * u), 1.9f * u, StrokeCap.Round)
         drawLine(color, Offset(4.2f * u, 12f * u), Offset(19.8f * u, 12f * u), 1.9f * u, StrokeCap.Round)
@@ -170,7 +170,7 @@ internal fun InstaGridIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         for (row in 0..2) {
             for (column in 0..2) {
@@ -192,7 +192,7 @@ internal fun InstaRepostIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         val top =
@@ -223,7 +223,7 @@ internal fun InstaTaggedIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         drawRoundRect(

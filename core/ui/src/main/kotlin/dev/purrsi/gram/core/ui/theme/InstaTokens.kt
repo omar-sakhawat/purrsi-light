@@ -27,6 +27,8 @@ data class InstaColors(
     val heart: Color,
     /** The story rings. */
     val ring: Color,
+    /** The unseen story ring's gradient (the reference client's warm-to-violet stops). */
+    val ringGradient: List<Color>,
     val divider: Color,
 )
 
@@ -42,6 +44,12 @@ val InstaDarkColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFF4A4A4A),
         divider = Color(0xFF262626),
+        ringGradient = listOf(
+            Color(0xFFFEDA75),
+            Color(0xFFFA7E1E),
+            Color(0xFFD62976),
+            Color(0xFF962FBF),
+        ),
     )
 
 /** The light palette: `#FFFFFF` pages, `#737373` secondary text. */
@@ -56,6 +64,12 @@ val InstaLightColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFFDBDBDB),
         divider = Color(0xFFDBDBDB),
+        ringGradient = listOf(
+            Color(0xFFFEDA75),
+            Color(0xFFFA7E1E),
+            Color(0xFFD62976),
+            Color(0xFF962FBF),
+        ),
     )
 
 /** The [InstaColors] of the enclosing [InstaTheme]. */
@@ -68,6 +82,12 @@ val LocalInstaColors = staticCompositionLocalOf { InstaDarkColors }
 @Immutable
 data class InstaDim(
     val hairline: Dp,
+    /** The outline icons' box. */
+    val icon: Dp,
+    /** The like hearts' splash on double tap and on reel tap. */
+    val heartSplash: Dp,
+    /** The pills' outline width. */
+    val pillBorder: Dp,
     val ringPadding: Dp,
     val tileGap: Dp,
     val xSmall: Dp,
@@ -95,6 +115,9 @@ data class InstaDim(
 val InstaDimDefaults =
     InstaDim(
         hairline = 2.dp,
+        icon = 24.dp,
+        heartSplash = 96.dp,
+        pillBorder = 1.dp,
         ringPadding = 3.dp,
         tileGap = 1.dp,
         xSmall = 6.dp,

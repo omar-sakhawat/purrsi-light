@@ -46,7 +46,6 @@ import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
-import dev.purrsi.gram.feature.instaview.INSTA_UNSEEN_RING
 import dev.purrsi.gram.feature.instaview.InstaFaTime
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
@@ -192,7 +191,7 @@ private fun InstaStoryRing(
             Modifier
                 .size(dim.storyRing)
                 .clip(CircleShape)
-                .background(Brush.linearGradient(if (seen) listOf(colors.ring, colors.ring) else INSTA_UNSEEN_RING))
+                .background(Brush.linearGradient(if (seen) listOf(colors.ring, colors.ring) else colors.ringGradient))
                 .padding(dim.ringPadding)
                 .clip(CircleShape)
                 .background(colors.page),
@@ -240,7 +239,7 @@ private fun InstaPostCard(
                 modifier = Modifier.matchParentSize(),
             )
             if (liked) {
-                InstaHeartIcon(color = colors.heart, filled = true, modifier = Modifier.size(DOUBLE_TAP_HEART))
+                InstaHeartIcon(color = colors.heart, filled = true, modifier = Modifier.size(dim.heartSplash))
             }
         }
         InstaPostActions(post, liked)
@@ -352,6 +351,3 @@ private const val PHOTO_RATIO_MIN = 0.8f
 
 /** The widest the post picture may stretch to (the reference client caps landscapes at 1.91:1). */
 private const val PHOTO_RATIO_MAX = 1.91f
-
-/** The double-tap heart's size over the post. */
-private val DOUBLE_TAP_HEART = 96.dp

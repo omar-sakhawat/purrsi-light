@@ -27,7 +27,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
-import dev.purrsi.gram.feature.instaview.INSTA_UNSEEN_RING
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
@@ -106,7 +105,7 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
                 Modifier
                     .size(dim.profileAvatar)
                     .clip(CircleShape)
-                    .background(Brush.linearGradient(INSTA_UNSEEN_RING))
+                    .background(Brush.linearGradient(colors.ringGradient))
                     .padding(dim.ringPadding)
                     .clip(CircleShape)
                     .background(colors.page),

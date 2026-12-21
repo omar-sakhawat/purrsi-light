@@ -89,66 +89,19 @@ class InstaFeedViewModel
 private fun Chat.toPostOrNull(): InstaPost? {
     val message = lastMessage?.takeIf { it.isChannelPost } ?: return null
     val content = message.content
-    val caption =
-        when (content) {
-            is MessageContent.Text -> content.text.text
-            is MessageContent.Photo -> content.caption.text
-            is MessageContent.Video -> content.caption.text
-            else -> ""
-        }
-    val ratio =
-        when (content) {
-            is MessageContent.Photo -> {
-                content.photo.sizes
-                    .lastOrNull()
-                    ?.let { it.width.toFloat() / it.height }
-            }
-
-            is MessageContent.Video -> {
-                content.video.thumbnail?.let { it.width.toFloat() / it.height }
-            }
-
-            else -> {
-                null
-            }
-        }
-    val thumb =
-        when (content) {
-            is MessageContent.Photo -> {
-                content.photo.sizes
-                    .lastOrNull()
-                    ?.file
-                    ?.id
-            }
-
-            is MessageContent.Video -> {
-                content.video.thumbnail
-                    ?.file
-                    ?.id
-            }
-
-            is MessageContent.Animation -> {
-                content.animation.thumbnail
-                    ?.file
-                    ?.id
-            }
-
-            else -> {
-                null
-            }
-        }
+    val ratio = content.photoRatio()
     return InstaPost(
         chatId = id,
         messageId = message.id,
         title = title,
         photo = photo,
-        caption = caption,
+        caption = content.captionText(),
         likeCount = message.interactionInfo?.reactions?.sumOf { it.totalCount } ?: 0,
         commentCount = message.interactionInfo?.replyCount ?: 0,
         viewCount = message.interactionInfo?.viewCount ?: 0,
         time = message.date,
         isVideo = content is MessageContent.Video || content is MessageContent.VideoNote,
-        thumbFileId = thumb,
+        thumbFileId = content.thumbFileId(),
         photoRatio = ratio?.takeIf { it > 0f },
     )
 }

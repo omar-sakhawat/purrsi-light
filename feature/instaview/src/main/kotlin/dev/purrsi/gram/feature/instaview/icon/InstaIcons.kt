@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.unit.dp
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 
 /**
  * The action icons of the InstaView cards and rails (docs/INSTAVIEW.md §4): outline strokes like the reference
@@ -24,7 +24,7 @@ internal fun InstaHeartIcon(
     filled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val path =
             Path().apply {
@@ -53,7 +53,7 @@ internal fun InstaCommentIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
         drawRoundRect(
@@ -75,7 +75,7 @@ internal fun InstaEyeIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val path =
             Path().apply {
@@ -97,7 +97,7 @@ internal fun InstaBookmarkIcon(
     filled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val path =
             Path().apply {
@@ -123,7 +123,7 @@ internal fun InstaShareIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val path =
             Path().apply {
@@ -144,7 +144,7 @@ internal fun InstaAddIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         drawLine(color, Offset(12f * u, 4f * u), Offset(12f * u, 20f * u), 1.9f * u, StrokeCap.Round)
         drawLine(color, Offset(4f * u, 12f * u), Offset(20f * u, 12f * u), 1.9f * u, StrokeCap.Round)
@@ -158,7 +158,7 @@ internal fun InstaMoreIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         drawCircle(color, 1.7f * u, Offset(12f * u, 5.6f * u))
         drawCircle(color, 1.7f * u, Offset(12f * u, 12f * u))
@@ -173,7 +173,7 @@ internal fun InstaChevronIcon(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.size(24.dp)) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
         val u = this.size.minDimension / 24f
         val path =
             Path().apply {

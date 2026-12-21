@@ -14,6 +14,7 @@ import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.UserProfileRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.feature.instaview.InstaClock
+import dev.purrsi.gram.feature.instaview.thumbFileId
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -82,40 +83,18 @@ class InstaProfileViewModel
 
 /** How often the chat's latest own post was seen, where it is recent enough to count (docs/INSTAVIEW.md §5). */
 private fun Chat.viewsInLastMonth(): Int {
-    val message = lastMessage ?: return 0
-    if (!message.isOutgoing) return 0
-    if (message.date < InstaClock.nowSeconds() - VIEW_WINDOW_SECONDS) return 0
-    return message.interactionInfo?.viewCount ?: 0
+    val message = lastMessage
+    val counts =
+        message != null &&
+            message.isOutgoing &&
+            message.date >= InstaClock.nowSeconds() - VIEW_WINDOW_SECONDS
+    return if (counts) message?.interactionInfo?.viewCount ?: 0 else 0
 }
 
 /** The chat's latest own media post as a grid tile, where there is one (docs/INSTAVIEW.md §5). */
 private fun Chat.toGridTileOrNull(): InstaGridTile? {
     val message = lastMessage?.takeIf { it.isOutgoing } ?: return null
-    val thumb =
-        when (val content = message.content) {
-            is MessageContent.Photo -> {
-                content.photo.sizes
-                    .lastOrNull()
-                    ?.file
-                    ?.id
-            }
-
-            is MessageContent.Video -> {
-                content.video.thumbnail
-                    ?.file
-                    ?.id
-            }
-
-            is MessageContent.Animation -> {
-                content.animation.thumbnail
-                    ?.file
-                    ?.id
-            }
-
-            else -> {
-                null
-            }
-        } ?: return null
+    val thumb = message.content.thumbFileId() ?: return null
     return InstaGridTile(thumbFileId = thumb, views = message.interactionInfo?.viewCount ?: 0)
 }
 

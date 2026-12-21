@@ -266,8 +266,5 @@ internal object InstaTime {
     fun format(epochSeconds: Long): String = clock.format(Instant.ofEpochSecond(epochSeconds))
 }
 
-/** The placeholder fills' alpha ([InstaSearchPill], [InstaRequestsRow]). */
-private const val ALPHA_FADED = 0.6f
-
 /** Half a placeholder fill ([InstaRequestsRow]). */
 private const val ALPHA_HALF = 0.5f
