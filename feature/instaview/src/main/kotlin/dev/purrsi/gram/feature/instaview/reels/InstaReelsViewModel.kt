@@ -34,8 +34,7 @@ class InstaReelsViewModel
                     list
                         .mapNotNull { it.toReelOrNull() }
                         .toImmutableList()
-                }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
     }
 
 /** The chat's latest post where it is a video, as a reel (docs/INSTAVIEW.md §6). */
@@ -49,9 +48,21 @@ private fun dev.purrsi.gram.core.domain.model.Chat.toReelOrNull(): InstaPost? {
     } else {
         val thumb =
             when (val content = message.content) {
-                is dev.purrsi.gram.core.domain.model.MessageContent.Video -> content.video.thumbnail?.file?.id
-                is dev.purrsi.gram.core.domain.model.MessageContent.VideoNote -> content.videoNote.thumbnail?.file?.id
-                else -> null
+                is dev.purrsi.gram.core.domain.model.MessageContent.Video -> {
+                    content.video.thumbnail
+                        ?.file
+                        ?.id
+                }
+
+                is dev.purrsi.gram.core.domain.model.MessageContent.VideoNote -> {
+                    content.videoNote.thumbnail
+                        ?.file
+                        ?.id
+                }
+
+                else -> {
+                    null
+                }
             }
         InstaPost(
             chatId = id,

@@ -203,14 +203,14 @@ private fun InstaProfileTabs() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     glyph,
-                    color = if (index == GridTab) colors.text else colors.secondary,
+                    color = if (index == GRID_TAB) colors.text else colors.secondary,
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Box(
                     Modifier
                         .width(dim.badge)
                         .height(dim.hairline)
-                        .background(if (index == GridTab) colors.text else colors.page),
+                        .background(if (index == GRID_TAB) colors.text else colors.page),
                 )
             }
         }
@@ -223,10 +223,10 @@ private fun InstaProfileGrid() {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     LazyVerticalGrid(
-        columns = GridCells.Fixed(GridColumns),
+        columns = GridCells.Fixed(GRID_COLUMNS),
         modifier = Modifier.fillMaxSize(),
     ) {
-        items(GridTiles) { index ->
+        items(GRID_TILES) { index ->
             Box(
                 Modifier
                     .padding(dim.tileGap)
@@ -236,7 +236,7 @@ private fun InstaProfileGrid() {
                 contentAlignment = Alignment.BottomStart,
             ) {
                 Text(
-                    "👁 ${PersianCount.format(GridViewsFirst - index * GridViewsStep)}",
+                    "👁 ${PersianCount.format(GRID_VIEWS_FIRST - index * GRID_VIEWS_STEP)}",
                     color = colors.text,
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.padding(dim.xSmall),
@@ -247,16 +247,16 @@ private fun InstaProfileGrid() {
 }
 
 /** The picked tab of the profile ([InstaProfileTabs]): the grid, first at the right. */
-private const val GridTab = 0
+private const val GRID_TAB = 0
 
 /** The grid's columns ([InstaProfileGrid]). */
-private const val GridColumns = 3
+private const val GRID_COLUMNS = 3
 
 /** The tiles the grid shows for now ([InstaProfileGrid]). */
-private const val GridTiles = 12
+private const val GRID_TILES = 12
 
 /** The first tile's demo view count ([InstaProfileGrid]). */
-private const val GridViewsFirst = 227
+private const val GRID_VIEWS_FIRST = 227
 
 /** How much less each next tile counts ([InstaProfileGrid]). */
-private const val GridViewsStep = 13
+private const val GRID_VIEWS_STEP = 13

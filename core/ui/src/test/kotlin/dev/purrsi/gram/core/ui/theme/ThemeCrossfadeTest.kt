@@ -41,7 +41,9 @@ class ThemeCrossfadeTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private val light = brandColorScheme(dark = false, contrast = Contrast.Standard)
-    private val dark = brandColorScheme(dark = true, contrast = Contrast.Standard)
+
+    // The dark scheme shows with its flat surfaces (look parity A3–A5): the fade lands on what [PurrsiTheme] shows.
+    private val dark = brandColorScheme(dark = true, contrast = Contrast.Standard).withFlatSurfaces()
 
     private var themeMode by mutableStateOf(ThemeMode.Light)
     private var surface = Color.Unspecified

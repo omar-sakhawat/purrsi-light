@@ -143,21 +143,22 @@ internal fun ColorScheme.withAmoledSurfaces(): ColorScheme =
  * scheme is kept per [ColorScheme], so what is keyed on it (the cross-fade, [purrsiColors]) does not start over
  * when the theme asks again.
  */
-internal fun ColorScheme.withFlatSurfaces(): ColorScheme = flatVariants.getOrPut(this) {
-    val flat = Color(0xFF1B1B1B)
-    copy(
-        background = flat,
-        surface = flat,
-        surfaceDim = flat,
-        surfaceContainerLowest = flat,
-        surfaceContainerLow = flat,
-        surfaceContainer = flat,
-        surfaceContainerHigh = flat,
-        // The one step kept off the floor: the search pill's and the picked chips' fill (#2A2A2A), as the
-        // reference look measures it.
-        surfaceContainerHighest = Color(0xFF2A2A2A),
-    )
-}
+internal fun ColorScheme.withFlatSurfaces(): ColorScheme =
+    flatVariants.getOrPut(this) {
+        val flat = Color(0xFF1B1B1B)
+        copy(
+            background = flat,
+            surface = flat,
+            surfaceDim = flat,
+            surfaceContainerLowest = flat,
+            surfaceContainerLow = flat,
+            surfaceContainer = flat,
+            surfaceContainerHigh = flat,
+            // The one step kept off the floor: the search pill's and the picked chips' fill (#2A2A2A), as the
+            // reference look measures it.
+            surfaceContainerHighest = Color(0xFF2A2A2A),
+        )
+    }
 
 /** The flattened variants of [withFlatSurfaces], kept per scheme. */
 private val flatVariants = mutableMapOf<ColorScheme, ColorScheme>()

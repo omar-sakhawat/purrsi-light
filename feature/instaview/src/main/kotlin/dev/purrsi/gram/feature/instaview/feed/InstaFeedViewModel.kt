@@ -63,8 +63,7 @@ class InstaFeedViewModel
                         .take(12)
                         .map { InstaStoryItem(chatId = it.id, title = it.title, photo = it.photo) }
                         .toImmutableList()
-                }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
 
         /** The feed: the latest post of every channel, newest first. */
         val posts: StateFlow<ImmutableList<InstaPost>> =
@@ -73,8 +72,7 @@ class InstaFeedViewModel
                     list
                         .mapNotNull { it.toPostOrNull() }
                         .toImmutableList()
-                }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
     }
 
 /** A chat's latest message as a feed post, where it is a channel post. */
@@ -90,10 +88,28 @@ private fun Chat.toPostOrNull(): InstaPost? {
         }
     val thumb =
         when (content) {
-            is MessageContent.Photo -> content.photo.sizes.lastOrNull()?.file?.id
-            is MessageContent.Video -> content.video.thumbnail?.file?.id
-            is MessageContent.Animation -> content.animation.thumbnail?.file?.id
-            else -> null
+            is MessageContent.Photo -> {
+                content.photo.sizes
+                    .lastOrNull()
+                    ?.file
+                    ?.id
+            }
+
+            is MessageContent.Video -> {
+                content.video.thumbnail
+                    ?.file
+                    ?.id
+            }
+
+            is MessageContent.Animation -> {
+                content.animation.thumbnail
+                    ?.file
+                    ?.id
+            }
+
+            else -> {
+                null
+            }
         }
     return InstaPost(
         chatId = id,

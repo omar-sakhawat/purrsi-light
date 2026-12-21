@@ -83,7 +83,7 @@ private fun InstaSearchPill() {
             Modifier
                 .size(dim.largePlus)
                 .clip(CircleShape)
-                .background(colors.secondary.copy(alpha = AlphaFaded)),
+                .background(colors.secondary.copy(alpha = ALPHA_FADED)),
         )
         Text(
             stringResource(R.string.insta_search),
@@ -136,7 +136,7 @@ private fun InstaRequestsRow() {
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.mediumPlus),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(dim.badge).clip(CircleShape).background(colors.secondary.copy(alpha = AlphaHalf)))
+        Box(Modifier.size(dim.badge).clip(CircleShape).background(colors.secondary.copy(alpha = ALPHA_HALF)))
         Spacer(Modifier.width(dim.mediumPlus))
         Column {
             Text(
@@ -228,14 +228,15 @@ private fun previewOf(chat: Chat): String {
 /** The rows' times in English, "2:04 PM" (owner decision 2026-12-19), day and month where the day is not today. */
 internal object InstaTime {
     private val clock =
-        DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
+        DateTimeFormatter
+            .ofPattern("h:mm a", Locale.ENGLISH)
             .withZone(ZoneId.systemDefault())
 
     fun format(epochSeconds: Long): String = clock.format(Instant.ofEpochSecond(epochSeconds))
 }
 
 /** The placeholder fills' alpha ([InstaSearchPill], [InstaRequestsRow]). */
-private const val AlphaFaded = 0.6f
+private const val ALPHA_FADED = 0.6f
 
 /** Half a placeholder fill ([InstaRequestsRow]). */
-private const val AlphaHalf = 0.5f
+private const val ALPHA_HALF = 0.5f

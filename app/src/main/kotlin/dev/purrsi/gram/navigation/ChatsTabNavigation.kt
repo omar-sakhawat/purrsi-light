@@ -85,7 +85,8 @@ internal fun NavGraphBuilder.chatsTab(
                         onOpenTopic = navController::navigateToTopic,
                         prefetch = prefetch,
                     )
-                }
+                },
+            )
         }
     }
 }

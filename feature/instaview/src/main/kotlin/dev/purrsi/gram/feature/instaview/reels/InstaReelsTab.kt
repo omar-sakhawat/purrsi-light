@@ -158,7 +158,7 @@ private fun InstaReelInfo(
         modifier =
             modifier
                 .padding(dim.large)
-                .fillMaxWidth(CaptionWidthFraction),
+                .fillMaxWidth(CAPTION_WIDTH_FRACTION),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -198,4 +198,4 @@ private fun InstaReelInfo(
 }
 
 /** How much of the reel's width its info takes ([InstaReelInfo]). */
-private const val CaptionWidthFraction = 0.72f
+private const val CAPTION_WIDTH_FRACTION = 0.72f

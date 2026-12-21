@@ -123,7 +123,7 @@ private fun InstaNavProfile(
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier.size(size).clip(CircleShape).background(colors.secondary.copy(alpha = NavFadedAlpha)),
+            Modifier.size(size).clip(CircleShape).background(colors.secondary.copy(alpha = NAV_FADED_ALPHA)),
             contentAlignment = Alignment.Center,
         ) {
             Avatar(photo = null, name = "Purrsi", id = 0L, size = size)
@@ -149,7 +149,7 @@ private fun InstaNavItem(
             Modifier
                 .size(dim.badge)
                 .clip(CircleShape)
-                .background(if (selected) colors.text else colors.secondary.copy(alpha = NavFadedAlpha)),
+                .background(if (selected) colors.text else colors.secondary.copy(alpha = NAV_FADED_ALPHA)),
         )
         if (selected) {
             Text(
@@ -169,4 +169,4 @@ private fun InstaNavItem(
 }
 
 /** The un-picked tabs' faded icons ([InstaNavProfile], [InstaNavItem]). */
-private const val NavFadedAlpha = 0.5f
+private const val NAV_FADED_ALPHA = 0.5f

@@ -16,10 +16,8 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaColors
  * the shell's measures are design tokens with the app's own (`core/ui/theme/InstaTokens.kt`).
  */
 @Composable
-fun InstaTheme(
-    content: @Composable () -> Unit,
-) {
-    val dark = MaterialTheme.colorScheme.background.luminance() < LuminanceMidpoint || isSystemInDarkTheme()
+fun InstaTheme(content: @Composable () -> Unit) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < LUMINANCE_MIDPOINT || isSystemInDarkTheme()
     val colors = if (dark) InstaDarkColors else InstaLightColors
     CompositionLocalProvider(
         LocalInstaColors provides colors,
@@ -29,4 +27,4 @@ fun InstaTheme(
 }
 
 /** Below this background luminance the shell wears its dark palette ([InstaTheme]). */
-private const val LuminanceMidpoint = 0.5f
+private const val LUMINANCE_MIDPOINT = 0.5f
