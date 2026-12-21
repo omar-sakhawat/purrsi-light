@@ -93,9 +93,11 @@ internal fun purrsiColorScheme(
     val scheme = if (useDynamic) dynamic.scheme else themeColorScheme(palette, dark, contrast)
     return when {
         dark && amoled -> scheme.withAmoledSurfaces()
+
         // The flat dark page of the reference look (docs/DESIGN_SYSTEM.md, look parity A3–A5), never where the
         // contrast level wants its steps apart or AMOLED wants its black.
         dark && contrast == Contrast.Standard -> scheme.withFlatSurfaces()
+
         else -> scheme
     }
 }

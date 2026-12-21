@@ -28,9 +28,9 @@ import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
+import dev.purrsi.gram.feature.chats.R
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import dev.purrsi.gram.feature.chats.R
 
 /** A row's preview: [styled] for the second line, [text] for the row's description. */
 internal class PreviewText(

@@ -177,20 +177,7 @@ internal fun ChatListScreen(
     val density = LocalDensity.current
     val hider = remember(density) { ScrollHider(with(density) { ScrollHider.DefaultThreshold.toPx() }) }
     HideNavigationBar(hidden = hider.hidden)
-    val storiesSlot: (@Composable (Modifier) -> Unit)? =
-        stories?.let { slot ->
-            { rowModifier: Modifier ->
-                val motion = MaterialTheme.motionScheme
-                AnimatedVisibility(
-                    visible = !hider.hidden,
-                    enter = fadeIn(motion.defaultEffectsSpec()) + expandVertically(motion.defaultSpatialSpec()),
-                    exit = fadeOut(motion.defaultEffectsSpec()) + shrinkVertically(motion.defaultSpatialSpec()),
-                    modifier = rowModifier,
-                ) {
-                    slot(Modifier)
-                }
-            }
-        }
+    val storiesSlot = storiesSlotHiding(stories, hidden = hider.hidden)
     val backProgress = rememberSelectionBack(enabled = selection != null) { onEvent(ChatListEvent.ClearSelection) }
     // The Chats tab's header collapses as the list scrolls and comes back at its top; the archive's bar stays.
     val scrollBehavior =
@@ -215,15 +202,7 @@ internal fun ChatListScreen(
             topBar = {
                 ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot)
             },
-            snackbarHost = {
-                SnackbarHost(snackbarHostState) { data ->
-                    // Above the shell's new-chat FAB, which floats over this screen's end and would cover the
-                    // snackbar's action (as Material's Scaffold raises a snackbar over its floating action button).
-                    val fabRoom =
-                        MaterialTheme.sizes.floatingNavigationBar + MaterialTheme.spacing.medium
-                    Snackbar(data, Modifier.padding(bottom = fabRoom))
-                }
-            },
+            snackbarHost = { ChatListSnackbarHost(snackbarHostState) },
             contentWindowInsets = insets,
         ) { innerPadding ->
             ChatListBody(
@@ -252,6 +231,39 @@ internal fun ChatListScreen(
             onConfirm = { onEvent(ChatListEvent.ConfirmDelete(it)) },
             onDismiss = { onEvent(ChatListEvent.DismissDelete) },
         )
+    }
+}
+
+/**
+ * The [stories] slot wrapped for the scroll's hider: it slides and fades in while the list rests or scrolls up, and
+ * away on a scroll down ([hidden]); nothing wraps a null slot.
+ */
+private fun storiesSlotHiding(
+    stories: (@Composable (Modifier) -> Unit)?,
+    hidden: Boolean,
+): (@Composable (Modifier) -> Unit)? =
+    stories?.let { slot ->
+        { rowModifier: Modifier ->
+            val motion = MaterialTheme.motionScheme
+            AnimatedVisibility(
+                visible = !hidden,
+                enter = fadeIn(motion.defaultEffectsSpec()) + expandVertically(motion.defaultSpatialSpec()),
+                exit = fadeOut(motion.defaultEffectsSpec()) + shrinkVertically(motion.defaultSpatialSpec()),
+                modifier = rowModifier,
+            ) {
+                slot(Modifier)
+            }
+        }
+    }
+
+/** The screen's snackbar host, keeping the snackbars above the shell's new-chat FAB ([fabRoom]). */
+@Composable
+private fun ChatListSnackbarHost(snackbarHostState: SnackbarHostState) {
+    SnackbarHost(snackbarHostState) { data ->
+        // Above the shell's new-chat FAB, which floats over this screen's end and would cover the snackbar's action
+        // (as Material's Scaffold raises a snackbar over its floating action button).
+        val fabRoom = MaterialTheme.sizes.floatingNavigationBar + MaterialTheme.spacing.medium
+        Snackbar(data, Modifier.padding(bottom = fabRoom))
     }
 }
 
