@@ -1,6 +1,6 @@
 package dev.purrsi.gram.feature.instaview
 
-import dev.purrsi.gram.td.TdApi.MessageContent
+import dev.purrsi.gram.core.domain.model.MessageContent
 
 /** The post-shaped parts of a message: caption, size ratio and thumbnail (docs/INSTAVIEW.md §4/§5). */
 

@@ -16,10 +16,10 @@ internal object InstaClock {
  * The Persian relative times of InstaView («دیروز»، «۲ ساعت پیش»), as the reference client's post headers have
  * them (docs/INSTAVIEW.md §4, from the owner's screenshots).
  */
-private internal const val MINUTES_IN_HOUR = 60L
+private const val MINUTES_IN_HOUR = 60L
 private const val HOURS_IN_DAY = 24L
 
-object InstaFaTime {
+internal object InstaFaTime {
     private val zone: ZoneId = ZoneId.systemDefault()
 
     fun relative(epochSeconds: Long): String {
