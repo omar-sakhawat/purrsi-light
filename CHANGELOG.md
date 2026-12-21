@@ -11,6 +11,20 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [2.0.1] - 2026-12-21
+
+### Fixed
+
+- **The InstaView screens wear real icons** (the owner's bug round): the action row, the bottom bar, the reels rail, the
+  profile tabs and the inbox header draw outline icons on the canvas — no emoji glyph can mangle them — and the bottom
+  bar shows its icons again while the labels stay their spoken names.
+- The reels follow pill runs horizontal and outlined like the reference, the profile's avatar ring takes the story
+  gradient, message previews keep their space ("You: Photo"), and Persian phrases render right-to-left inside the
+  mirrored screens.
+- The unused "likes" label is gone (the release lint is green again), the profile identity is within the style gates,
+  and the screenshot suite now covers every InstaView screen — ten goldens (shell, feed, DM, reels, profile and search
+  in light, dark and RTL) recorded and reviewed against the owner's screenshots.
+
 ## [2.0.0] - 2026-12-21
 
 ### Added
