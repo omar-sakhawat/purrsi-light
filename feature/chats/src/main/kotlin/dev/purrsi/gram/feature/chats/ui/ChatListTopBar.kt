@@ -97,8 +97,7 @@ internal fun ChatListScreenTopBar(
     summary: () -> ChatListSummary = { ChatListSummary() },
     headerActions: ChatListHeaderActions? = null,
     stories: (@Composable (Modifier) -> Unit)? = null,
-    instaViewEnabled: Boolean = false,
-    onToggleInstaView: (() -> Unit)? = null,
+    instaView: InstaViewHeaderAction? = null,
 ) {
     val clearSelection = { onEvent(ChatListEvent.ClearSelection) }
     when (state.kind) {
@@ -111,8 +110,7 @@ internal fun ChatListScreenTopBar(
                 summary = summary,
                 actions = headerActions,
                 stories = stories,
-                instaViewEnabled = instaViewEnabled,
-                onToggleInstaView = onToggleInstaView,
+                instaView = instaView,
             )
         }
 
@@ -156,8 +154,7 @@ internal fun ChatListTopBar(
     summary: () -> ChatListSummary = { ChatListSummary() },
     actions: ChatListHeaderActions? = null,
     stories: (@Composable (Modifier) -> Unit)? = null,
-    instaViewEnabled: Boolean = false,
-    onToggleInstaView: (() -> Unit)? = null,
+    instaView: InstaViewHeaderAction? = null,
 ) {
     val selectedCount = state.selectedCount
     val connection = state.connection
@@ -214,9 +211,7 @@ internal fun ChatListTopBar(
                             // Telegram's bar: only `⋮` while expanded; search's icon returns once the bar collapses.
                             // Beside them, the InstaView toggle (docs/INSTAVIEW.md), shown where the route supplies
                             // its state; screens mounted on a plain activity (tests) pass none and see no button.
-                            onToggleInstaView?.let { toggle ->
-                                InstaViewHeaderButton(enabled = instaViewEnabled, onToggle = toggle)
-                            }
+                            instaView?.let(InstaViewHeaderButton::invoke)
                             if (!titles.shows(expanded = true)) HeaderSearchButton(actions)
                             HeaderOverflowMenu(state, summary, actions, onOpenArchive)
                         }

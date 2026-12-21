@@ -6,7 +6,6 @@
     <string name="insta_general">General</string>
     <string name="insta_requests">Requests</string>
     <string name="insta_requests_count">2 new requests</string>
-    <string name="insta_suggested">Suggested</string>
     <string name="insta_follow">Follow</string>
     <string name="insta_your_story">Your story</string>
     <string name="insta_photo">Photo</string>
@@ -17,7 +16,6 @@
     <string name="insta_document">File</string>
     <string name="insta_animation">GIF</string>
     <string name="insta_audio">Audio</string>
-    <string name="insta_empty_feed">No posts yet</string>
     <string name="insta_empty_reels">No videos yet</string>
     <string name="insta_likes">likes</string>
     <string name="insta_edit_profile">Edit profile</string>
@@ -26,14 +24,8 @@
     <string name="insta_posts">posts</string>
     <string name="insta_followers">followers</string>
     <string name="insta_following">following</string>
-    <string name="insta_reels">Reels</string>
-    <string name="insta_more">More</string>
-    <string name="insta_menu">Menu</string>
-    <string name="insta_new_message">New message</string>
-    <string name="insta_video_call">Video call</string>
     <string name="insta_tab_home">Home</string>
     <string name="insta_tab_search">Search</string>
     <string name="insta_tab_dm">Messages</string>
     <string name="insta_tab_reels">Reels</string>
-    <string name="insta_tab_profile">Profile</string>
 </resources>

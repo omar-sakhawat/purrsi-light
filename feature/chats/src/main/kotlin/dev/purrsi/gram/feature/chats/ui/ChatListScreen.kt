@@ -80,6 +80,7 @@ import dev.purrsi.gram.core.navigation.ChatsRoute
 import dev.purrsi.gram.core.ui.component.ContentSheet
 import dev.purrsi.gram.core.ui.component.DelayedLoadingIndicator
 import dev.purrsi.gram.core.ui.component.DeleteChatDialog
+import dev.purrsi.gram.core.ui.component.DeleteDialog
 import dev.purrsi.gram.core.ui.component.EmptyState
 import dev.purrsi.gram.core.ui.component.HideNavigationBar
 import dev.purrsi.gram.core.ui.component.LoadingIndicatorDelay
@@ -169,8 +170,7 @@ internal fun ChatListScreen(
     headerActions: ChatListHeaderActions? = null,
     neighbours: () -> FolderNeighbourLists = { FolderNeighbourLists() },
     stories: (@Composable (Modifier) -> Unit)? = null,
-    instaViewEnabled: Boolean = false,
-    onToggleInstaView: (() -> Unit)? = null,
+    instaView: InstaViewHeaderAction? = null,
 ) {
     val selection = state.selection
     HideNavigationBar(hidden = selection != null)
@@ -182,15 +182,16 @@ internal fun ChatListScreen(
     val storiesSlot = storiesSlotHiding(stories, hidden = hider.hidden)
     val backProgress = rememberSelectionBack(enabled = selection != null) { onEvent(ChatListEvent.ClearSelection) }
     // The Chats tab's header collapses as the list scrolls and comes back at its top; the archive's bar stays.
-    val scrollBehavior =
-        when (state.kind) {
-            ChatListKind.Chats -> TopAppBarDefaults.pinnedScrollBehavior()
-            ChatListKind.Archive -> TopAppBarDefaults.pinnedScrollBehavior()
-        }
+    // The Chats tab's header pins (a small title: the list's images belong to it) and the archive's bar stays.
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val folderSwitch = remember { FolderSwitch() }
     val insets = contentWindowInsets(state.kind, selectionMode = selection != null)
     // Equal while only the rows change: the bar then skips.
     val topBar = state.topBar
+    // The header itself ([ChatListScreenTopBar]), composed only where the scaffold asks for it.
+    val topBarSlot: @Composable () -> Unit = {
+        ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot, instaView)
+    }
     Box(modifier) {
         Scaffold(
             modifier =
@@ -201,19 +202,7 @@ internal fun ChatListScreen(
             // content keeps the color it had on that container.
             containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            topBar = {
-                ChatListScreenTopBar(
-                    topBar,
-                    scrollBehavior,
-                    onEvent,
-                    onBack,
-                    summary,
-                    headerActions,
-                    storiesSlot,
-                    instaViewEnabled = instaViewEnabled,
-                    onToggleInstaView = onToggleInstaView,
-                )
-            },
+            topBar = topBarSlot,
             snackbarHost = { ChatListSnackbarHost(snackbarHostState) },
             contentWindowInsets = insets,
         ) { innerPadding ->
@@ -230,18 +219,12 @@ internal fun ChatListScreen(
                 hider,
             )
         }
-        SelectionToolbarHost(
+        ChatListOverlays(
             selection = selection,
+            deleteDialog = state.deleteDialog,
             backProgress = { backProgress.value },
-            onAction = { onEvent(ChatListEvent.SelectionAction(it)) },
+            onEvent = onEvent,
             modifier = Modifier.align(Alignment.BottomCenter),
-        )
-    }
-    state.deleteDialog?.let { dialog ->
-        DeleteChatDialog(
-            dialog = dialog,
-            onConfirm = { onEvent(ChatListEvent.ConfirmDelete(it)) },
-            onDismiss = { onEvent(ChatListEvent.DismissDelete) },
         )
     }
 }
@@ -577,6 +560,33 @@ internal fun ChatListError(
             }
         },
     )
+}
+
+/**
+ * The list's overlays: the [SelectionToolbarHost] of [selection] where the navigation bar stood, and the
+ * [DeleteChatDialog] its confirm asks with. One slot of [ChatListScreen]'s box.
+ */
+@Composable
+private fun BoxScope.ChatListOverlays(
+    selection: ChatSelection?,
+    deleteDialog: DeleteDialog?,
+    backProgress: () -> Float,
+    onEvent: (ChatListEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SelectionToolbarHost(
+        selection = selection,
+        backProgress = backProgress,
+        onAction = { onEvent(ChatListEvent.SelectionAction(it)) },
+        modifier = modifier,
+    )
+    deleteDialog?.let { dialog ->
+        DeleteChatDialog(
+            dialog = dialog,
+            onConfirm = { onEvent(ChatListEvent.ConfirmDelete(it)) },
+            onDismiss = { onEvent(ChatListEvent.DismissDelete) },
+        )
+    }
 }
 
 /** How close to its end the list asks for more chats: about a page of rows ahead of the user. */

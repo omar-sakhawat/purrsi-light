@@ -5,6 +5,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -18,26 +19,33 @@ import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
+ * The header toggle's state and flip together ([InstaViewHeaderButton]): the route builds it from
+ * [InstaViewHeaderViewModel], and screens mounted on a plain activity (tests) pass none and see no button.
+ */
+@Immutable
+internal data class InstaViewHeaderAction(
+    val enabled: Boolean,
+    val onToggle: () -> Unit,
+)
+
+/**
  * The InstaView toggle in the chat list's header (owner decision 2026-12-21, `docs/INSTAVIEW.md`): one tap dresses
  * the whole app as the photo-sharing client, or brings the usual UI back. Its own state, beside the search button.
  *
- * Pure UI: the route supplies the state and the flip ([InstaViewHeaderViewModel]), so tests that compose the screen
+ * Pure UI: the route supplies the state and the flip ([InstaViewHeaderAction]), so tests that compose the screen
  * on a plain activity never touch Hilt's view-model factory.
  */
 @Composable
-internal fun InstaViewHeaderButton(
-    enabled: Boolean,
-    onToggle: () -> Unit,
-) {
+internal fun InstaViewHeaderButton(action: InstaViewHeaderAction) {
     IconButton(
-        onClick = onToggle,
+        onClick = action.onToggle,
         shapes = IconButtonDefaults.shapes(),
     ) {
         Icon(
             painter = painterResource(UiR.drawable.ic_photo_library_filled),
             contentDescription = null,
             tint =
-                if (enabled) {
+                if (action.enabled) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant

@@ -128,19 +128,13 @@ internal fun ChatListRoute(
                 ),
             modifier = modifier,
             openChatId = openChatId,
-            header = {
-                Column {
-                    NotificationPromptHost()
-                    RestorePromptHost(onOpenBackup = { headerActions?.openBackup?.invoke(it) })
-                }
-            },
+            header = { ChatListPrompts(headerActions) },
             stories = stories.takeIf { hasStories },
             onEditFolder = onEditFolder,
             summary = { summary.value },
             headerActions = headerActions,
             moreEffects = { snackbarHostState -> FocusSwitchEffects(focusSwitch.effects, snackbarHostState) },
-            instaViewEnabled = instaViewEnabled,
-            onToggleInstaView = onToggleInstaView,
+            instaView = InstaViewHeaderAction(instaViewEnabled, onToggleInstaView),
         )
     }
 }
@@ -247,8 +241,7 @@ private fun ChatListDestination(
     headerActions: ChatListHeaderActions? = null,
     moreEffects: @Composable (SnackbarHostState) -> Unit = {},
     swipesViewModel: ChatSwipesViewModel = hiltViewModel(),
-    instaViewEnabled: Boolean = false,
-    onToggleInstaView: (() -> Unit)? = null,
+    instaView: InstaViewHeaderAction? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     moreEffects(snackbarHostState)
@@ -284,8 +277,7 @@ private fun ChatListDestination(
             summary = summary,
             headerActions = headerActions,
             neighbours = neighbours,
-            instaViewEnabled = instaViewEnabled,
-            onToggleInstaView = onToggleInstaView,
+            instaView = instaView,
         )
     }
 }
@@ -408,5 +400,14 @@ private fun StoryUploadHost(
                 onClose()
             }
         }
+    }
+}
+
+/** The prompts above the chats: notifications' permission ([NotificationPromptHost]) and the backup restore. */
+@Composable
+private fun ChatListPrompts(headerActions: ChatListHeaderActions?) {
+    Column {
+        NotificationPromptHost()
+        RestorePromptHost(onOpenBackup = { headerActions?.openBackup?.invoke(it) })
     }
 }
