@@ -91,8 +91,9 @@ private fun Chat.viewsInLastMonth(): Int {
 /** The chat's latest own media post as a grid tile, where there is one (docs/INSTAVIEW.md §5). */
 private fun Chat.toGridTileOrNull(): InstaGridTile? {
     val message = lastMessage?.takeIf { it.isOutgoing } ?: return null
-    val thumb = message.content.thumbFileId() ?: return null
-    return InstaGridTile(thumbFileId = thumb, views = message.interactionInfo?.viewCount ?: 0)
+    return message.content
+        .thumbFileId()
+        ?.let { InstaGridTile(thumbFileId = it, views = message.interactionInfo?.viewCount ?: 0) }
 }
 
 /** Thirty days, the window of the dashboard's view count (docs/INSTAVIEW.md §5). */
