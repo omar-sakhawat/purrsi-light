@@ -324,17 +324,16 @@ from the first measurement on the owner's phone (`dumpsys meminfo` with one, two
 - Kotlin 2.x with strong skipping; all UI models are `@Immutable` data classes using
   `ImmutableList`/`ImmutableMap`; no `List<T>` in UI state.
 - `LazyColumn`: stable `key`, `contentType` per message kind, `reverseLayout` for chat,
-  `rememberLazyListState` saved in `SavedStateHandle`, `LazyListPrefetchStrategy` default. The chat list and the
-  conversation take `core:ui`'s `rememberScrollingListState`, a list state with its own prefetch strategy
-  (`AheadPrefetchStrategy`): while the list scrolls, the rows within half a viewport beyond it, at most 8, nearest
-  first, compose and measure ahead in the frames' idle time instead of one at a time in the frame that shows them.
-  It replaced a cache window (`LazyLayoutCacheWindow`, half a viewport ahead and one behind), whose
-  `keepAroundItems` composes in the measure pass every row of the window not composed yet, up to 60 rows in one
-  frame on the owner's phone after a change to the list (below, "The cache window's one long frame"). The strategy
-  keeps no row behind the viewport, so a fling back composes those rows again, in idle time too. On the JVM
-  (`*ScrollCostTest`, §9) the cache window took the P90 of a scroll frame's CPU time 2–7% and its P99 2–9% lower in
-  the chat list, and 11–12% and 15–21% lower in the conversation, for 5–9% more at the median, where it prefetches;
-  Robolectric runs prefetch inside the frames, so those figures do not compare the two on a phone.
+  `rememberLazyListState` saved in `SavedStateHandle`. The chat list and the conversation take `core:ui`'s
+  `rememberScrollingListState`, which since Compose 1.13 leans on the lists' own `cacheWindow`
+  (`LazyLayoutCacheWindow`): its default prefetches a clamped share (10–50%) of the viewport ahead in the frames'
+  idle time and keeps nothing behind the viewport. The `AheadPrefetchStrategy` that stood here is gone with its API
+  (`LazyListPrefetchStrategy`); the window it replaced in 2026-11 held items behind the viewport and composed them
+  in the measure pass (below, "The cache window's one long frame"), which the 1.13 window no longer does. A list of
+  tall rows that prefetches late can widen its window with `cacheWindow = LazyLayoutCacheWindow(...)` on its
+  `LazyColumn`. On the JVM (`*ScrollCostTest`, §9), the older window's figures over the strategy were 2–9% lower in
+  the P90/P99 of a scroll frame's CPU time for 5–9% more at the median; Robolectric runs prefetch inside the
+  frames, so those figures do not compare the two on a phone.
 - Per-item rules: no `LaunchedEffect`/`collectAsState` inside items; derive everything in the
   ViewModel. Timestamps formatted once in the mapper (recompute on minute tick through a single
   shared `StateFlow<Instant>` consumed by the ViewModel, not by composables).

@@ -15,7 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -314,7 +314,7 @@ private fun NewOptionField(
             modifier = Modifier.weight(1f),
             enabled = !isSending,
             placeholder = { Text(stringResource(R.string.poll_new_option)) },
-            inputTransformation = InputTransformation.maxLength(NewPoll.MAX_OPTION_LENGTH),
+            inputTransformation = InputTransformation.maxLengthTrim(NewPoll.MAX_OPTION_LENGTH),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             onKeyboardAction = { submit() },
             lineLimits = TextFieldLineLimits.SingleLine,

@@ -17,6 +17,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.ComponentActivityRegistration
@@ -41,7 +42,8 @@ class MotionTransitionsTest {
     val activityRegistration = ComponentActivityRegistration()
 
     @get:Rule(order = 1)
-    val composeRule = createAndroidComposeRule<ComponentActivity>(effectContext = durationScale)
+    val composeRule =
+        createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = durationScale))
 
     @Test
     fun `each enter and exit runs to its end over several frames`() {

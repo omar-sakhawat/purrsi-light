@@ -159,8 +159,14 @@ class ChatListScrollCostTest {
 
     private var runs = 0
 
-    /** A list state whose cache window reaches [ahead] of a viewport ahead and [behind] of one behind. */
+    /**
+     * A list state whose cache window reaches [ahead] of a viewport ahead and [behind] of one behind.
+     *
+     * `DEPRECATION` for the cache-window constructor: the window moved to the lazy list's composable arguments, and
+     * this harness keys its windows per state.
+     */
     @OptIn(ExperimentalFoundationApi::class)
+    @Suppress("DEPRECATION")
     private fun window(
         ahead: Float,
         behind: Float,

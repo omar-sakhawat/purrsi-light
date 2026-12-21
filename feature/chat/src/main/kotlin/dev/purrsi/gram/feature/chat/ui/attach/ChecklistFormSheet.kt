@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -143,7 +143,7 @@ internal fun ColumnScope.ChecklistForm(
                 state = editor.title,
                 modifier = fieldModifier,
                 label = { Text(stringResource(R.string.checklist_form_name)) },
-                inputTransformation = InputTransformation.maxLength(NewChecklist.MAX_TITLE_LENGTH),
+                inputTransformation = InputTransformation.maxLengthTrim(NewChecklist.MAX_TITLE_LENGTH),
                 lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = TITLE_LINES),
             )
         }
@@ -249,7 +249,7 @@ private fun TaskField(
             isError = duplicate,
             supportingText =
                 if (duplicate) ({ Text(stringResource(R.string.checklist_form_task_repeated)) }) else null,
-            inputTransformation = InputTransformation.maxLength(NewChecklist.MAX_TASK_LENGTH),
+            inputTransformation = InputTransformation.maxLengthTrim(NewChecklist.MAX_TASK_LENGTH),
             lineLimits = TextFieldLineLimits.SingleLine,
         )
         if (editor.canRemoveTask) {

@@ -17,7 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
@@ -112,7 +112,10 @@ internal fun RenameTagDialog(
                 )
                 TextField(
                     state = text,
-                    inputTransformation = InputTransformation.maxLength(SavedMessagesTagRepository.LABEL_LENGTH_MAX),
+                    inputTransformation =
+                        InputTransformation.maxLengthTrim(
+                            SavedMessagesTagRepository.LABEL_LENGTH_MAX,
+                        ),
                     label = { Text(stringResource(R.string.saved_tags_label)) },
                     lineLimits = TextFieldLineLimits.SingleLine,
                     textStyle = MaterialTheme.typography.bodyLarge.userContent,
