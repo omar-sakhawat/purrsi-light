@@ -46,11 +46,11 @@ fun floatingNavigationBarInsets(): WindowInsets =
     WindowInsets.navigationBars.add(WindowInsets(bottom = floatingNavigationBarHeight()))
 
 /**
- * The compact Material navigation bar's container height (80 dp). The adjacent circular action keeps its separate
- * 56 dp `sizes.floatingNavigationBar` token.
+ * The compact Material navigation bar's container height (64 dp, as compact as the reference client's bar; owner
+ * decision 2026-12-20). The adjacent circular action keeps its separate 56 dp `sizes.floatingNavigationBar` token.
  */
 @Composable
-fun floatingNavigationBarHeight(): Dp = 80.dp
+fun floatingNavigationBarHeight(): Dp = 64.dp
 
 /**
  * The system navigation bar, something [height] tall at `FloatingToolbarDefaults.ScreenOffset` above it, and as much

@@ -126,6 +126,19 @@ class StoryRingsViewModelTest {
         }
 
     @Test
+    fun `the strip hides itself while no one has a story`() =
+        runTest {
+            users.myUserId.value = ChatListFixtures.ME
+            users.setUsers(ChatListFixtures.user(ChatListFixtures.ME, firstName = "Me"))
+            chats.setChats(ChatListType.Main, ChatListFixtures.chat(id = ChatListFixtures.ME, title = "Me"))
+
+            viewModel().uiState.test {
+                assertTrue(awaitItem().rings.isEmpty())
+                expectNoEvents()
+            }
+        }
+
+    @Test
     fun `without a story of their own, the user's ring comes first for posting one`() =
         runTest {
             users.myUserId.value = ChatListFixtures.ME
@@ -274,7 +287,8 @@ class StoryRingsViewModelTest {
                 assertEquals(0.3f, upload?.progress)
 
                 viewModel.onEvent(StoryRingsEvent.CancelUploads)
-                assertEquals(null, awaitRings { it.first().upload == null }.first().upload)
+                // With the upload gone and no stories left, the strip hides (owner decision 2026-12-20).
+                assertEquals(emptyList<StoryRing>(), awaitRings { it.isEmpty() })
             }
             assertEquals(listOf(listOf(-1, -2)), posts.cancelled)
         }

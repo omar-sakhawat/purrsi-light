@@ -35,8 +35,9 @@ import org.robolectric.annotation.Config
 
 /**
  * Swiping the whole chat list to the folder tab beside the selected one (Swipe actions → "Swipe to change folders"):
- * right shows the tab on the left, left the one on the right, mirrored right to left; nothing past the first or last
- * tab, in selection mode, in the archive or without folders; a short swipe springs back. Rows do not swipe meanwhile.
+ * right shows the tab on the left, left the one on the right — each folder's list from the side of its tab, the same
+ * right to left as the folder tab strip runs left to right; nothing past the first or last tab, in selection mode, in
+ * the archive or without folders; a short swipe springs back. Rows do not swipe meanwhile.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = COMPACT)
@@ -92,10 +93,19 @@ class ChatListFolderSwipeTest {
     }
 
     @Test
-    fun `right to left, swiping left shows the folder on the left`() {
+    fun `right to left, swiping left shows the folder on the right`() {
         setScreen(LayoutDirection.Rtl)
 
         swipe { swipeLeft() }
+
+        assertEquals(listOf(FAMILY), selectedFolders())
+    }
+
+    @Test
+    fun `right to left, swiping right shows the folder on the left`() {
+        setScreen(LayoutDirection.Rtl)
+
+        swipe { swipeRight() }
 
         assertEquals(listOf(null), selectedFolders())
     }
@@ -179,8 +189,13 @@ class ChatListFolderSwipeTest {
     }
 
     @Test
-    fun `right to left, a tab after the shown one slides its list in from the left`() {
+    fun `right to left, a tab after the shown one slides its list in from the end`() {
         assertSlidesIn(tab = "Family", row = KATHERINE, fromEnd = true, layoutDirection = LayoutDirection.Rtl)
+    }
+
+    @Test
+    fun `right to left, a tab before the shown one slides its list in from the start`() {
+        assertSlidesIn(tab = ALL_CHATS, row = ADA, fromEnd = false, layoutDirection = LayoutDirection.Rtl)
     }
 
     @Test
@@ -214,8 +229,8 @@ class ChatListFolderSwipeTest {
     }
 
     /**
-     * Taps [tab] while Work shows: [row] of its list comes in from the end ([fromEnd], the right left to right) or the
-     * start, and settles where rows rest.
+     * Taps [tab] while Work shows: [row] of its list comes in from the end ([fromEnd], the right in both layouts, as
+     * the folder tabs run left to right like the folder tab strip) or the start, and settles where rows rest.
      */
     private fun assertSlidesIn(
         tab: String,
@@ -240,7 +255,7 @@ class ChatListFolderSwipeTest {
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
 
-        val towardRight = fromEnd == (layoutDirection == LayoutDirection.Ltr)
+        val towardRight = fromEnd
         val left = sliding.left
         assertTrue("$left against $resting", if (towardRight) left > resting + 1f else left < resting - 1f)
         assertEquals(resting, row(row).fetchSemanticsNode().boundsInRoot.left, 1f)

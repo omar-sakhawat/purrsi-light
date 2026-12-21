@@ -20,7 +20,7 @@ internal fun folderButtonColors(): ToggleButtonColors {
     val scheme = MaterialTheme.colorScheme
     return ToggleButtonDefaults.colors(
         containerColor = Color.Transparent,
-        contentColor = scheme.onSurfaceVariant,
+        contentColor = scheme.onSurface,
         checkedContainerColor = scheme.surfaceContainerHighest,
         checkedContentColor = scheme.onSurface,
     )

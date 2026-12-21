@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New chat: a speech bubble with a plus cut out of it, the reference client's compose button (owner decision
+     2026-12-20). One tintable shape; the plus is a hole, so any Icon tint colours the bubble alone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M5,3.5 h14 a2.5,2.5 0 0 1 2.5,2.5 v9 a2.5,2.5 0 0 1 -2.5,2.5 h-7.2 l-5.3,4.3 v-4.3 h-1.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-9 a2.5,2.5 0 0 1 2.5,-2.5 z M11.1,6.6 h1.8 v2.9 h2.9 v1.8 h-2.9 v2.9 h-1.8 v-2.9 h-2.9 v-1.8 h2.9 z" />
+</vector>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
@@ -58,16 +59,18 @@ import dev.purrsi.gram.core.ui.preview.PurrsiPreviews
 import dev.purrsi.gram.core.ui.text.spokenList
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
+import dev.purrsi.gram.core.ui.theme.unreadBadgeColors
 import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.feature.chats.ui.preview.ChatListPreviewData
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
  * The "Archived chats" row at the top of the main list (`REQUIREMENTS.md` FR-L3), which opens the archive: Material's
- * one-line list item, the archive symbol on a 40 dp tonal tile with `medium` corners where a chat's avatar is (so its
- * title lines up with the chats'), and its unread chats as `bodyMedium` text at the end (`docs/DESIGN_SYSTEM.md`
- * §13.3). Its title is emphasized while it has unread chats, as a chat's is. It cannot be selected; in selection mode
- * it is disabled ([enabled]).
+ * list item, the archive symbol on a 40 dp tonal circle where a chat's avatar is (so its title lines up with the
+ * chats'), its unread chats as a count pill at the end, and the archived chats' names under its title in the Full
+ * style ([ArchiveEntry.isCompact] drops the names line). Its title stays in the muted title colour whatever its
+ * unread count: it names no chat (owner decision 2026-12-20, the reference client's row). It cannot be selected; in
+ * selection mode it is disabled ([enabled]).
  *
  * - **Its style** ([onStyle]; none: the row only opens the archive): a long press (with the list item's `LongPress`
  *   haptic) opens an expressive menu ([ArchiveRowMenu]) to keep the chats' names or not, or to hide it; a swipe either
@@ -120,7 +123,12 @@ internal fun ArchiveRow(
                 contentPadding = insetContentPadding(insets),
                 leadingContent = { ArchiveIcon() },
                 trailingContent = { if (entry.unreadCount > 0) ArchiveUnreadCount(entry.unreadCount) },
-            ) { ArchiveTitle(title, unread = entry.unreadCount > 0) }
+            ) {
+                Column {
+                    ArchiveTitle(title)
+                    if (!entry.isCompact) ArchiveNames(supporting)
+                }
+            }
             if (styles != null) {
                 ArchiveRowMenu(
                     expanded = menuOpen,
@@ -148,36 +156,48 @@ private class RestingContainer(
         Modifier.drawBehind { drawOutline(shapes.selectedShape.createOutline(size, layoutDirection, this), color) }
 }
 
-/** The archive's unread chats as `bodyMedium` in `onSurfaceVariant`; the row's description says them. */
+/** The archive's unread chats as a count pill in the badge colours, as a chat row's; the description says them. */
 @Composable
 private fun ArchiveUnreadCount(count: Int) {
-    Text(
-        text = unreadCountText(count),
+    val colors = MaterialTheme.colorScheme.unreadBadgeColors(muted = true)
+    Badge(
+        containerColor = colors.container,
+        contentColor = colors.content,
         modifier = Modifier.clearAndSetSemantics {},
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        style = MaterialTheme.typography.bodyMedium,
-    )
+    ) {
+        Text(text = unreadCountText(count), style = MaterialTheme.typography.labelMedium)
+    }
 }
 
-/** "Archived chats", emphasized while the archive has [unread] chats, as a chat's title is. */
+/** "Archived chats" in the muted title colour, whatever the archive's unread count: it names no chat. */
 @Composable
-private fun ArchiveTitle(
-    title: String,
-    unread: Boolean,
-) {
+private fun ArchiveTitle(title: String) {
     Text(
         text = title,
         modifier = Modifier.clearAndSetSemantics {},
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
-        style = with(MaterialTheme.typography) { if (unread) titleMediumEmphasized else titleMedium },
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.titleMedium,
+    )
+}
+
+/** The archived chats' names under the title (the Full style), as a chat's preview line. */
+@Composable
+private fun ArchiveNames(names: String) {
+    Text(
+        text = names,
+        modifier = Modifier.clearAndSetSemantics {},
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 1,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.bodyMedium,
     )
 }
 
 /**
- * The row's leading symbol: the archive in `onSurfaceVariant` on a 40 dp `surfaceContainerHighest` tile with `medium`
- * corners, centred in the width of a chat's avatar, so the row stays one line high and its title starts where the
- * chats' titles do.
+ * The row's leading symbol: the archive in `onSurfaceVariant` on a 40 dp `surfaceContainerHighest` circle, centred in
+ * the width of a chat's avatar, so the row stays as high as a chat's and its title starts where the chats' titles do.
  */
 @Composable
 private fun ArchiveIcon() {
@@ -186,7 +206,7 @@ private fun ArchiveIcon() {
         val tileModifier =
             Modifier
                 .size(MaterialTheme.sizes.avatarSmall)
-                .background(colors.surfaceContainerHighest, MaterialTheme.shapes.medium)
+                .background(colors.surfaceContainerHighest, CircleShape)
         Box(tileModifier, contentAlignment = Alignment.Center) {
             Icon(
                 painter = painterResource(UiR.drawable.ic_archive),

@@ -11,7 +11,8 @@ import java.util.Locale
 /**
  * The time of a chat's last message in the chat list (`REQUIREMENTS.md` FR-L2, §6.4), in [zone] and [locale], with
  * the platform's patterns ([TimePatterns]):
- * - today: the time, "9:41 AM", or "09:41" on the 24-hour clock ([is24HourClock]);
+ * - today: the time, "9:41 AM", or "09:41" on the 24-hour clock ([is24HourClock]); it keeps Latin digits and the
+ *   English day period whatever the language, as the reference client's times do (owner decision 2026-12-20);
  * - the six days before: the weekday, "Mon";
  * - earlier this year: the day and month, "Mar 17";
  * - before: the date, "3/17/2025".
@@ -26,10 +27,17 @@ internal class ChatListTimeFormatter(
     val is24HourClock: Boolean,
     patterns: TimePatterns,
 ) {
+    // The clock time stays in English whatever the language: Latin digits and "AM"/"PM", as the reference client
+    // shows them (owner decision 2026-12-20). Weekdays and dates keep the user's language.
     private val time =
-        patterns.formatter(if (is24HourClock) "Hm" else "hm") { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
-    private val dayAndMonth = patterns.formatter("MMMd") { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
-    private val date = patterns.formatter("yMd") { DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT) }
+        patterns.formatter(TIME_LOCALE, if (is24HourClock) "Hm" else "hm") {
+            DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(TIME_LOCALE)
+        }
+    private val dayAndMonth =
+        patterns.formatter(skeleton = "MMMd") {
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+        }
+    private val date = patterns.formatter(skeleton = "yMd") { DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT) }
 
     /** The time [epochSeconds] (Unix time) as of [now]. */
     fun format(
@@ -54,8 +62,9 @@ internal class ChatListTimeFormatter(
         is24HourClock: Boolean,
     ): Boolean = this.zone == zone && this.locale == locale && this.is24HourClock == is24HourClock
 
-    /** The platform's pattern for [skeleton], or [fallback] if java.time cannot read it. */
+    /** The platform's pattern for [skeleton] in [locale], or [fallback] if java.time cannot read it. */
     private fun TimePatterns.formatter(
+        locale: Locale = this@ChatListTimeFormatter.locale,
         skeleton: String,
         fallback: () -> DateTimeFormatter,
     ): DateTimeFormatter =
@@ -67,5 +76,8 @@ internal class ChatListTimeFormatter(
 
     private companion object {
         const val DAYS_PER_WEEK = 7L
+
+        /** The clock time's language: English, whatever the rest of the list speaks (owner decision 2026-12-20). */
+        val TIME_LOCALE: Locale = Locale.ENGLISH
     }
 }
