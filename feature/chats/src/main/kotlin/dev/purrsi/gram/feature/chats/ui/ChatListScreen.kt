@@ -563,33 +563,6 @@ internal fun ChatListError(
     )
 }
 
-/**
- * The list's overlays: the [SelectionToolbarHost] of [selection] where the navigation bar stood, and the
- * [DeleteChatDialog] its confirm asks with. One slot of [ChatListScreen]'s box.
- */
-@Composable
-private fun BoxScope.ChatListOverlays(
-    selection: ChatSelection?,
-    deleteDialog: DeleteDialog?,
-    backProgress: () -> Float,
-    onEvent: (ChatListEvent) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    SelectionToolbarHost(
-        selection = selection,
-        backProgress = backProgress,
-        onAction = { onEvent(ChatListEvent.SelectionAction(it)) },
-        modifier = modifier,
-    )
-    deleteDialog?.let { dialog ->
-        DeleteChatDialog(
-            dialog = dialog,
-            onConfirm = { onEvent(ChatListEvent.ConfirmDelete(it)) },
-            onDismiss = { onEvent(ChatListEvent.DismissDelete) },
-        )
-    }
-}
-
 /** How close to its end the list asks for more chats: about a page of rows ahead of the user. */
 private const val LOAD_MORE_THRESHOLD = 20
 
