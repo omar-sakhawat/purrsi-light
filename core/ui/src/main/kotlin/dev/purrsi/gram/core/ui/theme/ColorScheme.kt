@@ -149,7 +149,9 @@ internal fun ColorScheme.withFlatSurfaces(): ColorScheme {
         surfaceContainerLow = flat,
         surfaceContainer = flat,
         surfaceContainerHigh = flat,
-        surfaceContainerHighest = flat,
+        // The one step kept off the floor: the search pill's and the picked chips' fill (#2A2A2A), as the
+        // reference look measures it.
+        surfaceContainerHighest = Color(0xFF2A2A2A),
     )
 }
 

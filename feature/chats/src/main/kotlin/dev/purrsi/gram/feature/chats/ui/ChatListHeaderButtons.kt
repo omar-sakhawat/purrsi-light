@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.windowMargin
+import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.transition.LocalNavAnimatedVisibilityScope
 import dev.purrsi.gram.core.ui.transition.ProvideNavAnimatedVisibilityScope
@@ -94,7 +95,7 @@ internal fun HeaderSearchPill(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(38.dp)
+                        .height(MaterialTheme.sizes.searchPill)
                         .testTag(CHAT_LIST_SEARCH_TEST_TAG)
                         .clickable { actions?.openSearch?.invoke() }
                         .padding(horizontal = MaterialTheme.spacing.medium),

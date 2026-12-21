@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,11 +25,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 
@@ -48,92 +47,10 @@ internal fun InstaProfileTab(
     val me by viewModel.me.collectAsStateWithLifecycle()
     Column(modifier.fillMaxSize().background(colors.page)) {
         InstaProfileTopBar(username = me.username)
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(contentAlignment = Alignment.BottomEnd) {
-                Box(
-                    Modifier
-                        .size(92.dp)
-                        .clip(CircleShape)
-                        .background(colors.ring)
-                        .padding(3.dp)
-                        .clip(CircleShape)
-                        .background(colors.page),
-                ) {
-                    Avatar(photo = me.photo, name = me.name, id = 1L, size = 86.dp)
-                }
-                Box(
-                    Modifier
-                        .size(26.dp)
-                        .clip(CircleShape)
-                        .background(colors.blue),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("＋", color = colors.page, style = MaterialTheme.typography.labelLarge)
-                }
-            }
-            Spacer(Modifier.width(24.dp))
-            StatColumn(value = PersianCount.fa(me.posts.toString()), label = stringResource(R.string.insta_posts))
-            StatColumn(
-                value = PersianCount.format(me.followers),
-                label = stringResource(R.string.insta_followers),
-            )
-            StatColumn(
-                value = PersianCount.format(me.following),
-                label = stringResource(R.string.insta_following),
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            InstaPillButton(
-                text = stringResource(R.string.insta_edit_profile),
-                filled = true,
-                modifier = Modifier.weight(1f),
-            )
-            InstaPillButton(
-                text = stringResource(R.string.insta_share_profile),
-                filled = true,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Text(
-            "＋ ${stringResource(R.string.insta_add_highlights)}",
-            color = colors.text,
-            style = MaterialTheme.typography.labelLarge,
-            modifier =
-                Modifier
-                    .padding(16.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(colors.chip)
-                    .padding(horizontal = 22.dp, vertical = 12.dp),
-        )
+        InstaProfileIdentity(me)
+        InstaProfileButtons()
         InstaProfileTabs()
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            items(12) { index ->
-                Box(
-                    Modifier
-                        .padding(1.dp)
-                        .height(130.dp)
-                        .fillMaxWidth()
-                        .background(colors.chip),
-                    contentAlignment = Alignment.BottomStart,
-                ) {
-                    Text(
-                        "👁 ${PersianCount.format(227 - index * 13)}",
-                        color = colors.text,
-                        style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.padding(6.dp),
-                    )
-                }
-            }
-        }
+        InstaProfileGrid()
     }
 }
 
@@ -141,8 +58,9 @@ internal fun InstaProfileTab(
 @Composable
 private fun InstaProfileTopBar(username: String) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("＋", color = colors.text, style = MaterialTheme.typography.headlineSmall)
@@ -156,8 +74,8 @@ private fun InstaProfileTopBar(username: String) {
             )
             Box(
                 Modifier
-                    .padding(start = 6.dp)
-                    .size(8.dp)
+                    .padding(start = dim.xSmall)
+                    .size(dim.small)
                     .clip(CircleShape)
                     .background(colors.heart),
             )
@@ -168,6 +86,49 @@ private fun InstaProfileTopBar(username: String) {
     }
 }
 
+/** The avatar with its ring and "+" badge, and the stats beside it (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileIdentity(me: InstaProfileUi) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(contentAlignment = Alignment.BottomEnd) {
+            Box(
+                Modifier
+                    .size(dim.profileAvatar)
+                    .clip(CircleShape)
+                    .background(colors.ring)
+                    .padding(dim.ringPadding)
+                    .clip(CircleShape)
+                    .background(colors.page),
+            ) {
+                Avatar(
+                    photo = me.photo,
+                    name = me.name,
+                    id = 1L,
+                    size = dim.profileAvatar - dim.ringPadding - dim.ringPadding,
+                )
+            }
+            Box(
+                Modifier
+                    .size(dim.badge)
+                    .clip(CircleShape)
+                    .background(colors.blue),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("＋", color = colors.page, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        Spacer(Modifier.width(dim.badge + dim.small))
+        StatColumn(value = PersianCount.fa(me.posts.toString()), label = stringResource(R.string.insta_posts))
+        StatColumn(value = PersianCount.format(me.followers), label = stringResource(R.string.insta_followers))
+        StatColumn(value = PersianCount.format(me.following), label = stringResource(R.string.insta_following))
+    }
+}
+
 /** One stat of the profile: the value above its label. */
 @Composable
 private fun StatColumn(
@@ -175,28 +136,54 @@ private fun StatColumn(
     label: String,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.padding(horizontal = 12.dp),
+        modifier = Modifier.padding(horizontal = dim.medium),
     ) {
         Text(value, color = colors.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text(label, color = colors.text, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
+/** The two buttons and the highlights pill (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileButtons() {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large),
+        horizontalArrangement = Arrangement.spacedBy(dim.small),
+    ) {
+        InstaPillButton(text = stringResource(R.string.insta_edit_profile), modifier = Modifier.weight(1f))
+        InstaPillButton(text = stringResource(R.string.insta_share_profile), modifier = Modifier.weight(1f))
+    }
+    Text(
+        "＋ ${stringResource(R.string.insta_add_highlights)}",
+        color = colors.text,
+        style = MaterialTheme.typography.labelLarge,
+        modifier =
+            Modifier
+                .padding(dim.large)
+                .clip(MaterialTheme.shapes.large)
+                .background(colors.chip)
+                .padding(horizontal = dim.pillPadding, vertical = dim.medium),
+    )
+}
+
 /** One of the profile's two buttons: edit and share (docs/INSTAVIEW.md §5). */
 @Composable
 private fun InstaPillButton(
     text: String,
-    filled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Box(
         modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (filled) colors.chip else colors.page)
-            .padding(vertical = 10.dp),
+            .clip(MaterialTheme.shapes.medium)
+            .background(colors.chip)
+            .padding(vertical = dim.smallPlus),
         contentAlignment = Alignment.Center,
     ) {
         Text(text, color = colors.text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
@@ -207,29 +194,69 @@ private fun InstaPillButton(
 @Composable
 private fun InstaProfileTabs() {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = dim.smallPlus),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         for ((index, glyph) in listOf("▦", "▶", "✂", "⧉").withIndex()) {
-            Text(
-                glyph,
-                color = if (index == 0) colors.text else colors.secondary,
-                style = MaterialTheme.typography.titleMedium,
-                modifier =
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    glyph,
+                    color = if (index == GridTab) colors.text else colors.secondary,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Box(
                     Modifier
-                        .padding(bottom = 4.dp)
-                        .then(
-                            if (index == 0) {
-                                Modifier
-                                    .fillMaxWidth(0.2f)
-                                    .height(2.dp)
-                                    .background(colors.text)
-                            } else {
-                                Modifier
-                            },
-                        ),
-            )
+                        .width(dim.badge)
+                        .height(dim.hairline)
+                        .background(if (index == GridTab) colors.text else colors.page),
+                )
+            }
         }
     }
 }
+
+/** The media grid's tiles with their view counts, as the screenshots have them (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileGrid() {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(GridColumns),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        items(GridTiles) { index ->
+            Box(
+                Modifier
+                    .padding(dim.tileGap)
+                    .height(dim.gridTile)
+                    .fillMaxWidth()
+                    .background(colors.chip),
+                contentAlignment = Alignment.BottomStart,
+            ) {
+                Text(
+                    "👁 ${PersianCount.format(GridViewsFirst - index * GridViewsStep)}",
+                    color = colors.text,
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(dim.xSmall),
+                )
+            }
+        }
+    }
+}
+
+/** The picked tab of the profile ([InstaProfileTabs]): the grid, first at the right. */
+private const val GridTab = 0
+
+/** The grid's columns ([InstaProfileGrid]). */
+private const val GridColumns = 3
+
+/** The tiles the grid shows for now ([InstaProfileGrid]). */
+private const val GridTiles = 12
+
+/** The first tile's demo view count ([InstaProfileGrid]). */
+private const val GridViewsFirst = 227
+
+/** How much less each next tile counts ([InstaProfileGrid]). */
+private const val GridViewsStep = 13

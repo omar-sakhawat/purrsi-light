@@ -44,17 +44,20 @@ private fun dev.purrsi.gram.core.domain.model.Chat.toReelOrNull(): InstaPost? {
     val isVideo =
         message.content is dev.purrsi.gram.core.domain.model.MessageContent.Video ||
             message.content is dev.purrsi.gram.core.domain.model.MessageContent.VideoNote
-    if (!isVideo) return null
-    return InstaPost(
-        chatId = id,
-        messageId = message.id,
-        title = title,
-        photo = photo,
-        caption = "",
-        likeCount = message.interactionInfo?.reactions?.sumOf { it.totalCount } ?: 0,
-        commentCount = message.interactionInfo?.replyCount ?: 0,
-        viewCount = message.interactionInfo?.viewCount ?: 0,
-        time = message.date,
-        isVideo = true,
-    )
+    return if (!isVideo) {
+        null
+    } else {
+        InstaPost(
+            chatId = id,
+            messageId = message.id,
+            title = title,
+            photo = photo,
+            caption = "",
+            likeCount = message.interactionInfo?.reactions?.sumOf { it.totalCount } ?: 0,
+            commentCount = message.interactionInfo?.replyCount ?: 0,
+            viewCount = message.interactionInfo?.viewCount ?: 0,
+            time = message.date,
+            isVideo = true,
+        )
+    }
 }

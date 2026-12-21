@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,13 +26,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
 import java.time.Instant
 import java.time.ZoneId
@@ -67,25 +66,30 @@ internal fun InstaDmTab(
 @Composable
 private fun InstaSearchPill() {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
         modifier =
             Modifier
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = dim.large, vertical = dim.smallPlus)
                 .fillMaxWidth()
-                .height(48.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .height(dim.searchPill)
+                .clip(MaterialTheme.shapes.large)
                 .background(colors.chip)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = dim.large),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(dim.smallPlus),
     ) {
         Box(
             Modifier
-                .size(18.dp)
+                .size(dim.largePlus)
                 .clip(CircleShape)
-                .background(colors.secondary.copy(alpha = 0.6f)),
+                .background(colors.secondary.copy(alpha = AlphaFaded)),
         )
-        Text(stringResource(R.string.insta_search), color = colors.secondary, style = MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(R.string.insta_search),
+            color = colors.secondary,
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 
@@ -93,9 +97,10 @@ private fun InstaSearchPill() {
 @Composable
 private fun InstaInboxTabs() {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.xSmall),
+        horizontalArrangement = Arrangement.spacedBy(dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -105,9 +110,9 @@ private fun InstaInboxTabs() {
             fontWeight = FontWeight.Bold,
             modifier =
                 Modifier
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(CircleShape)
                     .background(colors.text)
-                    .padding(horizontal = 26.dp, vertical = 10.dp),
+                    .padding(horizontal = dim.badge, vertical = dim.smallPlus),
         )
         Text(
             stringResource(R.string.insta_general),
@@ -126,12 +131,13 @@ private fun InstaInboxTabs() {
 @Composable
 private fun InstaRequestsRow() {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.mediumPlus),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(26.dp).clip(CircleShape).background(colors.secondary.copy(alpha = 0.5f)))
-        Spacer(Modifier.width(14.dp))
+        Box(Modifier.size(dim.badge).clip(CircleShape).background(colors.secondary.copy(alpha = AlphaHalf)))
+        Spacer(Modifier.width(dim.mediumPlus))
         Column {
             Text(
                 stringResource(R.string.insta_requests),
@@ -158,12 +164,17 @@ private fun InstaChatRow(
     onClick: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = 52.dp)
-        Spacer(Modifier.width(14.dp))
+        Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = dim.rowAvatar)
+        Spacer(Modifier.width(dim.mediumPlus))
         Column(Modifier.weight(1f)) {
             Text(
                 chat.title,
@@ -182,16 +193,16 @@ private fun InstaChatRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(dim.smallPlus))
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 chat.lastMessage?.let { InstaTime.format(it.date) } ?: "",
                 color = colors.secondary,
                 style = MaterialTheme.typography.bodySmall,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(dim.xSmall))
             if (chat.unreadCount > 0) {
-                Box(Modifier.size(12.dp).clip(CircleShape).background(colors.blue))
+                Box(Modifier.size(dim.medium).clip(CircleShape).background(colors.blue))
             }
         }
     }
@@ -222,3 +233,9 @@ internal object InstaTime {
 
     fun format(epochSeconds: Long): String = clock.format(Instant.ofEpochSecond(epochSeconds))
 }
+
+/** The placeholder fills' alpha ([InstaSearchPill], [InstaRequestsRow]). */
+private const val AlphaFaded = 0.6f
+
+/** Half a placeholder fill ([InstaRequestsRow]). */
+private const val AlphaHalf = 0.5f

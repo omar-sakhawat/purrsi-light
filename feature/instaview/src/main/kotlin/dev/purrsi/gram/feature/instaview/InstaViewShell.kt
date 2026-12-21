@@ -14,19 +14,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.core.ui.layout.LeftToRightLayout
+import dev.purrsi.gram.core.ui.component.LeftToRightLayout
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.dm.InstaDmTab
+import dev.purrsi.gram.feature.instaview.feed.InstaFeedTab
+import dev.purrsi.gram.feature.instaview.profile.InstaProfileTab
+import dev.purrsi.gram.feature.instaview.reels.InstaReelsTab
+import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
 
 /**
  * The InstaView shell (owner decision 2026-12-21, `docs/INSTAVIEW.md`): the whole UI dressed as the photo-sharing
@@ -77,15 +82,12 @@ private fun InstaBottomNav(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     LeftToRightLayout(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .background(colors.page)
-                .height(64.dp),
+        modifier = modifier.fillMaxWidth().background(colors.page).height(dim.tabBar),
     ) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+            modifier = Modifier.fillMaxSize().padding(horizontal = dim.small),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -113,15 +115,17 @@ private fun InstaNavProfile(
     onClick: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
-    Box(modifier = Modifier.padding(8.dp).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+    val dim = LocalInstaDim.current
+    val size = if (selected) dim.navAvatarPicked else dim.navAvatar
+    Box(
+        modifier = Modifier.padding(dim.small).clip(CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
         Box(
-            Modifier
-                .size(if (selected) 36.dp else 32.dp)
-                .clip(CircleShape)
-                .background(colors.secondary.copy(alpha = 0.4f)),
+            Modifier.size(size).clip(CircleShape).background(colors.secondary.copy(alpha = NavFadedAlpha)),
             contentAlignment = Alignment.Center,
         ) {
-            Avatar(photo = null, name = "Purrsi", id = 0L, size = if (selected) 36.dp else 32.dp)
+            Avatar(photo = null, name = "Purrsi", id = 0L, size = size)
         }
     }
 }
@@ -134,16 +138,17 @@ private fun InstaNavItem(
     onClick: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.padding(6.dp).clip(CircleShape).clickable(onClick = onClick),
+        modifier = Modifier.padding(dim.xSmall).clip(CircleShape).clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
         Box(
             Modifier
-                .size(26.dp)
+                .size(dim.badge)
                 .clip(CircleShape)
-                .background(if (selected) colors.text else colors.secondary.copy(alpha = 0.5f)),
+                .background(if (selected) colors.text else colors.secondary.copy(alpha = NavFadedAlpha)),
         )
         if (selected) {
             Text(
@@ -153,11 +158,14 @@ private fun InstaNavItem(
                 fontWeight = FontWeight.Bold,
                 modifier =
                     Modifier
-                        .padding(start = 8.dp)
+                        .padding(start = dim.small)
                         .clip(CircleShape)
                         .background(colors.chip)
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                        .padding(horizontal = dim.mediumPlus, vertical = dim.xSmall),
             )
         }
     }
 }
+
+/** The un-picked tabs' faded icons ([InstaNavProfile], [InstaNavItem]). */
+private const val NavFadedAlpha = 0.5f

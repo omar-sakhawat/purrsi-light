@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,11 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 
@@ -44,6 +44,7 @@ internal fun InstaSearchTab(
     viewModel: InstaDmViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     val chats by viewModel.chats.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     val found = chats.filter { query.isBlank() || it.title.contains(query, ignoreCase = true) }
@@ -51,27 +52,27 @@ internal fun InstaSearchTab(
         Row(
             modifier =
                 Modifier
-                    .padding(16.dp)
+                    .padding(dim.large)
                     .fillMaxWidth()
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .height(dim.searchPill)
+                    .clip(MaterialTheme.shapes.large)
                     .background(colors.chip)
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = dim.large),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Start,
         ) {
             Text("⌕", color = colors.secondary, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(dim.smallPlus))
             SearchField(query = query, onQueryChange = { query = it }, modifier = Modifier.weight(1f))
         }
         LazyColumn {
             items(found, key = { it.id }) { chat ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.smallPlus),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = 44.dp)
-                    Spacer(Modifier.width(12.dp))
+                    Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = dim.postAvatar)
+                    Spacer(Modifier.width(dim.medium))
                     Text(
                         chat.title,
                         color = colors.text,
@@ -101,7 +102,7 @@ private fun SearchField(
                 style = MaterialTheme.typography.bodyLarge,
             )
         }
-        androidx.compose.foundation.text.BasicTextField(
+        BasicTextField(
             value = query,
             onValueChange = onQueryChange,
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.text),

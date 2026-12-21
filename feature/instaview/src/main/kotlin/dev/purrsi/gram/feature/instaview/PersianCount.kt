@@ -8,11 +8,15 @@ internal object PersianCount {
     private val digits =
         charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
 
+    private const val THOUSAND = 1_000
+    private const val MILLION = 1_000_000
+    private const val TENTHS = 10
+
     /** Formats [count]: "۷۶۰۰" becomes "۷٫۶ هزار", "۳۵۰۰۰۰۰" becomes "۳٫۵ میلیون", under a thousand stays as is. */
     fun format(count: Int): String =
         when {
-            count >= 1_000_000 -> compact(count, 1_000_000, "میلیون")
-            count >= 1_000 -> compact(count, 1_000, "هزار")
+            count >= MILLION -> compact(count, MILLION, "میلیون")
+            count >= THOUSAND -> compact(count, THOUSAND, "هزار")
             else -> fa(count.toString())
         }
 
@@ -22,7 +26,7 @@ internal object PersianCount {
         word: String,
     ): String {
         val whole = count / unit
-        val tenth = (count % unit) * 10 / unit
+        val tenth = (count % unit) * TENTHS / unit
         val number = if (tenth == 0) whole.toString() else "$whole.$tenth"
         return "${fa(number)} $word"
     }

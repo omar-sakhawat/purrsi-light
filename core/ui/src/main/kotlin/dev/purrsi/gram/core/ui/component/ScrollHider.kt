@@ -4,6 +4,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /**
  * Whether a list's scroll hides the floating bars over it (the story rings' row and the floating navigation bar,
@@ -24,16 +26,23 @@ class ScrollHider(
     /** The distance travelled towards the next flip, in pixels; not observed. */
     private var travelled = 0f
 
+    /** The bars' flip distance, `docs/DESIGN_SYSTEM.md` §6.1. */
+    companion object {
+        /** The scrolled distance that flips the bars back and forth. */
+        val DefaultThreshold: Dp = 32.dp
+    }
+
     /** Applies a scroll of [dyPx] pixels: negative scrolls the list down (towards its later rows), positive up. */
     fun onScroll(dyPx: Float) {
-        val hides = dyPx < 0f
-        if (dyPx == 0f || hides == hidden) {
+        if (dyPx == 0f) return
+        // A signed net towards the threshold: a finger's small back-and-forth never reaches it, a direction's
+        // distance does, and each flip sums its distance from zero again.
+        travelled += dyPx
+        if (travelled <= -thresholdPx) {
+            hidden = true
             travelled = 0f
-            return
-        }
-        travelled += if (hides) -dyPx else dyPx
-        if (travelled >= thresholdPx) {
-            hidden = hides
+        } else if (travelled >= thresholdPx) {
+            hidden = false
             travelled = 0f
         }
     }

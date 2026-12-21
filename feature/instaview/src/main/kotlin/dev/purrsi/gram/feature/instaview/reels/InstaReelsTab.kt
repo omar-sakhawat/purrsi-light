@@ -27,11 +27,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.feed.InstaPost
@@ -80,14 +80,11 @@ private fun InstaReelCard(
     onDoubleTap: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
-    val likes = reel.likeCount + if (liked) 1 else 0
     Box(
         Modifier
             .fillMaxSize()
             .background(colors.elevated)
-            .pointerInput(reel.messageId) {
-                detectTapGestures(onDoubleTap = { onDoubleTap() })
-            },
+            .pointerInput(reel.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
     ) {
         if (liked) {
             Text(
@@ -98,71 +95,89 @@ private fun InstaReelCard(
                 modifier = Modifier.align(Alignment.Center),
             )
         }
-        Column(
-            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-        ) {
-            Text(
-                if (liked) "♥" else "♡",
-                color = if (liked) colors.heart else colors.text,
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Text(
-                PersianCount.format(likes),
-                color = colors.text,
-                style = MaterialTheme.typography.labelSmall,
-            )
-            Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-            Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-            Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-            Text("⋮", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-        }
-        Column(
-            modifier =
+        InstaReelRail(reel, liked, Modifier.align(Alignment.BottomEnd))
+        InstaReelInfo(reel, Modifier.align(Alignment.BottomStart))
+    }
+}
+
+/** The reel's action rail at the end (left): like with its count, comments, share, the bookmark, the menu. */
+@Composable
+private fun InstaReelRail(
+    reel: InstaPost,
+    liked: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    val likes = reel.likeCount + if (liked) 1 else 0
+    Column(
+        modifier = modifier.padding(dim.large),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dim.largePlus),
+    ) {
+        Text(
+            if (liked) "♥" else "♡",
+            color = if (liked) colors.heart else colors.text,
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Text(PersianCount.format(likes), color = colors.text, style = MaterialTheme.typography.labelSmall)
+        Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Text("⋮", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+    }
+}
+
+/** The reel's info at the start (right): the follow button, the username and the avatar, the audio and caption. */
+@Composable
+private fun InstaReelInfo(
+    reel: InstaPost,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Column(
+        modifier =
+            modifier
+                .padding(dim.large)
+                .fillMaxWidth(CaptionWidthFraction),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
                 Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(16.dp)
-                    .fillMaxWidth(0.72f),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .clip(CircleShape)
-                        .background(colors.text)
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.insta_follow),
-                        color = colors.page,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                Spacer(Modifier.size(10.dp))
+                    .clip(CircleShape)
+                    .background(colors.text)
+                    .padding(horizontal = dim.mediumPlus, vertical = dim.xSmall),
+            ) {
                 Text(
-                    reel.title,
-                    color = colors.text,
-                    style = MaterialTheme.typography.titleSmall,
+                    stringResource(R.string.insta_follow),
+                    color = colors.page,
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                 )
-                Spacer(Modifier.size(10.dp))
-                Avatar(photo = reel.photo, name = reel.title, id = reel.chatId, size = 32.dp)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.size(dim.smallPlus))
             Text(
-                "♫ ${reel.title}",
+                reel.title,
                 color = colors.text,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
             )
-            if (reel.caption.isNotBlank()) {
-                Text(
-                    reel.caption,
-                    color = colors.text,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 2,
-                )
-            }
+            Spacer(Modifier.size(dim.smallPlus))
+            Avatar(photo = reel.photo, name = reel.title, id = reel.chatId, size = dim.reelAvatar)
+        }
+        Spacer(Modifier.height(dim.smallPlus))
+        Text("♫ ${reel.title}", color = colors.text, style = MaterialTheme.typography.labelSmall)
+        if (reel.caption.isNotBlank()) {
+            Text(
+                reel.caption,
+                color = colors.text,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 2,
+            )
         }
     }
 }
+
+/** How much of the reel's width its info takes ([InstaReelInfo]). */
+private const val CaptionWidthFraction = 0.72f

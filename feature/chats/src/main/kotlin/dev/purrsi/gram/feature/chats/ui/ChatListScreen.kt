@@ -175,15 +175,16 @@ internal fun ChatListScreen(
     // Owner decision 2026-12-21: a scroll down hides the stories row and the floating navigation bar, and a scroll up
     // brings them both back (the messaging client's list behaviour); resting at the top shows them as well.
     val density = LocalDensity.current
-    val hider = remember(density) { ScrollHider(with(density) { ScrollHidesBarsDistance.toPx() }) }
+    val hider = remember(density) { ScrollHider(with(density) { ScrollHider.DefaultThreshold.toPx() }) }
     HideNavigationBar(hidden = hider.hidden)
     val storiesSlot: (@Composable (Modifier) -> Unit)? =
         stories?.let { slot ->
             { rowModifier: Modifier ->
+                val motion = MaterialTheme.motionScheme
                 AnimatedVisibility(
                     visible = !hider.hidden,
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
+                    enter = fadeIn(motion.defaultEffectsSpec()) + expandVertically(motion.defaultSpatialSpec()),
+                    exit = fadeOut(motion.defaultEffectsSpec()) + shrinkVertically(motion.defaultSpatialSpec()),
                     modifier = rowModifier,
                 ) {
                     slot(Modifier)
@@ -254,41 +255,6 @@ internal fun ChatListScreen(
     }
 }
 
-/**
- * The bottom the list keeps clear of: on the Chats tab the floating navigation bar's, in selection mode the selection
- * toolbar's in its place; the archive, pushed on top of the tab where the bar hides, only the system bars'.
- */
-@Composable
-private fun contentWindowInsets(
-    kind: ChatListKind,
-    selectionMode: Boolean,
-): WindowInsets {
-    val insets =
-        when (kind) {
-            ChatListKind.Chats -> screenContentWindowInsets()
-            ChatListKind.Archive -> ScaffoldDefaults.contentWindowInsets
-        }
-    return if (selectionMode) insets.union(floatingToolbarInsets()) else insets
-}
-
-/** The scrolled distance that flips the bars back and forth (`docs/DESIGN_SYSTEM.md` §6.1). */
-private val ScrollHidesBarsDistance = 32.dp
-
-/**
- * Feeds the list's scrolled pixels to [hider] (owner decision 2026-12-21), so the stories row and the floating
- * navigation bar follow the scroll; the scroll itself is never consumed.
- */
-private fun scrollHides(hider: ScrollHider): NestedScrollConnection =
-    object : NestedScrollConnection {
-        override fun onPostScroll(
-            consumed: Offset,
-            available: Offset,
-            source: NestedScrollSource,
-        ): Offset {
-            hider.onScroll(consumed.y)
-            return Offset.Zero
-        }
-    }
 
 /**
  * The list of the folder shown ([rememberShownList]) on its sheet, sliding to another folder's on a folder switch

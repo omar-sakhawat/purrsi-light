@@ -30,11 +30,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
-import dev.purrsi.gram.feature.instaview.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 
@@ -57,10 +57,7 @@ internal fun InstaFeedTab(
         InstaFeedTopBar()
         LazyColumn(Modifier.weight(1f)) {
             item(key = "stories") {
-                InstaStoriesTray(
-                    stories = stories,
-                    onOpenStory = onOpenStory,
-                )
+                InstaStoriesTray(stories = stories, onOpenStory = onOpenStory)
             }
             items(posts, key = { it.messageId }) { post ->
                 InstaPostCard(
@@ -77,8 +74,9 @@ internal fun InstaFeedTab(
 @Composable
 private fun InstaFeedTopBar() {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("＋", color = colors.text, style = MaterialTheme.typography.headlineSmall)
@@ -104,25 +102,27 @@ private fun InstaStoriesTray(
     onOpenStory: (Long) -> Unit,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     LazyRow(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = dim.smallPlus),
+        horizontalArrangement = Arrangement.spacedBy(dim.mediumPlus),
     ) {
         item(key = "mine") {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(start = 16.dp)) {
-                Box(contentAlignment = Alignment.BottomEnd) {
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(colors.ring)
-                            .padding(3.dp)
-                            .clip(CircleShape)
-                            .background(colors.page),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge)
-                    }
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(start = dim.large),
+            ) {
+                Box(
+                    Modifier
+                        .size(dim.storyRing)
+                        .clip(CircleShape)
+                        .background(colors.ring)
+                        .padding(dim.ringPadding)
+                        .clip(CircleShape)
+                        .background(colors.page),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge)
                 }
                 Text(
                     stringResource(R.string.insta_your_story),
@@ -139,14 +139,19 @@ private fun InstaStoriesTray(
             ) {
                 Box(
                     Modifier
-                        .size(72.dp)
+                        .size(dim.storyRing)
                         .clip(CircleShape)
                         .background(colors.ring)
-                        .padding(3.dp)
+                        .padding(dim.ringPadding)
                         .clip(CircleShape)
                         .background(colors.page),
                 ) {
-                    Avatar(photo = story.photo, name = story.title, id = story.chatId, size = 66.dp)
+                    Avatar(
+                        photo = story.photo,
+                        name = story.title,
+                        id = story.chatId,
+                        size = dim.storyRing - dim.ringPadding - dim.ringPadding,
+                    )
                 }
                 Text(
                     story.title,
@@ -159,7 +164,7 @@ private fun InstaStoriesTray(
     }
 }
 
-/** One feed post: header, the post's area, the action row, the counts and the caption (docs/INSTAVIEW.md §4). */
+/** One feed post: the header, the post's area, the actions and the counts (docs/INSTAVIEW.md §4). */
 @Composable
 private fun InstaPostCard(
     post: InstaPost,
@@ -167,32 +172,16 @@ private fun InstaPostCard(
     onDoubleTap: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     val likes = post.likeCount + if (liked) 1 else 0
-    Column(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Avatar(photo = post.photo, name = post.title, id = post.chatId, size = 36.dp)
-            Spacer(Modifier.width(10.dp))
-            Text(
-                post.title,
-                color = colors.text,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-            )
-            Text("⋮", color = colors.text, style = MaterialTheme.typography.titleMedium)
-        }
+    Column(Modifier.fillMaxWidth().padding(bottom = dim.largePlus)) {
+        InstaPostHeader(post)
         Box(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .background(colors.chip)
-                .pointerInput(post.messageId) {
-                    detectTapGestures(onDoubleTap = { onDoubleTap() })
-                },
+                .pointerInput(post.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
             contentAlignment = Alignment.Center,
         ) {
             if (post.isVideo) {
@@ -207,38 +196,73 @@ private fun InstaPostCard(
                 )
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        InstaPostActions(post, liked, likes)
+    }
+}
+
+/** The post's header: the avatar and name at the start (the right), the menu at its end. */
+@Composable
+private fun InstaPostHeader(post: InstaPost) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium, vertical = dim.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Avatar(photo = post.photo, name = post.title, id = post.chatId, size = dim.postAvatar)
+        Spacer(Modifier.width(dim.smallPlus))
+        Text(
+            post.title,
+            color = colors.text,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+        )
+        Text("⋮", color = colors.text, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/** The post's action row and counts: heart rightmost, the bookmark far left (docs/INSTAVIEW.md §4). */
+@Composable
+private fun InstaPostActions(
+    post: InstaPost,
+    liked: Boolean,
+    likes: Int,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium, vertical = dim.smallPlus),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            if (liked) "♥" else "♡",
+            color = if (liked) colors.heart else colors.text,
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Spacer(Modifier.width(dim.large))
+        Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.width(dim.large))
+        Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.weight(1f))
+        Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+    }
+    Column(Modifier.padding(horizontal = dim.medium)) {
+        Text(
+            "${PersianCount.format(likes)} ${stringResource(R.string.insta_likes)} · " +
+                "👁 ${PersianCount.format(post.viewCount)}",
+            color = colors.text,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        if (post.caption.isNotBlank()) {
             Text(
-                if (liked) "♥" else "♡",
-                color = if (liked) colors.heart else colors.text,
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Spacer(Modifier.width(16.dp))
-            Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-            Spacer(Modifier.width(16.dp))
-            Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-            Spacer(Modifier.weight(1f))
-            Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-        }
-        Column(Modifier.padding(horizontal = 12.dp)) {
-            Text(
-                "${PersianCount.format(likes)} ${stringResource(R.string.insta_likes)} · " +
-                    "👁 ${PersianCount.format(post.viewCount)}",
+                post.caption,
                 color = colors.text,
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
+                maxLines = 2,
             )
-            if (post.caption.isNotBlank()) {
-                Text(
-                    post.caption,
-                    color = colors.text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                )
-            }
         }
     }
 }

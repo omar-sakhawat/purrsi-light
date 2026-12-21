@@ -77,8 +77,7 @@ class InstaFeedViewModel
 
 /** A chat's latest message as a feed post, where it is a channel post. */
 private fun Chat.toPostOrNull(): InstaPost? {
-    val message = lastMessage ?: return null
-    if (!message.isChannelPost) return null
+    val message = lastMessage?.takeIf { it.isChannelPost } ?: return null
     val content = message.content
     val caption =
         when (content) {

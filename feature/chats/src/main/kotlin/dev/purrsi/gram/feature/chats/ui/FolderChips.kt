@@ -7,18 +7,15 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import dev.purrsi.gram.core.ui.theme.isDarkTheme
 
 // The folder tabs' colors and chip shapes (FolderTabs, docs/DESIGN_SYSTEM.md §13.3).
 
 /**
- * The subtle pill behind a picked chip or the search field (look parity A3–A5): the flat dark page has no
- * elevation tones left, so the pill carries its own `#2A2A2A`, as the reference screenshot measures it; light
- * keeps the scheme's step.
+ * The subtle pill behind a picked chip or the search field (look parity A3–A5): `surfaceContainerHighest`, the one
+ * step the flat dark page keeps off its floor for exactly this fill.
  */
 @Composable
-internal fun chipPillColor(): Color =
-    if (isDarkTheme()) Color(0xFF2A2A2A) else MaterialTheme.colorScheme.surfaceContainerHighest
+internal fun chipPillColor(): Color = MaterialTheme.colorScheme.surfaceContainerHighest
 
 /**
  * The tabs' colors in the floating bar, as the floating navigation bar's tabs (`docs/DESIGN_SYSTEM.md` §13.3), on
