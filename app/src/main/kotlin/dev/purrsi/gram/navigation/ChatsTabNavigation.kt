@@ -60,32 +60,32 @@ internal fun NavGraphBuilder.chatsTab(
                 onOpenChat = openChat,
                 onOpenStory = navController::navigateToStoryViewer,
                 onOpenMedia = openMedia,
-            ) {
-                ChatsListDetail(
-                    search = search,
-                    headerActions = headerActions,
-                    onOpenArchive = { navController.navigate(ArchiveRoute) { launchSingleTop = true } },
-                    onOpenChat = { chatId, messageId ->
-                        if (messageId == null) openChat(chatId) else openMessage(chatId, messageId)
-                    },
-                    onOpenMedia = openMedia,
-                    onOpenNewChat = { navController.navigate(NewChatRoute) { launchSingleTop = true } },
-                    onOpenProfile = navController::navigateToProfile,
-                    onOpenChatInfo = navController::navigateToChatInfo,
-                    onEditContact = navController::navigateToEditContact,
-                    onOpenStory = navController::navigateToStoryViewer,
-                    onNewStory = navController::navigateToNewStory,
-                    onEditFolder = navController::navigateToFolderEditor,
-                    chatToShow = request.toChatToShow(),
-                    onChatShown = { entry.savedStateHandle.chatShown() },
-                    chatComing = chatComing,
-                    onOpenScheduledMessages = navController::navigateToScheduledMessages,
-                    onOpenWallpaper = navController::navigateToChatWallpaper,
-                    onOpenMiniApp = navController::navigateToMiniApp,
-                    onOpenTopic = navController::navigateToTopic,
-                    prefetch = prefetch,
-                )
-            }
+                content = {
+                    ChatsListDetail(
+                        search = search,
+                        headerActions = headerActions,
+                        onOpenArchive = { navController.navigate(ArchiveRoute) { launchSingleTop = true } },
+                        onOpenChat = { chatId, messageId ->
+                            if (messageId == null) openChat(chatId) else openMessage(chatId, messageId)
+                        },
+                        onOpenMedia = openMedia,
+                        onOpenNewChat = { navController.navigate(NewChatRoute) { launchSingleTop = true } },
+                        onOpenProfile = navController::navigateToProfile,
+                        onOpenChatInfo = navController::navigateToChatInfo,
+                        onEditContact = navController::navigateToEditContact,
+                        onOpenStory = navController::navigateToStoryViewer,
+                        onNewStory = navController::navigateToNewStory,
+                        onEditFolder = navController::navigateToFolderEditor,
+                        chatToShow = request.toChatToShow(),
+                        onChatShown = { entry.savedStateHandle.chatShown() },
+                        chatComing = chatComing,
+                        onOpenScheduledMessages = navController::navigateToScheduledMessages,
+                        onOpenWallpaper = navController::navigateToChatWallpaper,
+                        onOpenMiniApp = navController::navigateToMiniApp,
+                        onOpenTopic = navController::navigateToTopic,
+                        prefetch = prefetch,
+                    )
+                }
         }
     }
 }

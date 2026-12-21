@@ -70,14 +70,27 @@ internal fun contentIcon(content: MessageContent): Int? =
  */
 internal fun previewThumbs(content: MessageContent): ImmutableList<FileRef> =
     when (content) {
-        is MessageContent.Photo ->
+        is MessageContent.Photo -> {
             content.photo.sizes
                 .take(PREVIEW_THUMB_COUNT)
                 .map { it.file }
-        is MessageContent.Video -> listOfNotNull(content.video.thumbnail?.file)
-        is MessageContent.Animation -> listOfNotNull(content.animation.thumbnail?.file)
-        is MessageContent.VideoNote -> listOfNotNull(content.videoNote.thumbnail?.file)
-        else -> emptyList()
+        }
+
+        is MessageContent.Video -> {
+            listOfNotNull(content.video.thumbnail?.file)
+        }
+
+        is MessageContent.Animation -> {
+            listOfNotNull(content.animation.thumbnail?.file)
+        }
+
+        is MessageContent.VideoNote -> {
+            listOfNotNull(content.videoNote.thumbnail?.file)
+        }
+
+        else -> {
+            emptyList()
+        }
     }.toImmutableList()
 
 /** How many thumbnails a preview line shows at most ([previewThumbs]). */
