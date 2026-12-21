@@ -36,7 +36,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.LayoutDirection
@@ -269,13 +268,14 @@ private fun InstaPostHeader(post: InstaPost) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                InstaFaTime.relative(post.time),
-                color = colors.secondary,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                textDirection = TextDirection.Rtl,
-            )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Text(
+                    InstaFaTime.relative(post.time),
+                    color = colors.secondary,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                )
+            }
         }
         Spacer(Modifier.weight(1f))
         InstaMoreIcon(color = colors.text)
@@ -314,7 +314,7 @@ private fun InstaPostActions(
 @Composable
 private fun CountLabel(count: String) {
     val colors = LocalInstaColors.current
-    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge, textDirection = TextDirection.Rtl)
+    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge)
 }
 
 /** The post's caption: the bold username then the text, with «بیشتر» at the end (left), as the screenshots show. */
