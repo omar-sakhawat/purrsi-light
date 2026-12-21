@@ -255,7 +255,6 @@ internal fun ChatListScreen(
     }
 }
 
-
 /**
  * The list of the folder shown ([rememberShownList]) on its sheet, sliding to another folder's on a folder switch
  * ([folderSwitch]), with the list it slides against beside it while it moves ([FolderCompanion]: [neighbours] under a
