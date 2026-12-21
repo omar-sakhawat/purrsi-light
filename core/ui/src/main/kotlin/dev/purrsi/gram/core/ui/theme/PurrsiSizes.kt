@@ -151,6 +151,8 @@ data class PurrsiSizes(
     val avatarRing: Dp = 2.dp,
     /** The chat list's search pill height (look parity A3–A5, the reference's 100px). */
     val searchPill: Dp = 38.dp,
+    /** The preview line's media thumbnails (look parity A6–A8, the reference's 52px). */
+    val previewThumb: Dp = 20.dp,
     val avatarBadge: Dp = 24.dp,
     /** An avatar in a line of text: who ticked a checklist's task. */
     val avatarInline: Dp = 24.dp,

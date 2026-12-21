@@ -2,9 +2,12 @@ package dev.purrsi.gram.feature.chats.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
+import dev.purrsi.gram.core.domain.model.FileRef
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.ui.R
 import dev.purrsi.gram.core.ui.component.AvatarShape
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 // What kind of chat and of message a row shows, marked with symbols (docs/DESIGN_SYSTEM.md §13.3).
 
@@ -60,3 +63,19 @@ internal fun contentIcon(content: MessageContent): Int? =
         is MessageContent.Text -> if (content.linkPreview != null) R.drawable.ic_link else null
         else -> null
     }
+
+/**
+ * The media a message carries, as its preview line's thumbnails (look parity A6–A8, the reference client): a photo's
+ * first sizes, a video's, GIF's or video note's own thumbnail; nothing for the kinds that show no picture.
+ */
+internal fun previewThumbs(content: MessageContent): ImmutableList<FileRef> =
+    when (content) {
+        is MessageContent.Photo -> content.photo.sizes.take(PreviewThumbCount).map { it.file }
+        is MessageContent.Video -> listOfNotNull(content.video.thumbnail?.file)
+        is MessageContent.Animation -> listOfNotNull(content.animation.thumbnail?.file)
+        is MessageContent.VideoNote -> listOfNotNull(content.videoNote.thumbnail?.file)
+        else -> emptyList()
+    }.toImmutableList()
+
+/** How many thumbnails a preview line shows at most ([previewThumbs]). */
+private const val PreviewThumbCount = 2

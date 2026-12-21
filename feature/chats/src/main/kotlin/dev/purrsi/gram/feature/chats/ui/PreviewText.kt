@@ -21,10 +21,14 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import dev.purrsi.gram.core.domain.model.FileRef
+import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.text.resolve
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.core.ui.theme.sizes
 import dev.purrsi.gram.core.ui.theme.spacing
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import dev.purrsi.gram.feature.chats.R
 
 /** A row's preview: [styled] for the second line, [text] for the row's description. */
@@ -117,34 +121,44 @@ private data class PreviewParts(
 
 /**
  * One line, in `bodyMedium`, with the sender inline: Material's two-line list item, 72 dp rows of one height
- * (`docs/DESIGN_SYSTEM.md` §6–7), after the kind of message ([contentIcon], §13.3). Screen
- * readers get the row's description instead.
+ * (`docs/DESIGN_SYSTEM.md` §6–7), after the kind of message ([contentIcon], §13.3), and the media it carries as
+ * small thumbnails at the line's end (look parity A6–A8). Screen readers get the row's description instead.
  */
 @Composable
 internal fun ChatPreviewText(
     preview: PreviewText,
     @DrawableRes contentIcon: Int? = null,
+    thumbs: ImmutableList<FileRef> = persistentListOf(),
 ) {
     val text =
-        @Composable {
+        @Composable { modifier: Modifier ->
             Text(
                 text = preview.styled,
-                modifier = Modifier.clearAndSetSemantics {},
+                modifier = modifier.clearAndSetSemantics {},
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,
                 style = MaterialTheme.typography.bodyMedium.userContent,
             )
         }
-    if (contentIcon == null) {
-        text()
+    if (contentIcon == null && thumbs.isEmpty()) {
+        text(Modifier)
     } else {
         Row(
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            InlineIcon(contentIcon, MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.sizes.inlineIconSmall)
-            text()
+            if (contentIcon != null) {
+                InlineIcon(
+                    contentIcon,
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                    MaterialTheme.sizes.inlineIconSmall,
+                )
+            }
+            text(Modifier.weight(1f))
+            for (thumb in thumbs) {
+                MediaThumb(fileId = thumb.id, size = MaterialTheme.sizes.previewThumb)
+            }
         }
     }
 }
@@ -159,7 +173,8 @@ internal fun RowPreviewText(
     item: ChatListItemModel,
     preview: PreviewText,
 ) {
-    val shown = ShownPreview(previewKind(item), preview, (item.preview as? ChatPreview.Message)?.contentIcon)
+    val message = item.preview as? ChatPreview.Message
+    val shown = ShownPreview(previewKind(item), preview, message?.contentIcon, message?.thumbs ?: persistentListOf())
     AnimatedOnChange(
         target = shown,
         key = { it.kind },
@@ -168,9 +183,9 @@ internal fun RowPreviewText(
             transition.AnimatedContent(
                 transitionSpec = { fadeIn(motion.fastEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
                 contentKey = { it.kind },
-            ) { ChatPreviewText(it.preview, it.contentIcon) }
+            ) { ChatPreviewText(it.preview, it.contentIcon, it.thumbs) }
         },
-    ) { ChatPreviewText(it.preview, it.contentIcon) }
+    ) { ChatPreviewText(it.preview, it.contentIcon, it.thumbs) }
 }
 
 /** The kinds of preview a row crossfades between ([RowPreviewText]). */
@@ -195,9 +210,10 @@ private fun previewKind(item: ChatListItemModel): PreviewKind =
         }
     }
 
-/** What [RowPreviewText] shows: its [preview] line, after the kind of message ([contentIcon]). */
+/** What [RowPreviewText] shows: its [preview] line, after the kind of message ([contentIcon]), with its media. */
 private class ShownPreview(
     val kind: PreviewKind,
     val preview: PreviewText,
     @DrawableRes val contentIcon: Int?,
+    val thumbs: ImmutableList<FileRef>,
 )

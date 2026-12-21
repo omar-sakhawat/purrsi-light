@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.ArchiveRowStyle
 import dev.purrsi.gram.core.domain.model.ConnectionStatus
+import dev.purrsi.gram.core.domain.model.FileRef
 import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.model.TopicColor
 import dev.purrsi.gram.core.ui.component.AvatarShape
@@ -350,11 +351,14 @@ sealed interface ChatPreview {
      * channels, and for anonymous senders and service messages.
      * [contentIcon] is what kind of message it is, shown before it (`docs/DESIGN_SYSTEM.md` §13.3): a photo, video,
      * GIF, voice message, song, file, place, poll or link; null for a plain text.
+     * [thumbs] are the media the message carries, up to two, shown as small thumbnails at the line's end (look parity
+     * A6–A8, the reference client's preview line).
      */
     data class Message(
         val sender: UiText?,
         val text: UiText,
         @param:DrawableRes val contentIcon: Int? = null,
+        val thumbs: ImmutableList<FileRef> = persistentListOf(),
     ) : ChatPreview
 
     /**
