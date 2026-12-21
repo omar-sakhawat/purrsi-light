@@ -44,6 +44,7 @@ import dev.purrsi.gram.feature.instaview.feed.InstaPost
 @Composable
 internal fun InstaReelsTab(
     modifier: Modifier = Modifier,
+    onOpenMedia: (chatId: Long, messageId: Long) -> Unit = { _, _ -> },
     viewModel: InstaReelsViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
@@ -68,24 +69,40 @@ internal fun InstaReelsTab(
             reel = reels[page],
             liked = liked[reels[page].messageId] ?: false,
             onDoubleTap = { liked[reels[page].messageId] = true },
+            onOpenMedia = onOpenMedia,
         )
     }
 }
 
-/** One reel: the video's area with the heart fly-over, the rail at the end (left), the info at the start (right). */
+/**
+ * One reel: the video's area with the heart fly-over, the rail at the end (left), the info at the start (right). The
+ * video itself plays in the real viewer (which streams it as it plays — docs/adr/0028), opened by a tap.
+ */
 @Composable
 private fun InstaReelCard(
     reel: InstaPost,
     liked: Boolean,
     onDoubleTap: () -> Unit,
+    onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     Box(
         Modifier
             .fillMaxSize()
             .background(colors.elevated)
-            .pointerInput(reel.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
+            .pointerInput(reel.messageId) {
+                detectTapGestures(
+                    onTap = { onOpenMedia(reel.chatId, reel.messageId) },
+                    onDoubleTap = { onDoubleTap() },
+                )
+            },
     ) {
+        MediaThumb(
+            fileId = reel.thumbFileId,
+            decodeSize = dim.gridTile * 5,
+            modifier = Modifier.fillMaxSize(),
+        )
         if (liked) {
             Text(
                 "♥",

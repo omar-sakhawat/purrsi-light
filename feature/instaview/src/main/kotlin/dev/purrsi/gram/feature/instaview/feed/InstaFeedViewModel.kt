@@ -24,7 +24,7 @@ data class InstaStoryItem(
     val photo: ProfilePhoto?,
 )
 
-/** One feed post: the chat's latest post card with its counts (docs/INSTAVIEW.md §4). */
+/** One feed post: the chat's latest post card with its counts and its media (docs/INSTAVIEW.md §4). */
 data class InstaPost(
     val chatId: Long,
     val messageId: Long,
@@ -36,6 +36,8 @@ data class InstaPost(
     val viewCount: Int,
     val time: Long,
     val isVideo: Boolean,
+    /** The file of the post's picture (a photo's size, a video's thumbnail); null for a plain text post. */
+    val thumbFileId: Int? = null,
 )
 
 /**
@@ -86,6 +88,13 @@ private fun Chat.toPostOrNull(): InstaPost? {
             is MessageContent.Video -> content.caption.text
             else -> ""
         }
+    val thumb =
+        when (content) {
+            is MessageContent.Photo -> content.photo.sizes.lastOrNull()?.file?.id
+            is MessageContent.Video -> content.video.thumbnail?.file?.id
+            is MessageContent.Animation -> content.animation.thumbnail?.file?.id
+            else -> null
+        }
     return InstaPost(
         chatId = id,
         messageId = message.id,
@@ -97,5 +106,6 @@ private fun Chat.toPostOrNull(): InstaPost? {
         viewCount = message.interactionInfo?.viewCount ?: 0,
         time = message.date,
         isVideo = content is MessageContent.Video || content is MessageContent.VideoNote,
+        thumbFileId = thumb,
     )
 }

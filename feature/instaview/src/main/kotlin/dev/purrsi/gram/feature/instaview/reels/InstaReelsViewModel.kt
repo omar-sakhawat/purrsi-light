@@ -47,6 +47,12 @@ private fun dev.purrsi.gram.core.domain.model.Chat.toReelOrNull(): InstaPost? {
     return if (!isVideo) {
         null
     } else {
+        val thumb =
+            when (val content = message.content) {
+                is dev.purrsi.gram.core.domain.model.MessageContent.Video -> content.video.thumbnail?.file?.id
+                is dev.purrsi.gram.core.domain.model.MessageContent.VideoNote -> content.videoNote.thumbnail?.file?.id
+                else -> null
+            }
         InstaPost(
             chatId = id,
             messageId = message.id,
@@ -58,6 +64,7 @@ private fun dev.purrsi.gram.core.domain.model.Chat.toReelOrNull(): InstaPost? {
             viewCount = message.interactionInfo?.viewCount ?: 0,
             time = message.date,
             isVideo = true,
+            thumbFileId = thumb,
         )
     }
 }

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
+import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
@@ -184,9 +185,11 @@ private fun InstaPostCard(
                 .pointerInput(post.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
             contentAlignment = Alignment.Center,
         ) {
-            if (post.isVideo) {
-                Text("▶", color = colors.secondary, style = MaterialTheme.typography.displaySmall)
-            }
+            MediaThumb(
+                fileId = post.thumbFileId,
+                decodeSize = dim.gridTile * 4,
+                modifier = Modifier.matchParentSize(),
+            )
             if (liked) {
                 Text(
                     "♥",

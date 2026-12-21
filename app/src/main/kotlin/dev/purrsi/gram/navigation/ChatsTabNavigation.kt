@@ -59,6 +59,7 @@ internal fun NavGraphBuilder.chatsTab(
             InstaViewGate(
                 onOpenChat = openChat,
                 onOpenStory = navController::navigateToStoryViewer,
+                onOpenMedia = openMedia,
             ) {
                 ChatsListDetail(
                     search = search,

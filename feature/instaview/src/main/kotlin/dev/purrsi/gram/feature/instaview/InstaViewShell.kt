@@ -42,6 +42,7 @@ import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
 fun InstaViewShell(
     onOpenChat: (Long) -> Unit,
     onOpenStory: (Long) -> Unit,
+    onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalInstaColors.current
@@ -51,7 +52,7 @@ fun InstaViewShell(
             InstaTab.Home -> InstaFeedTab(onOpenStory = onOpenStory)
             InstaTab.Search -> InstaSearchTab()
             InstaTab.Dm -> InstaDmTab(onOpenChat = onOpenChat)
-            InstaTab.Reels -> InstaReelsTab()
+            InstaTab.Reels -> InstaReelsTab(onOpenMedia = onOpenMedia)
             InstaTab.Profile -> InstaProfileTab()
         }
         InstaBottomNav(

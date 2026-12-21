@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -157,7 +158,11 @@ internal fun ChatPreviewText(
             }
             text(Modifier.weight(1f))
             for (thumb in thumbs) {
-                MediaThumb(fileId = thumb.id, size = MaterialTheme.sizes.previewThumb)
+                MediaThumb(
+                    fileId = thumb.id,
+                    decodeSize = MaterialTheme.sizes.previewThumb,
+                    modifier = Modifier.size(MaterialTheme.sizes.previewThumb),
+                )
             }
         }
     }
