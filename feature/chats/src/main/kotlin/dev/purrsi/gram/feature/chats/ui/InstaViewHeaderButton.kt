@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import dev.purrsi.gram.feature.chats.R
 import dev.purrsi.gram.core.ui.R as UiR
 
 /**
@@ -43,7 +45,7 @@ internal fun InstaViewHeaderButton(action: InstaViewHeaderAction) {
     ) {
         Icon(
             painter = painterResource(UiR.drawable.ic_photo_library_filled),
-            contentDescription = null,
+            contentDescription = stringResource(R.string.chat_list_instaview),
             tint =
                 if (action.enabled) {
                     MaterialTheme.colorScheme.primary
