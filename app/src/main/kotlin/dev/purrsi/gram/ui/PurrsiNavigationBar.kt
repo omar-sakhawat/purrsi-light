@@ -135,27 +135,29 @@ internal fun PurrsiNavigationBar(
         // Telegram 12.4's floating glass bar: inset from the window's edges on the shape scale's largest corners, the
         // sheet's tonal step a breath translucent so the list shows through, floating on the folder bar's elevation
         // (docs/DESIGN_SYSTEM.md §13.3, the two floating bars match).
-        Surface(
-            modifier =
-                Modifier
-                    .padding(horizontal = MaterialTheme.spacing.medium)
-                    .fillMaxWidth()
-                    .height(floatingNavigationBarHeight())
-                    .testTag("navigation_bar"),
-            shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
-        ) {
-            NavigationBar(
-                modifier = Modifier.fillMaxWidth().height(floatingNavigationBarHeight()),
-                windowInsets = WindowInsets(0, 0, 0, 0),
-                containerColor = Color.Transparent,
+        // The tabs run left to right in both layouts, Chats leftmost, as the folder tab strip's order and the
+        // reference client's bar (owner decision 2026-12-20, like the lists of `docs/DESIGN_SYSTEM.md` §5.1). The
+        // wrap belongs on the bar itself: a provider inside the content cannot turn the NavigationBar's own row
+        // around, which mirrored the tabs' order and the unread badge's corner on RTL.
+        LeftToRightLayout {
+            Surface(
+                modifier =
+                    Modifier
+                        .padding(horizontal = MaterialTheme.spacing.medium)
+                        .fillMaxWidth()
+                        .height(floatingNavigationBarHeight())
+                        .testTag("navigation_bar"),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevationWithFab,
             ) {
-                // The tabs run left to right in both layouts, Chats leftmost, as the folder tab strip's order and the
-                // reference client's bar (owner decision 2026-12-20, like the lists of `docs/DESIGN_SYSTEM.md` §5.1).
-                LeftToRightLayout {
+                NavigationBar(
+                    modifier = Modifier.fillMaxWidth().height(floatingNavigationBarHeight()),
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ) {
                     NavigationTabs(selected, onSelect, accountMenu)
                 }
             }
