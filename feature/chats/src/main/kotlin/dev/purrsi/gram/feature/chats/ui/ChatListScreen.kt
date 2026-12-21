@@ -66,7 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.ScrollType
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -283,7 +283,7 @@ private fun scrollHides(hider: ScrollHider): NestedScrollConnection =
         override fun onPostScroll(
             consumed: Offset,
             available: Offset,
-            type: ScrollType,
+            source: NestedScrollSource,
         ): Offset {
             hider.onScroll(consumed.y)
             return Offset.Zero

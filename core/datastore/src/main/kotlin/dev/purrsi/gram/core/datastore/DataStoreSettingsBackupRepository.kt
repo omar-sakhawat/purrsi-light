@@ -170,6 +170,7 @@ internal val BackedUpSettings: Set<String> =
         "privacy.screen",
         "proxy.auto_switch",
         "share.chats_shown_first",
+        "shell.insta_view",
         "stickers.suggestions",
         "stickers.loop",
         "stickers.opens_emoji_packs",
