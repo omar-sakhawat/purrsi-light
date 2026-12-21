@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -26,8 +27,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.INSTA_UNSEEN_RING
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
+import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaChevronIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaMenuIcon
 
 /**
  * The InstaView profile tab (docs/INSTAVIEW.md §5, from the owner's screenshots): the top bar, the avatar with its
@@ -60,10 +65,10 @@ private fun InstaProfileTopBar(username: String) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("＋", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaAddIcon(color = colors.text)
         Spacer(Modifier.weight(1f))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("▾", color = colors.text, style = MaterialTheme.typography.titleMedium)
+            InstaChevronIcon(color = colors.text)
             Text(
                 username.ifBlank { "purrsi" },
                 color = colors.text,
@@ -79,7 +84,11 @@ private fun InstaProfileTopBar(username: String) {
             )
         }
         Spacer(Modifier.weight(1f))
-        Text("◎ ≡", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("◎", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.width(dim.small))
+            InstaMenuIcon(color = colors.text)
+        }
     }
 }
 
@@ -97,7 +106,7 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
                 Modifier
                     .size(dim.profileAvatar)
                     .clip(CircleShape)
-                    .background(colors.heart)
+                    .background(Brush.linearGradient(INSTA_UNSEEN_RING))
                     .padding(dim.ringPadding)
                     .clip(CircleShape)
                     .background(colors.page),
@@ -116,7 +125,7 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
                     .background(colors.blue),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("＋", color = colors.page, style = MaterialTheme.typography.labelLarge)
+                InstaAddIcon(color = colors.page, modifier = Modifier.size(dim.badge))
             }
         }
         Spacer(Modifier.width(dim.mediumPlus))
@@ -129,24 +138,33 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(Modifier.fillMaxWidth()) {
-                StatColumn(
-                    value = PersianCount.format(me.posts),
-                    label = stringResource(R.string.insta_posts),
-                    modifier = Modifier.weight(1f),
-                )
-                StatColumn(
-                    value = PersianCount.format(me.followers),
-                    label = stringResource(R.string.insta_followers),
-                    modifier = Modifier.weight(1f),
-                )
-                StatColumn(
-                    value = PersianCount.format(me.following),
-                    label = stringResource(R.string.insta_following),
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            InstaProfileStats(me)
         }
+    }
+}
+
+/**
+ * The stats under the name: posts, followers and following — the counts of what the messenger really knows
+ * (docs/INSTAVIEW.md §5), never a fake.
+ */
+@Composable
+private fun InstaProfileStats(me: InstaProfileUi) {
+    Row(Modifier.fillMaxWidth()) {
+        StatColumn(
+            value = PersianCount.format(me.posts),
+            label = stringResource(R.string.insta_posts),
+            modifier = Modifier.weight(1f),
+        )
+        StatColumn(
+            value = PersianCount.format(me.followers),
+            label = stringResource(R.string.insta_followers),
+            modifier = Modifier.weight(1f),
+        )
+        StatColumn(
+            value = PersianCount.format(me.following),
+            label = stringResource(R.string.insta_following),
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

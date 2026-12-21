@@ -17,7 +17,6 @@
     <string name="insta_animation">GIF</string>
     <string name="insta_audio">Audio</string>
     <string name="insta_empty_reels">No videos yet</string>
-    <string name="insta_likes">likes</string>
     <string name="insta_edit_profile">Edit profile</string>
     <string name="insta_share_profile">Share profile</string>
     <string name="insta_add_highlights">Add highlights</string>
@@ -28,7 +27,7 @@
     <string name="insta_tab_search">Search</string>
     <string name="insta_tab_dm">Messages</string>
     <string name="insta_tab_reels">Reels</string>
-    <string name="insta_you_prefix">You: </string>
+    <string name="insta_you_prefix">You:</string>
     <string name="insta_dashboard">Your dashboard</string>
     <string name="insta_dashboard_views">views in the last 30 days</string>
 </resources>

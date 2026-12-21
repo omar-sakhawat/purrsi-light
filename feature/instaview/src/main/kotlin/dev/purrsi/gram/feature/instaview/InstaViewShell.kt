@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +19,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
@@ -32,6 +32,10 @@ import dev.purrsi.gram.feature.instaview.dm.InstaDmTab
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedTab
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
+import dev.purrsi.gram.feature.instaview.icon.InstaHomeIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaReelsIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileTab
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsTab
@@ -102,18 +106,26 @@ private fun InstaBottomNav(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             InstaNavProfile(selected == InstaTab.Profile) { onSelect(InstaTab.Profile) }
-            InstaNavItem(selected == InstaTab.Search, label = stringResource(R.string.insta_tab_search)) {
-                onSelect(InstaTab.Search)
-            }
-            InstaNavItem(selected == InstaTab.Dm, label = stringResource(R.string.insta_tab_dm)) {
-                onSelect(InstaTab.Dm)
-            }
-            InstaNavItem(selected == InstaTab.Reels, label = stringResource(R.string.insta_tab_reels)) {
-                onSelect(InstaTab.Reels)
-            }
-            InstaNavItem(selected == InstaTab.Home, label = stringResource(R.string.insta_tab_home)) {
-                onSelect(InstaTab.Home)
-            }
+            InstaNavItem(
+                selected = selected == InstaTab.Search,
+                label = stringResource(R.string.insta_tab_search),
+                onClick = { onSelect(InstaTab.Search) },
+            ) { color -> InstaSearchIcon(color = color) }
+            InstaNavItem(
+                selected = selected == InstaTab.Dm,
+                label = stringResource(R.string.insta_tab_dm),
+                onClick = { onSelect(InstaTab.Dm) },
+            ) { color -> InstaShareIcon(color = color) }
+            InstaNavItem(
+                selected = selected == InstaTab.Reels,
+                label = stringResource(R.string.insta_tab_reels),
+                onClick = { onSelect(InstaTab.Reels) },
+            ) { color -> InstaReelsIcon(color = color) }
+            InstaNavItem(
+                selected = selected == InstaTab.Home,
+                label = stringResource(R.string.insta_tab_home),
+                onClick = { onSelect(InstaTab.Home) },
+            ) { color -> InstaHomeIcon(color = color) }
         }
     }
 }
@@ -140,39 +152,39 @@ private fun InstaNavProfile(
     }
 }
 
-/** One tab button: a labeled icon; the picked one gets the pill behind its label, as the screenshots show. */
+/** One tab button: its icon, the picked one wearing the pill behind it — the label stays its spoken name. */
 @Composable
 private fun InstaNavItem(
     selected: Boolean,
     label: String,
     onClick: () -> Unit,
+    icon: @Composable (Color) -> Unit,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    Row(
-        modifier = Modifier.padding(dim.xSmall).clip(CircleShape).clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
+    Box(
+        modifier =
+            Modifier
+                .padding(dim.xSmall)
+                .clip(CircleShape)
+                .clickable(onClick = onClick)
+                .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
     ) {
         Box(
-            Modifier
-                .size(dim.badge)
-                .clip(CircleShape)
-                .background(if (selected) colors.text else colors.secondary.copy(alpha = NAV_FADED_ALPHA)),
-        )
-        if (selected) {
-            Text(
-                label,
-                color = colors.text,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                modifier =
-                    Modifier
-                        .padding(start = dim.small)
-                        .clip(CircleShape)
-                        .background(colors.chip)
-                        .padding(horizontal = dim.mediumPlus, vertical = dim.xSmall),
-            )
+            modifier =
+                Modifier
+                    .clip(CircleShape)
+                    .then(
+                        if (selected) {
+                            Modifier.background(colors.chip)
+                        } else {
+                            Modifier
+                        },
+                    ).padding(dim.smallPlus),
+            contentAlignment = Alignment.Center,
+        ) {
+            icon(if (selected) colors.text else colors.text.copy(alpha = NAV_FADED_ALPHA))
         }
     }
 }

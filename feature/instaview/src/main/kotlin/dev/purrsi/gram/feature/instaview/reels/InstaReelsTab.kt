@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.instaview.reels
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
@@ -36,6 +39,11 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.feed.InstaPost
+import dev.purrsi.gram.feature.instaview.icon.InstaBookmarkIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaCommentIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaEyeIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaHeartIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaMoreIcon
 
 /**
  * The InstaView reels tab (docs/INSTAVIEW.md §6, from the owner's screenshots): one reel per swipe with the action
@@ -105,12 +113,10 @@ private fun InstaReelCard(
             modifier = Modifier.fillMaxSize(),
         )
         if (liked) {
-            Text(
-                "♥",
+            InstaHeartIcon(
                 color = colors.heart,
-                style = MaterialTheme.typography.displayLarge,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.Center),
+                filled = true,
+                modifier = Modifier.align(Alignment.Center).size(REEL_LIKED_HEART),
             )
         }
         InstaReelRail(reel, liked, Modifier.align(Alignment.BottomEnd))
@@ -133,26 +139,22 @@ private fun InstaReelRail(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dim.largePlus),
     ) {
-        Text(
-            if (liked) "♥" else "♡",
-            color = if (liked) colors.heart else colors.text,
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
         Text(PersianCount.format(likes), color = colors.text, style = MaterialTheme.typography.labelSmall)
-        Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaCommentIcon(color = colors.text)
         Text(
             PersianCount.format(reel.commentCount),
             color = colors.text,
             style = MaterialTheme.typography.labelSmall,
         )
-        Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaEyeIcon(color = colors.text)
         Text(
             PersianCount.format(reel.viewCount),
             color = colors.text,
             style = MaterialTheme.typography.labelSmall,
         )
-        Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
-        Text("⋮", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaBookmarkIcon(color = colors.text, filled = false)
+        InstaMoreIcon(color = colors.text)
     }
 }
 
@@ -178,24 +180,29 @@ private fun InstaReelInfo(
                 color = colors.text,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.size(dim.smallPlus))
             Box(
                 Modifier
                     .clip(CircleShape)
-                    .background(colors.text)
+                    .border(FOLLOW_BORDER, colors.text, CircleShape)
                     .padding(horizontal = dim.mediumPlus, vertical = dim.xSmall),
             ) {
                 Text(
                     stringResource(R.string.insta_follow),
-                    color = colors.page,
+                    color = colors.text,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
         Spacer(Modifier.height(dim.smallPlus))
-        Text("♫ ${reel.title}", color = colors.text, style = MaterialTheme.typography.labelSmall)
+        Text("♪ ${reel.title}", color = colors.text, style = MaterialTheme.typography.labelSmall)
         if (reel.caption.isNotBlank()) {
             Text(
                 reel.caption,
@@ -209,3 +216,9 @@ private fun InstaReelInfo(
 
 /** How much of the reel's width its info takes ([InstaReelInfo]). */
 private const val CAPTION_WIDTH_FRACTION = 0.72f
+
+/** The double-tap heart's size over the reel. */
+private val REEL_LIKED_HEART = 96.dp
+
+/** The follow pill's outline width. */
+private val FOLLOW_BORDER = 1.dp

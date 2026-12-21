@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -37,18 +36,27 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.INSTA_UNSEEN_RING
 import dev.purrsi.gram.feature.instaview.InstaFaTime
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
+import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaBookmarkIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaCommentIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaEyeIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaHeartIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaMoreIcon
 
 /**
  * The InstaView home feed (docs/INSTAVIEW.md §4, from the owner's screenshots): the top bar (heart left, the
@@ -92,7 +100,7 @@ private fun InstaFeedTopBar() {
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("＋", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaAddIcon(color = colors.text)
         Spacer(Modifier.weight(1f))
         Text(
             "PurrsiGram",
@@ -102,7 +110,7 @@ private fun InstaFeedTopBar() {
             fontStyle = FontStyle.Italic,
         )
         Spacer(Modifier.weight(1f))
-        Text("♡", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaHeartIcon(color = colors.text, filled = false)
     }
 }
 
@@ -128,7 +136,7 @@ private fun InstaStoriesTray(
                     modifier = Modifier.padding(start = dim.large),
                 ) {
                     InstaStoryRing(seen = true, badge = true) {
-                        Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge)
+                        InstaAddIcon(color = colors.text)
                     }
                     StoryLabel(stringResource(R.string.insta_your_story))
                 }
@@ -185,7 +193,7 @@ private fun InstaStoryRing(
             Modifier
                 .size(dim.storyRing)
                 .clip(CircleShape)
-                .background(Brush.linearGradient(if (seen) listOf(colors.ring, colors.ring) else UNSEEN_RING))
+                .background(Brush.linearGradient(if (seen) listOf(colors.ring, colors.ring) else INSTA_UNSEEN_RING))
                 .padding(dim.ringPadding)
                 .clip(CircleShape)
                 .background(colors.page),
@@ -202,7 +210,7 @@ private fun InstaStoryRing(
                     .background(colors.blue),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("＋", color = colors.page, style = MaterialTheme.typography.labelSmall)
+                InstaAddIcon(color = colors.page, modifier = Modifier.size(dim.badge))
             }
         }
     }
@@ -233,12 +241,7 @@ private fun InstaPostCard(
                 modifier = Modifier.matchParentSize(),
             )
             if (liked) {
-                Text(
-                    "♥",
-                    color = colors.heart,
-                    style = MaterialTheme.typography.displayLarge,
-                    fontWeight = FontWeight.Bold,
-                )
+                InstaHeartIcon(color = colors.heart, filled = true, modifier = Modifier.size(DOUBLE_TAP_HEART))
             }
         }
         InstaPostActions(post, liked)
@@ -271,10 +274,11 @@ private fun InstaPostHeader(post: InstaPost) {
                 color = colors.secondary,
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 1,
+                textDirection = TextDirection.Rtl,
             )
         }
         Spacer(Modifier.weight(1f))
-        Text("⋮", color = colors.text, style = MaterialTheme.typography.titleMedium)
+        InstaMoreIcon(color = colors.text)
     }
 }
 
@@ -290,23 +294,19 @@ private fun InstaPostActions(
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium, vertical = dim.smallPlus),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            if (liked) "♥" else "♡",
-            color = if (liked) colors.heart else colors.text,
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
         Spacer(Modifier.width(dim.small))
         CountLabel(PersianCount.format(post.likeCount + if (liked) 1 else 0))
         Spacer(Modifier.width(dim.large))
-        Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaCommentIcon(color = colors.text)
         Spacer(Modifier.width(dim.small))
         CountLabel(PersianCount.format(post.commentCount))
         Spacer(Modifier.width(dim.large))
-        Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaEyeIcon(color = colors.text)
         Spacer(Modifier.width(dim.small))
         CountLabel(PersianCount.format(post.viewCount))
         Spacer(Modifier.weight(1f))
-        Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaBookmarkIcon(color = colors.text, filled = false)
     }
 }
 
@@ -314,7 +314,7 @@ private fun InstaPostActions(
 @Composable
 private fun CountLabel(count: String) {
     val colors = LocalInstaColors.current
-    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge)
+    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge, textDirection = TextDirection.Rtl)
 }
 
 /** The post's caption: the bold username then the text, with «بیشتر» at the end (left), as the screenshots show. */
@@ -344,15 +344,6 @@ private fun InstaPostCaption(post: InstaPost) {
     }
 }
 
-/** The unseen story ring's gradient, the reference client's own (docs/INSTAVIEW.md §2). */
-private val UNSEEN_RING: List<Color> =
-    listOf(
-        Color(0xFFFEDA75),
-        Color(0xFFFA7E1E),
-        Color(0xFFD62976),
-        Color(0xFF962FBF),
-    )
-
 /** The post picture's fallback width/height (the owner's screenshots show wide pictures). */
 private const val PHOTO_RATIO_FALLBACK = 1.5f
 
@@ -361,3 +352,6 @@ private const val PHOTO_RATIO_MIN = 0.8f
 
 /** The widest the post picture may stretch to (the reference client caps landscapes at 1.91:1). */
 private const val PHOTO_RATIO_MAX = 1.91f
+
+/** The double-tap heart's size over the post. */
+private val DOUBLE_TAP_HEART = 96.dp

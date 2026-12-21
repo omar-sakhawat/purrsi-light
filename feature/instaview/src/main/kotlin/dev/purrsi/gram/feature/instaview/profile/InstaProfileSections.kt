@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -29,6 +30,12 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
+import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaEyeIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaGridIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaReelsIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaRepostIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaTaggedIcon
 
 /**
  * The profile's sections under its identity (docs/INSTAVIEW.md §5, from the owner's screenshots): the bio, the
@@ -65,15 +72,21 @@ private fun InstaHighlightsRow() {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.small)) {
-        Text(
-            "＋ ${stringResource(R.string.insta_add_highlights)}",
-            color = colors.text,
-            style = MaterialTheme.typography.labelLarge,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier =
                 Modifier
                     .border(dim.hairline, colors.ring, RoundedCornerShape(dim.medium))
                     .padding(horizontal = dim.largePlus, vertical = dim.medium),
-        )
+        ) {
+            InstaAddIcon(color = colors.text, modifier = Modifier.size(dim.smallPlus))
+            Spacer(Modifier.width(dim.small))
+            Text(
+                stringResource(R.string.insta_add_highlights),
+                color = colors.text,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
     }
 }
 
@@ -145,16 +158,18 @@ private fun InstaProfileTabs() {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(Modifier.fillMaxWidth().padding(vertical = dim.smallPlus)) {
-        for ((index, glyph) in listOf("▦", "▶", "↻", "⧉").withIndex()) {
+        for (index in PROFILE_TABS.indices) {
+            val color = if (index == GRID_TAB) colors.text else colors.secondary
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.weight(1f),
             ) {
-                Text(
-                    glyph,
-                    color = if (index == GRID_TAB) colors.text else colors.secondary,
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                when (index) {
+                    GRID_TAB -> InstaGridIcon(color = color)
+                    REELS_TAB -> InstaReelsIcon(color = color)
+                    REPOSTS_TAB -> InstaRepostIcon(color = color)
+                    else -> InstaTaggedIcon(color = color)
+                }
                 Box(
                     Modifier
                         .width(dim.badge)
@@ -189,12 +204,18 @@ private fun InstaProfileGrid(me: InstaProfileUi) {
                     decodeSize = dim.gridTile * 2,
                     modifier = Modifier.fillMaxSize(),
                 )
-                Text(
-                    "👁 ${PersianCount.format(tile.views)}",
-                    color = colors.text,
-                    style = MaterialTheme.typography.labelSmall,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(dim.xSmall),
-                )
+                ) {
+                    InstaEyeIcon(color = colors.text, modifier = Modifier.size(dim.smallPlus))
+                    Spacer(Modifier.width(dim.xSmall))
+                    Text(
+                        PersianCount.format(tile.views),
+                        color = colors.text,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
             }
         }
     }
@@ -202,6 +223,18 @@ private fun InstaProfileGrid(me: InstaProfileUi) {
 
 /** The picked tab of the profile ([InstaProfileTabs]): the grid, first at the right. */
 private const val GRID_TAB = 0
+
+/** The reels tab of [InstaProfileTabs]. */
+private const val REELS_TAB = 1
+
+/** The reposts tab of [InstaProfileTabs]. */
+private const val REPOSTS_TAB = 2
+
+/** The tagged tab of [InstaProfileTabs]. */
+private const val TAGGED_TAB = 3
+
+/** The tabs of [InstaProfileTabs], left to right after mirroring: grid, reels, reposts, tagged. */
+private val PROFILE_TABS = listOf(GRID_TAB, REELS_TAB, REPOSTS_TAB, TAGGED_TAB)
 
 /** The grid's columns ([InstaProfileGrid]). */
 private const val GRID_COLUMNS = 3

@@ -17,7 +17,6 @@
     <string name="insta_animation">گیف</string>
     <string name="insta_audio">صدا</string>
     <string name="insta_empty_reels">هنوز ویدیویی نیست</string>
-    <string name="insta_likes">پسند</string>
     <string name="insta_edit_profile">ویرایش نمایه</string>
     <string name="insta_share_profile">اشتراک‌گذاری نمایه</string>
     <string name="insta_add_highlights">افزودن برجسته‌ها</string>
@@ -28,7 +27,7 @@
     <string name="insta_tab_search">جستجو</string>
     <string name="insta_tab_dm">پیام‌ها</string>
     <string name="insta_tab_reels">ریلز</string>
-    <string name="insta_you_prefix">شما: </string>
+    <string name="insta_you_prefix">شما:</string>
     <string name="insta_dashboard">داشبورد شما</string>
     <string name="insta_dashboard_views">بازدید در ۳۰ روز اخیر</string>
 </resources>

@@ -34,6 +34,10 @@ import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
+import dev.purrsi.gram.feature.instaview.icon.InstaCameraIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaChevronIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaPencilIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -76,7 +80,7 @@ private fun InstaInboxHeader(username: String) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("▾", color = colors.text, style = MaterialTheme.typography.titleMedium)
+        InstaChevronIcon(color = colors.text)
         Spacer(Modifier.width(dim.small))
         Text(
             username.ifBlank { "PurrsiGram" },
@@ -85,9 +89,9 @@ private fun InstaInboxHeader(username: String) {
             fontWeight = FontWeight.Bold,
         )
         Spacer(Modifier.weight(1f))
-        Text("📷", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaCameraIcon(color = colors.text)
         Spacer(Modifier.width(dim.large))
-        Text("✎", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        InstaPencilIcon(color = colors.text)
     }
 }
 
@@ -108,12 +112,7 @@ private fun InstaSearchPill() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dim.smallPlus),
     ) {
-        Box(
-            Modifier
-                .size(dim.largePlus)
-                .clip(CircleShape)
-                .background(colors.secondary.copy(alpha = ALPHA_FADED)),
-        )
+        InstaSearchIcon(color = colors.secondary, modifier = Modifier.size(dim.largePlus))
         Text(
             stringResource(R.string.insta_search),
             color = colors.secondary,
@@ -241,8 +240,8 @@ private fun InstaChatRow(
 @Composable
 private fun previewOf(chat: Chat): String {
     val content = chat.lastMessage?.content ?: return ""
-    val own = if (chat.lastMessage?.isOutgoing == true) stringResource(R.string.insta_you_prefix) else ""
-    return own +
+    val own = if (chat.lastMessage?.isOutgoing == true) stringResource(R.string.insta_you_prefix).trim() else ""
+    val body =
         when (content) {
             is MessageContent.Text -> content.text.text
             is MessageContent.Photo -> stringResource(R.string.insta_photo)
@@ -254,6 +253,7 @@ private fun previewOf(chat: Chat): String {
             is MessageContent.Audio -> stringResource(R.string.insta_audio)
             else -> stringResource(R.string.insta_document)
         }
+    return if (own.isEmpty()) body else "$own $body"
 }
 
 /** The rows' times in English, "2:04 PM" (owner decision 2026-12-19), day and month where the day is not today. */

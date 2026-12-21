@@ -33,6 +33,7 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
+import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
 
 /**
  * The InstaView search tab (docs/INSTAVIEW.md §3): the search pill over the chats, filtering them as the user
@@ -61,7 +62,7 @@ internal fun InstaSearchTab(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Start,
         ) {
-            Text("⌕", color = colors.secondary, style = MaterialTheme.typography.titleMedium)
+            InstaSearchIcon(color = colors.secondary)
             Spacer(Modifier.width(dim.smallPlus))
             SearchField(query = query, onQueryChange = { query = it }, modifier = Modifier.weight(1f))
         }
