@@ -83,12 +83,9 @@ class InstaProfileViewModel
 
 /** How often the chat's latest own post was seen, where it is recent enough to count (docs/INSTAVIEW.md §5). */
 private fun Chat.viewsInLastMonth(): Int {
-    val message = lastMessage
-    val counts =
-        message != null &&
-            message.isOutgoing &&
-            message.date >= InstaClock.nowSeconds() - VIEW_WINDOW_SECONDS
-    return if (counts) message?.interactionInfo?.viewCount ?: 0 else 0
+    val message = lastMessage ?: return 0
+    val counts = message.isOutgoing && message.date >= InstaClock.nowSeconds() - VIEW_WINDOW_SECONDS
+    return if (counts) message.interactionInfo?.viewCount ?: 0 else 0
 }
 
 /** The chat's latest own media post as a grid tile, where there is one (docs/INSTAVIEW.md §5). */
