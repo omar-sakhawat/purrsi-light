@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
+import dev.purrsi.gram.feature.instaview.InstaClock
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
@@ -42,11 +43,12 @@ fun instaGoldenPath(
 /** The shell's view-models on the fakes of [InstaFixtures], for tests that compose the shell or a single tab. */
 internal fun instaFeedVm() = InstaFeedViewModel(FakeChatRepository())
 
-internal fun instaDmVm() = InstaDmViewModel(FakeChatRepository())
+internal fun instaDmVm() = InstaDmViewModel(FakeChatRepository(), FakeUserRepository())
 
 internal fun instaReelsVm() = InstaReelsViewModel(FakeChatRepository())
 
-internal fun instaProfileVm() = InstaProfileViewModel(FakeUserRepository(), FakeChatRepository())
+internal fun instaProfileVm() =
+    InstaProfileViewModel(FakeUserRepository(), FakeUserProfileRepository(), FakeChatRepository())
 
 /** Shows [content] in the app's theme wearing the shell's palette, at [direction] (`InstaTheme`). */
 @Composable
@@ -55,6 +57,7 @@ fun InstaScreenshotTheme(
     direction: LayoutDirection = LayoutDirection.Ltr,
     content: @Composable () -> Unit,
 ) {
+    InstaClock.nowSeconds = { MESSAGE_DATE + CLOCK_OFFSET }
     PurrsiTheme(themeMode = themeMode, dynamicColor = false) {
         InstaTheme {
             CompositionLocalProvider(LocalLayoutDirection provides direction, content = content)

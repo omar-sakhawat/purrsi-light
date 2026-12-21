@@ -51,14 +51,43 @@ internal fun InstaDmTab(
     viewModel: InstaDmViewModel = hiltViewModel(),
 ) {
     val chats by viewModel.chats.collectAsStateWithLifecycle()
+    val username by viewModel.username.collectAsStateWithLifecycle()
     val colors = LocalInstaColors.current
     LazyColumn(modifier = modifier.fillMaxSize().background(colors.page)) {
+        item(key = "header") { InstaInboxHeader(username = username) }
         item(key = "search") { InstaSearchPill() }
         item(key = "tabs") { InstaInboxTabs() }
         item(key = "requests") { InstaRequestsRow() }
         items(chats, key = { it.id }) { chat ->
             InstaChatRow(chat = chat, onClick = { onOpenChat(chat.id) })
         }
+    }
+}
+
+/**
+ * The inbox's header: the account's username and its chevron at the start (right), the camera and the new-message
+ * marks at the end (left), as the owner's screenshots have them (docs/INSTAVIEW.md §3).
+ */
+@Composable
+private fun InstaInboxHeader(username: String) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("▾", color = colors.text, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.width(dim.small))
+        Text(
+            username.ifBlank { "PurrsiGram" },
+            color = colors.text,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        Spacer(Modifier.weight(1f))
+        Text("📷", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.width(dim.large))
+        Text("✎", color = colors.text, style = MaterialTheme.typography.headlineSmall)
     }
 }
 
@@ -212,17 +241,19 @@ private fun InstaChatRow(
 @Composable
 private fun previewOf(chat: Chat): String {
     val content = chat.lastMessage?.content ?: return ""
-    return when (content) {
-        is MessageContent.Text -> content.text.text
-        is MessageContent.Photo -> stringResource(R.string.insta_photo)
-        is MessageContent.Video -> stringResource(R.string.insta_video)
-        is MessageContent.Animation -> stringResource(R.string.insta_animation)
-        is MessageContent.Sticker -> stringResource(R.string.insta_sticker)
-        is MessageContent.VoiceNote -> stringResource(R.string.insta_voice)
-        is MessageContent.VideoNote -> stringResource(R.string.insta_video_note)
-        is MessageContent.Audio -> stringResource(R.string.insta_audio)
-        else -> stringResource(R.string.insta_document)
-    }
+    val own = if (chat.lastMessage?.isOutgoing == true) stringResource(R.string.insta_you_prefix) else ""
+    return own +
+        when (content) {
+            is MessageContent.Text -> content.text.text
+            is MessageContent.Photo -> stringResource(R.string.insta_photo)
+            is MessageContent.Video -> stringResource(R.string.insta_video)
+            is MessageContent.Animation -> stringResource(R.string.insta_animation)
+            is MessageContent.Sticker -> stringResource(R.string.insta_sticker)
+            is MessageContent.VoiceNote -> stringResource(R.string.insta_voice)
+            is MessageContent.VideoNote -> stringResource(R.string.insta_video_note)
+            is MessageContent.Audio -> stringResource(R.string.insta_audio)
+            else -> stringResource(R.string.insta_document)
+        }
 }
 
 /** The rows' times in English, "2:04 PM" (owner decision 2026-12-19), day and month where the day is not today. */

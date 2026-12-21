@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.instaview
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import dev.purrsi.gram.core.domain.model.Birthdate
 import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.ChatAbilities
 import dev.purrsi.gram.core.domain.model.ChatFolder
@@ -11,14 +12,28 @@ import dev.purrsi.gram.core.domain.model.ChatPosition
 import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.model.DeleteChatAction
 import dev.purrsi.gram.core.domain.model.DeleteChatOptions
+import dev.purrsi.gram.core.domain.model.FileRef
 import dev.purrsi.gram.core.domain.model.FormattedText
+import dev.purrsi.gram.core.domain.model.InteractionInfo
 import dev.purrsi.gram.core.domain.model.Message
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.MessageTopic
+import dev.purrsi.gram.core.domain.model.Photo
+import dev.purrsi.gram.core.domain.model.PhotoSize
+import dev.purrsi.gram.core.domain.model.Reaction
+import dev.purrsi.gram.core.domain.model.ReactionType
+import dev.purrsi.gram.core.domain.model.Thumbnail
+import dev.purrsi.gram.core.domain.model.ThumbnailFormat
 import dev.purrsi.gram.core.domain.model.UnreadChatCount
 import dev.purrsi.gram.core.domain.model.User
+import dev.purrsi.gram.core.domain.model.UserFullInfo
+import dev.purrsi.gram.core.domain.model.UserProfilePhotosPage
+import dev.purrsi.gram.core.domain.model.UserStatus
+import dev.purrsi.gram.core.domain.model.UserType
+import dev.purrsi.gram.core.domain.model.Video
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import dev.purrsi.gram.core.domain.repository.UserProfileRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
@@ -72,13 +87,17 @@ internal object InstaFixtures {
         id: Long = 10,
         text: String = "Hello",
         isChannelPost: Boolean = false,
+        isOutgoing: Boolean = false,
+        content: MessageContent? = null,
+        interactionInfo: InteractionInfo? = null,
+        date: Long = MESSAGE_DATE,
     ) = Message(
         id = id,
         chatId = chatId,
         sender = MessageSender.User(chatId),
-        date = 1_766_120_000L,
+        date = date,
         editDate = 0,
-        isOutgoing = false,
+        isOutgoing = isOutgoing,
         sendingState = null,
         isPinned = false,
         isChannelPost = isChannelPost,
@@ -88,12 +107,70 @@ internal object InstaFixtures {
         viaBotUserId = 0,
         replyTo = null,
         forwardInfo = null,
-        interactionInfo = null,
+        interactionInfo = interactionInfo,
         selfDestruct = null,
-        content = MessageContent.Text(text(text), linkPreview = null),
+        content = content ?: MessageContent.Text(text(text), linkPreview = null),
     )
 
-    /** The shell's demo chats: Ada typing a reply, a channel's post, a silenced group with a draft. */
+    /** A wide photo post, as the feed's cards and the profile's grid show them. */
+    fun photoContent(
+        caption: String,
+        width: Int = 1080,
+        height: Int = 660,
+    ): MessageContent =
+        MessageContent.Photo(
+            photo =
+                Photo(
+                    sizes = persistentListOf(PhotoSize("x", width, height, FileRef(id = 71, size = 4096L))),
+                    minithumbnail = null,
+                ),
+            caption = text(caption),
+            hasSpoiler = false,
+            isSecret = false,
+            showCaptionAboveMedia = false,
+        )
+
+    /** A streamable video post, as the reels and the grid show them. */
+    fun videoContent(
+        caption: String,
+        width: Int = 1080,
+        height: Int = 1920,
+    ): MessageContent =
+        MessageContent.Video(
+            video =
+                Video(
+                    duration = 30,
+                    width = width,
+                    height = height,
+                    minithumbnail = null,
+                    thumbnail = Thumbnail(ThumbnailFormat.Jpeg, width, height, FileRef(id = 72, size = 2048L)),
+                    supportsStreaming = true,
+                    file = FileRef(id = 73, size = 8192L),
+                ),
+            caption = text(caption),
+            hasSpoiler = false,
+            isSecret = false,
+            showCaptionAboveMedia = false,
+        )
+
+    /** A post's real counts: views, replies and likes, as the messenger knows them. */
+    fun counts(
+        views: Int,
+        replies: Int? = null,
+        likes: Int = 0,
+    ) = InteractionInfo(
+        viewCount = views,
+        forwardCount = 0,
+        replyCount = replies,
+        reactions =
+            if (likes > 0) {
+                persistentListOf(Reaction(ReactionType.Emoji("❤"), likes, isChosen = false))
+            } else {
+                persistentListOf()
+            },
+    )
+
+    /** The shell's demo chats: media posts for the feed, reels and grid, unread chats for the inbox's dots. */
     val chats: List<Chat>
         get() =
             listOf(
@@ -107,20 +184,104 @@ internal object InstaFixtures {
                     id = 2,
                     type = ChatType.Supergroup(supergroupId = 7, isChannel = true),
                     title = "Purrsi News",
-                    lastMessage = message(2, text = "Issue 42: transfer orbits explained", isChannelPost = true),
+                    lastMessage =
+                        message(
+                            2,
+                            isChannelPost = true,
+                            content = photoContent("Issue 42: transfer orbits explained"),
+                            interactionInfo = counts(views = 1250, replies = 48, likes = 350),
+                            date = MESSAGE_DATE - 3_600,
+                        ),
                     unreadCount = 12,
                 ),
                 chat(
                     id = 3,
                     title = "Grace Hopper",
-                    lastMessage = message(3, text = "Found the moth in relay 70"),
+                    lastMessage = message(3, text = "Found the moth in relay 70", date = MESSAGE_DATE - 90_000),
                     unreadMentionCount = 1,
                 ),
                 chat(
                     id = 4,
+                    type = ChatType.Supergroup(supergroupId = 9, isChannel = true),
                     title = "Orbital Mechanics Weekly",
-                    lastMessage = message(4, text = "Launch window opens Friday"),
+                    lastMessage =
+                        message(
+                            4,
+                            isChannelPost = true,
+                            content = videoContent("Launch window opens Friday"),
+                            interactionInfo = counts(views = 121_600, replies = 12, likes = 3_500),
+                            date = MESSAGE_DATE - 86_400,
+                        ),
                     isMuted = true,
+                ),
+                chat(
+                    id = 5,
+                    title = "فاطمه احمدی",
+                    lastMessage =
+                        message(
+                            5,
+                            text = "ممنون از شما",
+                            isOutgoing = true,
+                            content = photoContent("عکس من تو طبیعت گردی ثبت شده"),
+                            interactionInfo = counts(views = 227, likes = 21),
+                            date = MESSAGE_DATE - 259_200,
+                        ),
+                ),
+                chat(
+                    id = 6,
+                    type = ChatType.Supergroup(supergroupId = 11, isChannel = true),
+                    title = "Photo Walks",
+                    lastMessage =
+                        message(
+                            6,
+                            isChannelPost = true,
+                            isOutgoing = true,
+                            content = photoContent("Golden hour over the old city"),
+                            interactionInfo = counts(views = 194, likes = 18),
+                            date = MESSAGE_DATE - 400_000,
+                        ),
+                ),
+                chat(
+                    id = 7,
+                    type = ChatType.Supergroup(supergroupId = 13, isChannel = true),
+                    title = "Cafe Notes",
+                    lastMessage =
+                        message(
+                            7,
+                            isChannelPost = true,
+                            isOutgoing = true,
+                            content = photoContent("The usual corner table"),
+                            interactionInfo = counts(views = 251, likes = 31),
+                            date = MESSAGE_DATE - 500_000,
+                        ),
+                ),
+                chat(
+                    id = 8,
+                    type = ChatType.Supergroup(supergroupId = 17, isChannel = true),
+                    title = "Book Swap",
+                    lastMessage =
+                        message(
+                            8,
+                            isChannelPost = true,
+                            isOutgoing = true,
+                            content = photoContent("This month's shelf"),
+                            interactionInfo = counts(views = 94, likes = 9),
+                            date = MESSAGE_DATE - 600_000,
+                        ),
+                ),
+                chat(
+                    id = 9,
+                    type = ChatType.Supergroup(supergroupId = 19, isChannel = true),
+                    title = "Trail Diaries",
+                    lastMessage =
+                        message(
+                            9,
+                            isChannelPost = true,
+                            isOutgoing = true,
+                            content = videoContent("The ridge above the valley"),
+                            interactionInfo = counts(views = 424, likes = 44),
+                            date = MESSAGE_DATE - 700_000,
+                        ),
                 ),
             )
 }
@@ -196,13 +357,75 @@ internal class FakeChatRepository(
     ): Outcome<Unit> = Outcome.Success(Unit)
 }
 
-/** No signed-in user: the profile tab draws its empty state. */
+/** The signed-in user of the shell's screenshot tests: enough for the profile tab to draw their identity. */
 internal class FakeUserRepository : UserRepository {
-    override val myUserId: MutableStateFlow<Long?> = MutableStateFlow(null)
+    override val myUserId: MutableStateFlow<Long?> = MutableStateFlow(ME_ID)
 
-    override val users: Flow<ImmutableMap<Long, User>> = flowOf(persistentMapOf())
+    override val users: Flow<ImmutableMap<Long, User>> = flowOf(persistentMapOf(ME_ID to me()))
 
-    override fun user(id: Long): Flow<User?> = flowOf(null)
+    override fun user(id: Long): Flow<User?> = flowOf(if (id == ME_ID) me() else null)
 
-    override suspend fun getUser(id: Long): Outcome<User> = Outcome.Failure(DomainError.NotFound)
+    override suspend fun getUser(id: Long): Outcome<User> =
+        if (id == ME_ID) Outcome.Success(me()) else Outcome.Failure(DomainError.NotFound)
+
+    private fun me() =
+        User(
+            id = ME_ID,
+            firstName = "Omar",
+            lastName = "Noorzay",
+            usernames = persistentListOf("purrsi_gram"),
+            phoneNumber = "",
+            status = UserStatus.Empty,
+            profilePhoto = null,
+            isVerified = false,
+            isScam = false,
+            isFake = false,
+            isPremium = false,
+            isContact = false,
+            isMutualContact = false,
+            isSupport = false,
+            type = UserType.Regular,
+            haveAccess = true,
+        )
 }
+
+/** The signed-in user's full info: their bio, as the profile tab shows it. */
+internal class FakeUserProfileRepository : UserProfileRepository {
+    override fun fullInfo(userId: Long): Flow<Outcome<UserFullInfo>> =
+        flowOf(
+            Outcome.Success(
+                UserFullInfo(
+                    bio = InstaFixtures.text("علاقه مند به عکاسی و طبیعت گردی ❤"),
+                    birthdate = null,
+                    isBlocked = false,
+                    botDescription = null,
+                    groupsInCommon = 0,
+                ),
+            ),
+        )
+
+    override suspend fun setNote(
+        userId: Long,
+        note: String,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun suggestBirthdate(
+        userId: Long,
+        birthdate: Birthdate,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun profilePhotos(
+        userId: Long,
+        offset: Int,
+        limit: Int,
+    ): Outcome<UserProfilePhotosPage> = Outcome.Failure(DomainError.NotFound)
+}
+
+/** The id of [FakeUserRepository]'s signed-in user. */
+internal const val ME_ID = 1L
+
+/** The fixed clock the fixtures' message dates sit around: 2025-12-19 14:13:20 UTC. */
+internal const val MESSAGE_DATE = 1_766_120_000L
+
+/** How far past [MESSAGE_DATE] the screenshot clock sits, so relative times stay put across recordings. */
+internal const val CLOCK_OFFSET = 7_200L

@@ -140,7 +140,17 @@ private fun InstaReelRail(
         )
         Text(PersianCount.format(likes), color = colors.text, style = MaterialTheme.typography.labelSmall)
         Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Text(
+            PersianCount.format(reel.commentCount),
+            color = colors.text,
+            style = MaterialTheme.typography.labelSmall,
+        )
         Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Text(
+            PersianCount.format(reel.viewCount),
+            color = colors.text,
+            style = MaterialTheme.typography.labelSmall,
+        )
         Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
         Text("⋮", color = colors.text, style = MaterialTheme.typography.headlineSmall)
     }
@@ -161,6 +171,15 @@ private fun InstaReelInfo(
                 .fillMaxWidth(CAPTION_WIDTH_FRACTION),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Avatar(photo = reel.photo, name = reel.title, id = reel.chatId, size = dim.reelAvatar)
+            Spacer(Modifier.size(dim.smallPlus))
+            Text(
+                reel.title,
+                color = colors.text,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.size(dim.smallPlus))
             Box(
                 Modifier
                     .clip(CircleShape)
@@ -174,15 +193,6 @@ private fun InstaReelInfo(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Spacer(Modifier.size(dim.smallPlus))
-            Text(
-                reel.title,
-                color = colors.text,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.size(dim.smallPlus))
-            Avatar(photo = reel.photo, name = reel.title, id = reel.chatId, size = dim.reelAvatar)
         }
         Spacer(Modifier.height(dim.smallPlus))
         Text("♫ ${reel.title}", color = colors.text, style = MaterialTheme.typography.labelSmall)

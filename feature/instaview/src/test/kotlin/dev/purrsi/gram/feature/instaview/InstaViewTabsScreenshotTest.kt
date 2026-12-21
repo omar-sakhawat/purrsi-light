@@ -60,7 +60,7 @@ class InstaViewTabsScreenshotTest {
     fun profileLight() = capture("profileLight", ThemeMode.Light) { InstaProfileTab(viewModel = instaProfileVm()) }
 
     @Test
-    fun searchLight() = capture("searchLight", ThemeMode.Light) { InstaSearchTab() }
+    fun searchLight() = capture("searchLight", ThemeMode.Light) { InstaSearchTab(viewModel = instaDmVm()) }
 
     @OptIn(ExperimentalRoborazziApi::class)
     private fun capture(

@@ -28,4 +28,7 @@
     <string name="insta_tab_search">جستجو</string>
     <string name="insta_tab_dm">پیام‌ها</string>
     <string name="insta_tab_reels">ریلز</string>
+    <string name="insta_you_prefix">شما: </string>
+    <string name="insta_dashboard">داشبورد شما</string>
+    <string name="insta_dashboard_views">بازدید در ۳۰ روز اخیر</string>
 </resources>

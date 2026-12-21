@@ -22,6 +22,8 @@ data class InstaStoryItem(
     val chatId: Long,
     val title: String,
     val photo: ProfilePhoto?,
+    /** Whether the story is already seen (read chat): seen rings go gray, unseen rings keep the gradient. */
+    val seen: Boolean = true,
 )
 
 /** One feed post: the chat's latest post card with its counts and its media (docs/INSTAVIEW.md §4). */
@@ -38,6 +40,8 @@ data class InstaPost(
     val isVideo: Boolean,
     /** The file of the post's picture (a photo's size, a video's thumbnail); null for a plain text post. */
     val thumbFileId: Int? = null,
+    /** The picture's width/height where it is known, so the card keeps its natural shape. */
+    val photoRatio: Float? = null,
 )
 
 /**
@@ -61,8 +65,14 @@ class InstaFeedViewModel
                 .map { list ->
                     list
                         .take(12)
-                        .map { InstaStoryItem(chatId = it.id, title = it.title, photo = it.photo) }
-                        .toImmutableList()
+                        .map {
+                            InstaStoryItem(
+                                chatId = it.id,
+                                title = it.title,
+                                photo = it.photo,
+                                seen = it.unreadCount == 0,
+                            )
+                        }.toImmutableList()
                 }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
 
         /** The feed: the latest post of every channel, newest first. */
@@ -85,6 +95,22 @@ private fun Chat.toPostOrNull(): InstaPost? {
             is MessageContent.Photo -> content.caption.text
             is MessageContent.Video -> content.caption.text
             else -> ""
+        }
+    val ratio =
+        when (content) {
+            is MessageContent.Photo -> {
+                content.photo.sizes
+                    .lastOrNull()
+                    ?.let { it.width.toFloat() / it.height }
+            }
+
+            is MessageContent.Video -> {
+                content.video.thumbnail?.let { it.width.toFloat() / it.height }
+            }
+
+            else -> {
+                null
+            }
         }
     val thumb =
         when (content) {
@@ -123,5 +149,6 @@ private fun Chat.toPostOrNull(): InstaPost? {
         time = message.date,
         isVideo = content is MessageContent.Video || content is MessageContent.VideoNote,
         thumbFileId = thumb,
+        photoRatio = ratio?.takeIf { it > 0f },
     )
 }

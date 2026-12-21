@@ -1,0 +1,207 @@
+package dev.purrsi.gram.feature.instaview.profile
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import dev.purrsi.gram.core.ui.component.MediaThumb
+import dev.purrsi.gram.core.ui.theme.LocalInstaColors
+import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.PersianCount
+import dev.purrsi.gram.feature.instaview.R
+
+/**
+ * The profile's sections under its identity (docs/INSTAVIEW.md §5, from the owner's screenshots): the bio, the
+ * highlights button, the dashboard card, the two buttons and the media grid.
+ */
+@Composable
+internal fun InstaProfileSections(me: InstaProfileUi) {
+    InstaProfileBio(me.bio)
+    InstaHighlightsRow()
+    InstaProfileDashboard(views30d = me.views30d)
+    InstaProfileButtons()
+    InstaProfileTabs()
+    InstaProfileGrid(me)
+}
+
+/** The bio line, right-aligned like the screenshots (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileBio(bio: String) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    if (bio.isNotBlank()) {
+        Text(
+            bio,
+            color = colors.text,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.small),
+        )
+    }
+}
+
+/** The outlined «افزودن برجسته‌ها» button at the start (right), as the screenshots have it. */
+@Composable
+private fun InstaHighlightsRow() {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.small)) {
+        Text(
+            "＋ ${stringResource(R.string.insta_add_highlights)}",
+            color = colors.text,
+            style = MaterialTheme.typography.labelLarge,
+            modifier =
+                Modifier
+                    .border(dim.hairline, colors.ring, RoundedCornerShape(dim.medium))
+                    .padding(horizontal = dim.largePlus, vertical = dim.medium),
+        )
+    }
+}
+
+/** The dashboard card: the real views of the account's posts in the last month (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileDashboard(views30d: Int) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = dim.large, vertical = dim.small),
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(colors.elevated, RoundedCornerShape(dim.medium))
+                .padding(dim.large),
+        ) {
+            Text(
+                stringResource(R.string.insta_dashboard),
+                color = colors.text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "${PersianCount.format(views30d)} ${stringResource(R.string.insta_dashboard_views)}",
+                color = colors.secondary,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+/** The two buttons: edit and share (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileButtons() {
+    val dim = LocalInstaDim.current
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.small),
+        horizontalArrangement = Arrangement.spacedBy(dim.small),
+    ) {
+        InstaPillButton(text = stringResource(R.string.insta_edit_profile), modifier = Modifier.weight(1f))
+        InstaPillButton(text = stringResource(R.string.insta_share_profile), modifier = Modifier.weight(1f))
+    }
+}
+
+/** One of the profile's two filled buttons (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaPillButton(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Box(
+        modifier
+            .background(colors.chip, RoundedCornerShape(dim.medium))
+            .padding(vertical = dim.mediumPlus),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, color = colors.text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    }
+}
+
+/** The grid/reels/remix/tagged tabs, first at the right (docs/INSTAVIEW.md §5), the grid picked. */
+@Composable
+private fun InstaProfileTabs() {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(Modifier.fillMaxWidth().padding(vertical = dim.smallPlus)) {
+        for ((index, glyph) in listOf("▦", "▶", "↻", "⧉").withIndex()) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(
+                    glyph,
+                    color = if (index == GRID_TAB) colors.text else colors.secondary,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Box(
+                    Modifier
+                        .width(dim.badge)
+                        .height(dim.hairline)
+                        .background(if (index == GRID_TAB) colors.text else colors.page),
+                )
+            }
+        }
+    }
+}
+
+/** The media grid's tiles with their view counts at the bottom-left (docs/INSTAVIEW.md §5). */
+@Composable
+private fun InstaProfileGrid(me: InstaProfileUi) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(GRID_COLUMNS),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        items(me.tiles, key = { it.thumbFileId ?: it.views }) { tile ->
+            Box(
+                Modifier
+                    .padding(dim.tileGap)
+                    .height(dim.gridTile)
+                    .fillMaxWidth()
+                    .background(colors.chip),
+                contentAlignment = Alignment.BottomStart,
+            ) {
+                MediaThumb(
+                    fileId = tile.thumbFileId,
+                    decodeSize = dim.gridTile * 2,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                Text(
+                    "👁 ${PersianCount.format(tile.views)}",
+                    color = colors.text,
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(dim.xSmall),
+                )
+            }
+        }
+    }
+}
+
+/** The picked tab of the profile ([InstaProfileTabs]): the grid, first at the right. */
+private const val GRID_TAB = 0
+
+/** The grid's columns ([InstaProfileGrid]). */
+private const val GRID_COLUMNS = 3

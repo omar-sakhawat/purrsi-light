@@ -21,28 +21,40 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.InstaFaTime
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 
 /**
- * The InstaView home feed (docs/INSTAVIEW.md §4, from the owner's screenshots): the top bar (heart, the PurrsiGram
- * logo, new post), the stories tray with "your story" first at the right, then the post cards — double-tap to like,
- * the heart flies over the post, the counts read like the reference client's. Every post is a real channel post.
+ * The InstaView home feed (docs/INSTAVIEW.md §4, from the owner's screenshots): the top bar (heart left, the
+ * PurrsiGram logo centered, new post right), the stories tray reading right-to-left with "your story" rightmost,
+ * then the post cards — double-tap to like, the counts beside their icons like the reference client's. Every post
+ * is a real channel post.
  */
 @Composable
 internal fun InstaFeedTab(
@@ -71,7 +83,7 @@ internal fun InstaFeedTab(
     }
 }
 
-/** The feed's top bar: heart at the end (left), the logo centered, the new-post plus at the start (right). */
+/** The feed's top bar: heart at the end (left), the italic logo centered, the new-post plus at the start (right). */
 @Composable
 private fun InstaFeedTopBar() {
     val colors = LocalInstaColors.current
@@ -87,6 +99,7 @@ private fun InstaFeedTopBar() {
             color = colors.text,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
+            fontStyle = FontStyle.Italic,
         )
         Spacer(Modifier.weight(1f))
         Text("♡", color = colors.text, style = MaterialTheme.typography.headlineSmall)
@@ -94,8 +107,8 @@ private fun InstaFeedTopBar() {
 }
 
 /**
- * The stories tray: "your story" first at the right (owner decision 2026-12-21: the tray reads right-to-left), then
- * the friends' stories to its left. Tapping one opens the story.
+ * The stories tray: always right-to-left (owner decision 2026-12-21: «داستان شما» stays rightmost), then the
+ * friends' stories to its left. Tapping one opens the story.
  */
 @Composable
 private fun InstaStoriesTray(
@@ -104,71 +117,98 @@ private fun InstaStoriesTray(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    LazyRow(
-        modifier = Modifier.fillMaxWidth().padding(vertical = dim.smallPlus),
-        horizontalArrangement = Arrangement.spacedBy(dim.mediumPlus),
-    ) {
-        item(key = "mine") {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(start = dim.large),
-            ) {
-                InstaStoryRing { Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge) }
-                Text(
-                    stringResource(R.string.insta_your_story),
-                    color = colors.text,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                )
-            }
-        }
-        items(stories, key = { it.chatId }) { story ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.clickable { onOpenStory(story.chatId) },
-            ) {
-                InstaStoryRing {
-                    Avatar(
-                        photo = story.photo,
-                        name = story.title,
-                        id = story.chatId,
-                        size = dim.storyRing - dim.ringPadding - dim.ringPadding,
-                    )
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        LazyRow(
+            modifier = Modifier.fillMaxWidth().padding(vertical = dim.smallPlus),
+            horizontalArrangement = Arrangement.spacedBy(dim.mediumPlus),
+        ) {
+            item(key = "mine") {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.padding(start = dim.large),
+                ) {
+                    InstaStoryRing(seen = true, badge = true) {
+                        Text("＋", color = colors.text, style = MaterialTheme.typography.titleLarge)
+                    }
+                    StoryLabel(stringResource(R.string.insta_your_story))
                 }
-                Text(
-                    story.title,
-                    color = colors.text,
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1,
-                )
+            }
+            items(stories, key = { it.chatId }) { story ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.clickable { onOpenStory(story.chatId) },
+                ) {
+                    InstaStoryRing(seen = story.seen, badge = false) {
+                        Avatar(
+                            photo = story.photo,
+                            name = story.title,
+                            id = story.chatId,
+                            size = dim.storyRing - dim.ringPadding - dim.ringPadding,
+                        )
+                    }
+                    StoryLabel(story.title)
+                }
             }
         }
     }
+}
+
+/** The one-line, ellipsized name under a story (docs/INSTAVIEW.md §4). */
+@Composable
+private fun StoryLabel(title: String) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Text(
+        title,
+        color = colors.text,
+        style = MaterialTheme.typography.labelSmall,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.width(dim.storyRing),
+    )
 }
 
 /**
- * The story ring's frame: the ring-colored circle with the page-colored hole at its middle, where the story's own
- * picture goes. The tray draws every story through it (docs/INSTAVIEW.md §2).
+ * The story ring's frame: the reference client's gradient for an unseen story, flat gray once it is seen, and the
+ * blue plus on "your story" (docs/INSTAVIEW.md §2, from the owner's screenshots).
  */
 @Composable
-private fun InstaStoryRing(content: @Composable () -> Unit) {
+private fun InstaStoryRing(
+    seen: Boolean,
+    badge: Boolean,
+    content: @Composable () -> Unit,
+) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    Box(
-        Modifier
-            .size(dim.storyRing)
-            .clip(CircleShape)
-            .background(colors.ring)
-            .padding(dim.ringPadding)
-            .clip(CircleShape)
-            .background(colors.page),
-        contentAlignment = Alignment.Center,
-    ) {
-        content()
+    Box(Modifier.size(dim.storyRing)) {
+        Box(
+            Modifier
+                .size(dim.storyRing)
+                .clip(CircleShape)
+                .background(Brush.linearGradient(if (seen) listOf(colors.ring, colors.ring) else UNSEEN_RING))
+                .padding(dim.ringPadding)
+                .clip(CircleShape)
+                .background(colors.page),
+            contentAlignment = Alignment.Center,
+        ) {
+            content()
+        }
+        if (badge) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .size(dim.badge)
+                    .clip(CircleShape)
+                    .background(colors.blue),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("＋", color = colors.page, style = MaterialTheme.typography.labelSmall)
+            }
+        }
     }
 }
 
-/** One feed post: the header, the post's area, the actions and the counts (docs/INSTAVIEW.md §4). */
+/** One feed post: the header, the picture, the actions with their counts and the caption (docs/INSTAVIEW.md §4). */
 @Composable
 private fun InstaPostCard(
     post: InstaPost,
@@ -177,13 +217,12 @@ private fun InstaPostCard(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    val likes = post.likeCount + if (liked) 1 else 0
     Column(Modifier.fillMaxWidth().padding(bottom = dim.largePlus)) {
         InstaPostHeader(post)
         Box(
             Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .aspectRatio((post.photoRatio ?: PHOTO_RATIO_FALLBACK).coerceIn(PHOTO_RATIO_MIN, PHOTO_RATIO_MAX))
                 .background(colors.chip)
                 .pointerInput(post.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
             contentAlignment = Alignment.Center,
@@ -202,11 +241,12 @@ private fun InstaPostCard(
                 )
             }
         }
-        InstaPostActions(post, liked, likes)
+        InstaPostActions(post, liked)
+        InstaPostCaption(post)
     }
 }
 
-/** The post's header: the avatar and name at the start (the right), the menu at its end. */
+/** The post's header: the avatar and name at the start (the right), the age under the name, the menu at its end. */
 @Composable
 private fun InstaPostHeader(post: InstaPost) {
     val colors = LocalInstaColors.current
@@ -217,24 +257,32 @@ private fun InstaPostHeader(post: InstaPost) {
     ) {
         Avatar(photo = post.photo, name = post.title, id = post.chatId, size = dim.postAvatar)
         Spacer(Modifier.width(dim.smallPlus))
-        Text(
-            post.title,
-            color = colors.text,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-        )
+        Column {
+            Text(
+                post.title,
+                color = colors.text,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                InstaFaTime.relative(post.time),
+                color = colors.secondary,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.weight(1f))
         Text("⋮", color = colors.text, style = MaterialTheme.typography.titleMedium)
     }
 }
 
-/** The post's action row and counts: heart rightmost, the bookmark far left (docs/INSTAVIEW.md §4). */
+/** The post's actions with the counts beside them: heart, comments and views at the start, bookmark at the end. */
 @Composable
 private fun InstaPostActions(
     post: InstaPost,
     liked: Boolean,
-    likes: Int,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
@@ -247,28 +295,69 @@ private fun InstaPostActions(
             color = if (liked) colors.heart else colors.text,
             style = MaterialTheme.typography.headlineSmall,
         )
+        Spacer(Modifier.width(dim.small))
+        CountLabel(PersianCount.format(post.likeCount + if (liked) 1 else 0))
         Spacer(Modifier.width(dim.large))
         Text("▭", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.width(dim.small))
+        CountLabel(PersianCount.format(post.commentCount))
         Spacer(Modifier.width(dim.large))
         Text("➤", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.width(dim.small))
+        CountLabel(PersianCount.format(post.viewCount))
         Spacer(Modifier.weight(1f))
         Text("🔖", color = colors.text, style = MaterialTheme.typography.headlineSmall)
     }
-    Column(Modifier.padding(horizontal = dim.medium)) {
-        Text(
-            "${PersianCount.format(likes)} ${stringResource(R.string.insta_likes)} · " +
-                "👁 ${PersianCount.format(post.viewCount)}",
-            color = colors.text,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
-        )
-        if (post.caption.isNotBlank()) {
+}
+
+/** One count of the actions row ([InstaPostActions]), small beside its icon. */
+@Composable
+private fun CountLabel(count: String) {
+    val colors = LocalInstaColors.current
+    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge)
+}
+
+/** The post's caption: the bold username then the text, with «بیشتر» at the end (left), as the screenshots show. */
+@Composable
+private fun InstaPostCaption(post: InstaPost) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    if (post.caption.isNotBlank()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
-                post.caption,
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(post.title) }
+                    append(" " + post.caption)
+                },
                 color = colors.text,
                 style = MaterialTheme.typography.bodyMedium,
-                maxLines = 2,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
+            Spacer(Modifier.width(dim.small))
+            Text("بیشتر", color = colors.secondary, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
+
+/** The unseen story ring's gradient, the reference client's own (docs/INSTAVIEW.md §2). */
+private val UNSEEN_RING: List<Color> =
+    listOf(
+        Color(0xFFFEDA75),
+        Color(0xFFFA7E1E),
+        Color(0xFFD62976),
+        Color(0xFF962FBF),
+    )
+
+/** The post picture's fallback width/height (the owner's screenshots show wide pictures). */
+private const val PHOTO_RATIO_FALLBACK = 1.5f
+
+/** The narrowest the post picture may shrink to (the reference client caps portraits at 4:5). */
+private const val PHOTO_RATIO_MIN = 0.8f
+
+/** The widest the post picture may stretch to (the reference client caps landscapes at 1.91:1). */
+private const val PHOTO_RATIO_MAX = 1.91f

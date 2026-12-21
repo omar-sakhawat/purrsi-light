@@ -28,4 +28,7 @@
     <string name="insta_tab_search">Search</string>
     <string name="insta_tab_dm">Messages</string>
     <string name="insta_tab_reels">Reels</string>
+    <string name="insta_you_prefix">You: </string>
+    <string name="insta_dashboard">Your dashboard</string>
+    <string name="insta_dashboard_views">views in the last 30 days</string>
 </resources>
