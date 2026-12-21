@@ -9,7 +9,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -30,6 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.core.ui.transition.LocalNavAnimatedVisibilityScope
@@ -83,7 +86,7 @@ internal fun HeaderSearchPill(
     ) {
         Surface(
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            color = chipPillColor(),
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = windowMargin()),
         ) {
@@ -91,17 +94,18 @@ internal fun HeaderSearchPill(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .height(38.dp)
                         .testTag(CHAT_LIST_SEARCH_TEST_TAG)
                         .clickable { actions?.openSearch?.invoke() }
-                        .padding(
-                            horizontal = MaterialTheme.spacing.medium,
-                            vertical = MaterialTheme.spacing.medium,
-                        ),
+                        .padding(horizontal = MaterialTheme.spacing.medium),
+                // The reference look (look parity A3–A5): the magnifier at the end (the right), its hint beside it,
+                // both hugging that edge.
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Spacer(Modifier.weight(1f))
+                Text(label, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
                 Icon(painterResource(UiR.drawable.ic_search), contentDescription = null)
-                Text(label, maxLines = 1, style = MaterialTheme.typography.bodyLarge)
             }
         }
     }
