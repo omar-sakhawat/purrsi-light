@@ -11,6 +11,30 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [2.0.0] - 2026-12-21
+
+### Added
+
+- **The InstaView shell** (`docs/INSTAVIEW.md`): a toggle in the chat list's header and in Settings dresses the whole
+  app as the photo-sharing client — colored story tray (right to left, "Your story" rightmost), post grid and feed with
+  double-tap like and the heart animation, gradient story rings, reels and profile grid — with a light/dark choice in
+  Settings. The Purrsi engine runs underneath: every screen stays live, DM rows open real chats, and videos stream
+  while loading instead of downloading first (`PlaySource.Stream`).
+- The app icon is the paper plane, themed to the palette (light, dark and monochrome).
+
+### Changed
+
+- **The full-look parity round** (owner decisions 2026-12-20/21): the bottom navigation runs left to right with the
+  unread-chats badge, the story strip and navigation bar hide on scroll down and return on scroll up, surfaces rest on
+  the flat #1B1B1B dark page, folder chips wear no frames, the search lens sits at the field's right, the navigation
+  icons use the struck-through style, the archive row, muted bells, message thumbnails and the camera button take the
+  reference shapes, and row badges show the unread numbers with muted gray for silenced chats.
+
+### Fixed
+
+- The header toggle names itself for the accessibility audit, and the screenshot tests compose the chat list on a plain
+  activity (no Hilt in the button), with the golden screenshots re-recorded on a fully green run.
+
 ## [1.9.0] - 2026-12-20
 
 ### Changed
