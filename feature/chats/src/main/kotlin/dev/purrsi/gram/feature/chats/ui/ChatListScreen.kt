@@ -1,6 +1,11 @@
 package dev.purrsi.gram.feature.chats.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,11 +60,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.ScrollType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -75,6 +84,7 @@ import dev.purrsi.gram.core.ui.component.EmptyState
 import dev.purrsi.gram.core.ui.component.HideNavigationBar
 import dev.purrsi.gram.core.ui.component.LoadingIndicatorDelay
 import dev.purrsi.gram.core.ui.component.LocalNavigationBarInsets
+import dev.purrsi.gram.core.ui.component.ScrollHider
 import dev.purrsi.gram.core.ui.component.ScrollToTopOnReselect
 import dev.purrsi.gram.core.ui.component.StateCrossfade
 import dev.purrsi.gram.core.ui.component.floatingToolbarInsets
@@ -162,6 +172,24 @@ internal fun ChatListScreen(
 ) {
     val selection = state.selection
     HideNavigationBar(hidden = selection != null)
+    // Owner decision 2026-12-21: a scroll down hides the stories row and the floating navigation bar, and a scroll up
+    // brings them both back (the messaging client's list behaviour); resting at the top shows them as well.
+    val density = LocalDensity.current
+    val hider = remember(density) { ScrollHider(with(density) { ScrollHidesBarsDistance.toPx() }) }
+    HideNavigationBar(hidden = hider.hidden)
+    val storiesSlot: (@Composable (Modifier) -> Unit)? =
+        stories?.let { slot ->
+            { rowModifier: Modifier ->
+                AnimatedVisibility(
+                    visible = !hider.hidden,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                    modifier = rowModifier,
+                ) {
+                    slot(Modifier)
+                }
+            }
+        }
     val backProgress = rememberSelectionBack(enabled = selection != null) { onEvent(ChatListEvent.ClearSelection) }
     // The Chats tab's header collapses as the list scrolls and comes back at its top; the archive's bar stays.
     val scrollBehavior =
@@ -175,13 +203,16 @@ internal fun ChatListScreen(
     val topBar = state.topBar
     Box(modifier) {
         Scaffold(
-            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            modifier =
+                Modifier
+                    .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    .nestedScroll(scrollHides(hider)),
             // The sheet paints the top bar's container around itself (ContentSheet), so nothing lies under it; the
             // content keeps the color it had on that container.
             containerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             topBar = {
-                ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, stories)
+                ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot)
             },
             snackbarHost = {
                 SnackbarHost(snackbarHostState) { data ->
@@ -204,6 +235,7 @@ internal fun ChatListScreen(
                 neighbours,
                 header,
                 onEditFolder,
+                hider,
             )
         }
         SelectionToolbarHost(
@@ -239,6 +271,25 @@ private fun contentWindowInsets(
     return if (selectionMode) insets.union(floatingToolbarInsets()) else insets
 }
 
+/** The scrolled distance that flips the bars back and forth (`docs/DESIGN_SYSTEM.md` §6.1). */
+private val ScrollHidesBarsDistance = 32.dp
+
+/**
+ * Feeds the list's scrolled pixels to [hider] (owner decision 2026-12-21), so the stories row and the floating
+ * navigation bar follow the scroll; the scroll itself is never consumed.
+ */
+private fun scrollHides(hider: ScrollHider): NestedScrollConnection =
+    object : NestedScrollConnection {
+        override fun onPostScroll(
+            consumed: Offset,
+            available: Offset,
+            type: ScrollType,
+        ): Offset {
+            hider.onScroll(consumed.y)
+            return Offset.Zero
+        }
+    }
+
 /**
  * The list of the folder shown ([rememberShownList]) on its sheet, sliding to another folder's on a folder switch
  * ([folderSwitch]), with the list it slides against beside it while it moves ([FolderCompanion]: [neighbours] under a
@@ -264,11 +315,19 @@ private fun ChatListBody(
     neighbours: () -> FolderNeighbourLists,
     header: @Composable () -> Unit,
     onEditFolder: ((folderId: Int?) -> Unit)?,
+    scrollHider: ScrollHider,
 ) {
     val state = rememberShownList(uiState, listStates, folderSwitch)
     // The stories row lives in the top bar now (Telegram 12.4 look): the lists start at the first chat.
     val shownListState = listStates.of(state, folderSwitch.positions, false)
     ScrollToTopOnReselect(ChatsRoute, shownListState, enabled = state.kind == ChatListKind.Chats)
+    // The bars show again the moment the shown list rests at its top (owner decision 2026-12-21), however it got
+    // there: a reselection's jump scrolls no pixels for the nested scroll to report.
+    LaunchedEffect(shownListState) {
+        snapshotFlow {
+            shownListState.firstVisibleItemIndex == 0 && shownListState.firstVisibleItemScrollOffset == 0
+        }.collect { atTop -> if (atTop) scrollHider.show() }
+    }
     val folderLists = remember { FolderLists() }
     val showsTabs = uiState.kind == ChatListKind.Chats && uiState.folderTabs.isNotEmpty()
     val folderBar = remember { FolderBarSpace() }
