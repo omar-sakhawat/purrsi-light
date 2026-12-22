@@ -141,7 +141,6 @@ private fun SettingsRows(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    val version = rememberAppVersion()
     val accountLabel = stringResource(R.string.insta_accounts_center)
     val activityLabel = stringResource(R.string.insta_your_activity)
     val savedLabel = stringResource(R.string.insta_saved)
@@ -198,7 +197,7 @@ private fun SettingsRows(
         SettingsRow(securityLabel, onClick = { onOpenSettings(SettingsPage.ActiveSessions) })
     }
     if (shown(aboutLabel)) {
-        SettingsRow(aboutLabel, info = version)
+        SettingsRow(aboutLabel, info = rememberAppVersion())
     }
 }
 
