@@ -22,7 +22,7 @@ import dev.purrsi.gram.core.domain.repository.FileStreamRepository
  * [TdlibDataSource] — no full download stands between the tap and the first frame, as on the photo-sharing client and
  * the video site. [onEnded] fires when the video runs out; the surface frees its player when it leaves the screen.
  */
-@OptIn(markerClass = [UnstableApi::class])
+@OptIn(UnstableApi::class)
 @Composable
 fun StreamVideoPlayer(
     fileId: Int,
