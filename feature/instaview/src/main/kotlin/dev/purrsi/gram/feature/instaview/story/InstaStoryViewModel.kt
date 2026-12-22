@@ -56,7 +56,7 @@ internal class InstaStoryViewModel
         private val storyRepository: StoryRepository,
         private val messages: MessageRepository,
         private val chats: ChatRepository,
-        /** How a video story's bytes reach the player while they arrive ([dev.purrsi.gram.core.ui.media.StreamVideoPlayer]). */
+        /** How a video story's bytes reach the player while they arrive. */
         val streams: dev.purrsi.gram.core.domain.repository.FileStreamRepository,
     ) : ViewModel() {
         private val _ui = MutableStateFlow<InstaStoryUi?>(null)

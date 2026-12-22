@@ -95,24 +95,7 @@ internal fun InstaShareSheet(
                     )
                 }
             }
-            if (ui.notice != null) {
-                Text(ui.notice.orEmpty(), color = colors.heart, style = MaterialTheme.typography.labelLarge)
-            }
-            Spacer(Modifier.height(dim.medium))
-            Button(
-                onClick = { viewModel.send(post) },
-                enabled = ui.picked.isNotEmpty() && !ui.sending,
-                modifier = Modifier.fillMaxWidth().height(dim.tabBar),
-                shape = RoundedCornerShape(dim.medium),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.blue),
-            ) {
-                Text(
-                    stringResource(R.string.insta_send),
-                    color = colors.onBlue,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+            ShareFooter(ui = ui, post = post, viewModel = viewModel)
         }
     }
 }
@@ -259,6 +242,35 @@ private fun ShareHeader(
             modifier = Modifier.align(Alignment.CenterHorizontally),
         )
         Spacer(Modifier.height(dim.medium))
-        ShareSearchField(query = query, onQuery = { query = it })
+        ShareSearchField(query = query, onQuery = onQuery)
+    }
+}
+
+/** The sheet's foot: the notice line over the full-width «ارسال» button. */
+@Composable
+private fun ShareFooter(
+    ui: InstaShareUi,
+    post: InstaPost,
+    viewModel: InstaShareViewModel,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    if (ui.notice != null) {
+        Text(ui.notice.orEmpty(), color = colors.heart, style = MaterialTheme.typography.labelLarge)
+    }
+    Spacer(Modifier.height(dim.medium))
+    Button(
+        onClick = { viewModel.send(post) },
+        enabled = ui.picked.isNotEmpty() && !ui.sending,
+        modifier = Modifier.fillMaxWidth().height(dim.tabBar),
+        shape = RoundedCornerShape(dim.medium),
+        colors = ButtonDefaults.buttonColors(containerColor = colors.blue),
+    ) {
+        Text(
+            stringResource(R.string.insta_send),
+            color = colors.onBlue,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }

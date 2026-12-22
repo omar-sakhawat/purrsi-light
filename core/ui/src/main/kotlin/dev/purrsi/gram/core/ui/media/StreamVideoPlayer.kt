@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.compose.PlayerSurface
@@ -21,6 +22,7 @@ import dev.purrsi.gram.core.domain.repository.FileStreamRepository
  * [TdlibDataSource] — no full download stands between the tap and the first frame, as on the photo-sharing client and
  * the video site. [onEnded] fires when the video runs out; the surface frees its player when it leaves the screen.
  */
+@OptIn(markerClass = [UnstableApi::class])
 @Composable
 fun StreamVideoPlayer(
     fileId: Int,

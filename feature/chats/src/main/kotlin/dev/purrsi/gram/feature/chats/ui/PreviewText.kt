@@ -225,7 +225,7 @@ private class ShownPreview(
 
 /** The preview with the time stitched at its end (bidi-isolated) where the row shares its line with the time. */
 @Composable
-private fun rememberShownPreview(
+internal fun rememberShownPreview(
     preview: PreviewText,
     time: String,
     timeOnPreviewLine: Boolean,
