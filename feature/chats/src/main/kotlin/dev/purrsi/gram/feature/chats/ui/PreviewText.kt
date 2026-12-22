@@ -222,3 +222,16 @@ private class ShownPreview(
     @DrawableRes val contentIcon: Int?,
     val thumbs: ImmutableList<FileRef>,
 )
+
+/** The preview with the time stitched at its end (bidi-isolated) where the row shares its line with the time. */
+@Composable
+private fun rememberShownPreview(
+    preview: PreviewText,
+    time: String,
+    timeOnPreviewLine: Boolean,
+): PreviewText =
+    if (timeOnPreviewLine) {
+        remember(preview, time) { preview.after("\u2066" + time + "\u2069") }
+    } else {
+        preview
+    }

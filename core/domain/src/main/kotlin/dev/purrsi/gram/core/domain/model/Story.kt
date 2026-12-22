@@ -89,7 +89,7 @@ sealed interface StoryContent {
         val minithumbnail: Minithumbnail?,
         val thumbnail: Thumbnail?,
         val file: FileRef,
-        /** Whether the video is laid out to play as it downloads (td_api.tl `video.supports_streaming`). */
+        /** Whether the video plays while its bytes arrive (story videos always do). */
         val supportsStreaming: Boolean = true,
     ) : StoryContent
 
