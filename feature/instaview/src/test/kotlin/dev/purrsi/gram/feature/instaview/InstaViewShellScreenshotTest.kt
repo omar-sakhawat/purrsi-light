@@ -45,6 +45,9 @@ class InstaViewShellScreenshotTest {
                     dmViewModel = instaDmVm(),
                     reelsViewModel = instaReelsVm(),
                     profileViewModel = instaProfileVm(),
+                    actionsViewModel = instaActionsVm(),
+                    postDetailViewModel = instaPostDetailVm(),
+                    shareViewModel = instaShareVm(),
                 )
             }
         }

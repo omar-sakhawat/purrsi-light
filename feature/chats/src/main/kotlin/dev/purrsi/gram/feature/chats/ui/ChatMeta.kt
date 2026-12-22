@@ -61,7 +61,8 @@ internal fun ChatMeta(
                 val typography = MaterialTheme.typography
                 val colors = MaterialTheme.colorScheme
                 Text(
-                    text = item.time,
+                    // Isolated so an RTL row lays the clock out as the reference's "2:04 PM" (LTR digits first).
+                    text = "\u2066" + item.time + "\u2069",
                     color =
                         when {
                             !hot -> colors.onSurfaceVariant

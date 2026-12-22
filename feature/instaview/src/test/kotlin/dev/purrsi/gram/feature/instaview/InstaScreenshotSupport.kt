@@ -8,11 +8,15 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import dev.purrsi.gram.core.domain.model.ThemeMode
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
+import dev.purrsi.gram.feature.instaview.InstaActionsViewModel
 import dev.purrsi.gram.feature.instaview.InstaClock
+import dev.purrsi.gram.feature.instaview.InstaPostInteractions
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
+import dev.purrsi.gram.feature.instaview.post.InstaPostDetailViewModel
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsViewModel
+import dev.purrsi.gram.feature.instaview.share.InstaShareViewModel
 import org.junit.rules.ExternalResource
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -42,6 +46,28 @@ fun instaGoldenPath(
 
 /** The shell's view-models on the fakes of [InstaFixtures], for tests that compose the shell or a single tab. */
 internal fun instaFeedVm() = InstaFeedViewModel(FakeChatRepository())
+
+/** The button worker on the fakes, for every test that draws a working heart, save, repost or share. */
+internal fun instaActionsVm() = InstaActionsViewModel(instaInteractions())
+
+/** The post detail's worker on the demo thread of [InstaFixtures]. */
+internal fun instaPostDetailVm() =
+    InstaPostDetailViewModel(
+        FakeMessageRepository(demoThread()),
+        FakeUserRepository(demoCommentUsers()),
+        instaInteractions(),
+    )
+
+/** The share sheet's worker on the demo chats. */
+internal fun instaShareVm() = InstaShareViewModel(FakeChatRepository(), FakeMessageActionRepository())
+
+private fun instaInteractions() =
+    InstaPostInteractions(
+        FakeMessageActionRepository(),
+        FakeBookmarkRepository(),
+        FakeMessageRepository(),
+        FakeUserRepository(),
+    )
 
 internal fun instaDmVm() = InstaDmViewModel(FakeChatRepository(), FakeUserRepository())
 

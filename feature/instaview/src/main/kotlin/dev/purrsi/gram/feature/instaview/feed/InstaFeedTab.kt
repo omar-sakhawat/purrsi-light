@@ -46,15 +46,17 @@ import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.MediaThumb
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.InstaActionsViewModel
 import dev.purrsi.gram.feature.instaview.InstaFaTime
 import dev.purrsi.gram.feature.instaview.PersianCount
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaBookmarkIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaCommentIcon
-import dev.purrsi.gram.feature.instaview.icon.InstaEyeIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaHeartIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaMoreIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaRepostIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 
 /**
  * The InstaView home feed (docs/INSTAVIEW.md §4, from the owner's screenshots): the top bar (heart left, the
@@ -67,11 +69,15 @@ internal fun InstaFeedTab(
     onOpenStory: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: InstaFeedViewModel = hiltViewModel(),
+    actionsViewModel: InstaActionsViewModel = hiltViewModel(),
+    onOpenPost: (InstaPost) -> Unit = {},
+    onSharePost: (InstaPost) -> Unit = {},
 ) {
     val colors = LocalInstaColors.current
     val stories by viewModel.stories.collectAsStateWithLifecycle()
     val posts by viewModel.posts.collectAsStateWithLifecycle()
     val liked = remember { mutableStateMapOf<Long, Boolean>() }
+    val saved = remember { mutableStateMapOf<Long, Boolean>() }
     Column(modifier.fillMaxSize().background(colors.page)) {
         InstaFeedTopBar()
         LazyColumn(Modifier.weight(1f)) {
@@ -79,10 +85,37 @@ internal fun InstaFeedTab(
                 InstaStoriesTray(stories = stories, onOpenStory = onOpenStory)
             }
             items(posts, key = { it.messageId }) { post ->
+                val isLiked = liked[post.messageId] ?: false
+                val isSaved = saved[post.messageId] ?: false
                 InstaPostCard(
                     post = post,
-                    liked = liked[post.messageId] ?: false,
-                    onDoubleTap = { liked[post.messageId] = true },
+                    liked = isLiked,
+                    saved = isSaved,
+                    onDoubleTap = {
+                        if (!isLiked) {
+                            liked[post.messageId] = true
+                            actionsViewModel.toggleLike(post, liked = true) { ok ->
+                                if (!ok) {
+                                    liked[post.messageId] =
+                                        false
+                                }
+                            }
+                        }
+                    },
+                    onOpen = { onOpenPost(post) },
+                    onLike = {
+                        val now = !isLiked
+                        liked[post.messageId] = now
+                        actionsViewModel.toggleLike(post, now) { ok -> if (!ok) liked[post.messageId] = !now }
+                    },
+                    onSave = {
+                        val now = !isSaved
+                        saved[post.messageId] = now
+                        actionsViewModel.toggleSave(post, now) { ok -> if (!ok) saved[post.messageId] = !now }
+                    },
+                    onComment = { onOpenPost(post) },
+                    onRepost = { actionsViewModel.repost(post) },
+                    onSend = { onSharePost(post) },
                 )
             }
         }
@@ -219,7 +252,14 @@ private fun InstaStoryRing(
 private fun InstaPostCard(
     post: InstaPost,
     liked: Boolean,
+    saved: Boolean,
     onDoubleTap: () -> Unit,
+    onOpen: () -> Unit,
+    onLike: () -> Unit,
+    onSave: () -> Unit,
+    onComment: () -> Unit,
+    onRepost: () -> Unit,
+    onSend: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
@@ -230,7 +270,9 @@ private fun InstaPostCard(
                 .fillMaxWidth()
                 .aspectRatio((post.photoRatio ?: PHOTO_RATIO_FALLBACK).coerceIn(PHOTO_RATIO_MIN, PHOTO_RATIO_MAX))
                 .background(colors.chip)
-                .pointerInput(post.messageId) { detectTapGestures(onDoubleTap = { onDoubleTap() }) },
+                .pointerInput(
+                    post.messageId,
+                ) { detectTapGestures(onTap = { onOpen() }, onDoubleTap = { onDoubleTap() }) },
             contentAlignment = Alignment.Center,
         ) {
             MediaThumb(
@@ -242,7 +284,16 @@ private fun InstaPostCard(
                 InstaHeartIcon(color = colors.heart, filled = true, modifier = Modifier.size(dim.heartSplash))
             }
         }
-        InstaPostActions(post, liked)
+        InstaPostActions(
+            post = post,
+            liked = liked,
+            saved = saved,
+            onLike = onLike,
+            onSave = onSave,
+            onComment = onComment,
+            onRepost = onRepost,
+            onSend = onSend,
+        )
         InstaPostCaption(post)
     }
 }
@@ -281,11 +332,20 @@ private fun InstaPostHeader(post: InstaPost) {
     }
 }
 
-/** The post's actions with the counts beside them: heart, comments and views at the start, bookmark at the end. */
+/**
+ * The post's actions like the reference screenshot: heart, comments, repost (forwards) and share at the start
+ * heart, comments and share with their counts beside them (share = forwards), the repost count-less, bookmark at the end.
+ */
 @Composable
 private fun InstaPostActions(
     post: InstaPost,
     liked: Boolean,
+    saved: Boolean,
+    onLike: () -> Unit,
+    onSave: () -> Unit,
+    onComment: () -> Unit,
+    onRepost: () -> Unit,
+    onSend: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
@@ -293,27 +353,44 @@ private fun InstaPostActions(
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium, vertical = dim.smallPlus),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
-        Spacer(Modifier.width(dim.small))
-        CountLabel(PersianCount.format(post.likeCount + if (liked) 1 else 0))
+        Row(Modifier.clickable(onClick = onLike), verticalAlignment = Alignment.CenterVertically) {
+            InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
+            CountLabel(post.likeCount + if (liked) 1 else 0)
+        }
         Spacer(Modifier.width(dim.large))
-        InstaCommentIcon(color = colors.text)
-        Spacer(Modifier.width(dim.small))
-        CountLabel(PersianCount.format(post.commentCount))
+        Row(Modifier.clickable(onClick = onComment), verticalAlignment = Alignment.CenterVertically) {
+            InstaCommentIcon(color = colors.text)
+            CountLabel(post.commentCount)
+        }
         Spacer(Modifier.width(dim.large))
-        InstaEyeIcon(color = colors.text)
-        Spacer(Modifier.width(dim.small))
-        CountLabel(PersianCount.format(post.viewCount))
+        Row(Modifier.clickable(onClick = onRepost), verticalAlignment = Alignment.CenterVertically) {
+            InstaRepostIcon(color = colors.text)
+        }
+        Spacer(Modifier.width(dim.large))
+        Row(Modifier.clickable(onClick = onSend), verticalAlignment = Alignment.CenterVertically) {
+            InstaShareIcon(color = colors.text)
+            CountLabel(post.forwardCount)
+        }
         Spacer(Modifier.weight(1f))
-        InstaBookmarkIcon(color = colors.text, filled = false)
+        Row(Modifier.clickable(onClick = onSave), verticalAlignment = Alignment.CenterVertically) {
+            InstaBookmarkIcon(color = colors.text, filled = saved)
+        }
     }
 }
 
-/** One count of the actions row ([InstaPostActions]), small beside its icon. */
+/** One count of the actions row ([InstaPostActions]), small beside its icon; hidden when zero (no stray «۰»). */
 @Composable
-private fun CountLabel(count: String) {
+private fun CountLabel(count: Int) {
+    if (count <= 0) return
     val colors = LocalInstaColors.current
-    Text(count, color = colors.text, style = MaterialTheme.typography.labelLarge)
+    val dim = LocalInstaDim.current
+    Spacer(Modifier.width(dim.small))
+    Text(
+        PersianCount.format(count),
+        color = colors.text,
+        style = MaterialTheme.typography.labelLarge,
+        maxLines = 1,
+    )
 }
 
 /** The post's caption: the bold username then the text, with «بیشتر» at the end (left), as the screenshots show. */
@@ -340,6 +417,14 @@ private fun InstaPostCaption(post: InstaPost) {
             Spacer(Modifier.width(dim.small))
             Text("بیشتر", color = colors.secondary, style = MaterialTheme.typography.bodyMedium)
         }
+    }
+    if (post.viewCount > 0) {
+        Text(
+            PersianCount.format(post.viewCount) + " " + stringResource(R.string.insta_views),
+            color = colors.secondary,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = dim.medium),
+        )
     }
 }
 

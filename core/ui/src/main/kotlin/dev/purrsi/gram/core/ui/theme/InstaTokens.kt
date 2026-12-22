@@ -30,6 +30,10 @@ data class InstaColors(
     /** The unseen story ring's gradient (the reference client's warm-to-violet stops). */
     val ringGradient: List<Color>,
     val divider: Color,
+    /** The dim layer over the page where a sheet is open. */
+    val scrim: Color,
+    /** The label color on the blue buttons and checks. */
+    val onBlue: Color,
 )
 
 /** The dark palette, from the owner's screenshots: `#000000` pages, `#A8A8A8` secondary text. */
@@ -44,6 +48,8 @@ val InstaDarkColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFF4A4A4A),
         divider = Color(0xFF262626),
+        scrim = Color(0xB3000000),
+        onBlue = Color(0xFFFFFFFF),
         ringGradient =
             listOf(
                 Color(0xFFFEDA75),
@@ -65,6 +71,8 @@ val InstaLightColors =
         heart = Color(0xFFFF3040),
         ring = Color(0xFFDBDBDB),
         divider = Color(0xFFDBDBDB),
+        scrim = Color(0xB3000000),
+        onBlue = Color(0xFFFFFFFF),
         ringGradient =
             listOf(
                 Color(0xFFFEDA75),

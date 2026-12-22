@@ -14,14 +14,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.ui.component.Avatar
@@ -32,6 +35,7 @@ import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.icon.InstaAddIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaChevronIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaMenuIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaThreadsIcon
 
 /**
  * The InstaView profile tab (docs/INSTAVIEW.md §5, from the owner's screenshots): the top bar, the avatar with its
@@ -67,16 +71,19 @@ private fun InstaProfileTopBar(username: String) {
         InstaAddIcon(color = colors.text)
         Spacer(Modifier.weight(1f))
         Row(verticalAlignment = Alignment.CenterVertically) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Text(
+                    username.removePrefix("@").ifBlank { "purrsi" },
+                    color = colors.text,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Spacer(Modifier.width(dim.xSmall))
             InstaChevronIcon(color = colors.text)
-            Text(
-                username.ifBlank { "purrsi" },
-                color = colors.text,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-            )
+            Spacer(Modifier.width(dim.xSmall))
             Box(
                 Modifier
-                    .padding(end = dim.xSmall)
                     .size(dim.xSmall)
                     .clip(CircleShape)
                     .background(colors.heart),
@@ -84,7 +91,7 @@ private fun InstaProfileTopBar(username: String) {
         }
         Spacer(Modifier.weight(1f))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("◎", color = colors.text, style = MaterialTheme.typography.headlineSmall)
+            InstaThreadsIcon(color = colors.text)
             Spacer(Modifier.width(dim.small))
             InstaMenuIcon(color = colors.text)
         }

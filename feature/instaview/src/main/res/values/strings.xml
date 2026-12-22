@@ -30,4 +30,14 @@
     <string name="insta_you_prefix">You:</string>
     <string name="insta_dashboard">Your dashboard</string>
     <string name="insta_dashboard_views">views in the last 30 days</string>
+    <string name="insta_views">views</string>
+    <string name="insta_post">Post</string>
+    <string name="insta_comments">Comments</string>
+    <string name="insta_top_comments">Top comments</string>
+    <string name="insta_newest">Newest</string>
+    <string name="insta_reply">Reply</string>
+    <string name="insta_comment_placeholder">Add a comment...</string>
+    <string name="insta_more">More</string>
+    <string name="insta_send_to">Send to...</string>
+    <string name="insta_send">Send</string>
 </resources>

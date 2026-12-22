@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.feature.instaview.captionText
 import dev.purrsi.gram.feature.instaview.photoRatio
+import dev.purrsi.gram.feature.instaview.stripAutoSignature
 import dev.purrsi.gram.feature.instaview.thumbFileId
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -38,6 +39,7 @@ data class InstaPost(
     val caption: String,
     val likeCount: Int,
     val commentCount: Int,
+    val forwardCount: Int,
     val viewCount: Int,
     val time: Long,
     val isVideo: Boolean,
@@ -45,6 +47,8 @@ data class InstaPost(
     val thumbFileId: Int? = null,
     /** The picture's width/height where it is known, so the card keeps its natural shape. */
     val photoRatio: Float? = null,
+    /** The saves of the post where the messenger reports them; it reports none, so this stays zero. */
+    val saveCount: Int = 0,
 )
 
 /**
@@ -98,9 +102,10 @@ private fun Chat.toPostOrNull(): InstaPost? {
         messageId = message.id,
         title = title,
         photo = photo,
-        caption = content.captionText(),
+        caption = if (message.isOutgoing) content.captionText().stripAutoSignature() else content.captionText(),
         likeCount = message.interactionInfo?.reactions?.sumOf { it.totalCount } ?: 0,
         commentCount = message.interactionInfo?.replyCount ?: 0,
+        forwardCount = message.interactionInfo?.forwardCount ?: 0,
         viewCount = message.interactionInfo?.viewCount ?: 0,
         time = message.date,
         isVideo = content is MessageContent.Video || content is MessageContent.VideoNote,

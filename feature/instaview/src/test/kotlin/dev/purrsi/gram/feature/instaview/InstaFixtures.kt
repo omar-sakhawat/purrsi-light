@@ -2,27 +2,39 @@ package dev.purrsi.gram.feature.instaview
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import dev.purrsi.gram.core.domain.model.AvailableReactions
 import dev.purrsi.gram.core.domain.model.Birthdate
+import dev.purrsi.gram.core.domain.model.Bookmark
+import dev.purrsi.gram.core.domain.model.BookmarkTag
 import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.ChatAbilities
 import dev.purrsi.gram.core.domain.model.ChatFolder
+import dev.purrsi.gram.core.domain.model.ChatHistory
 import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.model.ChatPermissions
 import dev.purrsi.gram.core.domain.model.ChatPosition
+import dev.purrsi.gram.core.domain.model.ChatReportResult
 import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.model.DeleteChatAction
 import dev.purrsi.gram.core.domain.model.DeleteChatOptions
 import dev.purrsi.gram.core.domain.model.FileRef
 import dev.purrsi.gram.core.domain.model.FormattedText
+import dev.purrsi.gram.core.domain.model.ForwardOptions
 import dev.purrsi.gram.core.domain.model.InteractionInfo
 import dev.purrsi.gram.core.domain.model.Message
 import dev.purrsi.gram.core.domain.model.MessageContent
+import dev.purrsi.gram.core.domain.model.MessageLink
+import dev.purrsi.gram.core.domain.model.MessageProperties
 import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.model.Photo
 import dev.purrsi.gram.core.domain.model.PhotoSize
 import dev.purrsi.gram.core.domain.model.Reaction
 import dev.purrsi.gram.core.domain.model.ReactionType
+import dev.purrsi.gram.core.domain.model.ReplyTarget
+import dev.purrsi.gram.core.domain.model.ReportOptionId
+import dev.purrsi.gram.core.domain.model.SendOptions
+import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.model.Thumbnail
 import dev.purrsi.gram.core.domain.model.ThumbnailFormat
 import dev.purrsi.gram.core.domain.model.UnreadChatCount
@@ -32,15 +44,20 @@ import dev.purrsi.gram.core.domain.model.UserProfilePhotosPage
 import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.model.Video
+import dev.purrsi.gram.core.domain.repository.BookmarkRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import dev.purrsi.gram.core.domain.repository.MessageActionRepository
+import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.repository.UserProfileRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
+import dev.purrsi.gram.feature.instaview.feed.InstaPost
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
+import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -360,15 +377,19 @@ internal class FakeChatRepository(
 }
 
 /** The signed-in user of the shell's screenshot tests: enough for the profile tab to draw their identity. */
-internal class FakeUserRepository : UserRepository {
+internal class FakeUserRepository(
+    private val extra: Map<Long, User> = emptyMap(),
+) : UserRepository {
     override val myUserId: MutableStateFlow<Long?> = MutableStateFlow(ME_ID)
 
-    override val users: Flow<ImmutableMap<Long, User>> = flowOf(persistentMapOf(ME_ID to me()))
+    override val users: Flow<ImmutableMap<Long, User>> = flowOf((extra + (ME_ID to me())).toPersistentMap())
 
-    override fun user(id: Long): Flow<User?> = flowOf(if (id == ME_ID) me() else null)
+    override fun user(id: Long): Flow<User?> = flowOf(knownUser(id))
 
     override suspend fun getUser(id: Long): Outcome<User> =
-        if (id == ME_ID) Outcome.Success(me()) else Outcome.Failure(DomainError.NotFound)
+        knownUser(id)?.let { Outcome.Success(it) } ?: Outcome.Failure(DomainError.NotFound)
+
+    override fun knownUser(id: Long): User? = extra[id] ?: if (id == ME_ID) me() else null
 
     private fun me() =
         User(
@@ -431,3 +452,283 @@ internal const val MESSAGE_DATE = 1_766_120_000L
 
 /** How far past [MESSAGE_DATE] the screenshot clock sits, so relative times stay put across recordings. */
 internal const val CLOCK_OFFSET = 7_200L
+
+/** A comment author of the post detail's thread, as their row draws them. */
+internal fun fixtureUser(
+    id: Long,
+    first: String,
+    last: String,
+): User =
+    User(
+        id = id,
+        firstName = first,
+        lastName = last,
+        usernames = persistentListOf(),
+        phoneNumber = "",
+        status = UserStatus.Empty,
+        profilePhoto = null,
+        isVerified = false,
+        isScam = false,
+        isFake = false,
+        isPremium = false,
+        isContact = false,
+        isMutualContact = false,
+        isSupport = false,
+        type = UserType.Regular,
+        haveAccess = true,
+    )
+
+/** The demo post of the post detail page and the share sheet: the approved mock's card. */
+internal fun demoPost(): InstaPost =
+    InstaPost(
+        chatId = DEMO_CHAT_ID,
+        messageId = DEMO_POST_ID,
+        title = "کافهٔ ریحان",
+        photo = null,
+        caption = "حس خوب یعنی یک فنجون چای در سکوت",
+        likeCount = 1_240,
+        commentCount = 3,
+        forwardCount = 8,
+        viewCount = 12_000,
+        time = MESSAGE_DATE - 3_600,
+        isVideo = false,
+        thumbFileId = 71,
+        photoRatio = 1080f / 660f,
+        saveCount = 5,
+    )
+
+/** The demo post's comment authors. */
+internal fun demoCommentUsers(): Map<Long, User> =
+    mapOf(
+        11L to fixtureUser(11, "سارا", "محمدی"),
+        12L to fixtureUser(12, "Ali", "Ahmadi"),
+        13L to fixtureUser(13, "نگار", ""),
+    )
+
+/** The demo post's comment thread (the newest first), as the messenger serves it. */
+internal fun demoThread(): ChatHistory =
+    ChatHistory(
+        messages =
+            persistentListOf(
+                InstaFixtures
+                    .message(DEMO_CHAT_ID, id = 303, text = "ترکیب رنگا محشره", date = MESSAGE_DATE - 600)
+                    .copy(sender = MessageSender.User(13), interactionInfo = demoReactions(5)),
+                InstaFixtures
+                    .message(DEMO_CHAT_ID, id = 302, text = "عاشق این حسم", date = MESSAGE_DATE - 1_800)
+                    .copy(sender = MessageSender.User(12), interactionInfo = demoReactions(0)),
+                InstaFixtures
+                    .message(DEMO_CHAT_ID, id = 301, text = "خیلی قشنگه! کجای هرات این؟", date = MESSAGE_DATE - 3_600)
+                    .copy(sender = MessageSender.User(11), interactionInfo = demoReactions(12)),
+            ),
+        reachedStart = true,
+    )
+
+/** A comment's hearts: [count] of them, none of them the account's own. */
+private fun demoReactions(count: Int) =
+    InteractionInfo(
+        viewCount = 0,
+        forwardCount = 0,
+        replyCount = null,
+        reactions =
+            if (count >
+                0
+            ) {
+                persistentListOf(Reaction(ReactionType.Emoji("❤"), count, isChosen = false))
+            } else {
+                persistentListOf()
+            },
+        canGetAddedReactions = false,
+    )
+
+/** The chat and message of the demo post. */
+internal const val DEMO_CHAT_ID = 3L
+
+internal const val DEMO_POST_ID = 300L
+
+/**
+ * The message work as the screenshot tests fake it: every action answers successfully and the history is the one
+ * the test hands in (empty by default).
+ */
+@Suppress("TooManyFunctions") // One function per MessageRepository member; the interface has many.
+internal class FakeMessageRepository(
+    private val history: ChatHistory = ChatHistory(persistentListOf(), reachedStart = true),
+) : MessageRepository {
+    override fun history(
+        chatId: Long,
+        topic: MessageTopic?,
+    ): Flow<ChatHistory> = flowOf(history)
+
+    override suspend fun loadOlder(
+        chatId: Long,
+        topic: MessageTopic?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun loadNewer(
+        chatId: Long,
+        topic: MessageTopic?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun loadAround(
+        chatId: Long,
+        messageId: Long,
+        topic: MessageTopic?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun loadNewest(
+        chatId: Long,
+        topic: MessageTopic?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun prefetchOpening(chatId: Long): Outcome<Unit> = Outcome.Success(Unit)
+
+    override fun holdsHistory(
+        chatId: Long,
+        topic: MessageTopic?,
+    ): Boolean = true
+
+    override suspend fun repliedMessage(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<Message> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun message(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<Message> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun loadFullRichMessage(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override fun trimMemory() = Unit
+
+    override suspend fun sendText(
+        chatId: Long,
+        text: FormattedText,
+        options: SendOptions,
+        replyTo: ReplyTarget?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun setDraft(
+        chatId: Long,
+        text: FormattedText,
+        replyTo: ReplyTarget?,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+}
+
+/** The message actions as the screenshot tests fake them: every action succeeds. */
+@Suppress("TooManyFunctions") // One function per MessageActionRepository member; the interface has many.
+internal class FakeMessageActionRepository : MessageActionRepository {
+    override suspend fun properties(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<MessageProperties> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun availableReactions(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<AvailableReactions> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun customEmojiStickers(customEmojiIds: List<Long>): Outcome<ImmutableMap<Long, Sticker>> =
+        Outcome.Success(persistentMapOf())
+
+    override suspend fun addReaction(
+        chatId: Long,
+        messageId: Long,
+        reaction: ReactionType,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun removeReaction(
+        chatId: Long,
+        messageId: Long,
+        reaction: ReactionType,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun editText(
+        chatId: Long,
+        messageId: Long,
+        text: FormattedText,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun editCaption(
+        chatId: Long,
+        messageId: Long,
+        caption: FormattedText,
+        showCaptionAboveMedia: Boolean,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun delete(
+        chatId: Long,
+        messageIds: List<Long>,
+        forEveryone: Boolean,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun pin(
+        chatId: Long,
+        messageId: Long,
+        onlyForSelf: Boolean,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun unpin(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun resend(
+        chatId: Long,
+        messageIds: List<Long>,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun forward(
+        fromChatId: Long,
+        messageIds: List<Long>,
+        toChatId: Long,
+        comment: FormattedText?,
+        options: ForwardOptions,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun report(
+        chatId: Long,
+        messageIds: List<Long>,
+        option: ReportOptionId,
+        text: String,
+    ): Outcome<ChatReportResult> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun messageLink(
+        chatId: Long,
+        messageId: Long,
+        forAlbum: Boolean,
+        inThread: Boolean,
+    ): Outcome<MessageLink> = Outcome.Failure(DomainError.NotFound)
+}
+
+/** The bookmarks as the screenshot tests fake them: nothing is saved, every save succeeds. */
+internal class FakeBookmarkRepository : BookmarkRepository {
+    override val bookmarks: Flow<ImmutableList<Bookmark>> = flowOf(persistentListOf())
+
+    override val tags: Flow<ImmutableList<BookmarkTag>> = flowOf(persistentListOf())
+
+    override fun bookmark(
+        chatId: Long,
+        messageId: Long,
+    ): Flow<Bookmark?> = flowOf(null)
+
+    override suspend fun save(bookmark: Bookmark): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun remove(
+        chatId: Long,
+        messageId: Long,
+    ): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun addTag(
+        name: String,
+        color: Int,
+    ): Outcome<BookmarkTag> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun updateTag(tag: BookmarkTag): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun removeTag(id: Long): Outcome<Unit> = Outcome.Success(Unit)
+
+    override suspend fun reorderTags(ids: List<Long>): Outcome<Unit> = Outcome.Success(Unit)
+}

@@ -37,6 +37,17 @@ class InstaDmViewModel
                 .chatList(ChatListType.Main)
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
 
+        /** The account's own user id, to name the rows that are with the account itself (docs/INSTAVIEW.md §3). */
+        val myUserId: StateFlow<Long?> =
+            users.myUserId.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+        /** The account's own first name for its rows (owner decision 2026-12-21: the first name only). */
+        val selfName: StateFlow<String> =
+            users.myUserId
+                .flatMapLatest { id -> if (id == null) flowOf(null) else users.user(id) }
+                .map { user: User? -> user?.firstName ?: "" }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
         /** The account's own handle for the inbox header (docs/INSTAVIEW.md §3). */
         val username: StateFlow<String> =
             users.myUserId

@@ -34,6 +34,7 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
+import dev.purrsi.gram.feature.instaview.instaRowTitle
 
 /**
  * The InstaView search tab (docs/INSTAVIEW.md §3): the search pill over the chats, filtering them as the user
@@ -47,6 +48,8 @@ internal fun InstaSearchTab(
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     val chats by viewModel.chats.collectAsStateWithLifecycle()
+    val myUserId by viewModel.myUserId.collectAsStateWithLifecycle()
+    val selfName by viewModel.selfName.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     val found = chats.filter { query.isBlank() || it.title.contains(query, ignoreCase = true) }
     Column(modifier.fillMaxSize().background(colors.page)) {
@@ -72,10 +75,15 @@ internal fun InstaSearchTab(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.smallPlus),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = dim.postAvatar)
+                    Avatar(
+                        photo = chat.photo,
+                        name = chat.instaRowTitle(myUserId, selfName),
+                        id = chat.id,
+                        size = dim.postAvatar,
+                    )
                     Spacer(Modifier.width(dim.medium))
                     Text(
-                        chat.title,
+                        chat.instaRowTitle(myUserId, selfName),
                         color = colors.text,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,

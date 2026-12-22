@@ -38,6 +38,8 @@ import dev.purrsi.gram.feature.instaview.icon.InstaCameraIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaChevronIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaPencilIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
+import dev.purrsi.gram.feature.instaview.instaRowTitle
+import dev.purrsi.gram.feature.instaview.stripAutoSignature
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -55,6 +57,8 @@ internal fun InstaDmTab(
     viewModel: InstaDmViewModel = hiltViewModel(),
 ) {
     val chats by viewModel.chats.collectAsStateWithLifecycle()
+    val myUserId by viewModel.myUserId.collectAsStateWithLifecycle()
+    val selfName by viewModel.selfName.collectAsStateWithLifecycle()
     val username by viewModel.username.collectAsStateWithLifecycle()
     val colors = LocalInstaColors.current
     LazyColumn(modifier = modifier.fillMaxSize().background(colors.page)) {
@@ -63,7 +67,7 @@ internal fun InstaDmTab(
         item(key = "tabs") { InstaInboxTabs() }
         item(key = "requests") { InstaRequestsRow() }
         items(chats, key = { it.id }) { chat ->
-            InstaChatRow(chat = chat, onClick = { onOpenChat(chat.id) })
+            InstaChatRow(chat = chat, myUserId = myUserId, selfName = selfName, onClick = { onOpenChat(chat.id) })
         }
     }
 }
@@ -189,6 +193,8 @@ private fun InstaRequestsRow() {
 @Composable
 private fun InstaChatRow(
     chat: Chat,
+    myUserId: Long?,
+    selfName: String,
     onClick: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
@@ -201,11 +207,11 @@ private fun InstaChatRow(
                 .padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(photo = chat.photo, name = chat.title, id = chat.id, size = dim.rowAvatar)
+        Avatar(photo = chat.photo, name = chat.instaRowTitle(myUserId, selfName), id = chat.id, size = dim.rowAvatar)
         Spacer(Modifier.width(dim.mediumPlus))
         Column(Modifier.weight(1f)) {
             Text(
-                chat.title,
+                chat.instaRowTitle(myUserId, selfName),
                 color = colors.text,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -224,7 +230,7 @@ private fun InstaChatRow(
         Spacer(Modifier.width(dim.smallPlus))
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                chat.lastMessage?.let { InstaTime.format(it.date) } ?: "",
+                chat.lastMessage?.let { "\u2066" + InstaTime.format(it.date) + "\u2069" } ?: "",
                 color = colors.secondary,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -240,10 +246,11 @@ private fun InstaChatRow(
 @Composable
 private fun previewOf(chat: Chat): String {
     val content = chat.lastMessage?.content ?: return ""
-    val own = if (chat.lastMessage?.isOutgoing == true) stringResource(R.string.insta_you_prefix).trim() else ""
+    val signed = chat.lastMessage?.isOutgoing == true
+    val own = if (signed) stringResource(R.string.insta_you_prefix).trim() else ""
     val body =
         when (content) {
-            is MessageContent.Text -> content.text.text
+            is MessageContent.Text -> if (signed) content.text.text.stripAutoSignature() else content.text.text
             is MessageContent.Photo -> stringResource(R.string.insta_photo)
             is MessageContent.Video -> stringResource(R.string.insta_video)
             is MessageContent.Animation -> stringResource(R.string.insta_animation)
@@ -253,7 +260,7 @@ private fun previewOf(chat: Chat): String {
             is MessageContent.Audio -> stringResource(R.string.insta_audio)
             else -> stringResource(R.string.insta_document)
         }
-    return if (own.isEmpty()) body else "$own $body"
+    return listOf(own, body).filter { it.isNotBlank() }.joinToString(" ")
 }
 
 /** The rows' times in English, "2:04 PM" (owner decision 2026-12-19), day and month where the day is not today. */

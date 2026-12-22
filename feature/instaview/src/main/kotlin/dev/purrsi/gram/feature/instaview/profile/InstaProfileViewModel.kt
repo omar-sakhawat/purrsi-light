@@ -68,7 +68,7 @@ class InstaProfileViewModel
                 chats.chatList(ChatListType.Main),
             ) { user: User?, info, all, chatList: ImmutableList<Chat> ->
                 InstaProfileUi(
-                    name = listOfNotNull(user?.firstName, user?.lastName).joinToString(" "),
+                    name = user?.firstName.orEmpty(),
                     username = "@" + (user?.usernames?.firstOrNull() ?: ""),
                     bio = (info as? Outcome.Success<UserFullInfo>)?.value?.bio?.text ?: "",
                     photo = user?.profilePhoto,

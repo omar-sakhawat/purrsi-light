@@ -72,6 +72,7 @@ private fun dev.purrsi.gram.core.domain.model.Chat.toReelOrNull(): InstaPost? {
             caption = "",
             likeCount = message.interactionInfo?.reactions?.sumOf { it.totalCount } ?: 0,
             commentCount = message.interactionInfo?.replyCount ?: 0,
+            forwardCount = message.interactionInfo?.forwardCount ?: 0,
             viewCount = message.interactionInfo?.viewCount ?: 0,
             time = message.date,
             isVideo = true,

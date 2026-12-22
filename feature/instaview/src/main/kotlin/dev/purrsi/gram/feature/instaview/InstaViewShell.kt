@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.instaview
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +14,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -28,19 +31,25 @@ import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
+import dev.purrsi.gram.feature.instaview.InstaActionsViewModel
 import dev.purrsi.gram.feature.instaview.dm.InstaDmTab
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedTab
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
+import dev.purrsi.gram.feature.instaview.feed.InstaPost
 import dev.purrsi.gram.feature.instaview.icon.InstaHomeIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaReelsIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
+import dev.purrsi.gram.feature.instaview.post.InstaPostDetailScreen
+import dev.purrsi.gram.feature.instaview.post.InstaPostDetailViewModel
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileTab
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsTab
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsViewModel
 import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
+import dev.purrsi.gram.feature.instaview.share.InstaShareSheet
+import dev.purrsi.gram.feature.instaview.share.InstaShareViewModel
 
 /**
  * The InstaView shell (owner decision 2026-12-21, `docs/INSTAVIEW.md`): the whole UI dressed as the photo-sharing
@@ -57,22 +66,70 @@ fun InstaViewShell(
     dmViewModel: InstaDmViewModel = hiltViewModel(),
     reelsViewModel: InstaReelsViewModel = hiltViewModel(),
     profileViewModel: InstaProfileViewModel = hiltViewModel(),
+    actionsViewModel: InstaActionsViewModel = hiltViewModel(),
+    postDetailViewModel: InstaPostDetailViewModel = hiltViewModel(),
+    shareViewModel: InstaShareViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
     var tab by rememberSaveable { mutableStateOf(InstaTab.Home) }
+    val detailPosts = remember { mutableStateListOf<InstaPost>() }
+    var sharePost by remember { mutableStateOf<InstaPost?>(null) }
+    BackHandler(enabled = sharePost != null || detailPosts.isNotEmpty()) {
+        if (sharePost != null) sharePost = null else detailPosts.removeLastOrNull()
+    }
     Box(modifier.fillMaxSize().background(colors.page)) {
         when (tab) {
-            InstaTab.Home -> InstaFeedTab(onOpenStory = onOpenStory, viewModel = feedViewModel)
-            InstaTab.Search -> InstaSearchTab()
-            InstaTab.Dm -> InstaDmTab(onOpenChat = onOpenChat, viewModel = dmViewModel)
-            InstaTab.Reels -> InstaReelsTab(onOpenMedia = onOpenMedia, viewModel = reelsViewModel)
-            InstaTab.Profile -> InstaProfileTab(viewModel = profileViewModel)
+            InstaTab.Home -> {
+                InstaFeedTab(
+                    onOpenStory = onOpenStory,
+                    viewModel = feedViewModel,
+                    actionsViewModel = actionsViewModel,
+                    onOpenPost = { detailPosts.add(it) },
+                    onSharePost = { sharePost = it },
+                )
+            }
+
+            InstaTab.Search -> {
+                InstaSearchTab()
+            }
+
+            InstaTab.Dm -> {
+                InstaDmTab(onOpenChat = onOpenChat, viewModel = dmViewModel)
+            }
+
+            InstaTab.Reels -> {
+                InstaReelsTab(
+                    onOpenMedia = onOpenMedia,
+                    viewModel = reelsViewModel,
+                    actionsViewModel = actionsViewModel,
+                    onOpenComments = { detailPosts.add(it) },
+                    onSharePost = { sharePost = it },
+                )
+            }
+
+            InstaTab.Profile -> {
+                InstaProfileTab(viewModel = profileViewModel)
+            }
         }
         InstaBottomNav(
             selected = tab,
             onSelect = { tab = it },
             modifier = Modifier.align(Alignment.BottomCenter),
         )
+        detailPosts.lastOrNull()?.let { post ->
+            InstaPostDetailScreen(
+                post = post,
+                onBack = { detailPosts.removeLastOrNull() },
+                viewModel = postDetailViewModel,
+            )
+        }
+        sharePost?.let { post ->
+            InstaShareSheet(
+                post = post,
+                onDismiss = { sharePost = null },
+                viewModel = shareViewModel,
+            )
+        }
     }
 }
 

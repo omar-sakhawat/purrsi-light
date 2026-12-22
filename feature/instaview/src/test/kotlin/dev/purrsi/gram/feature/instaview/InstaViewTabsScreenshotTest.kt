@@ -33,15 +33,20 @@ class InstaViewTabsScreenshotTest {
 
     @Test
     fun feedLight() =
-        capture("feedLight", ThemeMode.Light) { InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm()) }
+        capture("feedLight", ThemeMode.Light) {
+            InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm(), actionsViewModel = instaActionsVm())
+        }
 
     @Test
-    fun feedDark() = capture("feedDark", ThemeMode.Dark) { InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm()) }
+    fun feedDark() =
+        capture("feedDark", ThemeMode.Dark) {
+            InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm(), actionsViewModel = instaActionsVm())
+        }
 
     @Test
     fun feedRtl() =
         capture("feedRtl", ThemeMode.Light, LayoutDirection.Rtl) {
-            InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm())
+            InstaFeedTab(onOpenStory = {}, viewModel = instaFeedVm(), actionsViewModel = instaActionsVm())
         }
 
     @Test
@@ -53,7 +58,7 @@ class InstaViewTabsScreenshotTest {
     @Test
     fun reelsLight() =
         capture("reelsLight", ThemeMode.Light) {
-            InstaReelsTab(onOpenMedia = { _, _ -> }, viewModel = instaReelsVm())
+            InstaReelsTab(onOpenMedia = { _, _ -> }, viewModel = instaReelsVm(), actionsViewModel = instaActionsVm())
         }
 
     @Test

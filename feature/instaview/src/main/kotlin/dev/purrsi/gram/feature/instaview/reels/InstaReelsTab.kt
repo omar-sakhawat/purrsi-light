@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.instaview.reels
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,9 +42,9 @@ import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.feed.InstaPost
 import dev.purrsi.gram.feature.instaview.icon.InstaBookmarkIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaCommentIcon
-import dev.purrsi.gram.feature.instaview.icon.InstaEyeIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaHeartIcon
-import dev.purrsi.gram.feature.instaview.icon.InstaMoreIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaMusicIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 
 /**
  * The InstaView reels tab (docs/INSTAVIEW.md §6, from the owner's screenshots): one reel per swipe with the action
@@ -53,7 +54,13 @@ import dev.purrsi.gram.feature.instaview.icon.InstaMoreIcon
 @Composable
 internal fun InstaReelsTab(
     modifier: Modifier = Modifier,
-    onOpenMedia: (chatId: Long, messageId: Long) -> Unit = { _, _ -> },
+    onOpenMedia: (
+        chatId: Long,
+        messageId: Long,
+        actionsViewModel: InstaActionsViewModel = hiltViewModel(),
+        onOpenComments: (InstaPost) -> Unit = {},
+        onSharePost: (InstaPost) -> Unit = {},
+    ) -> Unit = { _, _ -> },
     viewModel: InstaReelsViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
@@ -70,15 +77,37 @@ internal fun InstaReelsTab(
     }
     val pagerState = rememberPagerState { reels.size }
     val liked = remember { mutableStateMapOf<Long, Boolean>() }
+    val saved = remember { mutableStateMapOf<Long, Boolean>() }
     VerticalPager(
         state = pagerState,
         modifier = modifier.fillMaxSize().background(colors.page),
     ) { page ->
+        val reel = reels[page]
+        val isLiked = liked[reel.messageId] ?: false
+        val isSaved = saved[reel.messageId] ?: false
         InstaReelCard(
-            reel = reels[page],
-            liked = liked[reels[page].messageId] ?: false,
-            onDoubleTap = { liked[reels[page].messageId] = true },
+            reel = reel,
+            liked = isLiked,
+            saved = isSaved,
+            onDoubleTap = {
+                if (!isLiked) {
+                    liked[reel.messageId] = true
+                    actionsViewModel.toggleLike(reel, liked = true) { ok -> if (!ok) liked[reel.messageId] = false }
+                }
+            },
             onOpenMedia = onOpenMedia,
+            onLike = {
+                val now = !isLiked
+                liked[reel.messageId] = now
+                actionsViewModel.toggleLike(reel, now) { ok -> if (!ok) liked[reel.messageId] = !now }
+            },
+            onSave = {
+                val now = !isSaved
+                saved[reel.messageId] = now
+                actionsViewModel.toggleSave(reel, now) { ok -> if (!ok) saved[reel.messageId] = !now }
+            },
+            onComment = { onOpenComments(reel) },
+            onSend = { onSharePost(reel) },
         )
     }
 }
@@ -91,8 +120,13 @@ internal fun InstaReelsTab(
 private fun InstaReelCard(
     reel: InstaPost,
     liked: Boolean,
+    saved: Boolean,
     onDoubleTap: () -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
+    onLike: () -> Unit,
+    onSave: () -> Unit,
+    onComment: () -> Unit,
+    onSend: () -> Unit,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
@@ -119,43 +153,91 @@ private fun InstaReelCard(
                 modifier = Modifier.align(Alignment.Center).size(dim.heartSplash),
             )
         }
-        InstaReelRail(reel, liked, Modifier.align(Alignment.BottomEnd))
+        InstaReelRail(
+            reel = reel,
+            liked = liked,
+            saved = saved,
+            onLike = onLike,
+            onSave = onSave,
+            onComment = onComment,
+            onSend = onSend,
+            modifier = Modifier.align(Alignment.BottomEnd),
+        )
         InstaReelInfo(reel, Modifier.align(Alignment.BottomStart))
     }
 }
 
-/** The reel's action rail at the end (left): like with its count, comments, share, the bookmark, the menu. */
+/**
+ * The reel's action rail at the end (left) like the reference: like and comments with their counts below
+ * (zero counts hidden) — counts under all four of them (owner decision 2026-12-18: rail_4).
+ */
 @Composable
 private fun InstaReelRail(
     reel: InstaPost,
     liked: Boolean,
+    saved: Boolean,
+    onLike: () -> Unit,
+    onSave: () -> Unit,
+    onComment: () -> Unit,
+    onSend: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     val likes = reel.likeCount + if (liked) 1 else 0
     Column(
-        modifier = modifier.padding(dim.large),
+        modifier =
+            modifier
+                .padding(
+                    start = dim.large,
+                    end = dim.large,
+                    top = dim.large,
+                    bottom = dim.large + dim.tabBar,
+                ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dim.largePlus),
     ) {
-        InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
-        Text(PersianCount.format(likes), color = colors.text, style = MaterialTheme.typography.labelSmall)
-        InstaCommentIcon(color = colors.text)
-        Text(
-            PersianCount.format(reel.commentCount),
-            color = colors.text,
-            style = MaterialTheme.typography.labelSmall,
-        )
-        InstaEyeIcon(color = colors.text)
-        Text(
-            PersianCount.format(reel.viewCount),
-            color = colors.text,
-            style = MaterialTheme.typography.labelSmall,
-        )
-        InstaBookmarkIcon(color = colors.text, filled = false)
-        InstaMoreIcon(color = colors.text)
+        Column(
+            Modifier.clickable(onClick = onLike),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+        ) {
+            InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
+            RailCount(likes)
+        }
+        Column(
+            Modifier.clickable(onClick = onComment),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+        ) {
+            InstaCommentIcon(color = colors.text)
+            RailCount(reel.commentCount)
+        }
+        Column(
+            Modifier.clickable(onClick = onSend),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+        ) {
+            InstaShareIcon(color = colors.text)
+            RailCount(reel.forwardCount)
+        }
+        Column(
+            Modifier.clickable(onClick = onSave),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+        ) {
+            InstaBookmarkIcon(color = colors.text, filled = saved)
+            RailCount(reel.saveCount)
+        }
     }
+}
+
+/** One count under a rail icon ([InstaReelRail]); hidden when zero so no stray «۰» dot shows. */
+@Composable
+private fun RailCount(count: Int) {
+    if (count <= 0) return
+    val colors = LocalInstaColors.current
+    Text(PersianCount.format(count), color = colors.text, style = MaterialTheme.typography.labelSmall)
 }
 
 /** The reel's info at the start (right): the follow button, the username and the avatar, the audio and caption. */
@@ -169,7 +251,7 @@ private fun InstaReelInfo(
     Column(
         modifier =
             modifier
-                .padding(dim.large)
+                .padding(start = dim.large, end = dim.large, top = dim.large, bottom = dim.large + dim.tabBar)
                 .fillMaxWidth(CAPTION_WIDTH_FRACTION),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -202,7 +284,18 @@ private fun InstaReelInfo(
             }
         }
         Spacer(Modifier.height(dim.smallPlus))
-        Text("♪ ${reel.title}", color = colors.text, style = MaterialTheme.typography.labelSmall)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                reel.title,
+                color = colors.text,
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.size(dim.small))
+            InstaMusicIcon(color = colors.text)
+        }
         if (reel.caption.isNotBlank()) {
             Text(
                 reel.caption,

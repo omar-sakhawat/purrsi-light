@@ -30,4 +30,14 @@
     <string name="insta_you_prefix">شما:</string>
     <string name="insta_dashboard">داشبورد شما</string>
     <string name="insta_dashboard_views">بازدید در ۳۰ روز اخیر</string>
+    <string name="insta_views">بازدید</string>
+    <string name="insta_post">پست</string>
+    <string name="insta_comments">نظرات</string>
+    <string name="insta_top_comments">دیدگاه برتر</string>
+    <string name="insta_newest">جدیدترین</string>
+    <string name="insta_reply">پاسخ</string>
+    <string name="insta_comment_placeholder">نظر بدهید...</string>
+    <string name="insta_more">بیشتر</string>
+    <string name="insta_send_to">ارسال به...</string>
+    <string name="insta_send">ارسال</string>
 </resources>
