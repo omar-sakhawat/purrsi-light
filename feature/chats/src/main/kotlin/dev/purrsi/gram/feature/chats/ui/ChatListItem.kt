@@ -104,12 +104,7 @@ internal fun ChatListItem(
     val leading = @Composable { ChatAvatar(item, title, selected, open, compact) }
     // Compact rows keep the time at the end: on their one line it would take the preview's place.
     val timeOnPreviewLine = !compact && timeOnPreviewLine()
-    val shownPreview =
-        if (timeOnPreviewLine) {
-            remember(preview, item.time) { preview.after("\u2066" + item.time + "\u2069") }
-        } else {
-            preview
-        }
+    val shownPreview = rememberShownPreview(preview, item.time, timeOnPreviewLine)
     // The row of docs/DESIGN_SYSTEM.md §13.3: the kind of chat before its name, the mute icon only while nothing is
     // unread, the time in `primary` while unread and not muted, the kind of message before its text.
     val trailing = @Composable { ChatMeta(item, showTime = !timeOnPreviewLine, highlighted = selected || open) }
@@ -364,3 +359,16 @@ private fun ChatListItemPreview() {
 }
 
 private const val PREVIEW_ROWS = 4
+
+/** The preview with the time stitched at its end (bidi-isolated) where the row shares its line with the time. */
+@Composable
+private fun rememberShownPreview(
+    preview: PreviewText,
+    time: String,
+    timeOnPreviewLine: Boolean,
+): PreviewText =
+    if (timeOnPreviewLine) {
+        remember(preview, time) { preview.after("\u2066" + time + "\u2069") }
+    } else {
+        preview
+    }

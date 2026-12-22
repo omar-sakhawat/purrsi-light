@@ -94,7 +94,7 @@ private fun TdApi.StoryContent?.toStoryContent(): StoryContent =
                 minithumbnail = video.minithumbnail?.toMinithumbnail(),
                 thumbnail = video.thumbnail?.toThumbnail(),
                 file = video.video.toFileRef(),
-                supportsStreaming = video.video.supportsStreaming,
+                supportsStreaming = video.supportsStreaming,
             )
         }
 

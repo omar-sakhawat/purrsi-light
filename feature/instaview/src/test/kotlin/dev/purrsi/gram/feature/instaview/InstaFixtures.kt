@@ -700,7 +700,7 @@ internal class FakeMessageActionRepository : MessageActionRepository {
         messageId: Long,
         forAlbum: Boolean,
         inThread: Boolean,
-    ): Outcome<MessageLink> = Outcome.Failure(DomainError.NotFound)
+    ): Outcome<MessageLink> = Outcome.Success(MessageLink("https://t.me/c/$chatId/$messageId", isPublic = false))
 }
 
 /** The bookmarks as the screenshot tests fake them: nothing is saved, every save succeeds. */
