@@ -65,7 +65,7 @@ internal fun InstaProfileTab(
     var copied by remember { mutableStateOf(false) }
     Column(modifier.fillMaxSize().background(colors.page)) {
         InstaProfileTopBar(username = me.username, onOpenSettings = onOpenSettings)
-        InstaProfileIdentity(me)
+        InstaProfileIdentity(me, onOpenFollows = onOpenFollows)
         Row(
             Modifier.fillMaxWidth().padding(horizontal = dim.large),
             horizontalArrangement = Arrangement.spacedBy(dim.small),
@@ -145,7 +145,10 @@ private fun InstaProfileTopBar(
 
 /** The avatar with its ring and "+" badge at the right, the name and the stats beside it (docs/INSTAVIEW.md §5). */
 @Composable
-private fun InstaProfileIdentity(me: InstaProfileUi) {
+private fun InstaProfileIdentity(
+    me: InstaProfileUi,
+    onOpenFollows: () -> Unit = {},
+) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(
