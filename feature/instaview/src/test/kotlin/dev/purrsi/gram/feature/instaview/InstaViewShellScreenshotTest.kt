@@ -39,7 +39,6 @@ class InstaViewShellScreenshotTest {
             InstaScreenshotTheme(themeMode) {
                 InstaViewShell(
                     onOpenChat = {},
-                    onOpenStory = {},
                     onOpenMedia = { _, _ -> },
                     feedViewModel = instaFeedVm(),
                     dmViewModel = instaDmVm(),
