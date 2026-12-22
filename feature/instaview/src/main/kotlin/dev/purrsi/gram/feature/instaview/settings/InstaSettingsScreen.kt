@@ -99,15 +99,7 @@ internal fun InstaSettingsScreen(
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     val ui by viewModel.ui
-    val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
-    val version =
-        remember {
-            context.packageManager
-                .getPackageInfo(context.packageName, 0)
-                .versionName
-                .orEmpty()
-        }
     Column(
         Modifier
             .fillMaxSize()
@@ -149,6 +141,14 @@ private fun SettingsRows(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
+    val context = LocalContext.current
+    val version =
+        remember {
+            context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName
+                .orEmpty()
+        }
     val accountLabel = stringResource(R.string.insta_accounts_center)
     val activityLabel = stringResource(R.string.insta_your_activity)
     val savedLabel = stringResource(R.string.insta_saved)
