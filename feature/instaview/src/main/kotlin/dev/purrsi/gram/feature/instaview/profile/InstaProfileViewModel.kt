@@ -59,7 +59,16 @@ class InstaProfileViewModel
         users: UserRepository,
         profiles: UserProfileRepository,
         chats: ChatRepository,
+        private val profileRepo: dev.purrsi.gram.core.domain.repository.ProfileRepository,
     ) : ViewModel() {
+        /** Makes the account's real profile link (the messenger's own), to share. */
+        fun shareLink(onDone: (String) -> Unit) {
+            viewModelScope.launch {
+                val url = (profileRepo.profileLink() as? Outcome.Success)?.value?.url
+                if (url != null) onDone(url)
+            }
+        }
+
         val me: StateFlow<InstaProfileUi> =
             combine(
                 users.myUserId.flatMapLatest { id -> if (id == null) flowOf(null) else users.user(id) },

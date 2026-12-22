@@ -27,20 +27,25 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.purrsi.gram.core.domain.model.SettingsPage
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.LeftToRightLayout
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.InstaActionsViewModel
+import dev.purrsi.gram.feature.instaview.activity.InstaActivityScreen
 import dev.purrsi.gram.feature.instaview.dm.InstaDmTab
 import dev.purrsi.gram.feature.instaview.dm.InstaDmViewModel
+import dev.purrsi.gram.feature.instaview.editprofile.InstaEditProfileScreen
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedTab
 import dev.purrsi.gram.feature.instaview.feed.InstaFeedViewModel
 import dev.purrsi.gram.feature.instaview.feed.InstaPost
+import dev.purrsi.gram.feature.instaview.follows.InstaFollowsScreen
 import dev.purrsi.gram.feature.instaview.icon.InstaHomeIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaReelsIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaSearchIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
+import dev.purrsi.gram.feature.instaview.likes.InstaLikesScreen
 import dev.purrsi.gram.feature.instaview.post.InstaPostDetailScreen
 import dev.purrsi.gram.feature.instaview.post.InstaPostDetailViewModel
 import dev.purrsi.gram.feature.instaview.profile.InstaProfileTab
@@ -48,6 +53,8 @@ import dev.purrsi.gram.feature.instaview.profile.InstaProfileViewModel
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsTab
 import dev.purrsi.gram.feature.instaview.reels.InstaReelsViewModel
 import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
+import dev.purrsi.gram.feature.instaview.settings.InstaSavedScreen
+import dev.purrsi.gram.feature.instaview.settings.InstaSettingsScreen
 import dev.purrsi.gram.feature.instaview.share.InstaShareSheet
 import dev.purrsi.gram.feature.instaview.share.InstaShareViewModel
 import dev.purrsi.gram.feature.instaview.story.InstaStoryScreen
@@ -62,6 +69,7 @@ fun InstaViewShell(
     onOpenChat: (Long) -> Unit,
     onOpenStory: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
+    onOpenSettings: (SettingsPage) -> Unit = {},
     modifier: Modifier = Modifier,
     feedViewModel: InstaFeedViewModel = hiltViewModel(),
     dmViewModel: InstaDmViewModel = hiltViewModel(),
@@ -83,6 +91,7 @@ fun InstaViewShell(
             InstaTab.Home -> {
                 InstaFeedTab(
                     onOpenStory = { subScreens.add(InstaSubScreen.Story(it)) },
+                    onOpenActivity = { subScreens.add(InstaSubScreen.Activity) },
                     viewModel = feedViewModel,
                     actionsViewModel = actionsViewModel,
                     onOpenPost = { subScreens.add(InstaSubScreen.PostDetail(it)) },
@@ -109,7 +118,12 @@ fun InstaViewShell(
             }
 
             InstaTab.Profile -> {
-                InstaProfileTab(viewModel = profileViewModel)
+                InstaProfileTab(
+                    viewModel = profileViewModel,
+                    onEditProfile = { subScreens.add(InstaSubScreen.EditProfile) },
+                    onOpenSettings = { subScreens.add(InstaSubScreen.Settings) },
+                    onOpenFollows = { subScreens.add(InstaSubScreen.Follows) },
+                )
             }
         }
         InstaBottomNav(
@@ -121,6 +135,9 @@ fun InstaViewShell(
             when (sub) {
                 is InstaSubScreen.PostDetail -> {
                     InstaPostDetailScreen(
+                        onOpenLikes = {
+                            subScreens.add(InstaSubScreen.Likes(sub.post.chatId, sub.post.messageId))
+                        },
                         post = sub.post,
                         onBack = { subScreens.removeLastOrNull() },
                         viewModel = postDetailViewModel,
@@ -131,6 +148,49 @@ fun InstaViewShell(
                     InstaStoryScreen(
                         chatId = sub.chatId,
                         onBack = { subScreens.removeLastOrNull() },
+                    )
+                }
+
+                is InstaSubScreen.Likes -> {
+                    InstaLikesScreen(
+                        chatId = sub.chatId,
+                        messageId = sub.messageId,
+                        onBack = { subScreens.removeLastOrNull() },
+                        onOpenChat = onOpenChat,
+                    )
+                }
+
+                InstaSubScreen.Follows -> {
+                    InstaFollowsScreen(
+                        onBack = { subScreens.removeLastOrNull() },
+                        onOpenChat = onOpenChat,
+                    )
+                }
+
+                InstaSubScreen.EditProfile -> {
+                    InstaEditProfileScreen(onBack = { subScreens.removeLastOrNull() })
+                }
+
+                InstaSubScreen.Settings -> {
+                    InstaSettingsScreen(
+                        onBack = { subScreens.removeLastOrNull() },
+                        onActivity = { subScreens.add(InstaSubScreen.Activity) },
+                        onSaved = { subScreens.add(InstaSubScreen.Saved) },
+                        onOpenSettings = onOpenSettings,
+                    )
+                }
+
+                InstaSubScreen.Activity -> {
+                    InstaActivityScreen(
+                        onBack = { subScreens.removeLastOrNull() },
+                        onOpenChat = onOpenChat,
+                    )
+                }
+
+                InstaSubScreen.Saved -> {
+                    InstaSavedScreen(
+                        onBack = { subScreens.removeLastOrNull() },
+                        onOpenChat = onOpenChat,
                     )
                 }
             }
@@ -145,11 +205,32 @@ fun InstaViewShell(
     }
 }
 
-/** A page the shell pushes over its tabs (owner Track-6): a post's detail or a chat's stories. */
+/** A page the shell pushes over its tabs (owner Track-6): the post and people pages of the photo-sharing look. */
 internal sealed interface InstaSubScreen {
     data class PostDetail(
         val post: InstaPost,
     ) : InstaSubScreen
+
+    /** The likers of a post's message. */
+    data class Likes(
+        val chatId: Long,
+        val messageId: Long,
+    ) : InstaSubScreen
+
+    /** The account's followers and following. */
+    data object Follows : InstaSubScreen
+
+    /** The edit-profile page. */
+    data object EditProfile : InstaSubScreen
+
+    /** The settings-and-activity page. */
+    data object Settings : InstaSubScreen
+
+    /** The activity page. */
+    data object Activity : InstaSubScreen
+
+    /** The saved-posts page. */
+    data object Saved : InstaSubScreen
 
     data class Story(
         val chatId: Long,

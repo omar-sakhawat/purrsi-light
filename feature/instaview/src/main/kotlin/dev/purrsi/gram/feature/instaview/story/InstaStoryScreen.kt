@@ -229,7 +229,7 @@ private fun StoryReplyRow(
             modifier =
                 Modifier
                     .weight(1f)
-                    .border(dim.pillBorder, colors.text, RoundedCornerShape(50))
+                    .border(dim.pillBorder, colors.text, CircleShape)
                     .padding(horizontal = dim.medium, vertical = dim.xSmall),
             verticalAlignment = Alignment.CenterVertically,
         ) {

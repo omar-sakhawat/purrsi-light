@@ -66,6 +66,7 @@ private const val PHOTO_RATIO_MAX = 1.9f
  */
 @Composable
 internal fun InstaPostDetailScreen(
+    onOpenLikes: () -> Unit = {},
     post: InstaPost,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -198,7 +199,10 @@ private fun InstaDetailActions(
         IconButton(
             onClick = onLike,
         ) { InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked) }
-        CountText(post.likeCount + if (liked) 1 else 0)
+        CountText(
+            post.likeCount + if (liked) 1 else 0,
+            modifier = Modifier.clickable(onClick = onOpenLikes),
+        )
         Spacer(Modifier.width(dim.large))
         IconButton(onClick = onComment) { InstaCommentIcon(color = colors.text) }
         CountText(post.commentCount)
@@ -214,16 +218,19 @@ private fun InstaDetailActions(
 
 /** One count of the action row; hidden when zero (no stray «۰»). */
 @Composable
-private fun CountText(count: Int) {
+private fun CountText(
+    count: Int,
+    modifier: Modifier = Modifier,
+) {
     if (count <= 0) return
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Text(
         PersianCount.format(count),
+        modifier = modifier.padding(start = dim.small),
         color = colors.text,
         style = MaterialTheme.typography.labelLarge,
         maxLines = 1,
-        modifier = Modifier.padding(start = dim.small),
     )
 }
 
@@ -249,7 +256,7 @@ private fun InstaDetailCaption(post: InstaPost) {
                 stringResource(R.string.insta_views),
             color = colors.secondary,
             style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(top = dim.tiny),
+            modifier = Modifier.padding(top = dim.xSmall),
         )
     }
 }
@@ -313,7 +320,7 @@ private fun CommentRow(
                 stringResource(R.string.insta_reply),
                 color = colors.secondary,
                 style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.clip(RoundedCornerShape(dim.tiny)).clickable(onClick = onReply),
+                modifier = Modifier.clip(RoundedCornerShape(dim.xSmall)).clickable(onClick = onReply),
             )
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.instaview.profile
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,17 +12,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -45,13 +52,46 @@ import dev.purrsi.gram.feature.instaview.icon.InstaThreadsIcon
 @Composable
 internal fun InstaProfileTab(
     modifier: Modifier = Modifier,
+    onEditProfile: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
+    onOpenFollows: () -> Unit = {},
     viewModel: InstaProfileViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
     val me by viewModel.me.collectAsStateWithLifecycle()
+    val clipboard = LocalClipboardManager.current
+    var copied by remember { mutableStateOf(false) }
     Column(modifier.fillMaxSize().background(colors.page)) {
-        InstaProfileTopBar(username = me.username)
+        InstaProfileTopBar(username = me.username, onOpenSettings = onOpenSettings)
         InstaProfileIdentity(me)
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = dim.large),
+            horizontalArrangement = Arrangement.spacedBy(dim.small),
+        ) {
+            ProfileChip(
+                label = stringResource(R.string.insta_edit_profile),
+                modifier = Modifier.weight(1f),
+                onClick = onEditProfile,
+            )
+            ProfileChip(
+                label = stringResource(R.string.insta_share_profile),
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    viewModel.shareLink { url ->
+                        clipboard.setText(AnnotatedString(url))
+                        copied = true
+                    }
+                },
+            )
+        }
+        if (copied) {
+            Text(
+                stringResource(R.string.insta_copied),
+                color = colors.secondary,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(horizontal = dim.large),
+            )
+        }
         InstaProfileSections(me)
     }
 }
@@ -61,7 +101,10 @@ internal fun InstaProfileTab(
  * and notice dot, the new-post plus at the start (right) — as the screenshots have them.
  */
 @Composable
-private fun InstaProfileTopBar(username: String) {
+private fun InstaProfileTopBar(
+    username: String,
+    onOpenSettings: () -> Unit = {},
+) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(
@@ -93,7 +136,7 @@ private fun InstaProfileTopBar(username: String) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             InstaThreadsIcon(color = colors.text)
             Spacer(Modifier.width(dim.small))
-            InstaMenuIcon(color = colors.text)
+            InstaMenuIcon(color = colors.text, modifier = Modifier.clickable(onClick = onOpenSettings))
         }
     }
 }
@@ -164,12 +207,12 @@ private fun InstaProfileStats(me: InstaProfileUi) {
         StatColumn(
             value = PersianCount.format(me.followers),
             label = stringResource(R.string.insta_followers),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).clickable(onClick = onOpenFollows),
         )
         StatColumn(
             value = PersianCount.format(me.following),
             label = stringResource(R.string.insta_following),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).clickable(onClick = onOpenFollows),
         )
     }
 }
@@ -186,4 +229,28 @@ private fun StatColumn(
         Text(value, color = colors.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text(label, color = colors.text, style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+/** One chip of the profile page: the dark rounded button of the reference layout, really clickable. */
+@Composable
+private fun ProfileChip(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Text(
+        label,
+        color = colors.text,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(dim.medium))
+                .background(colors.chip)
+                .clickable(onClick = onClick)
+                .padding(vertical = dim.small),
+    )
 }

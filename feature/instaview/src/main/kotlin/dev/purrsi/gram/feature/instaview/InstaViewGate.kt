@@ -24,6 +24,7 @@ fun InstaViewGate(
     onOpenChat: (Long) -> Unit,
     onOpenStory: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
+    onOpenSettings: (dev.purrsi.gram.core.domain.model.SettingsPage) -> Unit = {},
     content: @Composable () -> Unit,
     viewModel: InstaViewGateViewModel = hiltViewModel(),
 ) {
@@ -31,7 +32,12 @@ fun InstaViewGate(
     if (enabled) {
         // The shell has its own bottom tabs; the app's bar must not sit on top of them.
         HideNavigationBar(hidden = true)
-        InstaViewShell(onOpenChat = onOpenChat, onOpenStory = onOpenStory, onOpenMedia = onOpenMedia)
+        InstaViewShell(
+            onOpenChat = onOpenChat,
+            onOpenStory = onOpenStory,
+            onOpenMedia = onOpenMedia,
+            onOpenSettings = onOpenSettings,
+        )
     } else {
         content()
     }

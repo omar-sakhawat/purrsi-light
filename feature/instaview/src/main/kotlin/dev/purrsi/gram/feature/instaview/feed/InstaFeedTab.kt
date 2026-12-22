@@ -67,6 +67,7 @@ import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 @Composable
 internal fun InstaFeedTab(
     onOpenStory: (Long) -> Unit,
+    onOpenActivity: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: InstaFeedViewModel = hiltViewModel(),
     actionsViewModel: InstaActionsViewModel = hiltViewModel(),
@@ -79,7 +80,7 @@ internal fun InstaFeedTab(
     val liked = remember { mutableStateMapOf<Long, Boolean>() }
     val saved = remember { mutableStateMapOf<Long, Boolean>() }
     Column(modifier.fillMaxSize().background(colors.page)) {
-        InstaFeedTopBar()
+        InstaFeedTopBar(onOpenActivity = onOpenActivity)
         LazyColumn(Modifier.weight(1f)) {
             item(key = "stories") {
                 InstaStoriesTray(stories = stories, onOpenStory = onOpenStory)
@@ -124,7 +125,7 @@ internal fun InstaFeedTab(
 
 /** The feed's top bar: heart at the end (left), the italic logo centered, the new-post plus at the start (right). */
 @Composable
-private fun InstaFeedTopBar() {
+private fun InstaFeedTopBar(onOpenActivity: () -> Unit = {}) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(
@@ -141,7 +142,7 @@ private fun InstaFeedTopBar() {
             fontStyle = FontStyle.Italic,
         )
         Spacer(Modifier.weight(1f))
-        InstaHeartIcon(color = colors.text, filled = false)
+        InstaHeartIcon(color = colors.text, filled = false, modifier = Modifier.clickable(onClick = onOpenActivity))
     }
 }
 

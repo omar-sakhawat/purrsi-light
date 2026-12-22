@@ -60,6 +60,7 @@ internal fun NavGraphBuilder.chatsTab(
                 onOpenChat = openChat,
                 onOpenStory = navController::navigateToStoryViewer,
                 onOpenMedia = openMedia,
+                onOpenSettings = { navController.openSettings(it) },
                 content = {
                     ChatsListDetail(
                         search = search,

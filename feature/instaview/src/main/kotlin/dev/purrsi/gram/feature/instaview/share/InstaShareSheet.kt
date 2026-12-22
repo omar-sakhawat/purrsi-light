@@ -29,7 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,6 +42,7 @@ import dev.purrsi.gram.core.ui.theme.LocalInstaDim
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.feed.InstaPost
 import dev.purrsi.gram.feature.instaview.icon.InstaCheckIcon
+import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 
 /**
  * The share sheet (owner Track-6, mock `ui-previews/instaview-share.svg`): a bottom sheet over a dimmed page with
@@ -72,8 +75,8 @@ internal fun InstaShareSheet(
                     .align(
                         Alignment.CenterHorizontally,
                     ).width(dim.gridTile)
-                    .height(dim.tiny)
-                    .background(colors.ring, RoundedCornerShape(dim.tiny)),
+                    .height(dim.xSmall)
+                    .background(colors.ring, RoundedCornerShape(dim.xSmall)),
             )
             Spacer(Modifier.height(dim.large))
             Text(
@@ -85,6 +88,8 @@ internal fun InstaShareSheet(
             )
             Spacer(Modifier.height(dim.medium))
             ShareSearchField(query = query, onQuery = { query = it })
+            Spacer(Modifier.height(dim.medium))
+            ShareLinkRow(post = post, viewModel = viewModel)
             Spacer(Modifier.height(dim.medium))
             val found =
                 chats.filter { query.isBlank() || it.title.contains(query, ignoreCase = true) }
@@ -196,5 +201,50 @@ private fun ShareChatRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+    }
+}
+
+/** The sheet's real link chip: «ایجاد پیوند» makes the post's real link, a tap after that copies it. */
+@Composable
+private fun ShareLinkRow(
+    post: InstaPost,
+    viewModel: InstaShareViewModel,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    var link by remember { mutableStateOf<String?>(null) }
+    var copied by remember { mutableStateOf(false) }
+    val clipboard = LocalClipboardManager.current
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable {
+                    val made = link
+                    if (made == null) {
+                        viewModel.createLink(post) { link = it }
+                    } else {
+                        clipboard.setText(AnnotatedString(made))
+                        copied = true
+                    }
+                }.padding(horizontal = dim.medium, vertical = dim.smallPlus),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dim.medium),
+    ) {
+        InstaShareIcon(color = colors.text)
+        Text(
+            link ?: stringResource(R.string.insta_create_link),
+            color = if (link == null) colors.text else colors.secondary,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+        if (copied) {
+            Text(
+                stringResource(R.string.insta_copied),
+                color = colors.blue,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
     }
 }

@@ -704,8 +704,10 @@ internal class FakeMessageActionRepository : MessageActionRepository {
 }
 
 /** The bookmarks as the screenshot tests fake them: nothing is saved, every save succeeds. */
-internal class FakeBookmarkRepository : BookmarkRepository {
-    override val bookmarks: Flow<ImmutableList<Bookmark>> = flowOf(persistentListOf())
+internal class FakeBookmarkRepository(
+    private val items: ImmutableList<Bookmark> = persistentListOf(),
+) : BookmarkRepository {
+    override val bookmarks: Flow<ImmutableList<Bookmark>> = flowOf(items)
 
     override val tags: Flow<ImmutableList<BookmarkTag>> = flowOf(persistentListOf())
 

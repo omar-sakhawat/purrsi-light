@@ -74,7 +74,12 @@ internal fun instaDmVm() = InstaDmViewModel(FakeChatRepository(), FakeUserReposi
 internal fun instaReelsVm() = InstaReelsViewModel(FakeChatRepository())
 
 internal fun instaProfileVm() =
-    InstaProfileViewModel(FakeUserRepository(), FakeUserProfileRepository(), FakeChatRepository())
+    InstaProfileViewModel(
+        FakeUserRepository(),
+        FakeUserProfileRepository(),
+        FakeChatRepository(),
+        FakeProfileRepository(),
+    )
 
 /** Shows [content] in the app's theme wearing the shell's palette, at [direction] (`InstaTheme`). */
 @Composable

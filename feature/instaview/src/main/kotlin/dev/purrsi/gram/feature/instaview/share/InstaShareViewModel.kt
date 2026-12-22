@@ -84,6 +84,26 @@ class InstaShareViewModel
             }
         }
 
+        /** Creates the post's real link (the messenger's own), to copy. */
+        fun createLink(
+            post: InstaPost,
+            onDone: (String) -> Unit,
+        ) {
+            viewModelScope.launch {
+                val link =
+                    (
+                        actions.messageLink(
+                            post.chatId,
+                            post.messageId,
+                            forAlbum = false,
+                            inThread = false,
+                        ) as? Outcome.Success
+                    )?.value
+                        ?.url
+                if (link != null) onDone(link)
+            }
+        }
+
         /** Forgets the finished send so the sheet may open again. */
         fun reset() {
             _ui.value = InstaShareUi()
