@@ -141,14 +141,7 @@ private fun SettingsRows(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    val context = LocalContext.current
-    val version =
-        remember {
-            context.packageManager
-                .getPackageInfo(context.packageName, 0)
-                .versionName
-                .orEmpty()
-        }
+    val version = rememberAppVersion()
     val accountLabel = stringResource(R.string.insta_accounts_center)
     val activityLabel = stringResource(R.string.insta_your_activity)
     val savedLabel = stringResource(R.string.insta_saved)
@@ -276,4 +269,16 @@ private fun SettingsSearch(
             inner()
         },
     )
+}
+
+/** The app's own version for «درباره»'s row. */
+@Composable
+private fun rememberAppVersion(): String {
+    val context = LocalContext.current
+    return remember {
+        context.packageManager
+            .getPackageInfo(context.packageName, 0)
+            .versionName
+            .orEmpty()
+    }
 }
