@@ -32,7 +32,7 @@ import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.StoryRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.StoryViewerRoute
-import dev.purrsi.gram.feature.media.ui.PlaySource
+import dev.purrsi.gram.feature.media.ui.player.PlaySource
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap

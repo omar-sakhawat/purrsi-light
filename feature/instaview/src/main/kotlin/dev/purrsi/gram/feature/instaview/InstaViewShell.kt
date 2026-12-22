@@ -301,7 +301,7 @@ private fun InstaSubScreenHost(
     postDetailViewModel: InstaPostDetailViewModel,
 ) {
     val sub = subScreens.lastOrNull() ?: return
-    val onBack = { subScreens.removeLastOrNull() }
+    val onBack: () -> Unit = { subScreens.removeLastOrNull() }
     when (sub) {
         is InstaSubScreen.PostDetail -> {
             InstaPostDetailScreen(
@@ -330,7 +330,7 @@ private fun PeopleSubScreen(
     onOpenChat: (Long) -> Unit,
     onOpenSettings: (SettingsPage) -> Unit,
 ) {
-    val onBack = { subScreens.removeLastOrNull() }
+    val onBack: () -> Unit = { subScreens.removeLastOrNull() }
     when (sub) {
         is InstaSubScreen.Likes -> {
             InstaLikesScreen(
