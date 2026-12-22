@@ -37,8 +37,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.model.Story
 import dev.purrsi.gram.core.domain.model.StoryContent
+import dev.purrsi.gram.core.domain.repository.FileStreamRepository
 import dev.purrsi.gram.core.ui.component.Avatar
 import dev.purrsi.gram.core.ui.component.MediaThumb
+import dev.purrsi.gram.core.ui.media.StreamVideoPlayer
 import dev.purrsi.gram.core.ui.theme.InstaDarkColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaColors
 import dev.purrsi.gram.core.ui.theme.LocalInstaDim
@@ -67,7 +69,7 @@ internal fun InstaStoryScreen(
         LaunchedEffect(chatId) { viewModel.open(chatId) }
         DisposableEffect(Unit) { onDispose { viewModel.close() } }
         Box(Modifier.fillMaxSize().background(colors.page)) {
-            StoryMedia(ui?.story, Modifier.matchParentSize())
+            StoryMedia(ui?.story, viewModel.streams, { viewModel.endSegment() }, Modifier.matchParentSize())
             Row(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).fillMaxHeight().clickable { viewModel.previous() })
                 Box(Modifier.weight(1f).fillMaxHeight().clickable { viewModel.next(onEnd = onBack) })
@@ -95,31 +97,45 @@ internal fun InstaStoryScreen(
     }
 }
 
-/** The story's picture (or video thumb) filling the page behind the chrome. */
+/**
+ * The story's picture filling the page behind the chrome; a video story plays as it arrives ([StreamVideoPlayer],
+ * `docs/adr/0028-streaming-media.md`) over its own thumbnail — no download stands before the first frame.
+ */
 @Composable
 private fun StoryMedia(
     story: Story?,
+    streams: FileStreamRepository,
+    onVideoEnded: () -> Unit,
     modifier: Modifier,
 ) {
     val dim = LocalInstaDim.current
-    val fileId =
-        when (val content = story?.content) {
-            is StoryContent.Photo -> {
-                content.photo.sizes
-                    .lastOrNull()
-                    ?.file
-                    ?.id
-            }
-
-            is StoryContent.Video -> {
-                content.thumbnail?.file?.id
-            }
-
-            else -> {
-                null
-            }
+    when (val content = story?.content) {
+        is StoryContent.Video -> {
+            MediaThumb(fileId = content.thumbnail?.file?.id, decodeSize = dim.gridTile * 4, modifier = modifier)
+            StreamVideoPlayer(
+                fileId = content.file.id,
+                streams = streams,
+                modifier = modifier,
+                onEnded = onVideoEnded,
+            )
         }
-    MediaThumb(fileId = fileId, decodeSize = dim.gridTile * 4, modifier = modifier)
+
+        is StoryContent.Photo -> {
+            MediaThumb(
+                fileId =
+                    content.photo.sizes
+                        .lastOrNull()
+                        ?.file
+                        ?.id,
+                decodeSize = dim.gridTile * 4,
+                modifier = modifier,
+            )
+        }
+
+        else -> {
+            MediaThumb(fileId = null, decodeSize = dim.gridTile * 4, modifier = modifier)
+        }
+    }
 }
 
 /**
@@ -150,7 +166,7 @@ private fun StoryBars(
                 Modifier
                     .weight(1f)
                     .height(dim.storyBar)
-                    .clip(RoundedCornerShape(dim.storyBar / 2))
+                    .clip(CircleShape)
                     .background(colors.text.copy(alpha = 0.45f)),
             ) {
                 Box(
@@ -158,7 +174,7 @@ private fun StoryBars(
                         .align(Alignment.CenterEnd)
                         .fillMaxWidth(fill)
                         .height(dim.storyBar)
-                        .clip(RoundedCornerShape(dim.storyBar / 2))
+                        .clip(CircleShape)
                         .background(colors.text),
                 )
             }

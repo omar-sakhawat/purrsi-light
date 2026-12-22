@@ -249,6 +249,7 @@ private fun InstaStoryRing(
 }
 
 /** One feed post: the header, the picture, the actions with their counts and the caption (docs/INSTAVIEW.md §4). */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun InstaPostCard(
     post: InstaPost,
@@ -335,8 +336,10 @@ private fun InstaPostHeader(post: InstaPost) {
 
 /**
  * The post's actions like the reference screenshot: heart, comments, repost (forwards) and share at the start
- * heart, comments and share with their counts beside them (share = forwards), the repost count-less, bookmark at the end.
+ * heart, comments and share with their counts beside them (share = forwards), the repost count-less, bookmark
+ * at the end.
  */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun InstaPostActions(
     post: InstaPost,

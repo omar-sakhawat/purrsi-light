@@ -22,7 +22,6 @@ import javax.inject.Inject
 @Composable
 fun InstaViewGate(
     onOpenChat: (Long) -> Unit,
-    onOpenStory: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
     onOpenSettings: (dev.purrsi.gram.core.domain.model.SettingsPage) -> Unit = {},
     content: @Composable () -> Unit,
@@ -34,7 +33,6 @@ fun InstaViewGate(
         HideNavigationBar(hidden = true)
         InstaViewShell(
             onOpenChat = onOpenChat,
-            onOpenStory = onOpenStory,
             onOpenMedia = onOpenMedia,
             onOpenSettings = onOpenSettings,
         )

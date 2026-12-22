@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.domain.model.ProfilePhoto
 import dev.purrsi.gram.core.domain.model.ReactionType
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Story
+import dev.purrsi.gram.core.domain.model.StoryContent
 import dev.purrsi.gram.core.domain.model.StoryInfo
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
@@ -55,6 +56,8 @@ internal class InstaStoryViewModel
         private val storyRepository: StoryRepository,
         private val messages: MessageRepository,
         private val chats: ChatRepository,
+        /** How a video story's bytes reach the player while they arrive ([dev.purrsi.gram.core.ui.media.StreamVideoPlayer]). */
+        val streams: dev.purrsi.gram.core.domain.repository.FileStreamRepository,
     ) : ViewModel() {
         private val _ui = MutableStateFlow<InstaStoryUi?>(null)
 
@@ -180,17 +183,26 @@ internal class InstaStoryViewModel
         private fun startProgress() {
             progressJob?.cancel()
             progress = 0f
+            val segment = (_ui.value?.story?.content as? StoryContent.Video)?.durationMillis ?: SEGMENT_MILLIS
             progressJob =
                 viewModelScope.launch {
                     while (progress < 1f) {
                         delay(TICK_MILLIS)
                         if (_ui.value?.reply.isNullOrBlank()) {
-                            progress = (progress + TICK_MILLIS.toFloat() / SEGMENT_MILLIS).coerceAtMost(1f)
+                            progress = (progress + TICK_MILLIS.toFloat() / segment).coerceAtMost(1f)
                         }
                         publish(story = _ui.value?.story)
                     }
                     if (autoAdvance) next()
                 }
+        }
+
+        /** The segment ran out (a video played to its end); advances like the bar does, whichever lands first. */
+        fun endSegment() {
+            if (progress >= 1f) return
+            progress = 1f
+            publish(story = _ui.value?.story)
+            if (autoAdvance) next()
         }
 
         private fun publish(

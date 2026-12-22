@@ -67,7 +67,6 @@ import dev.purrsi.gram.feature.instaview.story.InstaStoryScreen
 @Composable
 fun InstaViewShell(
     onOpenChat: (Long) -> Unit,
-    onOpenStory: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
     onOpenSettings: (SettingsPage) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -131,70 +130,7 @@ fun InstaViewShell(
             onSelect = { tab = it },
             modifier = Modifier.align(Alignment.BottomCenter),
         )
-        subScreens.lastOrNull()?.let { sub ->
-            when (sub) {
-                is InstaSubScreen.PostDetail -> {
-                    InstaPostDetailScreen(
-                        onOpenLikes = {
-                            subScreens.add(InstaSubScreen.Likes(sub.post.chatId, sub.post.messageId))
-                        },
-                        post = sub.post,
-                        onBack = { subScreens.removeLastOrNull() },
-                        viewModel = postDetailViewModel,
-                    )
-                }
-
-                is InstaSubScreen.Story -> {
-                    InstaStoryScreen(
-                        chatId = sub.chatId,
-                        onBack = { subScreens.removeLastOrNull() },
-                    )
-                }
-
-                is InstaSubScreen.Likes -> {
-                    InstaLikesScreen(
-                        chatId = sub.chatId,
-                        messageId = sub.messageId,
-                        onBack = { subScreens.removeLastOrNull() },
-                        onOpenChat = onOpenChat,
-                    )
-                }
-
-                InstaSubScreen.Follows -> {
-                    InstaFollowsScreen(
-                        onBack = { subScreens.removeLastOrNull() },
-                        onOpenChat = onOpenChat,
-                    )
-                }
-
-                InstaSubScreen.EditProfile -> {
-                    InstaEditProfileScreen(onBack = { subScreens.removeLastOrNull() })
-                }
-
-                InstaSubScreen.Settings -> {
-                    InstaSettingsScreen(
-                        onBack = { subScreens.removeLastOrNull() },
-                        onActivity = { subScreens.add(InstaSubScreen.Activity) },
-                        onSaved = { subScreens.add(InstaSubScreen.Saved) },
-                        onOpenSettings = onOpenSettings,
-                    )
-                }
-
-                InstaSubScreen.Activity -> {
-                    InstaActivityScreen(
-                        onBack = { subScreens.removeLastOrNull() },
-                        onOpenChat = onOpenChat,
-                    )
-                }
-
-                InstaSubScreen.Saved -> {
-                    InstaSavedScreen(
-                        onBack = { subScreens.removeLastOrNull() },
-                        onOpenChat = onOpenChat,
-                    )
-                }
-            }
-        }
+        InstaSubScreenHost(subScreens, onOpenChat, onOpenSettings, postDetailViewModel)
         sharePost?.let { post ->
             InstaShareSheet(
                 post = post,
@@ -352,3 +288,86 @@ private fun InstaNavItem(
 
 /** The un-picked tabs' faded icons ([InstaNavProfile], [InstaNavItem]). */
 private const val NAV_FADED_ALPHA = 0.5f
+
+/**
+ * The page the shell shows over its tabs: the pushed sub-screen's own page with its real back. Split out so the shell
+ * itself stays small (detekt's method length and complexity gates).
+ */
+@Composable
+private fun InstaSubScreenHost(
+    subScreens: MutableList<InstaSubScreen>,
+    onOpenChat: (Long) -> Unit,
+    onOpenSettings: (SettingsPage) -> Unit,
+    postDetailViewModel: InstaPostDetailViewModel,
+) {
+    val sub = subScreens.lastOrNull() ?: return
+    val onBack = { subScreens.removeLastOrNull() }
+    when (sub) {
+        is InstaSubScreen.PostDetail -> {
+            InstaPostDetailScreen(
+                onOpenLikes = { subScreens.add(InstaSubScreen.Likes(sub.post.chatId, sub.post.messageId)) },
+                post = sub.post,
+                onBack = onBack,
+                viewModel = postDetailViewModel,
+            )
+        }
+
+        is InstaSubScreen.Story -> {
+            InstaStoryScreen(chatId = sub.chatId, onBack = onBack)
+        }
+
+        else -> {
+            PeopleSubScreen(sub, subScreens, onOpenChat, onOpenSettings)
+        }
+    }
+}
+
+/** The people pages the shell pushes: likes, follows, edit profile, settings, activity and saved. */
+@Composable
+private fun PeopleSubScreen(
+    sub: InstaSubScreen,
+    subScreens: MutableList<InstaSubScreen>,
+    onOpenChat: (Long) -> Unit,
+    onOpenSettings: (SettingsPage) -> Unit,
+) {
+    val onBack = { subScreens.removeLastOrNull() }
+    when (sub) {
+        is InstaSubScreen.Likes -> {
+            InstaLikesScreen(
+                chatId = sub.chatId,
+                messageId = sub.messageId,
+                onBack = onBack,
+                onOpenChat = onOpenChat,
+            )
+        }
+
+        InstaSubScreen.Follows -> {
+            InstaFollowsScreen(onBack = onBack, onOpenChat = onOpenChat)
+        }
+
+        InstaSubScreen.EditProfile -> {
+            InstaEditProfileScreen(onBack = onBack)
+        }
+
+        InstaSubScreen.Settings -> {
+            InstaSettingsScreen(
+                onBack = onBack,
+                onActivity = { subScreens.add(InstaSubScreen.Activity) },
+                onSaved = { subScreens.add(InstaSubScreen.Saved) },
+                onOpenSettings = onOpenSettings,
+            )
+        }
+
+        InstaSubScreen.Activity -> {
+            InstaActivityScreen(onBack = onBack, onOpenChat = onOpenChat)
+        }
+
+        InstaSubScreen.Saved -> {
+            InstaSavedScreen(onBack = onBack, onOpenChat = onOpenChat)
+        }
+
+        else -> {
+            Unit
+        }
+    }
+}

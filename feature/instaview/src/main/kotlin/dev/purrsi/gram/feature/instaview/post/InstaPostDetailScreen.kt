@@ -80,23 +80,11 @@ internal fun InstaPostDetailScreen(
     var topComments by remember { mutableStateOf(true) }
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
-    Column(Modifier.fillMaxSize().background(colors.page)) {
+    Column(modifier.fillMaxSize().background(colors.page)) {
         PostDetailBar(onBack = onBack)
         LazyColumn(Modifier.weight(1f)) {
             item {
-                InstaPostMedia(post)
-                InstaDetailActions(
-                    post = ui.post,
-                    onOpenLikes = onOpenLikes,
-                    liked = ui.liked,
-                    saved = ui.saved,
-                    onLike = viewModel::toggleLike,
-                    onSave = viewModel::toggleSave,
-                    onComment = {},
-                    onRepost = {},
-                    onSend = {},
-                )
-                InstaDetailCaption(post)
+                InstaDetailHead(post = post, ui = ui, onOpenLikes = onOpenLikes, viewModel = viewModel)
             }
             item {
                 CommentsHeader(
@@ -180,6 +168,7 @@ private fun InstaPostMedia(post: InstaPost) {
 }
 
 /** The action row of the detail page: heart, comments, repost, share with their counts, bookmark at the end. */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun InstaDetailActions(
     post: InstaPost,
@@ -216,6 +205,29 @@ private fun InstaDetailActions(
         Spacer(Modifier.weight(1f))
         IconButton(onClick = onSave) { InstaBookmarkIcon(color = colors.text, filled = saved) }
     }
+}
+
+/** The detail page's head: the media, the action row and the caption. */
+@Composable
+private fun InstaDetailHead(
+    post: InstaPost,
+    ui: InstaPostDetailUi,
+    onOpenLikes: () -> Unit,
+    viewModel: InstaPostDetailViewModel,
+) {
+    InstaPostMedia(post)
+    InstaDetailActions(
+        post = ui.post,
+        onOpenLikes = onOpenLikes,
+        liked = ui.liked,
+        saved = ui.saved,
+        onLike = viewModel::toggleLike,
+        onSave = viewModel::toggleSave,
+        onComment = {},
+        onRepost = {},
+        onSend = {},
+    )
+    InstaDetailCaption(post)
 }
 
 /** One count of the action row; hidden when zero (no stray «۰»). */
@@ -341,6 +353,7 @@ private fun CommentRow(
 }
 
 /** The composer bar: the account's face, the pill of the text and the send button that really sends. */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun CommentBar(
     selfName: String,
@@ -362,7 +375,7 @@ private fun CommentBar(
             Modifier
                 .weight(1f)
                 .height(dim.tabBar)
-                .clip(RoundedCornerShape(dim.tabBar / 2))
+                .clip(CircleShape)
                 .background(colors.chip)
                 .padding(horizontal = dim.medium),
             contentAlignment = Alignment.CenterStart,

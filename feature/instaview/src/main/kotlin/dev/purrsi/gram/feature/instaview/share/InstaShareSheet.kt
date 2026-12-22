@@ -61,7 +61,7 @@ internal fun InstaShareSheet(
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     LaunchedEffect(ui.sent) { if (ui.sent) onDismiss() }
-    Box(Modifier.fillMaxSize().background(colors.scrim)) {
+    Box(modifier.fillMaxSize().background(colors.scrim)) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -78,16 +78,7 @@ internal fun InstaShareSheet(
                     .height(dim.xSmall)
                     .background(colors.ring, RoundedCornerShape(dim.xSmall)),
             )
-            Spacer(Modifier.height(dim.large))
-            Text(
-                stringResource(R.string.insta_send_to),
-                color = colors.text,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
-            Spacer(Modifier.height(dim.medium))
-            ShareSearchField(query = query, onQuery = { query = it })
+            ShareHeader(query = query, onQuery = { query = it })
             Spacer(Modifier.height(dim.medium))
             ShareLinkRow(post = post, viewModel = viewModel)
             Spacer(Modifier.height(dim.medium))
@@ -183,7 +174,7 @@ private fun ShareChatRow(
             Modifier
                 .width(dim.tabBar)
                 .height(dim.tabBar)
-                .clip(RoundedCornerShape(dim.tabBar / 2))
+                .clip(CircleShape)
                 .background(if (picked) colors.blue else colors.chip),
             contentAlignment = Alignment.Center,
         ) {
@@ -247,5 +238,27 @@ private fun ShareLinkRow(
                 style = MaterialTheme.typography.labelLarge,
             )
         }
+    }
+}
+
+/** The sheet's head: «ارسال به…» over the filter box. */
+@Composable
+private fun ShareHeader(
+    query: String,
+    onQuery: (String) -> Unit,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Column(Modifier.fillMaxWidth()) {
+        Spacer(Modifier.height(dim.large))
+        Text(
+            stringResource(R.string.insta_send_to),
+            color = colors.text,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
+        Spacer(Modifier.height(dim.medium))
+        ShareSearchField(query = query, onQuery = { query = it })
     }
 }

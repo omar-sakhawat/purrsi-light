@@ -89,7 +89,12 @@ internal fun InstaUserRow(
         Avatar(photo = user.profilePhoto, name = user.firstName, id = user.id, size = dim.rowAvatar)
         Spacer(Modifier.width(dim.small))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(user.firstName, color = colors.text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(
+                user.firstName,
+                color = colors.text,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+            )
             if (subtitle.isNotEmpty()) {
                 Text(" · ", color = colors.secondary, style = MaterialTheme.typography.labelMedium)
                 Text(subtitle, color = colors.secondary, style = MaterialTheme.typography.labelMedium)

@@ -89,6 +89,8 @@ sealed interface StoryContent {
         val minithumbnail: Minithumbnail?,
         val thumbnail: Thumbnail?,
         val file: FileRef,
+        /** Whether the video is laid out to play as it downloads (td_api.tl `video.supports_streaming`). */
+        val supportsStreaming: Boolean = true,
     ) : StoryContent
 
     /** A live story: the poster streams in a group call, which the viewer offers to watch on the voice chat screen. */

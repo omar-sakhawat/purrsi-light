@@ -128,64 +128,82 @@ internal fun InstaSettingsScreen(
             )
         }
         SettingsSearch(query = query, onQuery = { query = it }, modifier = Modifier.fillMaxWidth().padding(dim.large))
-        val accountLabel = stringResource(R.string.insta_accounts_center)
-        val activityLabel = stringResource(R.string.insta_your_activity)
-        val savedLabel = stringResource(R.string.insta_saved)
-        val closeLabel = stringResource(R.string.insta_close_friends)
-        val languageLabel = stringResource(R.string.insta_language)
-        val privacyLabel = stringResource(R.string.insta_privacy)
-        val securityLabel = stringResource(R.string.insta_security)
-        val aboutLabel = stringResource(R.string.insta_about)
+        SettingsRows(
+            query = query,
+            ui = ui,
+            onActivity = onActivity,
+            onSaved = onSaved,
+            onOpenSettings = onOpenSettings,
+        )
+    }
+}
 
-        fun shown(label: String) = query.isBlank() || label.contains(query.trim())
+/** The settings page's rows: the account row and the rest, narrowed by the filter box. */
+@Composable
+private fun SettingsRows(
+    query: String,
+    ui: InstaSettingsUi,
+    onActivity: () -> Unit,
+    onSaved: () -> Unit,
+    onOpenSettings: (SettingsPage) -> Unit,
+) {
+    val accountLabel = stringResource(R.string.insta_accounts_center)
+    val activityLabel = stringResource(R.string.insta_your_activity)
+    val savedLabel = stringResource(R.string.insta_saved)
+    val closeLabel = stringResource(R.string.insta_close_friends)
+    val languageLabel = stringResource(R.string.insta_language)
+    val privacyLabel = stringResource(R.string.insta_privacy)
+    val securityLabel = stringResource(R.string.insta_security)
+    val aboutLabel = stringResource(R.string.insta_about)
 
-        if (shown(accountLabel)) {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { onOpenSettings(SettingsPage.PrivacyAndSecurity) }
-                        .padding(horizontal = dim.large, vertical = dim.medium),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(dim.medium),
-            ) {
-                Avatar(photo = null, name = "", id = 0L, size = dim.rowAvatar)
-                Column {
-                    Text(
-                        accountLabel,
-                        color = colors.text,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        stringResource(R.string.insta_accounts_center_sub),
-                        color = colors.secondary,
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                }
+    fun shown(label: String) = query.isBlank() || label.contains(query.trim())
+
+    if (shown(accountLabel)) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenSettings(SettingsPage.PrivacyAndSecurity) }
+                    .padding(horizontal = dim.large, vertical = dim.medium),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dim.medium),
+        ) {
+            Avatar(photo = null, name = "", id = 0L, size = dim.rowAvatar)
+            Column {
+                Text(
+                    accountLabel,
+                    color = colors.text,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    stringResource(R.string.insta_accounts_center_sub),
+                    color = colors.secondary,
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         }
-        if (shown(activityLabel)) {
-            SettingsRow(activityLabel, onClick = onActivity)
-        }
-        if (shown(savedLabel)) {
-            SettingsRow(savedLabel, info = ui.savedCount.toString(), onClick = onSaved)
-        }
-        if (shown(closeLabel)) {
-            SettingsRow(closeLabel, info = PersianCount.format(ui.closeFriends))
-        }
-        if (shown(languageLabel)) {
-            SettingsRow(languageLabel, onClick = { onOpenSettings(SettingsPage.Language) })
-        }
-        if (shown(privacyLabel)) {
-            SettingsRow(privacyLabel, onClick = { onOpenSettings(SettingsPage.PrivacyAndSecurity) })
-        }
-        if (shown(securityLabel)) {
-            SettingsRow(securityLabel, onClick = { onOpenSettings(SettingsPage.ActiveSessions) })
-        }
-        if (shown(aboutLabel)) {
-            SettingsRow(aboutLabel, info = version)
-        }
+    }
+    if (shown(activityLabel)) {
+        SettingsRow(activityLabel, onClick = onActivity)
+    }
+    if (shown(savedLabel)) {
+        SettingsRow(savedLabel, info = ui.savedCount.toString(), onClick = onSaved)
+    }
+    if (shown(closeLabel)) {
+        SettingsRow(closeLabel, info = PersianCount.format(ui.closeFriends))
+    }
+    if (shown(languageLabel)) {
+        SettingsRow(languageLabel, onClick = { onOpenSettings(SettingsPage.Language) })
+    }
+    if (shown(privacyLabel)) {
+        SettingsRow(privacyLabel, onClick = { onOpenSettings(SettingsPage.PrivacyAndSecurity) })
+    }
+    if (shown(securityLabel)) {
+        SettingsRow(securityLabel, onClick = { onOpenSettings(SettingsPage.ActiveSessions) })
+    }
+    if (shown(aboutLabel)) {
+        SettingsRow(aboutLabel, info = version)
     }
 }
 

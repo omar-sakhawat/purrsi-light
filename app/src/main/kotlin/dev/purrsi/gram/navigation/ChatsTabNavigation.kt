@@ -58,7 +58,6 @@ internal fun NavGraphBuilder.chatsTab(
             // place of the chat list: the same chats underneath, dressed as the photo-sharing client.
             InstaViewGate(
                 onOpenChat = openChat,
-                onOpenStory = navController::navigateToStoryViewer,
                 onOpenMedia = openMedia,
                 onOpenSettings = { navController.openSettings(it) },
                 content = {

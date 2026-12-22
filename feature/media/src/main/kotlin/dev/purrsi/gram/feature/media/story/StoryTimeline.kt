@@ -118,7 +118,7 @@ internal class StoryTimeline(
             }
 
             is TimelineTarget.Video -> {
-                if (session.hasStarted) player.resume() else player.play(PlaySource.File(target.path), VideoKind.Video)
+                if (session.hasStarted) player.resume() else player.play(target.source, VideoKind.Video)
             }
         }
         session.hasStarted = true
@@ -224,10 +224,9 @@ internal sealed interface TimelineTarget {
 
     data class Video(
         override val storyId: Int,
-        val path: String,
+        val source: PlaySource,
         override val durationMillis: Long,
     ) : TimelineTarget {
-        // The path ends in the file's name.
         override fun toString() = "Video(storyId=$storyId, durationMillis=$durationMillis, …)"
     }
 }

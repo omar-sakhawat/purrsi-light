@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.instaview.editprofile
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -139,45 +140,15 @@ internal fun InstaEditProfileScreen(
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     val ui by viewModel.ui
-    val context = LocalContext.current
     LaunchedEffect(Unit) { viewModel.open() }
-    val picker =
-        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            if (uri != null) {
-                val copy = File(context.cacheDir, "purrsi_profile_photo.jpg")
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    copy.outputStream().use { output -> input.copyTo(output) }
-                }
-                viewModel.savePhoto(copy.absolutePath)
-            }
-        }
+    val picker = rememberPhotoPicker(viewModel::savePhoto)
     Column(
         Modifier
             .fillMaxSize()
             .background(colors.page)
             .verticalScroll(rememberScrollState()),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(dim.large),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dim.medium),
-        ) {
-            InstaBackIcon(color = colors.text, modifier = Modifier.clickable(onClick = onBack))
-            Text(
-                stringResource(R.string.insta_edit_profile),
-                color = colors.text,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.weight(1f))
-            InstaCheckIcon(
-                color = if (ui.saved) colors.secondary else colors.blue,
-                modifier =
-                    Modifier.clickable {
-                        viewModel.save()
-                    },
-            )
-        }
+        EditProfileBar(onBack = onBack, saved = ui.saved, onSave = viewModel::save)
         Column(
             Modifier.fillMaxWidth().padding(vertical = dim.large),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -251,5 +222,52 @@ private fun EditField(
             singleLine = label != stringResource(R.string.insta_bio),
             cursorBrush = SolidColor(colors.text),
         )
+    }
+}
+
+/** The page's top bar: back at the start, the title, and the check that saves at the end. */
+@Composable
+private fun EditProfileBar(
+    onBack: () -> Unit,
+    saved: Boolean,
+    onSave: () -> Unit,
+) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(dim.large),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dim.medium),
+    ) {
+        InstaBackIcon(color = colors.text, modifier = Modifier.clickable(onClick = onBack))
+        Text(
+            stringResource(R.string.insta_edit_profile),
+            color = colors.text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        Spacer(Modifier.weight(1f))
+        InstaCheckIcon(
+            color = if (saved) colors.secondary else colors.blue,
+            modifier =
+                Modifier.clickable {
+                    onSave()
+                },
+        )
+    }
+}
+
+/** The photo picker of «تغییر عکس نمایه»: copies the picked image into the cache and hands its path to [onPicked]. */
+@Composable
+private fun rememberPhotoPicker(onPicked: (String) -> Unit): ActivityResultLauncher<PickVisualMediaRequest> {
+    val context = LocalContext.current
+    return rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            val copy = File(context.cacheDir, "purrsi_profile_photo.jpg")
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                copy.outputStream().use { output -> input.copyTo(output) }
+            }
+            onPicked(copy.absolutePath)
+        }
     }
 }

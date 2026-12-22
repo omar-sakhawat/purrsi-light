@@ -32,6 +32,7 @@ import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.StoryRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.core.navigation.StoryViewerRoute
+import dev.purrsi.gram.feature.media.ui.PlaySource
 import dev.purrsi.gram.feature.media.ui.player.VideoPlayer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
@@ -524,6 +525,14 @@ class StoryViewerViewModel internal constructor(
             is StoryContent.Video -> {
                 fileStates(content.file.id).map { file ->
                     val path = (file as? FileState.Downloaded)?.path
+                    // The ADR's own policy (docs/adr/0028-streaming-media.md): a video that supports it plays as it
+                    // arrives — the same target while it downloads — and only a video without it waits on the device.
+                    val source =
+                        when {
+                            content.supportsStreaming -> PlaySource.Stream(content.file.id)
+                            path != null -> PlaySource.File(path)
+                            else -> null
+                        }
                     Shown(
                         key = key,
                         story = story,
@@ -533,12 +542,12 @@ class StoryViewerViewModel internal constructor(
                                 height = content.height,
                                 minithumbnail = content.minithumbnail,
                                 thumbnailFileId = content.thumbnail?.file?.id,
-                                isReady = path != null,
+                                isReady = source != null,
                                 showsFrame = false,
                                 hasSound = !content.isAnimation,
                             ),
-                        target = path?.let { TimelineTarget.Video(key.storyId, it, content.durationMillis) },
-                        download = content.file.id.takeIf { path == null },
+                        target = source?.let { TimelineTarget.Video(key.storyId, it, content.durationMillis) },
+                        download = content.file.id.takeIf { source == null },
                     )
                 }
             }

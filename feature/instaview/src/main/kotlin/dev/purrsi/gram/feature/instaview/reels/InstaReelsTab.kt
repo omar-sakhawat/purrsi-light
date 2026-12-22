@@ -114,6 +114,7 @@ internal fun InstaReelsTab(
  * One reel: the video's area with the heart fly-over, the rail at the end (left), the info at the start (right). The
  * video itself plays in the real viewer (which streams it as it plays — docs/adr/0028), opened by a tap.
  */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun InstaReelCard(
     reel: InstaPost,
@@ -169,6 +170,7 @@ private fun InstaReelCard(
  * The reel's action rail at the end (left) like the reference: like and comments with their counts below
  * (zero counts hidden) — counts under all four of them (owner decision 2026-12-18: rail_4).
  */
+@Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
 private fun InstaReelRail(
     reel: InstaPost,
@@ -282,26 +284,34 @@ private fun InstaReelInfo(
             }
         }
         Spacer(Modifier.height(dim.smallPlus))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                reel.title,
-                color = colors.text,
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Spacer(Modifier.size(dim.small))
-            InstaMusicIcon(color = colors.text)
-        }
-        if (reel.caption.isNotBlank()) {
-            Text(
-                reel.caption,
-                color = colors.text,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 2,
-            )
-        }
+        ReelMusicAndCaption(reel)
+    }
+}
+
+/** The reel's title with its music note and the caption line under it. */
+@Composable
+private fun ReelMusicAndCaption(reel: InstaPost) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            reel.title,
+            color = colors.text,
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.size(dim.small))
+        InstaMusicIcon(color = colors.text)
+    }
+    if (reel.caption.isNotBlank()) {
+        Text(
+            reel.caption,
+            color = colors.text,
+            style = MaterialTheme.typography.bodySmall,
+            maxLines = 2,
+        )
     }
 }
 
