@@ -87,6 +87,7 @@ internal fun InstaPostDetailScreen(
                 InstaPostMedia(post)
                 InstaDetailActions(
                     post = ui.post,
+                    onOpenLikes = onOpenLikes,
                     liked = ui.liked,
                     saved = ui.saved,
                     onLike = viewModel::toggleLike,
@@ -184,6 +185,7 @@ private fun InstaDetailActions(
     post: InstaPost,
     liked: Boolean,
     saved: Boolean,
+    onOpenLikes: () -> Unit = {},
     onLike: () -> Unit,
     onSave: () -> Unit,
     onComment: () -> Unit,

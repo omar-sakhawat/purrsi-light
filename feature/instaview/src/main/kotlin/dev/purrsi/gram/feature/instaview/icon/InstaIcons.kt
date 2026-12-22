@@ -186,40 +186,6 @@ internal fun InstaChevronIcon(
 }
 
 /**
- * The repost arrows of the actions row (docs/INSTAVIEW.md §4): two looping arrows, drawn on the canvas so no
- * emoji font can mangle them.
- */
-@Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
-@Composable
-internal fun InstaRepostIcon(
-    color: Color,
-    modifier: Modifier = Modifier,
-) {
-    Canvas(modifier.size(LocalInstaDim.current.icon)) {
-        val u = this.size.minDimension / 24f
-        val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
-        val top =
-            Path().apply {
-                moveTo(9.5f * u, 4.2f * u)
-                arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, -6.9f * u, 4.6f * u)
-                moveTo(4.2f * u, 3.0f * u)
-                lineTo(4.2f * u, 8.8f * u)
-                lineTo(10.0f * u, 8.8f * u)
-            }
-        val bottom =
-            Path().apply {
-                moveTo(14.5f * u, 19.8f * u)
-                arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, 6.9f * u, -4.6f * u)
-                moveTo(19.8f * u, 21.0f * u)
-                lineTo(19.8f * u, 15.2f * u)
-                lineTo(14.0f * u, 15.2f * u)
-            }
-        drawPath(top, color, style = stroke)
-        drawPath(bottom, color, style = stroke)
-    }
-}
-
-/**
  * The music note of the reels audio row (docs/INSTAVIEW.md §4): a beamed double note, drawn on the canvas so no
  * emoji font can mangle it.
  */

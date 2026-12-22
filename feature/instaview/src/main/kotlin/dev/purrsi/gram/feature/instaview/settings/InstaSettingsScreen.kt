@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -101,7 +101,13 @@ internal fun InstaSettingsScreen(
     val ui by viewModel.ui
     val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
-    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+    val version =
+        remember {
+            context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName
+                .orEmpty()
+        }
     Column(
         Modifier
             .fillMaxSize()
@@ -130,6 +136,7 @@ internal fun InstaSettingsScreen(
         val privacyLabel = stringResource(R.string.insta_privacy)
         val securityLabel = stringResource(R.string.insta_security)
         val aboutLabel = stringResource(R.string.insta_about)
+
         fun shown(label: String) = query.isBlank() || label.contains(query.trim())
 
         if (shown(accountLabel)) {
@@ -144,7 +151,12 @@ internal fun InstaSettingsScreen(
             ) {
                 Avatar(photo = null, name = "", id = 0L, size = dim.rowAvatar)
                 Column {
-                    Text(accountLabel, color = colors.text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        accountLabel,
+                        color = colors.text,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
                     Text(
                         stringResource(R.string.insta_accounts_center_sub),
                         color = colors.secondary,
@@ -197,7 +209,12 @@ internal fun SettingsRow(
     ) {
         Text(label, color = colors.text, style = MaterialTheme.typography.bodyLarge)
         if (info != null) {
-            Text(info, color = colors.secondary, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+            Text(
+                info,
+                color = colors.secondary,
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.weight(1f),
+            )
         } else {
             Spacer(Modifier.weight(1f))
         }
@@ -230,7 +247,11 @@ private fun SettingsSearch(
         cursorBrush = SolidColor(colors.text),
         decorationBox = { inner ->
             if (query.isEmpty()) {
-                Text(stringResource(R.string.insta_search), color = colors.secondary, style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.insta_search),
+                    color = colors.secondary,
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
             inner()
         },

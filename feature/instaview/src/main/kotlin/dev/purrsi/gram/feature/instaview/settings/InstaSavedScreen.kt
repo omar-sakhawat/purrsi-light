@@ -19,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,11 +31,12 @@ import dev.purrsi.gram.feature.instaview.InstaFaTime
 import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.icon.InstaBackIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaBookmarkIcon
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import javax.inject.Inject
 
 /**
  * The saved page's worker: the account's real saved board ([BookmarkRepository] — posts the user really saved from
@@ -96,7 +97,12 @@ private fun SavedRow(
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = dim.large, vertical = dim.medium),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(
+                    onClick = onClick,
+                ).padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dim.medium),
     ) {
@@ -105,9 +111,18 @@ private fun SavedRow(
             val title = bookmark.preview.sender.ifEmpty { stringResource(R.string.insta_saved) }
             Text(title, color = colors.text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             if (bookmark.preview.text.isNotEmpty()) {
-                Text(bookmark.preview.text, color = colors.secondary, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                Text(
+                    bookmark.preview.text,
+                    color = colors.secondary,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                )
             }
         }
-        Text(InstaFaTime.relative(bookmark.savedAt), color = colors.secondary, style = MaterialTheme.typography.labelMedium)
+        Text(
+            InstaFaTime.relative(bookmark.savedAt),
+            color = colors.secondary,
+            style = MaterialTheme.typography.labelMedium,
+        )
     }
 }

@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -205,7 +205,7 @@ internal fun InstaActivityScreen(
 
 /** Draws one age group of events: its header, then its rows. */
 private fun LazyListScope.activityGroup(
-    rows: ImmutableList<InstaActivityRow>,
+    rows: List<InstaActivityRow>,
     header: String,
     viewModel: InstaActivityViewModel,
     onOpenChat: (Long) -> Unit,

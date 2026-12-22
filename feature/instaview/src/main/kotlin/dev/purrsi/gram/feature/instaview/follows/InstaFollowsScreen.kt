@@ -29,7 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -147,7 +147,12 @@ internal fun InstaFollowsScreen(
             horizontalArrangement = Arrangement.spacedBy(dim.medium),
         ) {
             InstaBackIcon(color = colors.text, modifier = Modifier.clickable(onClick = onBack))
-            Text(ui.username, color = colors.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                ui.username,
+                color = colors.text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = dim.large)) {
             FollowsTab(
@@ -229,7 +234,11 @@ private fun FollowsSearch(
             cursorBrush = SolidColor(colors.text),
             decorationBox = { inner ->
                 if (query.isEmpty()) {
-                    Text(stringResource(R.string.insta_search), color = colors.secondary, style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(R.string.insta_search),
+                        color = colors.secondary,
+                        style = MaterialTheme.typography.labelLarge,
+                    )
                 }
                 inner()
             },

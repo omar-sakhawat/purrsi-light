@@ -93,7 +93,7 @@ class InstaPostDetailViewModel
                                 post = post,
                                 comments = comments,
                                 selfName = me?.firstName ?: "",
-                                selfPhoto = me?.photo,
+                                selfPhoto = me?.profilePhoto,
                                 liked = earlier?.liked ?: false,
                                 saved = earlier?.saved ?: false,
                             )
@@ -183,7 +183,7 @@ class InstaPostDetailViewModel
             return InstaCommentUi(
                 messageId = id,
                 name = user?.firstName ?: "",
-                photo = user?.photo,
+                photo = user?.profilePhoto,
                 text = content.captionText(),
                 time = date,
                 likes = reactions.sumOf { it.totalCount },

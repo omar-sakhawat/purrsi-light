@@ -99,7 +99,7 @@ class InstaShareViewModel
                             inThread = false,
                         ) as? Outcome.Success
                     )?.value
-                        ?.url
+                        ?.link
                 if (link != null) onDone(link)
             }
         }

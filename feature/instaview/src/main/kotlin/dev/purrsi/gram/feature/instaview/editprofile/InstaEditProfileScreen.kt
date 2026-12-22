@@ -28,7 +28,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -78,8 +78,9 @@ class InstaEditProfileViewModel
             viewModelScope.launch {
                 val profile = (profiles.editableProfile() as? Outcome.Success)?.value
                 val link = (profiles.profileLink() as? Outcome.Success)?.value?.url.orEmpty()
-                val name = listOfNotNull(profile?.firstName, profile?.lastName?.takeIf { it.isNotEmpty() })
-                    .joinToString(" ")
+                val name =
+                    listOfNotNull(profile?.firstName, profile?.lastName?.takeIf { it.isNotEmpty() })
+                        .joinToString(" ")
                 _ui.value =
                     InstaEditProfileUi(
                         name = name,
@@ -169,7 +170,13 @@ internal fun InstaEditProfileScreen(
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.weight(1f))
-            InstaCheckIcon(color = if (ui.saved) colors.secondary else colors.blue, modifier = Modifier.clickable { viewModel.save() })
+            InstaCheckIcon(
+                color = if (ui.saved) colors.secondary else colors.blue,
+                modifier =
+                    Modifier.clickable {
+                        viewModel.save()
+                    },
+            )
         }
         Column(
             Modifier.fillMaxWidth().padding(vertical = dim.large),

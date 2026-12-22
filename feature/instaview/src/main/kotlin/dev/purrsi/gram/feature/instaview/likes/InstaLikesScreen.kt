@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,7 +45,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
 
 /** The likes page's state: its rows, or the honest reason there are none (owner rule ②). */
 data class InstaLikesUi(
@@ -94,7 +93,10 @@ class InstaLikesViewModel
                                 }.toImmutableList()
                         _ui.value = InstaLikesUi(rows = rows, loaded = true)
                     }
-                    is Outcome.Failure -> _ui.value = InstaLikesUi(loaded = true, listable = false)
+
+                    is Outcome.Failure -> {
+                        _ui.value = InstaLikesUi(loaded = true, listable = false)
+                    }
                 }
             }
         }
@@ -124,7 +126,13 @@ class InstaLikesViewModel
             row: InstaPersonRow,
             next: InstaPersonRow,
         ) {
-            _ui.value = _ui.value.copy(rows = _ui.value.rows.map { if (it == row) next else it }.toImmutableList())
+            _ui.value =
+                _ui.value.copy(
+                    rows =
+                        _ui.value.rows
+                            .map { if (it == row) next else it }
+                            .toImmutableList(),
+                )
         }
 
         private fun fallbackUser(id: Long) =

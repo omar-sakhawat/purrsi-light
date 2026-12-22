@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.instaview.profile
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,6 +59,7 @@ internal fun InstaProfileTab(
     viewModel: InstaProfileViewModel = hiltViewModel(),
 ) {
     val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     val me by viewModel.me.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
@@ -187,7 +189,7 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            InstaProfileStats(me)
+            InstaProfileStats(me, onOpenFollows = onOpenFollows)
         }
     }
 }
@@ -197,7 +199,10 @@ private fun InstaProfileIdentity(me: InstaProfileUi) {
  * (docs/INSTAVIEW.md §5), never a fake.
  */
 @Composable
-private fun InstaProfileStats(me: InstaProfileUi) {
+private fun InstaProfileStats(
+    me: InstaProfileUi,
+    onOpenFollows: () -> Unit = {},
+) {
     Row(Modifier.fillMaxWidth()) {
         StatColumn(
             value = PersianCount.format(me.posts),
