@@ -51,6 +51,7 @@ import dev.purrsi.gram.feature.instaview.icon.InstaThreadsIcon
  * account's own.
  */
 @Composable
+@Suppress("DEPRECATION") // LocalClipboardManager still copies fine; LocalClipboard migration comes later.
 internal fun InstaProfileTab(
     modifier: Modifier = Modifier,
     onEditProfile: () -> Unit = {},

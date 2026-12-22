@@ -206,6 +206,7 @@ private fun ShareChatRow(
 
 /** The sheet's real link chip: «ایجاد پیوند» makes the post's real link, a tap after that copies it. */
 @Composable
+@Suppress("DEPRECATION") // LocalClipboardManager still copies fine; LocalClipboard migration comes later.
 private fun ShareLinkRow(
     post: InstaPost,
     viewModel: InstaShareViewModel,
