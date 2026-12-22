@@ -67,10 +67,10 @@ private const val PHOTO_RATIO_MAX = 1.9f
  */
 @Composable
 internal fun InstaPostDetailScreen(
-    onOpenLikes: () -> Unit = {},
     post: InstaPost,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenLikes: () -> Unit = {},
     viewModel: InstaPostDetailViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(post) { viewModel.open(post) }

@@ -67,8 +67,8 @@ import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 @Composable
 internal fun InstaFeedTab(
     onOpenStory: (Long) -> Unit,
-    onOpenActivity: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenActivity: () -> Unit = {},
     viewModel: InstaFeedViewModel = hiltViewModel(),
     actionsViewModel: InstaActionsViewModel = hiltViewModel(),
     onOpenPost: (InstaPost) -> Unit = {},

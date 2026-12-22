@@ -68,8 +68,8 @@ import dev.purrsi.gram.feature.instaview.story.InstaStoryScreen
 fun InstaViewShell(
     onOpenChat: (Long) -> Unit,
     onOpenMedia: (chatId: Long, messageId: Long) -> Unit,
-    onOpenSettings: (SettingsPage) -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenSettings: (SettingsPage) -> Unit = {},
     feedViewModel: InstaFeedViewModel = hiltViewModel(),
     dmViewModel: InstaDmViewModel = hiltViewModel(),
     reelsViewModel: InstaReelsViewModel = hiltViewModel(),

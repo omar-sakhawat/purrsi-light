@@ -106,7 +106,7 @@ private fun StoryMedia(
     story: Story?,
     streams: FileStreamRepository,
     onVideoEnded: () -> Unit,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
 ) {
     val dim = LocalInstaDim.current
     when (val content = story?.content) {
