@@ -200,7 +200,7 @@ private fun InstaReelRail(
         Column(
             Modifier.clickable(onClick = onLike),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+            verticalArrangement = Arrangement.spacedBy(dim.xSmall),
         ) {
             InstaHeartIcon(color = if (liked) colors.heart else colors.text, filled = liked)
             RailCount(likes)
@@ -208,7 +208,7 @@ private fun InstaReelRail(
         Column(
             Modifier.clickable(onClick = onComment),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+            verticalArrangement = Arrangement.spacedBy(dim.xSmall),
         ) {
             InstaCommentIcon(color = colors.text)
             RailCount(reel.commentCount)
@@ -216,7 +216,7 @@ private fun InstaReelRail(
         Column(
             Modifier.clickable(onClick = onSend),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+            verticalArrangement = Arrangement.spacedBy(dim.xSmall),
         ) {
             InstaShareIcon(color = colors.text)
             RailCount(reel.forwardCount)
@@ -224,7 +224,7 @@ private fun InstaReelRail(
         Column(
             Modifier.clickable(onClick = onSave),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(dim.tiny),
+            verticalArrangement = Arrangement.spacedBy(dim.xSmall),
         ) {
             InstaBookmarkIcon(color = colors.text, filled = saved)
             RailCount(reel.saveCount)
