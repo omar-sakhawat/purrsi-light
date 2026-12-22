@@ -49,6 +49,7 @@ internal data class InstaStoryUi(
  * viewed as each opens, with a real heart ([StoryRepository.setReaction]) and a real reply ([StoryRepository.reply],
  * falling back to a plain message of the chat). Nothing here is display-only.
  */
+@Suppress("TooManyFunctions") // The page's whole interaction surface lives here.
 @HiltViewModel
 internal class InstaStoryViewModel
     @Inject

@@ -147,6 +147,8 @@ private fun SettingsRows(
     onSaved: () -> Unit,
     onOpenSettings: (SettingsPage) -> Unit,
 ) {
+    val colors = LocalInstaColors.current
+    val dim = LocalInstaDim.current
     val accountLabel = stringResource(R.string.insta_accounts_center)
     val activityLabel = stringResource(R.string.insta_your_activity)
     val savedLabel = stringResource(R.string.insta_saved)
