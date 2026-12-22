@@ -183,89 +183,89 @@ internal fun InstaChevronIcon(
             }
         drawPath(path, color, style = Stroke(width = 1.9f * u, cap = StrokeCap.Round))
     }
+}
 
 /**
-     * The repost arrows of the actions row (docs/INSTAVIEW.md §4): two looping arrows, drawn on the canvas so no
-     * emoji font can mangle them.
-     */
-    @Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
-    @Composable
-    internal fun InstaRepostIcon(
-        color: Color,
-        modifier: Modifier = Modifier,
-    ) {
-        Canvas(modifier.size(LocalInstaDim.current.icon)) {
-            val u = this.size.minDimension / 24f
-            val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
-            val top =
-                Path().apply {
-                    moveTo(9.5f * u, 4.2f * u)
-                    arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, -6.9f * u, 4.6f * u)
-                    moveTo(4.2f * u, 3.0f * u)
-                    lineTo(4.2f * u, 8.8f * u)
-                    lineTo(10.0f * u, 8.8f * u)
-                }
-            val bottom =
-                Path().apply {
-                    moveTo(14.5f * u, 19.8f * u)
-                    arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, 6.9f * u, -4.6f * u)
-                    moveTo(19.8f * u, 21.0f * u)
-                    lineTo(19.8f * u, 15.2f * u)
-                    lineTo(14.0f * u, 15.2f * u)
-                }
-            drawPath(top, color, style = stroke)
-            drawPath(bottom, color, style = stroke)
-        }
+ * The repost arrows of the actions row (docs/INSTAVIEW.md §4): two looping arrows, drawn on the canvas so no
+ * emoji font can mangle them.
+ */
+@Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
+@Composable
+internal fun InstaRepostIcon(
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
+        val u = this.size.minDimension / 24f
+        val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
+        val top =
+            Path().apply {
+                moveTo(9.5f * u, 4.2f * u)
+                arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, -6.9f * u, 4.6f * u)
+                moveTo(4.2f * u, 3.0f * u)
+                lineTo(4.2f * u, 8.8f * u)
+                lineTo(10.0f * u, 8.8f * u)
+            }
+        val bottom =
+            Path().apply {
+                moveTo(14.5f * u, 19.8f * u)
+                arcToRelative(7.6f * u, 7.6f * u, 0f, true, true, 6.9f * u, -4.6f * u)
+                moveTo(19.8f * u, 21.0f * u)
+                lineTo(19.8f * u, 15.2f * u)
+                lineTo(14.0f * u, 15.2f * u)
+            }
+        drawPath(top, color, style = stroke)
+        drawPath(bottom, color, style = stroke)
     }
+}
 
 /**
-     * The music note of the reels audio row (docs/INSTAVIEW.md §4): a beamed double note, drawn on the canvas so no
-     * emoji font can mangle it.
-     */
-    @Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
-    @Composable
-    internal fun InstaMusicIcon(
-        color: Color,
-        modifier: Modifier = Modifier,
-    ) {
-        Canvas(modifier.size(LocalInstaDim.current.icon)) {
-            val u = this.size.minDimension / 24f
-            val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
-            val beam =
-                Path().apply {
-                    moveTo(8f * u, 17f * u)
-                    lineTo(8f * u, 5.5f * u)
-                    lineTo(19f * u, 3.2f * u)
-                    lineTo(19f * u, 14.5f * u)
-                }
-            drawPath(beam, color, style = stroke)
-            drawCircle(color, radius = 2.9f * u, center = Offset(5.4f * u, 17.2f * u))
-            drawCircle(color, radius = 2.9f * u, center = Offset(16.4f * u, 14.7f * u))
-        }
+ * The music note of the reels audio row (docs/INSTAVIEW.md §4): a beamed double note, drawn on the canvas so no
+ * emoji font can mangle it.
+ */
+@Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
+@Composable
+internal fun InstaMusicIcon(
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
+        val u = this.size.minDimension / 24f
+        val stroke = Stroke(width = 1.9f * u, cap = StrokeCap.Round)
+        val beam =
+            Path().apply {
+                moveTo(8f * u, 17f * u)
+                lineTo(8f * u, 5.5f * u)
+                lineTo(19f * u, 3.2f * u)
+                lineTo(19f * u, 14.5f * u)
+            }
+        drawPath(beam, color, style = stroke)
+        drawCircle(color, radius = 2.9f * u, center = Offset(5.4f * u, 17.2f * u))
+        drawCircle(color, radius = 2.9f * u, center = Offset(16.4f * u, 14.7f * u))
     }
+}
 
 /**
-     * The threads-ish mark of the profile's top bar (docs/INSTAVIEW.md §5): a ringed spiral, drawn on the canvas so
-     * no emoji font can mangle it.
-     */
-    @Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
-    @Composable
-    internal fun InstaThreadsIcon(
-        color: Color,
-        modifier: Modifier = Modifier,
-    ) {
-        Canvas(modifier.size(LocalInstaDim.current.icon)) {
-            val u = this.size.minDimension / 24f
-            val stroke = Stroke(width = 1.7f * u, cap = StrokeCap.Round)
-            drawCircle(color, radius = 10f * u, center = center, style = stroke)
-            val hook =
-                Path().apply {
-                    moveTo(8.6f * u, 9.2f * u)
-                    cubicTo(9.6f * u, 6.6f * u, 13.4f * u, 6.2f * u, 15.2f * u, 8.4f * u)
-                    cubicTo(17.0f * u, 10.6f * u, 16.6f * u, 14.6f * u, 13.6f * u, 15.6f * u)
-                    cubicTo(11.4f * u, 16.3f * u, 9.2f * u, 15.6f * u, 8.8f * u, 14.2f * u)
-                }
-            drawPath(hook, color, style = stroke)
-        }
+ * The threads-ish mark of the profile's top bar (docs/INSTAVIEW.md §5): a ringed spiral, drawn on the canvas so
+ * no emoji font can mangle it.
+ */
+@Suppress("MagicNumber") // Icon geometry, in a 24-unit viewport scaled to the canvas.
+@Composable
+internal fun InstaThreadsIcon(
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier.size(LocalInstaDim.current.icon)) {
+        val u = this.size.minDimension / 24f
+        val stroke = Stroke(width = 1.7f * u, cap = StrokeCap.Round)
+        drawCircle(color, radius = 10f * u, center = center, style = stroke)
+        val hook =
+            Path().apply {
+                moveTo(8.6f * u, 9.2f * u)
+                cubicTo(9.6f * u, 6.6f * u, 13.4f * u, 6.2f * u, 15.2f * u, 8.4f * u)
+                cubicTo(17.0f * u, 10.6f * u, 16.6f * u, 14.6f * u, 13.6f * u, 15.6f * u)
+                cubicTo(11.4f * u, 16.3f * u, 9.2f * u, 15.6f * u, 8.8f * u, 14.2f * u)
+            }
+        drawPath(hook, color, style = stroke)
     }
 }

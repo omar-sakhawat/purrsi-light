@@ -99,6 +99,9 @@ data class InstaDim(
     /** The pills' outline width. */
     val pillBorder: Dp,
     val ringPadding: Dp,
+    /** The story viewer's progress bars: their thickness and the gap between them. */
+    val storyBar: Dp,
+    val storyBarGap: Dp,
     val tileGap: Dp,
     val xSmall: Dp,
     val small: Dp,
@@ -129,6 +132,8 @@ val InstaDimDefaults =
         heartSplash = 96.dp,
         pillBorder = 1.dp,
         ringPadding = 3.dp,
+        storyBar = 3.5.dp,
+        storyBarGap = 5.dp,
         tileGap = 1.dp,
         xSmall = 6.dp,
         small = 8.dp,

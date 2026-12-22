@@ -29,7 +29,7 @@ private const val LIKE_EMOJI = "❤"
  * messenger's own reactions, saves are bookmarks, reposts forward to the account's Saved Messages and comments are
  * messages of the post's thread. Nothing here is display-only.
  */
-internal class InstaPostInteractions
+class InstaPostInteractions
     @Inject
     constructor(
         private val actions: MessageActionRepository,
@@ -116,7 +116,7 @@ internal class InstaPostInteractions
  * messenger does the work ([InstaPostInteractions]).
  */
 @HiltViewModel
-internal class InstaActionsViewModel
+class InstaActionsViewModel
     @Inject
     constructor(
         private val interactions: InstaPostInteractions,

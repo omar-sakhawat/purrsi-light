@@ -50,6 +50,7 @@ import dev.purrsi.gram.feature.instaview.reels.InstaReelsViewModel
 import dev.purrsi.gram.feature.instaview.search.InstaSearchTab
 import dev.purrsi.gram.feature.instaview.share.InstaShareSheet
 import dev.purrsi.gram.feature.instaview.share.InstaShareViewModel
+import dev.purrsi.gram.feature.instaview.story.InstaStoryScreen
 
 /**
  * The InstaView shell (owner decision 2026-12-21, `docs/INSTAVIEW.md`): the whole UI dressed as the photo-sharing
@@ -72,19 +73,19 @@ fun InstaViewShell(
 ) {
     val colors = LocalInstaColors.current
     var tab by rememberSaveable { mutableStateOf(InstaTab.Home) }
-    val detailPosts = remember { mutableStateListOf<InstaPost>() }
+    val subScreens = remember { mutableStateListOf<InstaSubScreen>() }
     var sharePost by remember { mutableStateOf<InstaPost?>(null) }
-    BackHandler(enabled = sharePost != null || detailPosts.isNotEmpty()) {
-        if (sharePost != null) sharePost = null else detailPosts.removeLastOrNull()
+    BackHandler(enabled = sharePost != null || subScreens.isNotEmpty()) {
+        if (sharePost != null) sharePost = null else subScreens.removeLastOrNull()
     }
     Box(modifier.fillMaxSize().background(colors.page)) {
         when (tab) {
             InstaTab.Home -> {
                 InstaFeedTab(
-                    onOpenStory = onOpenStory,
+                    onOpenStory = { subScreens.add(InstaSubScreen.Story(it)) },
                     viewModel = feedViewModel,
                     actionsViewModel = actionsViewModel,
-                    onOpenPost = { detailPosts.add(it) },
+                    onOpenPost = { subScreens.add(InstaSubScreen.PostDetail(it)) },
                     onSharePost = { sharePost = it },
                 )
             }
@@ -102,7 +103,7 @@ fun InstaViewShell(
                     onOpenMedia = onOpenMedia,
                     viewModel = reelsViewModel,
                     actionsViewModel = actionsViewModel,
-                    onOpenComments = { detailPosts.add(it) },
+                    onOpenComments = { subScreens.add(InstaSubScreen.PostDetail(it)) },
                     onSharePost = { sharePost = it },
                 )
             }
@@ -116,12 +117,23 @@ fun InstaViewShell(
             onSelect = { tab = it },
             modifier = Modifier.align(Alignment.BottomCenter),
         )
-        detailPosts.lastOrNull()?.let { post ->
-            InstaPostDetailScreen(
-                post = post,
-                onBack = { detailPosts.removeLastOrNull() },
-                viewModel = postDetailViewModel,
-            )
+        subScreens.lastOrNull()?.let { sub ->
+            when (sub) {
+                is InstaSubScreen.PostDetail -> {
+                    InstaPostDetailScreen(
+                        post = sub.post,
+                        onBack = { subScreens.removeLastOrNull() },
+                        viewModel = postDetailViewModel,
+                    )
+                }
+
+                is InstaSubScreen.Story -> {
+                    InstaStoryScreen(
+                        chatId = sub.chatId,
+                        onBack = { subScreens.removeLastOrNull() },
+                    )
+                }
+            }
         }
         sharePost?.let { post ->
             InstaShareSheet(
@@ -131,6 +143,17 @@ fun InstaViewShell(
             )
         }
     }
+}
+
+/** A page the shell pushes over its tabs (owner Track-6): a post's detail or a chat's stories. */
+internal sealed interface InstaSubScreen {
+    data class PostDetail(
+        val post: InstaPost,
+    ) : InstaSubScreen
+
+    data class Story(
+        val chatId: Long,
+    ) : InstaSubScreen
 }
 
 /** The shell's tabs, matching the owner's screenshots: home at the end (the right), profile at the start. */

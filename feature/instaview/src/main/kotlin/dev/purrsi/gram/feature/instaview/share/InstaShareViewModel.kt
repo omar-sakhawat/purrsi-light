@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** The share sheet's state: the chats to send to, what is picked, and whether a send has just finished. */
-internal data class InstaShareUi(
+data class InstaShareUi(
     val picked: Set<Long> = emptySet(),
     val sending: Boolean = false,
     val sent: Boolean = false,
@@ -33,7 +33,7 @@ internal data class InstaShareUi(
  * pick from and a real forward of the post to every picked chat — the messenger sends it, nothing is faked.
  */
 @HiltViewModel
-internal class InstaShareViewModel
+class InstaShareViewModel
     @Inject
     constructor(
         chatRepository: ChatRepository,

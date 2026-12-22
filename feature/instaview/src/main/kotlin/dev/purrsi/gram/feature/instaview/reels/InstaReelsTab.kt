@@ -54,14 +54,11 @@ import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
 @Composable
 internal fun InstaReelsTab(
     modifier: Modifier = Modifier,
-    onOpenMedia: (
-        chatId: Long,
-        messageId: Long,
-        actionsViewModel: InstaActionsViewModel = hiltViewModel(),
-        onOpenComments: (InstaPost) -> Unit = {},
-        onSharePost: (InstaPost) -> Unit = {},
-    ) -> Unit = { _, _ -> },
+    onOpenMedia: (chatId: Long, messageId: Long) -> Unit = { _, _ -> },
     viewModel: InstaReelsViewModel = hiltViewModel(),
+    actionsViewModel: InstaActionsViewModel = hiltViewModel(),
+    onOpenComments: (InstaPost) -> Unit = {},
+    onSharePost: (InstaPost) -> Unit = {},
 ) {
     val colors = LocalInstaColors.current
     val reels by viewModel.reels.collectAsStateWithLifecycle()

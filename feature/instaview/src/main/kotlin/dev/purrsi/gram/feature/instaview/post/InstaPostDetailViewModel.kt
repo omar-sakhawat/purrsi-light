@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** One comment of the post's thread, as the comments page shows it (docs/INSTAVIEW.md §4). */
-internal data class InstaCommentUi(
+data class InstaCommentUi(
     val messageId: Long,
     val name: String,
     val photo: ProfilePhoto?,
@@ -35,7 +35,7 @@ internal data class InstaCommentUi(
 )
 
 /** The comments page's whole state: the post, its thread's comments oldest first, and the account's own face. */
-internal data class InstaPostDetailUi(
+data class InstaPostDetailUi(
     val post: InstaPost,
     val comments: ImmutableList<InstaCommentUi>,
     val selfName: String,
@@ -58,7 +58,7 @@ private const val SEND_FAILED = "ارسال نظر ممکن نشد"
  * message of the thread. Nothing is faked: the comments are the replies the messenger holds.
  */
 @HiltViewModel
-internal class InstaPostDetailViewModel
+class InstaPostDetailViewModel
     @Inject
     constructor(
         private val messages: MessageRepository,
