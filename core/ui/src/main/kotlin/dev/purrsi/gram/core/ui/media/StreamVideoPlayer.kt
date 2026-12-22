@@ -1,5 +1,6 @@
 package dev.purrsi.gram.core.ui.media
 
+import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
