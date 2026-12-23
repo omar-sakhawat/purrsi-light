@@ -12,7 +12,7 @@ import org.drinkless.tdlib.TdApi
  * content `updateMessageContent` replaces. Only messages loaded in a window can be kept; the drain in
  * [TdlibMessageRepository] moves these into [KeptMessagesRepository] and calls [withoutKept].
  */
-private fun HistoryCache.capturing(
+internal fun HistoryCache.capturing(
     update: TdApi.Update,
     keys: Collection<HistoryKey>,
 ): HistoryCache =

@@ -58,7 +58,7 @@ internal data class HistoryCache(
         // The windows are looked for before the update is mapped: most updates are of chats no one has open.
         val change = if (keys.isEmpty()) null else update.toHistoryChange()
         if (change == null) return this
-        val captured = capturing(update, keys)
+        val captured = this.capturing(update, keys)
         return keys
             .fold(captured) { cache, key ->
                 val within = change.within(key)
