@@ -11,6 +11,26 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- **Videos play as they arrive — never download-first** (the owner's ask, like the photo-sharing client and the video
+  site): story videos stream through TDLib's growing partial file, the InstaView story page plays its video over its own
+  thumbnail with the bar timed to the real length, and ordinary videos start from the first second via progressive
+  playback (`docs/adr/0028-streaming-media.md`).
+- **Eight Instagram-like screens** with every button real: post detail with comments, likes, followers/following with
+  working follow/unfollow, edit profile with photo picker and username checks, settings with account switching,
+  activity, saved posts and a share sheet whose link chip asks the messenger for a real link.
+- The story viewer carries its own posters, mutes, reactions and replies; the screens record 26 screenshot goldens in
+  light and dark.
+
+### Fixed
+
+- **detekt is green to zero** across the new screens: the long pages split into small composables, the callback rows
+  carry their contract explicitly, and the lint gate's nine (modifier order, int state, real ellipsis glyphs) are in.
+- The share sheet's link row no longer shows an error state in tests — the fixture answers with a shaped message link.
+
 ## [2.0.1] - 2026-12-21
 
 ### Fixed
