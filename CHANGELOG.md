@@ -11,6 +11,32 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [2.2.0] - 2026-12-23
+
+### Added
+
+- **The suggested-for-you feed row** («پیشنهادشده برای شما») from the reference screenshots: a post of a channel the
+  account has not joined carries the label and a «دنبال‌کردن» pill that really joins the channel (the messenger's own
+  membership state), and settles into the plain header once followed.
+- Instant blurred previews (the tiny picture each file embeds) paint under every photo the moment a page opens — the
+  feed, post pages, profile grids and stories — while the sharp picture downloads.
+
+### Changed
+
+- **A fresh install opens InstaView**, the Instagram shell; the messenger shell stays one tap away behind the chats
+  header's toggle. (The owner: the app should look like the photo-sharing client from the root.)
+- **Photos load at the speed of the photo-sharing client**: every surface fetchs the rendition it displays (feed
+  1280px, profile grid 640px, stories 1080px) instead of downloading the full original before anything shows.
+- The profile page matches the owner's screenshots: one working «ویرایش/اشتراک‌گذاری» row under the dashboard (the
+  second, dead row is gone), the «افزودن برچسب‌ها» pill really opens the profile editor, the name is the page's
+  centered line, and the labels are the reference's own words («دنبال‌شوندگان»).
+
+### Fixed
+
+- The comments sort chip no longer wraps and clips past the screen edge on narrow screens.
+- The messenger-shell activity tests arrange the shell setting themselves; a test-installed setting keeps every app
+  suite on the messenger shell while fresh installs show InstaView.
+
 ## [2.1.0] - 2026-12-23
 
 ### Added
