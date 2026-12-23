@@ -96,7 +96,10 @@ class InstaPostInteractions
             reaction: ReactionType,
         ): Boolean = actions.removeReaction(chatId, messageId, reaction) is Outcome.Success
 
-        /** Follows the post's chat (joins the channel) — the «دنبال‌کردن» pill's real work, never a local-only state. */
+        /**
+         * Follows the post's chat (joins the channel) — the «دنبال‌کردن» pill's real work, never a local-only
+         * state.
+         */
         suspend fun followChat(chatId: Long): Boolean = joins.join(chatId) is Outcome.Success
 
         /** Sends [text] as a comment of [post]: a message of the post's thread, the messenger's own comments. */

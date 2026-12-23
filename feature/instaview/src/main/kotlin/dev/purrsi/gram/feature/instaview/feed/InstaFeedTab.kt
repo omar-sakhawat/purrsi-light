@@ -339,45 +339,11 @@ private fun InstaPostHeader(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (post.suggested) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    Text(
-                        stringResource(R.string.insta_suggested_for_you),
-                        color = colors.secondary,
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
-                    )
-                }
-            } else {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    Text(
-                        InstaFaTime.relative(post.time),
-                        color = colors.secondary,
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
-                    )
-                }
-            }
+            InstaPostSubtitle(post)
         }
         Spacer(Modifier.weight(1f))
         if (post.suggested) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(dim.medium))
-                        .background(colors.chip)
-                        .clickable(onClick = onFollow)
-                        .padding(horizontal = dim.large, vertical = dim.small),
-            ) {
-                Text(
-                    stringResource(R.string.insta_follow),
-                    color = colors.text,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                )
-            }
+            SuggestedFollowPill(onFollow = onFollow)
             Spacer(Modifier.width(dim.smallPlus))
         }
         InstaMoreIcon(color = colors.text)

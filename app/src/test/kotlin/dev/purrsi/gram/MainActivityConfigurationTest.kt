@@ -16,6 +16,7 @@ import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
 import dagger.hilt.android.testing.UninstallModules
+import dev.purrsi.gram.core.domain.repository.InstaViewRepository
 import dev.purrsi.gram.core.tdlib.AuthState
 import dev.purrsi.gram.core.tdlib.ConnectionState
 import dev.purrsi.gram.core.tdlib.TdError
@@ -23,6 +24,7 @@ import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import dev.purrsi.gram.core.tdlib.di.TdlibModule
 import dev.purrsi.gram.core.testing.FakeTdlibClient
+import kotlinx.coroutines.runBlocking
 import org.drinkless.tdlib.TdApi
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -35,6 +37,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import javax.inject.Inject
 
 /**
  * [MainActivity] through a rotation, a fold (its smallest width changing) and a dark mode switch, which its
@@ -60,9 +63,15 @@ class MainActivityConfigurationTest {
             on(TdApi.LoadChats::class, TdResult.Failure(TdError(404, "Not Found")))
         }
 
+    @Inject
+    lateinit var instaView: InstaViewRepository
+
     @Before
     fun setUp() {
         hiltRule.inject()
+        // This suite is about the messenger shell's configuration changes: open it, not InstaView (its own tests
+        // cover the Instagram shell, which a fresh install shows by default).
+        runBlocking { instaView.setEnabled(false) }
     }
 
     @Test
