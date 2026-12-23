@@ -87,6 +87,7 @@ import dev.purrsi.gram.core.ui.transition.ProvideSharedTransitionScope
 import dev.purrsi.gram.feature.auth.ui.AuthProgressScreen
 import dev.purrsi.gram.feature.calls.navigation.navigateToRecentCalls
 import dev.purrsi.gram.feature.chat.navigation.navigateToBookmarks
+import dev.purrsi.gram.feature.chat.navigation.navigateToKeptDeleted
 import dev.purrsi.gram.feature.chat.navigation.navigateToPinnedMessages
 import dev.purrsi.gram.feature.chat.ui.pinned.LocalPinnedMessagesLauncher
 import dev.purrsi.gram.feature.chat.ui.share.ShareInbox
@@ -104,7 +105,6 @@ import dev.purrsi.gram.navigation.TopLevelDestination
 import dev.purrsi.gram.navigation.isFullScreen
 import dev.purrsi.gram.navigation.isInHierarchy
 import dev.purrsi.gram.navigation.isInMainGraph
-import dev.purrsi.gram.navigation.navigateToKeptDeleted
 import dev.purrsi.gram.navigation.navigateToTopLevelDestination
 import dev.purrsi.gram.navigation.newChatFabShown
 import dev.purrsi.gram.navigation.openSettings
