@@ -3,7 +3,6 @@ package dev.purrsi.gram.core.data.repository
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.data.di.AccountScoped
-import dev.purrsi.gram.core.data.mapper.toSponsoredMessages
 import dev.purrsi.gram.core.data.mapper.toSponsoredReportResult
 import dev.purrsi.gram.core.domain.model.ReportOptionId
 import dev.purrsi.gram.core.domain.model.SponsoredMessages
@@ -14,9 +13,10 @@ import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
 
 /**
- * [SponsoredMessageRepository] on TDLib's sponsored message functions, one request per call with the usual timeout.
- * TDLib keeps the sponsored messages of a chat itself and answers again from memory, so nothing is cached here; a
- * `FLOOD_WAIT` fails the call and is never retried in a loop (`docs/TDLIB.md`, compliance notes).
+ * [SponsoredMessageRepository] on TDLib's sponsored message functions. The owner's 2026-12-23 decision («تبلیغات رو
+ * کلا حذف کن»): the messenger ships no advertising at all, so the repository reports none and never asks TDLib for
+ * any — the chat screen finds an empty list wherever it looks. [click] and [report] stay for the interface's sake and
+ * are never called.
  */
 @AccountScoped
 class TdlibSponsoredMessageRepository
@@ -25,7 +25,7 @@ class TdlibSponsoredMessageRepository
         private val client: TdlibClient,
     ) : SponsoredMessageRepository {
         override suspend fun sponsoredMessages(chatId: Long): Outcome<SponsoredMessages> =
-            client.request(TdApi.GetChatSponsoredMessages(chatId)).map { it.toSponsoredMessages() }
+            Outcome.Success(SponsoredMessages.None)
 
         override suspend fun click(
             chatId: Long,
