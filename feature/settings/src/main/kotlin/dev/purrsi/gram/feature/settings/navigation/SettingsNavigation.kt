@@ -201,7 +201,7 @@ fun NavGraphBuilder.settingsPages(
 ) {
     accountPages(onOpen, onBack, onProfileSaved)
     appearanceAndChatPages(onOpen, onBack)
-    settingsPage<PremiumRoute> { PremiumScreenRoute(onBack = onBack) }
+    settingsPage<PremiumRoute> { PremiumScreenRoute(onBack = onBack, onOpen = onOpen) }
     folderPages(onOpen, onBack)
     stickerPages(onOpen, onBack)
     settingsPage<NotificationSettingsRoute> {

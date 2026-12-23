@@ -2037,4 +2037,12 @@
     <string name="settings_premium">Purrsi Premium</string>
     <string name="settings_premium_summary">Every Premium feature, free and unlimited</string>
     <string name="settings_premium_intro">Everything Telegram Premium sells, Purrsi unlocks for free — your own account, no subscription. The switches below are real account options; what needs Telegram\'s own servers cannot be unlocked by any app.</string>
+    <string name="settings_premium_transcription">Voice to text on this phone</string>
+    <string name="settings_premium_transcription_summary">Transcribe voice messages free, right on the device</string>
+    <string name="settings_premium_passcode">Passcode lock</string>
+    <string name="settings_premium_passcode_summary">Lock the app with a code or your fingerprint</string>
+    <string name="settings_premium_privacy">Privacy</string>
+    <string name="settings_premium_privacy_summary">Typing status, last seen and your phone number</string>
+    <string name="settings_premium_appearance">Appearance</string>
+    <string name="settings_premium_appearance_summary">Theme, colors and wallpapers, all free</string>
 </resources>

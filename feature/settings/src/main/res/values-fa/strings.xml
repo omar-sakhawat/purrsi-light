@@ -1718,4 +1718,12 @@
     <string name="settings_premium">Purrsi Premium</string>
     <string name="settings_premium_summary">همهٔ قابلیت‌های پرمیوم، رایگان و بدون محدودیت</string>
     <string name="settings_premium_intro">هرچه تلگرام پرمیوم می‌فروشد، پرسی رایگان باز می‌کند — با حساب خودتان، بدون اشتراک. کلیدهای زیر گزینه‌های واقعی حساب‌اند؛ آنچه به سرور خود تلگرام نیاز دارد را هیچ اپی نمی‌تواند باز کند.</string>
+    <string name="settings_premium_transcription">متن ویس، روی خود گوشی</string>
+    <string name="settings_premium_transcription_summary">تبدیل پیام صوتی به متن، رایگان روی همین دستگاه</string>
+    <string name="settings_premium_passcode">قفل رمز</string>
+    <string name="settings_premium_passcode_summary">قفل برنامه با رمز یا اثرانگشت</string>
+    <string name="settings_premium_privacy">حریم خصوصی</string>
+    <string name="settings_premium_privacy_summary">وضعیت تایپ، آخرین بازدید و شماره تلفن</string>
+    <string name="settings_premium_appearance">ظاهر و چت‌ها</string>
+    <string name="settings_premium_appearance_summary">پوسته، رنگ‌ها و پس‌زمینه، همه رایگان</string>
 </resources>

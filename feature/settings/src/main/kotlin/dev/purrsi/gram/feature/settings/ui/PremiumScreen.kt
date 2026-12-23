@@ -11,6 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.navigation.AppearanceRoute
+import dev.purrsi.gram.core.navigation.PasscodeLockRoute
+import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
+import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.network.DataOptionsEvent
 import dev.purrsi.gram.feature.settings.ui.network.DataOptionsUiState
@@ -25,6 +29,7 @@ import dev.purrsi.gram.feature.settings.ui.network.DataOptionsViewModel
 internal fun PremiumRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpen: (route: Any) -> Unit = {},
     viewModel: DataOptionsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -33,6 +38,7 @@ internal fun PremiumRoute(
         state = state,
         onEvent = viewModel::onEvent,
         onBack = onBack,
+        onOpen = onOpen,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
     )
@@ -45,6 +51,7 @@ internal fun PremiumScreen(
     onEvent: (DataOptionsEvent) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpen: (route: Any) -> Unit = {},
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     SettingsPageScaffold(
@@ -78,6 +85,50 @@ internal fun PremiumScreen(
                     onCheckedChange = { onEvent(DataOptionsEvent.SetIgnoresPlatformRestrictions(it)) },
                 )
             }
+        }
+        PremiumFreePagesGroup(onOpen = onOpen)
+    }
+}
+
+/**
+ * The free features this app already gives, each row opening its real page: voice to text on the device, the
+ * passcode lock, privacy (typing status and the rest) and appearance — the everyday part of what Premium
+ * sells elsewhere.
+ */
+@Composable
+private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
+    SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_transcription),
+                summary = stringResource(R.string.settings_premium_transcription_summary),
+                shapes = shapes,
+                onClick = { onOpen(TranscriptionSettingsRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_passcode),
+                summary = stringResource(R.string.settings_premium_passcode_summary),
+                shapes = shapes,
+                onClick = { onOpen(PasscodeLockRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_privacy),
+                summary = stringResource(R.string.settings_premium_privacy_summary),
+                shapes = shapes,
+                onClick = { onOpen(PrivacySecurityRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_appearance),
+                summary = stringResource(R.string.settings_premium_appearance_summary),
+                shapes = shapes,
+                onClick = { onOpen(AppearanceRoute) },
+            )
         }
     }
 }
