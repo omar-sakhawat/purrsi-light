@@ -82,6 +82,9 @@ enum class SettingsPage {
     About,
     PrivacySecurity,
 
+    /** «Purrsi Premium»: the Premium features Purrsi unlocks for free (owner decision 2026-12-23). */
+    Premium,
+
     /** Active sessions, the "Devices" (`docs/DESIGN_SYSTEM.md` §13.9). */
     ActiveSessions,
 

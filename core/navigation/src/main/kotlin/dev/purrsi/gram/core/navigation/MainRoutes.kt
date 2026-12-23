@@ -120,6 +120,13 @@ data class ChatFolderInviteRoute(
 data object AppearanceRoute
 
 /**
+ * «Purrsi Premium»: the Premium features Purrsi unlocks for free (owner decision 2026-12-23), `:feature:settings`,
+ * pushed above the Settings tab.
+ */
+@Serializable
+data object PremiumRoute
+
+/**
  * How chats behave (`REQUIREMENTS.md` FR-S2): sending, voice messages and the chat list's gestures and order,
  * `:feature:settings`, pushed above the Settings tab.
  */

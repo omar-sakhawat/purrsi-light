@@ -1715,4 +1715,7 @@
     <string name="settings_premium_sensitive_summary">قابلیت پرمیوم، رایگان باز شده: نمایش رسانهٔ حساس روی همهٔ دستگاه‌ها</string>
     <string name="settings_premium_platform">نادیده‌گرفتن محدودیت‌های پلتفرم</string>
     <string name="settings_premium_platform_summary">قابلیت پرمیوم، رایگان باز شده: برداشتن محدودیت‌های این سیستم‌عامل</string>
+    <string name="settings_premium">Purrsi Premium</string>
+    <string name="settings_premium_summary">همهٔ قابلیت‌های پرمیوم، رایگان و بدون محدودیت</string>
+    <string name="settings_premium_intro">هرچه تلگرام پرمیوم می‌فروشد، پرسی رایگان باز می‌کند — با حساب خودتان، بدون اشتراک. کلیدهای زیر گزینه‌های واقعی حساب‌اند؛ آنچه به سرور خود تلگرام نیاز دارد را هیچ اپی نمی‌تواند باز کند.</string>
 </resources>

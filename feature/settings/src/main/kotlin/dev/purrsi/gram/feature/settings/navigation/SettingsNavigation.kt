@@ -41,6 +41,7 @@ import dev.purrsi.gram.core.navigation.OpenSourceLibraryRoute
 import dev.purrsi.gram.core.navigation.OpenSourceLicensesRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PowerSavingRoute
+import dev.purrsi.gram.core.navigation.PremiumRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.PrivacySettingRoute
 import dev.purrsi.gram.core.navigation.ProxiesRoute
@@ -79,6 +80,7 @@ import dev.purrsi.gram.feature.settings.ui.NotificationSettingsRoute as Notifica
 import dev.purrsi.gram.feature.settings.ui.OpenSourceLibraryRoute as OpenSourceLibraryScreenRoute
 import dev.purrsi.gram.feature.settings.ui.OpenSourceLicensesRoute as OpenSourceLicensesScreenRoute
 import dev.purrsi.gram.feature.settings.ui.PowerSavingRoute as PowerSavingScreenRoute
+import dev.purrsi.gram.feature.settings.ui.PremiumRoute as PremiumScreenRoute
 import dev.purrsi.gram.feature.settings.ui.backup.BackupRoute as BackupScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFolderEditRoute as ChatFolderEditScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFoldersRoute as ChatFoldersScreenRoute
@@ -199,6 +201,7 @@ fun NavGraphBuilder.settingsPages(
 ) {
     accountPages(onOpen, onBack, onProfileSaved)
     appearanceAndChatPages(onOpen, onBack)
+    settingsPage<PremiumRoute> { PremiumScreenRoute(onBack = onBack) }
     folderPages(onOpen, onBack)
     stickerPages(onOpen, onBack)
     settingsPage<NotificationSettingsRoute> {
@@ -351,6 +354,7 @@ internal val SettingsPage.route: Any
         when (this) {
             SettingsPage.EditProfile -> EditProfileRoute()
             SettingsPage.Appearance -> AppearanceRoute
+            SettingsPage.Premium -> PremiumRoute
             SettingsPage.Chats -> SettingsChatsRoute
             SettingsPage.ChatFolders -> ChatFoldersRoute
             SettingsPage.Stickers -> StickersRoute()
