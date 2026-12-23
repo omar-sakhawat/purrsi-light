@@ -31,11 +31,13 @@ fun InstaViewGate(
     if (enabled) {
         // The shell has its own bottom tabs; the app's bar must not sit on top of them.
         HideNavigationBar(hidden = true)
-        InstaViewShell(
-            onOpenChat = onOpenChat,
-            onOpenMedia = onOpenMedia,
-            onOpenSettings = onOpenSettings,
-        )
+        InstaTheme {
+            InstaViewShell(
+                onOpenChat = onOpenChat,
+                onOpenMedia = onOpenMedia,
+                onOpenSettings = onOpenSettings,
+            )
+        }
     } else {
         content()
     }

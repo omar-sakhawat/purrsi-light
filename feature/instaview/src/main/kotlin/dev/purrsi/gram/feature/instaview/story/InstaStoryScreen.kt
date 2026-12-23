@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -71,6 +72,18 @@ internal fun InstaStoryScreen(
         DisposableEffect(Unit) { onDispose { viewModel.close() } }
         Box(Modifier.fillMaxSize().background(colors.page)) {
             StoryMedia(ui?.story, viewModel.streams, { viewModel.endSegment() }, Modifier.matchParentSize())
+            if (ui == null) {
+                CircularProgressIndicator(
+                    color = colors.text,
+                    modifier = Modifier.align(Alignment.Center),
+                )
+            } else if (ui?.story == null) {
+                Text(
+                    text = stringResource(R.string.insta_story_empty),
+                    color = colors.text,
+                    modifier = Modifier.align(Alignment.Center),
+                )
+            }
             Row(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f).fillMaxHeight().clickable { viewModel.previous() })
                 Box(Modifier.weight(1f).fillMaxHeight().clickable { viewModel.next(onEnd = onBack) })

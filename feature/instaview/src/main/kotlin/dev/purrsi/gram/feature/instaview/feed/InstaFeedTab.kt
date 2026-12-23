@@ -87,6 +87,11 @@ internal fun InstaFeedTab(
             item(key = "stories") {
                 InstaStoriesTray(stories = stories, onOpenStory = onOpenStory)
             }
+            if (posts.isEmpty()) {
+                item(key = "empty") {
+                    InstaFeedEmpty()
+                }
+            }
             items(posts, key = { it.messageId }) { post ->
                 val isLiked = liked[post.messageId] ?: false
                 val isSaved = saved[post.messageId] ?: false

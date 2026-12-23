@@ -18,6 +18,8 @@
     <string name="insta_animation">گیف</string>
     <string name="insta_audio">صدا</string>
     <string name="insta_empty_reels">هنوز ویدیویی نیست</string>
+    <string name="insta_feed_empty">هنوز پستی نیست؛ پست‌های تازه اینجا می‌آیند.</string>
+    <string name="insta_story_empty">استوری‌ای برای نمایش نیست</string>
     <string name="insta_edit_profile">ویرایش نمایه</string>
     <string name="insta_share_profile">اشتراک‌گذاری نمایه</string>
     <string name="insta_add_highlights">افزودن برچسب‌ها</string>
