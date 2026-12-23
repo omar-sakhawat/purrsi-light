@@ -41,6 +41,7 @@ import dev.purrsi.gram.core.navigation.OpenSourceLibraryRoute
 import dev.purrsi.gram.core.navigation.OpenSourceLicensesRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PowerSavingRoute
+import dev.purrsi.gram.core.navigation.PremiumRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.PrivacySettingRoute
 import dev.purrsi.gram.core.navigation.ProxiesRoute

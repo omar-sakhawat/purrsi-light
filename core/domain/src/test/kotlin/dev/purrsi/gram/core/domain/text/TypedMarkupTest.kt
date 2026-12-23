@@ -35,7 +35,7 @@ class TypedMarkupTest {
         val parsed = FormattedText("```\nval x = 1\n```", persistentListOf()).withTypedMarkup()
 
         assertEquals("\nval x = 1\n", parsed.text)
-        assertEquals(listOf(TextEntity(0, 12, TextEntityType.Pre)), parsed.entities)
+        assertEquals(listOf(TextEntity(0, 11, TextEntityType.Pre)), parsed.entities)
     }
 
     @Test
