@@ -20,6 +20,7 @@ import dev.purrsi.gram.core.data.repository.FileBirthdayReminderRepository
 import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
+import dev.purrsi.gram.core.data.repository.FileKeptMessagesRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
@@ -199,6 +200,7 @@ import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.domain.repository.InlineBotRepository
 import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
+import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
@@ -612,6 +614,9 @@ interface RepositoryModule {
 
     @Binds
     fun bookmarkRepository(repository: FileBookmarkRepository): BookmarkRepository
+
+    @Binds
+    fun keptMessagesRepository(repository: FileKeptMessagesRepository): KeptMessagesRepository
 
     @Binds
     fun snippetRepository(repository: FileSnippetRepository): SnippetRepository

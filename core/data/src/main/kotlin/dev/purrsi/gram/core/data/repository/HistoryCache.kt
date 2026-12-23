@@ -42,6 +42,10 @@ internal const val MAX_WINDOW_MESSAGES = 300
 internal data class HistoryCache(
     val windows: PersistentMap<HistoryKey, HistoryWindow> = persistentMapOf(),
     val clock: Long = 0,
+    /** Messages a permanent deletion just erased from the windows, waiting to be kept ([withoutKept]). */
+    val removedForKeep: PersistentList<Message> = persistentListOf(),
+    /** Messages whose content an update just replaced, as they were, waiting for the edit-history decision. */
+    val editedForKeep: PersistentList<Message> = persistentListOf(),
 ) {
     fun reduce(update: TdApi.Update): HistoryCache {
         val keys =
@@ -54,12 +58,55 @@ internal data class HistoryCache(
         // The windows are looked for before the update is mapped: most updates are of chats no one has open.
         val change = if (keys.isEmpty()) null else update.toHistoryChange()
         if (change == null) return this
+        val captured = capturing(update, keys)
         return keys
-            .fold(this) { cache, key ->
+            .fold(captured) { cache, key ->
                 val within = change.within(key)
                 if (within == null) cache else cache.changing(key) { window -> window.applying(within) }
             }
     }
+
+    /**
+     * The messages this update is about to erase or replace, kept aside before the windows apply it (the owner's
+     * 2026-12-23 decisions: keep deleted messages, keep edit history, both on this device only): a permanent
+     * deletion's loaded messages (`updateDeleteMessages` not from the cache), and the old version of a message
+     * whose content `updateMessageContent` replaces. Only messages loaded in a window can be kept; the drain in
+     * [TdlibMessageRepository] moves these into [KeptMessagesRepository] and calls [withoutKept].
+     */
+    private fun capturing(
+        update: TdApi.Update,
+        keys: Collection<HistoryKey>,
+    ): HistoryCache =
+        when {
+            update is TdApi.UpdateDeleteMessages && !update.fromCache -> {
+                val ids = update.messageIds.toSet()
+                val doomed =
+                    keys.flatMapTo(mutableListOf()) { key ->
+                        windows[key]
+                            ?.messages
+                            ?.filter { it.id in ids }
+                            .orEmpty()
+                    }
+                if (doomed.isEmpty()) this else copy(removedForKeep = (removedForKeep + doomed).toPersistentList())
+            }
+
+            update is TdApi.UpdateMessageContent -> {
+                val old = keys.firstNotNullOfOrNull { key -> windows[key]?.message(update.messageId) }
+                if (old == null) this else copy(editedForKeep = (editedForKeep + old).toPersistentList())
+            }
+
+            else -> {
+                this
+            }
+        }
+
+    /** The kept-aside messages are taken and gone from the cache. */
+    fun withoutKept(): HistoryCache =
+        if (removedForKeep.isEmpty() && editedForKeep.isEmpty()) {
+            this
+        } else {
+            copy(removedForKeep = persistentListOf(), editedForKeep = persistentListOf())
+        }
 
     /** One more collector observes [key]. */
     fun observing(key: HistoryKey) = using(key) { it.copy(collectors = it.collectors + 1) }

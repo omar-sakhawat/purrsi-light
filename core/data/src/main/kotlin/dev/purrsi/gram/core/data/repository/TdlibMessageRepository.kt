@@ -15,13 +15,16 @@ import dev.purrsi.gram.core.data.repository.HistoryPage.Kind
 import dev.purrsi.gram.core.domain.model.ChatHistory
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.Message
-import dev.purrsi.gram.core.domain.model.MessageContent
+import dev.purrsi.gram.core.domain.model.MessageEditVersion
+import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
+import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.text.splitForSending
 import dev.purrsi.gram.core.domain.text.withTypedMarkup
+import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -32,6 +35,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.drinkless.tdlib.TdApi
@@ -75,11 +79,95 @@ class TdlibMessageRepository
         private val outgoingLinks: OutgoingLinkCleaner? = null,
         // Null where options go as given; the app always has one.
         private val sendDefaults: SendDefaults? = null,
+        // Null where nothing is kept; the app always has one (the owner's 2026-12-23 keep-deleted decision).
+        private val keptMessages: KeptMessagesRepository? = null,
     ) : MessageRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, HISTORY_UPDATES, HistoryCache(), HistoryCache::reduce)
 
         private val loads = HistoryLoads(store, scope)
+
+        init {
+            val kept = keptMessages
+            if (kept != null) {
+                scope.launch {
+                    store.state.collect { cache ->
+                        if (cache.removedForKeep.isNotEmpty() || cache.editedForKeep.isNotEmpty()) drainKept(kept)
+                    }
+                }
+            }
+        }
+
+        /**
+         * Moves what the windows kept aside into [kept] (the owner's 2026-12-23 decisions), with the senders' names
+         * asked of TDLib and each edit's earlier text compared with the message as it is now, so only real text
+         * changes become versions. The switches inside [KeptMessagesRepository] drop what the user turned off.
+         */
+        private suspend fun drainKept(kept: KeptMessagesRepository) {
+            var removed: List<Message> = emptyList()
+            var edited: List<Message> = emptyList()
+            store.update { cache ->
+                removed = cache.removedForKeep
+                edited = cache.editedForKeep
+                cache.withoutKept()
+            }
+            val now = System.currentTimeMillis() / MILLIS_PER_SECOND
+            if (removed.isNotEmpty()) {
+                kept.recordDeleted(removed.map { message -> message.toKeptDeleted(senderNameOf(message), now) })
+            }
+            if (edited.isNotEmpty()) {
+                val versions =
+                    edited.mapNotNull { old ->
+                        val before = old.keptText()
+                        val current = currentMessage(old.chatId, old.id)?.keptText()
+                        if (before.isEmpty() || before == current) {
+                            null
+                        } else {
+                            MessageEditVersion(chatId = old.chatId, messageId = old.id, text = before, editedAt = now)
+                        }
+                    }
+                kept.recordEdits(versions)
+            }
+        }
+
+        /** The loaded message [messageId] of [chatId] as a window holds it now; null when none does. */
+        private fun currentMessage(
+            chatId: Long,
+            messageId: Long,
+        ): Message? =
+            store.state.value.windows.entries.firstNotNullOfOrNull { (key, window) ->
+                if (key.chatId == chatId) window.message(messageId) else null
+            }
+
+        /** The sender's name as TDLib has it now; empty when it cannot be read. */
+        private suspend fun senderNameOf(message: Message): String =
+            when (val sender = message.sender) {
+                is MessageSender.User -> {
+                    when (val user = client.request(TdApi.GetUser(sender.userId))) {
+                        is TdResult.Success -> {
+                            listOf(
+                                user.value.firstName,
+                                user.value.lastName,
+                            ).filter { it.isNotBlank() }.joinToString(" ")
+                        }
+
+                        else -> {
+                            ""
+                        }
+                    }
+                }
+
+                is MessageSender.Chat -> {
+                    when (val chat = client.request(TdApi.GetChat(sender.chatId))) {
+                        is TdResult.Success -> chat.value.title
+                        else -> ""
+                    }
+                }
+
+                else -> {
+                    ""
+                }
+            }
 
         private val pages = HistoryPages(client)
 
@@ -298,6 +386,34 @@ class TdlibMessageRepository
  * no checklist task, no poll option).
  */
 internal fun replyToMessage(messageId: Long) = TdApi.InputMessageReplyToMessage(messageId, null, 0, "")
+
+private const val MILLIS_PER_SECOND = 1000L
+
+/** What the message said, for keeping: its text or its caption; empty for what has neither. */
+private fun Message.keptText(): String =
+    when (val content = content) {
+        is MessageContent.Text -> content.text.text
+        is MessageContent.Photo -> content.caption.text
+        is MessageContent.Video -> content.caption.text
+        is MessageContent.Animation -> content.caption.text
+        is MessageContent.VoiceNote -> content.caption.text
+        is MessageContent.Audio -> content.caption.text
+        is MessageContent.Document -> content.caption.text
+        else -> ""
+    }
+
+/** The kept copy of this deleted message, noticed at [deletedAt]. */
+private fun Message.toKeptDeleted(
+    senderName: String,
+    deletedAt: Long,
+) = KeptDeletedMessage(
+    chatId = chatId,
+    messageId = id,
+    sender = senderName,
+    text = keptText(),
+    date = date,
+    deletedAt = deletedAt,
+)
 
 /**
  * The forum topic or message thread the message goes into (td_api.tl `sendMessage.topic_id`); null for the chat. A

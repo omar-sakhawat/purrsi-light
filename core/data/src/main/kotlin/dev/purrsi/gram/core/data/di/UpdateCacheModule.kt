@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.data.repository.FileBirthdayReminderRepository
 import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
+import dev.purrsi.gram.core.data.repository.FileKeptMessagesRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
@@ -149,6 +150,10 @@ interface UpdateCacheModule {
     @Binds
     @IntoSet
     fun bookmarkCache(repository: FileBookmarkRepository): TdlibUpdateCache
+
+    @Binds
+    @IntoSet
+    fun keptMessagesCache(repository: FileKeptMessagesRepository): TdlibUpdateCache
 
     /** Not a cache of TDLib's state: it deletes the account's snippets when it logs out. */
     @Binds

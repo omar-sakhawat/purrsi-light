@@ -1056,4 +1056,9 @@
     <string name="now_playing_next">Next</string>
     <string name="now_playing_stop">Stop playing</string>
     <string name="now_playing_open">Open in chat</string>
+    <string name="kept_deleted_title">Deleted messages</string>
+    <string name="kept_deleted_back">Back</string>
+    <string name="kept_deleted_clear">Clear all</string>
+    <string name="kept_deleted_empty">Nothing kept yet — messages others delete will wait here</string>
+    <string name="kept_deleted_unknown_sender">Unknown</string>
 </resources>

@@ -61,6 +61,7 @@ import dev.purrsi.gram.core.ui.component.LocalBookmarksLauncher
 import dev.purrsi.gram.core.ui.component.LocalChatLauncher
 import dev.purrsi.gram.core.ui.component.LocalDownloadsLauncher
 import dev.purrsi.gram.core.ui.component.LocalFeedbackLauncher
+import dev.purrsi.gram.core.ui.component.LocalKeptDeletedLauncher
 import dev.purrsi.gram.core.ui.component.LocalLockedChatsLauncher
 import dev.purrsi.gram.core.ui.component.LocalMessageLauncher
 import dev.purrsi.gram.core.ui.component.LocalMiniAppSettingsLauncher
@@ -103,6 +104,7 @@ import dev.purrsi.gram.navigation.TopLevelDestination
 import dev.purrsi.gram.navigation.isFullScreen
 import dev.purrsi.gram.navigation.isInHierarchy
 import dev.purrsi.gram.navigation.isInMainGraph
+import dev.purrsi.gram.navigation.navigateToKeptDeleted
 import dev.purrsi.gram.navigation.navigateToTopLevelDestination
 import dev.purrsi.gram.navigation.newChatFabShown
 import dev.purrsi.gram.navigation.openSettings
@@ -214,6 +216,7 @@ fun PurrsiApp(
     val openFeedback = remember(navController) { { navController.navigateToFeedback() } }
     val openRecentCalls = remember(navController) { { navController.navigateToRecentCalls() } }
     val openBookmarks = remember(navController) { { navController.navigateToBookmarks() } }
+    val openKeptDeleted = remember(navController) { { navController.navigateToKeptDeleted() } }
     val openDownloads = remember(navController) { { navController.navigateToDownloads() } }
     val openPollStatistics: (Long, Long) -> Unit =
         remember(navController) { { chatId, messageId -> navController.navigateToPollStatistics(chatId, messageId) } }
@@ -260,6 +263,7 @@ fun PurrsiApp(
                             LocalFeedbackLauncher provides openFeedback,
                             LocalRecentCallsLauncher provides openRecentCalls,
                             LocalBookmarksLauncher provides openBookmarks,
+                            LocalKeptDeletedLauncher provides openKeptDeleted,
                             LocalDownloadsLauncher provides openDownloads,
                             LocalPollStatisticsLauncher provides openPollStatistics,
                             LocalPinnedMessagesLauncher provides openPinnedMessages,

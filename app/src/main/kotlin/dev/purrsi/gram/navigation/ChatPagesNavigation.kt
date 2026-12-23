@@ -6,6 +6,7 @@ import dev.purrsi.gram.core.navigation.ChatRoute
 import dev.purrsi.gram.feature.chat.navigation.bookmarksScreen
 import dev.purrsi.gram.feature.chat.navigation.chatExportScreen
 import dev.purrsi.gram.feature.chat.navigation.chatScreen
+import dev.purrsi.gram.feature.chat.navigation.keptDeletedScreen
 import dev.purrsi.gram.feature.chat.navigation.navigateToBookmarkTags
 import dev.purrsi.gram.feature.chat.navigation.navigateToScheduledMessages
 import dev.purrsi.gram.feature.chat.navigation.pinnedMessagesScreen
@@ -57,6 +58,8 @@ internal fun NavGraphBuilder.chatScreens(
         onOpenMessage = { chatId, messageId -> navController.navigate(ChatRoute(chatId, messageId = messageId)) },
         onEditTags = navController::navigateToBookmarkTags,
     )
+    // The deleted messages this phone kept, from Settings › Purrsi Premium (LocalKeptDeletedLauncher).
+    keptDeletedScreen(onBack = { navController.popBackStack() })
 }
 
 /** Pushes the conversation of forum topic [topicId] of chat [chatId]: a topic a forum's row names in a chat list. */

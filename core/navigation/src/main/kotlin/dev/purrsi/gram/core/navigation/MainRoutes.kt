@@ -1002,6 +1002,14 @@ data object BookmarksRoute
 data object BookmarkTagsRoute
 
 /**
+ * The messages others deleted that this phone kept a copy of, and nothing else (the owner's 2026-12-23
+ * free-Premium decision), `:feature:chat`: pushed above Settings › Purrsi Premium, with the shared axis on X, the
+ * newest deletion first.
+ */
+@Serializable
+data object KeptDeletedRoute
+
+/**
  * Bot [botUserId]'s Mini App opened in chat [chatId] (`docs/adr/0044-mini-apps.md`), `:feature:miniapp`: full window
  * above the screen it is opened from, titled with the bot's name ([botName]). [source] names a `MiniAppSource` (which
  * this module does not depend on): a button's [url], a reply keyboard button's text ([buttonText], which its Mini App's

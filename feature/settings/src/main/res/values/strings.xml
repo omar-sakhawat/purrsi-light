@@ -2045,4 +2045,11 @@
     <string name="settings_premium_privacy_summary">Typing status, last seen and your phone number</string>
     <string name="settings_premium_appearance">Appearance</string>
     <string name="settings_premium_appearance_summary">Theme, colors and wallpapers, all free</string>
+
+    <string name="settings_premium_keep_deleted">Keep deleted messages</string>
+    <string name="settings_premium_keep_deleted_summary">A copy of what others delete stays on this phone</string>
+    <string name="settings_premium_keep_edits">Keep edit history</string>
+    <string name="settings_premium_keep_edits_summary">Earlier versions of edited messages stay on this phone</string>
+    <string name="settings_premium_kept_deleted">Deleted messages</string>
+    <string name="settings_premium_kept_deleted_summary">The copies this phone kept</string>
 </resources>

@@ -788,4 +788,9 @@
     <string name="now_playing_next">بعدی</string>
     <string name="now_playing_stop">توقف پخش</string>
     <string name="now_playing_open">بازکردن در گفتگو</string>
+    <string name="kept_deleted_title">پیام‌های حذف‌شده</string>
+    <string name="kept_deleted_back">بازگشت</string>
+    <string name="kept_deleted_clear">پاک‌کردن همه</string>
+    <string name="kept_deleted_empty">هنوز چیزی نگه داشته نشده — پیام‌هایی که دیگران حذف کنند اینجا می‌مانند</string>
+    <string name="kept_deleted_unknown_sender">ناشناخته</string>
 </resources>

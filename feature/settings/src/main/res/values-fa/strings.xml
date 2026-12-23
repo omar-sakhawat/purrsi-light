@@ -1726,4 +1726,11 @@
     <string name="settings_premium_privacy_summary">وضعیت تایپ، آخرین بازدید و شماره تلفن</string>
     <string name="settings_premium_appearance">ظاهر و چت‌ها</string>
     <string name="settings_premium_appearance_summary">پوسته، رنگ‌ها و پس‌زمینه، همه رایگان</string>
+
+    <string name="settings_premium_keep_deleted">نگه‌داشتن پیام‌های حذف‌شده</string>
+    <string name="settings_premium_keep_deleted_summary">نسخه‌ای از پیام‌هایی که دیگران حذف می‌کنند می‌ماند، فقط روی همین گوشی</string>
+    <string name="settings_premium_keep_edits">تاریخچهٔ ویرایش</string>
+    <string name="settings_premium_keep_edits_summary">نسخه‌های قبلی پیام‌های ویرایش‌شده می‌ماند، فقط روی همین گوشی</string>
+    <string name="settings_premium_kept_deleted">پیام‌های حذف‌شده</string>
+    <string name="settings_premium_kept_deleted_summary">نسخه‌هایی که این گوشی نگه داشته</string>
 </resources>

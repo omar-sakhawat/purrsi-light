@@ -234,6 +234,8 @@ interface AccountRepositories {
 
     fun bookmarkRepository(): BookmarkRepository
 
+    fun keptMessagesRepository(): KeptMessagesRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository

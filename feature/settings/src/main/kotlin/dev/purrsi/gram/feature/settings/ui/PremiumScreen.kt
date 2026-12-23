@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
+import dev.purrsi.gram.core.ui.component.LocalKeptDeletedLauncher
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.network.DataOptionsEvent
 import dev.purrsi.gram.feature.settings.ui.network.DataOptionsUiState
@@ -31,14 +32,21 @@ internal fun PremiumRoute(
     modifier: Modifier = Modifier,
     onOpen: (route: Any) -> Unit = {},
     viewModel: DataOptionsViewModel = hiltViewModel(),
+    keptViewModel: KeptMessagesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val keepDeleted by keptViewModel.keepDeleted.collectAsStateWithLifecycle()
+    val keepEdits by keptViewModel.keepEdits.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     PremiumScreen(
         state = state,
         onEvent = viewModel::onEvent,
         onBack = onBack,
         onOpen = onOpen,
+        keepDeleted = keepDeleted,
+        keepEdits = keepEdits,
+        onKeepDeletedChange = keptViewModel::setKeepDeleted,
+        onKeepEditsChange = keptViewModel::setKeepEdits,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
     )
@@ -52,6 +60,10 @@ internal fun PremiumScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onOpen: (route: Any) -> Unit = {},
+    keepDeleted: Boolean = true,
+    keepEdits: Boolean = true,
+    onKeepDeletedChange: (Boolean) -> Unit = {},
+    onKeepEditsChange: (Boolean) -> Unit = {},
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     SettingsPageScaffold(
@@ -86,7 +98,57 @@ internal fun PremiumScreen(
                 )
             }
         }
+        PremiumKeptGroup(
+            keepDeleted = keepDeleted,
+            keepEdits = keepEdits,
+            onKeepDeletedChange = onKeepDeletedChange,
+            onKeepEditsChange = onKeepEditsChange,
+        )
         PremiumFreePagesGroup(onOpen = onOpen)
+    }
+}
+
+/**
+ * Keeping what others delete and the edit history, on this phone only (the owner's 2026-12-23 free-Premium
+ * decision): two real switches, and the page of kept deleted messages where the app provides one.
+ */
+@Composable
+private fun PremiumKeptGroup(
+    keepDeleted: Boolean,
+    keepEdits: Boolean,
+    onKeepDeletedChange: (Boolean) -> Unit,
+    onKeepEditsChange: (Boolean) -> Unit,
+) {
+    val openKeptDeleted = LocalKeptDeletedLauncher.current
+    SettingsGroup {
+        item { shapes ->
+            SwitchItem(
+                title = stringResource(R.string.settings_premium_keep_deleted),
+                summary = stringResource(R.string.settings_premium_keep_deleted_summary),
+                checked = keepDeleted,
+                shapes = shapes,
+                onCheckedChange = onKeepDeletedChange,
+            )
+        }
+        item { shapes ->
+            SwitchItem(
+                title = stringResource(R.string.settings_premium_keep_edits),
+                summary = stringResource(R.string.settings_premium_keep_edits_summary),
+                checked = keepEdits,
+                shapes = shapes,
+                onCheckedChange = onKeepEditsChange,
+            )
+        }
+        if (openKeptDeleted != null) {
+            item { shapes ->
+                PageItem(
+                    title = stringResource(R.string.settings_premium_kept_deleted),
+                    summary = stringResource(R.string.settings_premium_kept_deleted_summary),
+                    shapes = shapes,
+                    onClick = openKeptDeleted,
+                )
+            }
+        }
     }
 }
 
