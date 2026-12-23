@@ -20,6 +20,8 @@ import dev.purrsi.gram.core.domain.model.MessageTopic
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.repository.MessageRepository
+import dev.purrsi.gram.core.domain.text.splitForSending
+import dev.purrsi.gram.core.domain.text.withTypedMarkup
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -245,12 +247,25 @@ class TdlibMessageRepository
             options: SendOptions,
             replyTo: ReplyTarget?,
         ): Outcome<Unit> {
-            val sent = outgoingLinks?.clean(text) ?: text
-            val content = TdApi.InputMessageText(sent.toTdFormattedText(), linkPreviews.optionsFor(chatId), true)
-            val tdReplyTo = replyTo?.toInputMessageReplyTo()
+            val sent = (outgoingLinks?.clean(text) ?: text).withTypedMarkup()
             val resolved = sendDefaults?.resolve(options) ?: options
-            val send = TdApi.SendMessage(chatId, resolved.tdTopic(), tdReplyTo, resolved.toTdOptions(), null, content)
-            return client.request(send).map {}
+            var outcome: Outcome<Unit> = Outcome.Success(Unit)
+            for ((index, part) in sent.splitForSending().withIndex()) {
+                val content = TdApi.InputMessageText(part.toTdFormattedText(), linkPreviews.optionsFor(chatId), true)
+                val tdReplyTo = if (index == 0) replyTo?.toInputMessageReplyTo() else null
+                val send =
+                    TdApi.SendMessage(
+                        chatId,
+                        resolved.tdTopic(),
+                        tdReplyTo,
+                        resolved.toTdOptions(),
+                        null,
+                        content,
+                    )
+                outcome = client.request(send).map {}
+                if (outcome !is Outcome.Success) break
+            }
+            return outcome
         }
 
         /**

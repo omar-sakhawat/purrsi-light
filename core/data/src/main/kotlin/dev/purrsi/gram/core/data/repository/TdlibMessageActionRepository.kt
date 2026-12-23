@@ -20,6 +20,7 @@ import dev.purrsi.gram.core.domain.model.ReportOptionId
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
+import dev.purrsi.gram.core.domain.text.withTypedMarkup
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -223,7 +224,7 @@ class TdlibMessageActionRepository
             options: ForwardOptions,
         ): Outcome<Unit> {
             if (comment != null) {
-                val content = TdApi.InputMessageText(comment.toTdFormattedText(), null, false)
+                val content = TdApi.InputMessageText(comment.withTypedMarkup().toTdFormattedText(), null, false)
                 val sent = client.request(TdApi.SendMessage(toChatId, null, null, NOW, null, content))
                 if (sent is Outcome.Failure) return sent
             }
