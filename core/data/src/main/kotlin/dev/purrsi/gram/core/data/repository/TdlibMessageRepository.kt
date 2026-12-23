@@ -164,10 +164,6 @@ class TdlibMessageRepository
                         is Outcome.Failure -> ""
                     }
                 }
-
-                else -> {
-                    ""
-                }
             }
 
         private val pages = HistoryPages(client)
