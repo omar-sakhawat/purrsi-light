@@ -1711,4 +1711,8 @@
     <string name="settings_home_more">گزینه‌های بیشتر</string>
     <string name="settings_home_account">حساب کاربری</string>
     <string name="settings_home_account_summary">شماره، نام کاربری، بیوگرافی</string>
+    <string name="settings_premium_sensitive">نمایش محتوای حساس</string>
+    <string name="settings_premium_sensitive_summary">قابلیت پرمیوم، رایگان باز شده: نمایش رسانهٔ حساس روی همهٔ دستگاه‌ها</string>
+    <string name="settings_premium_platform">نادیده‌گرفتن محدودیت‌های پلتفرم</string>
+    <string name="settings_premium_platform_summary">قابلیت پرمیوم، رایگان باز شده: برداشتن محدودیت‌های این سیستم‌عامل</string>
 </resources>

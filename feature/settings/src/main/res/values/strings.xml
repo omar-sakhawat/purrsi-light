@@ -2030,4 +2030,8 @@
     <string name="settings_home_more">More options</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
+    <string name="settings_premium_sensitive">Show sensitive content</string>
+    <string name="settings_premium_sensitive_summary">Premium feature, unlocked free: show sensitive media on every device</string>
+    <string name="settings_premium_platform">Ignore platform restrictions</string>
+    <string name="settings_premium_platform_summary">Premium feature, unlocked free: lift the limits this system sets</string>
 </resources>

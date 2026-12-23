@@ -43,11 +43,23 @@ class DataOptionsViewModel
             viewModelScope.launch {
                 repository.prefersIpv6.collect { prefers -> mutableUiState.update { it.copy(prefersIpv6 = prefers) } }
             }
+            viewModelScope.launch {
+                repository.showsSensitiveContent.collect { shows ->
+                    mutableUiState.update { it.copy(showsSensitiveContent = shows) }
+                }
+            }
+            viewModelScope.launch {
+                repository.ignoresPlatformRestrictions.collect { ignores ->
+                    mutableUiState.update { it.copy(ignoresPlatformRestrictions = ignores) }
+                }
+            }
         }
 
         fun onEvent(event: DataOptionsEvent) {
             when (event) {
                 is DataOptionsEvent.SetPrefersIpv6 -> setPrefersIpv6(event.prefers)
+                is DataOptionsEvent.SetShowsSensitiveContent -> setShowsSensitiveContent(event.shows)
+                is DataOptionsEvent.SetIgnoresPlatformRestrictions -> setIgnoresPlatformRestrictions(event.ignores)
                 DataOptionsEvent.DeleteDrafts -> if (!uiState.value.isDeletingDrafts) setDialogOpen(true)
                 DataOptionsEvent.DismissDeleteDrafts -> setDialogOpen(false)
                 DataOptionsEvent.ConfirmDeleteDrafts -> deleteDrafts()
@@ -61,6 +73,30 @@ class DataOptionsViewModel
                 val saved = repository.setPrefersIpv6(prefers)
                 if (saved is Outcome.Failure) {
                     mutableUiState.update { it.copy(prefersIpv6 = previous) }
+                    showError(saved.error)
+                }
+            }
+        }
+
+        private fun setShowsSensitiveContent(shows: Boolean) {
+            val previous = uiState.value.showsSensitiveContent ?: return
+            mutableUiState.update { it.copy(showsSensitiveContent = shows) }
+            viewModelScope.launch {
+                val saved = repository.setShowsSensitiveContent(shows)
+                if (saved is Outcome.Failure) {
+                    mutableUiState.update { it.copy(showsSensitiveContent = previous) }
+                    showError(saved.error)
+                }
+            }
+        }
+
+        private fun setIgnoresPlatformRestrictions(ignores: Boolean) {
+            val previous = uiState.value.ignoresPlatformRestrictions ?: return
+            mutableUiState.update { it.copy(ignoresPlatformRestrictions = ignores) }
+            viewModelScope.launch {
+                val saved = repository.setIgnoresPlatformRestrictions(ignores)
+                if (saved is Outcome.Failure) {
+                    mutableUiState.update { it.copy(ignoresPlatformRestrictions = previous) }
                     showError(saved.error)
                 }
             }
@@ -104,12 +140,24 @@ data class DataOptionsUiState(
     val prefersIpv6: Boolean? = null,
     val isDeleteDraftsDialogOpen: Boolean = false,
     val isDeletingDrafts: Boolean = false,
+    /** Whether sensitive content shows on all devices (null until read). */
+    val showsSensitiveContent: Boolean? = null,
+    /** Whether the platform's restrictions are ignored (null until read). */
+    val ignoresPlatformRestrictions: Boolean? = null,
 )
 
 /** What the user does with Data and storage's options, handled by [DataOptionsViewModel.onEvent]. */
 sealed interface DataOptionsEvent {
     data class SetPrefersIpv6(
         val prefers: Boolean,
+    ) : DataOptionsEvent
+
+    data class SetShowsSensitiveContent(
+        val shows: Boolean,
+    ) : DataOptionsEvent
+
+    data class SetIgnoresPlatformRestrictions(
+        val ignores: Boolean,
     ) : DataOptionsEvent
 
     /** "Delete cloud drafts" was tapped: ask first. */

@@ -16,4 +16,16 @@ interface DataOptionsRepository {
 
     /** Deletes the draft of every chat on all the user's devices, but secret chats', which stay on this device. */
     suspend fun deleteCloudDrafts(): Outcome<Unit>
+
+    /** Whether sensitive content shows on every device of the account (`ignore_sensitive_content_restrictions`). */
+    val showsSensitiveContent: Flow<Boolean>
+
+    /** Shows ([shows]) or hides sensitive content on all devices; fails where the account may not change it. */
+    suspend fun setShowsSensitiveContent(shows: Boolean): Outcome<Unit>
+
+    /** Whether this system's own restrictions are ignored (`ignore_platform_restrictions`). */
+    val ignoresPlatformRestrictions: Flow<Boolean>
+
+    /** Ignores ([ignores]) or honors the platform's restrictions, applied where the library restarts its work. */
+    suspend fun setIgnoresPlatformRestrictions(ignores: Boolean): Outcome<Unit>
 }
