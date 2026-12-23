@@ -1,7 +1,7 @@
 package dev.purrsi.gram.core.data.repository
 
 import dev.purrsi.gram.core.domain.model.KeptDeletedMessage
-import dev.purrsi.gram.core.domain.model.KeptMessageEdit
+import dev.purrsi.gram.core.domain.model.MessageEditVersion
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import org.drinkless.tdlib.TdApi
