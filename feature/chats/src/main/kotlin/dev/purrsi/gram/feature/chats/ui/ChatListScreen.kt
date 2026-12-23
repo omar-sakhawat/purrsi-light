@@ -171,7 +171,6 @@ internal fun ChatListScreen(
     headerActions: ChatListHeaderActions? = null,
     neighbours: () -> FolderNeighbourLists = { FolderNeighbourLists() },
     stories: (@Composable (Modifier) -> Unit)? = null,
-    instaView: InstaViewHeaderAction? = null,
 ) {
     val selection = state.selection
     HideNavigationBar(hidden = selection != null)
@@ -191,7 +190,7 @@ internal fun ChatListScreen(
     val topBar = state.topBar
     // The header itself ([ChatListScreenTopBar]), composed only where the scaffold asks for it.
     val topBarSlot: @Composable () -> Unit = {
-        ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot, instaView)
+        ChatListScreenTopBar(topBar, scrollBehavior, onEvent, onBack, summary, headerActions, storiesSlot)
     }
     Box(modifier) {
         Scaffold(

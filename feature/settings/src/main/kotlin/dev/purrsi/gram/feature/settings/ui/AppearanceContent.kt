@@ -113,19 +113,6 @@ internal fun AppearanceContent(
         }
         item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
     }
-    // The InstaView shell (docs/INSTAVIEW.md): the whole app dressed as the photo-sharing client, kept as its own
-    // setting beside the look's so turning it off brings the usual UI back at once.
-    SettingsGroup {
-        item { shapes ->
-            SwitchItem(
-                title = stringResource(R.string.settings_instaview),
-                summary = stringResource(R.string.settings_instaview_summary),
-                checked = state.instaView,
-                shapes = shapes,
-                onCheckedChange = { onEvent(AppearanceEvent.SetInstaView(it)) },
-            )
-        }
-    }
 }
 
 /** "Reset" at the end of the page's top bar: a tonal button, with Undo in its snackbar. */

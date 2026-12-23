@@ -8,7 +8,6 @@
     <string name="chat_list_search">Search chats</string>
     <!-- The header's overflow menu button, for its tooltip and screen readers. -->
     <string name="chat_list_more">More options</string>
-    <string name="chat_list_instaview">InstaView shell</string>
     <!-- The header's avatar of the signed-in user, which opens Settings, for its tooltip and screen readers. -->
     <string name="chat_list_your_profile">Your profile</string>
     <!-- The connection pill under the title while not connected. -->

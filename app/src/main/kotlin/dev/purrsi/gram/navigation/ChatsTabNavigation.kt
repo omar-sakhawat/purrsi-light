@@ -17,7 +17,6 @@ import dev.purrsi.gram.feature.chat.navigation.navigateToScheduledMessages
 import dev.purrsi.gram.feature.chats.navigation.ChatListHeaderActions
 import dev.purrsi.gram.feature.chats.navigation.GlobalSearchState
 import dev.purrsi.gram.feature.contacts.navigation.navigateToEditContact
-import dev.purrsi.gram.feature.instaview.InstaViewGate
 import dev.purrsi.gram.feature.media.navigation.navigateToNewStory
 import dev.purrsi.gram.feature.media.navigation.navigateToStoryViewer
 import dev.purrsi.gram.feature.miniapp.navigation.navigateToMiniApp
@@ -54,38 +53,29 @@ internal fun NavGraphBuilder.chatsTab(
             }
         // The conversation in the detail pane shares its media with the viewer, as the pushed one does.
         ProvideNavAnimatedVisibilityScope(this) {
-            // While the InstaView shell is on (owner decision 2026-12-21, docs/INSTAVIEW.md), the tab shows it in
-            // place of the chat list: the same chats underneath, dressed as the photo-sharing client.
-            InstaViewGate(
-                onOpenChat = openChat,
-                onOpenMedia = openMedia,
-                onOpenSettings = { navController.openSettings(it) },
-                content = {
-                    ChatsListDetail(
-                        search = search,
-                        headerActions = headerActions,
-                        onOpenArchive = { navController.navigate(ArchiveRoute) { launchSingleTop = true } },
-                        onOpenChat = { chatId, messageId ->
-                            if (messageId == null) openChat(chatId) else openMessage(chatId, messageId)
-                        },
-                        onOpenMedia = openMedia,
-                        onOpenNewChat = { navController.navigate(NewChatRoute) { launchSingleTop = true } },
-                        onOpenProfile = navController::navigateToProfile,
-                        onOpenChatInfo = navController::navigateToChatInfo,
-                        onEditContact = navController::navigateToEditContact,
-                        onOpenStory = navController::navigateToStoryViewer,
-                        onNewStory = navController::navigateToNewStory,
-                        onEditFolder = navController::navigateToFolderEditor,
-                        chatToShow = request.toChatToShow(),
-                        onChatShown = { entry.savedStateHandle.chatShown() },
-                        chatComing = chatComing,
-                        onOpenScheduledMessages = navController::navigateToScheduledMessages,
-                        onOpenWallpaper = navController::navigateToChatWallpaper,
-                        onOpenMiniApp = navController::navigateToMiniApp,
-                        onOpenTopic = navController::navigateToTopic,
-                        prefetch = prefetch,
-                    )
+            ChatsListDetail(
+                search = search,
+                headerActions = headerActions,
+                onOpenArchive = { navController.navigate(ArchiveRoute) { launchSingleTop = true } },
+                onOpenChat = { chatId, messageId ->
+                    if (messageId == null) openChat(chatId) else openMessage(chatId, messageId)
                 },
+                onOpenMedia = openMedia,
+                onOpenNewChat = { navController.navigate(NewChatRoute) { launchSingleTop = true } },
+                onOpenProfile = navController::navigateToProfile,
+                onOpenChatInfo = navController::navigateToChatInfo,
+                onEditContact = navController::navigateToEditContact,
+                onOpenStory = navController::navigateToStoryViewer,
+                onNewStory = navController::navigateToNewStory,
+                onEditFolder = navController::navigateToFolderEditor,
+                chatToShow = request.toChatToShow(),
+                onChatShown = { entry.savedStateHandle.chatShown() },
+                chatComing = chatComing,
+                onOpenScheduledMessages = navController::navigateToScheduledMessages,
+                onOpenWallpaper = navController::navigateToChatWallpaper,
+                onOpenMiniApp = navController::navigateToMiniApp,
+                onOpenTopic = navController::navigateToTopic,
+                prefetch = prefetch,
             )
         }
     }

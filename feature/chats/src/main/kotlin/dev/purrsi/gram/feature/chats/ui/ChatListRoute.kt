@@ -79,11 +79,7 @@ internal fun ChatListRoute(
     storyRings: StoryRingsViewModel = hiltViewModel(),
     focusSwitch: FocusSwitchViewModel = hiltViewModel(),
     downloadsViewModel: HeaderDownloadsViewModel = hiltViewModel(),
-    instaViewHeader: InstaViewHeaderViewModel = hiltViewModel(),
 ) {
-    // The header's InstaView toggle: collected here, so the button below it reads nothing of Hilt (tests included).
-    val instaViewEnabled by instaViewHeader.enabled.collectAsStateWithLifecycle()
-    val onToggleInstaView = remember(instaViewHeader) { { instaViewHeader.toggle() } }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     MarkFirstChangeAfterStop(CloseChatTrace.LIST_FIRST_STATE, state)
     // Read by the header alone: a count changing recomposes nothing else.
@@ -134,7 +130,6 @@ internal fun ChatListRoute(
             summary = { summary.value },
             headerActions = headerActions,
             moreEffects = { snackbarHostState -> FocusSwitchEffects(focusSwitch.effects, snackbarHostState) },
-            instaView = InstaViewHeaderAction(instaViewEnabled, onToggleInstaView),
         )
     }
 }
@@ -241,7 +236,6 @@ private fun ChatListDestination(
     headerActions: ChatListHeaderActions? = null,
     moreEffects: @Composable (SnackbarHostState) -> Unit = {},
     swipesViewModel: ChatSwipesViewModel = hiltViewModel(),
-    instaView: InstaViewHeaderAction? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     moreEffects(snackbarHostState)
@@ -277,7 +271,6 @@ private fun ChatListDestination(
             summary = summary,
             headerActions = headerActions,
             neighbours = neighbours,
-            instaView = instaView,
         )
     }
 }

@@ -14,7 +14,6 @@ import dev.purrsi.gram.core.domain.model.Wallpaper
 import dev.purrsi.gram.core.domain.model.WallpaperImage
 import dev.purrsi.gram.core.testing.FakeAppearanceRepository
 import dev.purrsi.gram.core.testing.FakeChatListSettingsRepository
-import dev.purrsi.gram.core.testing.FakeInstaViewRepository
 import dev.purrsi.gram.core.testing.FakeWallpaperRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -51,12 +50,10 @@ class AppearanceViewModelTest {
 
     private val chatListSettings = FakeChatListSettingsRepository()
 
-    private val instaView = FakeInstaViewRepository()
-
     private val wallpapers = FakeWallpaperRepository()
 
     private fun TestScope.viewModel() =
-        AppearanceViewModel(repository, chatListSettings, instaView, wallpapers).also { runCurrent() }
+        AppearanceViewModel(repository, chatListSettings, wallpapers).also { runCurrent() }
 
     private fun TestScope.effectsOf(viewModel: AppearanceViewModel): List<AppearanceEffect> {
         val effects = mutableListOf<AppearanceEffect>()

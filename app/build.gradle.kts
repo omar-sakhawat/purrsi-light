@@ -134,7 +134,6 @@ dependencies {
     implementation(projects.feature.chats)
     implementation(projects.feature.contacts)
     implementation(projects.feature.feedback)
-    implementation(projects.feature.instaview)
     implementation(projects.feature.media)
     implementation(projects.feature.miniapp)
     implementation(projects.feature.profile)

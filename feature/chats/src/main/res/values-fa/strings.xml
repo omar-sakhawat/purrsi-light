@@ -4,7 +4,6 @@
 
     <string name="chat_list_search">جستجوی گفتگوها</string>
     <string name="chat_list_more">گزینه‌های بیشتر</string>
-    <string name="chat_list_instaview">پوستهٔ InstaView</string>
     <string name="chat_list_your_profile">نمایهٔ شما</string>
     <string name="chat_list_waiting_for_network">در انتظار شبکه…</string>
     <string name="chat_list_connecting_to_proxy">اتصال به پروکسی…</string>

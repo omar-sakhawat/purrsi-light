@@ -58,9 +58,6 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_amoled">AMOLED black</string>
     <string name="settings_amoled_summary">Pure black backgrounds in dark theme</string>
-    <!-- InstaView shell (docs/INSTAVIEW.md): the whole app dressed as the photo-sharing client. -->
-    <string name="settings_instaview">InstaView shell</string>
-    <string name="settings_instaview_summary">Dress the whole app as the photo-sharing client, keeping every Purrsi feature</string>
     <string name="settings_section_colors">Colors</string>
     <!-- Settings → Appearance → Theme (docs/adr/0016-color-themes.md): the color theme: wallpaper colors or a basic color. -->
     <!-- Settings → Appearance (Chat Settings, Telegram 12.4's one page, phase 5): its "Chats" group, and the row that
