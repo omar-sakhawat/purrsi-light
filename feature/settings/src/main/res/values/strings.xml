@@ -2036,5 +2036,5 @@
     <string name="settings_premium_platform_summary">Premium feature, unlocked free: lift the limits this system sets</string>
     <string name="settings_premium">Purrsi Premium</string>
     <string name="settings_premium_summary">Every Premium feature, free and unlimited</string>
-    <string name="settings_premium_intro">Everything Telegram Premium sells, Purrsi unlocks for free — your own account, no subscription. The switches below are real account options; what needs Telegram's own servers cannot be unlocked by any app.</string>
+    <string name="settings_premium_intro">Everything Telegram Premium sells, Purrsi unlocks for free — your own account, no subscription. The switches below are real account options; what needs Telegram\'s own servers cannot be unlocked by any app.</string>
 </resources>

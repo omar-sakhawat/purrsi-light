@@ -103,10 +103,7 @@ internal fun InstaFeedTab(
                         if (!isLiked) {
                             liked[post.messageId] = true
                             actionsViewModel.toggleLike(post, liked = true) { ok ->
-                                if (!ok) {
-                                    liked[post.messageId] =
-                                        false
-                                }
+                                if (!ok) liked[post.messageId] = false
                             }
                         }
                     },
@@ -126,11 +123,7 @@ internal fun InstaFeedTab(
                     onSend = { onSharePost(post) },
                     onFollow = {
                         followed[post.messageId] = true
-                        actionsViewModel.followChat(post.chatId) { ok ->
-                            if (!ok) {
-                                followed[post.messageId] = false
-                            }
-                        }
+                        actionsViewModel.followChat(post.chatId) { ok -> if (!ok) followed[post.messageId] = false }
                     },
                 )
             }

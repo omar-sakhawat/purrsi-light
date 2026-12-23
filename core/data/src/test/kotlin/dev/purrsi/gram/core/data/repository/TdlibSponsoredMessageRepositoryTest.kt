@@ -1,8 +1,6 @@
 package dev.purrsi.gram.core.data.repository
 
-import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
-import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.ReportOption
 import dev.purrsi.gram.core.domain.model.ReportOptionId
 import dev.purrsi.gram.core.domain.model.SponsoredMessages
@@ -20,41 +18,23 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 /**
- * The requests [TdlibSponsoredMessageRepository] sends for the sponsored messages of a channel or bot
- * (`REQUIREMENTS.md` §2) and how it maps TDLib's answers: loading them, opening one, and reporting one.
+ * The owner's 2026-12-23 decision removed advertising from the messenger: [TdlibSponsoredMessageRepository]
+ * never asks TDLib for sponsored messages and always answers none, whatever TDLib would have said. Opening
+ * one and reporting one still send their requests for the interface's sake.
  */
 class TdlibSponsoredMessageRepositoryTest {
     private val client = FakeTdlibClient()
     private val repository = TdlibSponsoredMessageRepository(client)
 
     @Test
-    fun `asks for the chat's sponsored messages and maps them`() =
+    fun `never asks TDLib and always answers none`() =
         runTest {
-            val answer =
-                SponsoredFixtures.sponsoredMessages(
-                    SponsoredFixtures.sponsoredMessage(id = 10, title = "Acme"),
-                    SponsoredFixtures.sponsoredMessage(
-                        id = 11,
-                        content = TdApiFixtures.messagePhoto(caption = TdApiFixtures.formattedText("A view")),
-                        sponsor = SponsoredFixtures.advertisementSponsor(info = "Acme Ltd"),
-                    ),
-                    messagesBetween = 5,
-                )
+            val acme = SponsoredFixtures.sponsoredMessage(id = 10, title = "Acme")
+            val answer = SponsoredFixtures.sponsoredMessages(acme, messagesBetween = 5)
             client.on(TdApi.GetChatSponsoredMessages::class, TdResult.Success(answer))
 
-            val result = (repository.sponsoredMessages(CHAT) as Outcome.Success).value
-
-            assertEquals(CHAT, client.sentOf<TdApi.GetChatSponsoredMessages>().single().chatId)
-            assertEquals(listOf(10L, 11L), result.messages.map { it.id })
-            assertEquals("Acme", result.messages.first().title)
-            assertEquals("A view", (result.messages.last().content as MessageContent.Photo).caption.text)
-            assertEquals(
-                "Acme Ltd",
-                result.messages
-                    .last()
-                    .sponsor.info,
-            )
-            assertEquals(5, result.messagesBetween)
+            assertEquals(Outcome.Success(SponsoredMessages.None), repository.sponsoredMessages(CHAT))
+            assertEquals(emptyList<TdApi.GetChatSponsoredMessages>(), client.sentOf<TdApi.GetChatSponsoredMessages>())
         }
 
     @Test
@@ -66,7 +46,7 @@ class TdlibSponsoredMessageRepositoryTest {
         }
 
     @Test
-    fun `a flood wait fails with FloodWait`() =
+    fun `a flood wait cannot surface because nothing is asked`() =
         runTest {
             val floodWait = TdApiFixtures.floodWait(seconds = 12)
             client.on(
@@ -74,7 +54,8 @@ class TdlibSponsoredMessageRepositoryTest {
                 TdResult.Failure(TdError(floodWait.code, floodWait.message)),
             )
 
-            assertEquals(Outcome.Failure(DomainError.FloodWait(12)), repository.sponsoredMessages(CHAT))
+            assertEquals(Outcome.Success(SponsoredMessages.None), repository.sponsoredMessages(CHAT))
+            assertEquals(emptyList<TdApi.GetChatSponsoredMessages>(), client.sentOf<TdApi.GetChatSponsoredMessages>())
         }
 
     @Test
