@@ -134,7 +134,8 @@ private fun StoryMedia(
                 fileId =
                     content.photo.sizes
                         .pickFor(STORY_WIDTH)
-                        .file.id,
+                        ?.file
+                        ?.id,
                 decodeSize = dim.gridTile * 4,
                 modifier = modifier,
                 minithumbnail = content.photo.minithumbnail,
