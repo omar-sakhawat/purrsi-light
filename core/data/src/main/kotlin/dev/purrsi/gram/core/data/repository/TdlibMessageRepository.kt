@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.data.repository.HistoryPage.Kind
 import dev.purrsi.gram.core.domain.model.ChatHistory
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.Message
+import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.MessageEditVersion
 import dev.purrsi.gram.core.domain.model.MessageSender
 import dev.purrsi.gram.core.domain.model.MessageTopic
