@@ -152,7 +152,7 @@ class TdlibMessageRepository
                             ).filter { it.isNotBlank() }.joinToString(" ")
                         }
 
-                        else -> {
+                        is Outcome.Failure -> {
                             ""
                         }
                     }
@@ -161,7 +161,7 @@ class TdlibMessageRepository
                 is MessageSender.Chat -> {
                     when (val chat = client.request(TdApi.GetChat(sender.chatId))) {
                         is Outcome.Success -> chat.value.title
-                        else -> ""
+                        is Outcome.Failure -> ""
                     }
                 }
 
