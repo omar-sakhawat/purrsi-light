@@ -178,10 +178,15 @@ private data class KeptStore(
 private const val KIND_DELETED = "D"
 private const val KIND_EDIT = "E"
 private const val KIND_SWITCHES = "S"
-
-private fun escape(text: String) = text.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n")
-
-private fun unescape(text: String) = text.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+private const val SWITCH_FIELDS = 3
+private const val DELETED_FIELDS = 7
+private const val EDIT_FIELDS = 5
+private const val FIELD_CHAT_ID = 1
+private const val FIELD_MESSAGE_ID = 2
+private const val FIELD_THIRD = 3
+private const val FIELD_FOURTH = 4
+private const val FIELD_FIFTH = 5
+private const val FIELD_SIXTH = 6
 
 private fun readKept(file: File?): KeptStore {
     val lines =
@@ -190,44 +195,57 @@ private fun readKept(file: File?): KeptStore {
         } catch (_: IOException) {
             emptyList()
         }
-    var store = KeptStore()
-    val deleted = mutableListOf<KeptDeletedMessage>()
-    val edits = mutableListOf<MessageEditVersion>()
-    for (line in lines) {
-        val fields = line.split('\t')
-        when (fields.firstOrNull()) {
-            KIND_SWITCHES -> {
-                store = store.copy(keepDeleted = fields.getOrNull(1) != "0", keepEdits = fields.getOrNull(2) != "0")
-            }
+    val switches = lines.firstNotNullOfOrNull(::decodeSwitches) ?: KeptStore()
+    return KeptStore(
+        keepDeleted = switches.keepDeleted,
+        keepEdits = switches.keepEdits,
+        deleted = lines.mapNotNull(::decodeDeleted),
+        edits = lines.mapNotNull(::decodeEdit),
+    )
+}
 
-            KIND_DELETED -> {
-                val chatId = fields.getOrNull(1)?.toLongOrNull() ?: continue
-                val messageId = fields.getOrNull(2)?.toLongOrNull() ?: continue
-                deleted +=
-                    KeptDeletedMessage(
-                        chatId = chatId,
-                        messageId = messageId,
-                        sender = unescape(fields.getOrElse(3) { "" }),
-                        text = unescape(fields.getOrElse(4) { "" }),
-                        date = fields.getOrNull(5)?.toLongOrNull() ?: 0,
-                        deletedAt = fields.getOrNull(6)?.toLongOrNull() ?: 0,
-                    )
-            }
+private fun decodeSwitches(line: String): KeptStore? {
+    val fields =
+        line.split('\t', limit = SWITCH_FIELDS).takeIf { it.size == SWITCH_FIELDS && it[0] == KIND_SWITCHES }
+            ?: return null
+    return KeptStore(keepDeleted = fields[FIELD_CHAT_ID] != "0", keepEdits = fields[FIELD_MESSAGE_ID] != "0")
+}
 
-            KIND_EDIT -> {
-                val chatId = fields.getOrNull(1)?.toLongOrNull() ?: continue
-                val messageId = fields.getOrNull(2)?.toLongOrNull() ?: continue
-                edits +=
-                    MessageEditVersion(
-                        chatId = chatId,
-                        messageId = messageId,
-                        text = unescape(fields.getOrElse(3) { "" }),
-                        editedAt = fields.getOrNull(4)?.toLongOrNull() ?: 0,
-                    )
-            }
-        }
+private fun decodeDeleted(line: String): KeptDeletedMessage? {
+    val fields =
+        line.split('\t', limit = DELETED_FIELDS).takeIf { it.size == DELETED_FIELDS && it[0] == KIND_DELETED }
+            ?: return null
+    val chatId = fields[FIELD_CHAT_ID].toLongOrNull()
+    val messageId = fields[FIELD_MESSAGE_ID].toLongOrNull()
+    return if (chatId != null && messageId != null) {
+        KeptDeletedMessage(
+            chatId = chatId,
+            messageId = messageId,
+            sender = unescape(fields[FIELD_THIRD]),
+            text = unescape(fields[FIELD_FOURTH]),
+            date = fields[FIELD_FIFTH].toLongOrNull() ?: 0,
+            deletedAt = fields[FIELD_SIXTH].toLongOrNull() ?: 0,
+        )
+    } else {
+        null
     }
-    return store.copy(deleted = deleted, edits = edits)
+}
+
+private fun decodeEdit(line: String): MessageEditVersion? {
+    val fields =
+        line.split('\t', limit = EDIT_FIELDS).takeIf { it.size == EDIT_FIELDS && it[0] == KIND_EDIT } ?: return null
+    val chatId = fields[FIELD_CHAT_ID].toLongOrNull()
+    val messageId = fields[FIELD_MESSAGE_ID].toLongOrNull()
+    return if (chatId != null && messageId != null) {
+        MessageEditVersion(
+            chatId = chatId,
+            messageId = messageId,
+            text = unescape(fields[FIELD_THIRD]),
+            editedAt = fields[FIELD_FOURTH].toLongOrNull() ?: 0,
+        )
+    } else {
+        null
+    }
 }
 
 /** Writes [store] whole through a temporary file, so a write cut short leaves the last good one. */

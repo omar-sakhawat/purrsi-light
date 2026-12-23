@@ -22,53 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.KeptDeletedMessage
-import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
+import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.chat.R
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
-import javax.inject.Inject
 import dev.purrsi.gram.core.ui.R as UiR
-
-/**
- * The messages others deleted that this phone kept (the owner's 2026-12-23 free-Premium decision): the newest
- * deletion first, each with its sender and what it said, and a "Clear all" that really forgets them. They live on
- * this device only and go when the account logs out.
- */
-@HiltViewModel
-internal class KeptDeletedViewModel
-    @Inject
-    constructor(
-        kept: KeptMessagesRepository,
-    ) : ViewModel() {
-        /** Every kept deleted message, the newest deletion first. */
-        val deleted: StateFlow<ImmutableList<KeptDeletedMessage>> =
-            kept.deleted.stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
-                persistentListOf(),
-            )
-
-        private val repository = kept
-
-        fun clearAll() {
-            viewModelScope.launch { repository.clearDeleted() }
-        }
-
-        private companion object {
-            const val STOP_TIMEOUT_MILLIS = 5_000L
-        }
-    }
 
 /** The kept deleted messages page, with its view model. */
 @Composable
@@ -120,7 +80,7 @@ internal fun KeptDeletedScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(32.dp),
+                    modifier = Modifier.padding(MaterialTheme.spacing.extraExtraLarge),
                 )
             }
         } else {
@@ -143,7 +103,7 @@ private fun KeptDeletedRow(message: KeptDeletedMessage) {
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = MaterialTheme.spacing.large, vertical = MaterialTheme.spacing.medium),
     ) {
         Text(
             text = message.sender.ifBlank { stringResource(R.string.kept_deleted_unknown_sender) },
