@@ -12,6 +12,7 @@ import dev.purrsi.gram.core.domain.model.ReactionType
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.repository.BookmarkRepository
+import dev.purrsi.gram.core.domain.repository.ChatJoinRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
@@ -36,6 +37,7 @@ class InstaPostInteractions
         private val bookmarks: BookmarkRepository,
         private val messages: MessageRepository,
         private val users: UserRepository,
+        private val joins: ChatJoinRepository,
     ) {
         /** Puts the heart on [post] where [liked] is, or takes it off; returns where the heart stands after. */
         suspend fun toggleLike(
@@ -94,6 +96,9 @@ class InstaPostInteractions
             reaction: ReactionType,
         ): Boolean = actions.removeReaction(chatId, messageId, reaction) is Outcome.Success
 
+        /** Follows the post's chat (joins the channel) — the «دنبال‌کردن» pill's real work, never a local-only state. */
+        suspend fun followChat(chatId: Long): Boolean = joins.join(chatId) is Outcome.Success
+
         /** Sends [text] as a comment of [post]: a message of the post's thread, the messenger's own comments. */
         suspend fun sendComment(
             post: InstaPost,
@@ -145,5 +150,13 @@ class InstaActionsViewModel
             onDone: (Boolean) -> Unit = {},
         ) {
             viewModelScope.launch { onDone(interactions.repostToSavedMessages(post)) }
+        }
+
+        /** See [InstaPostInteractions.followChat]. */
+        fun followChat(
+            chatId: Long,
+            onDone: (Boolean) -> Unit = {},
+        ) {
+            viewModelScope.launch { onDone(interactions.followChat(chatId)) }
         }
     }

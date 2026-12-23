@@ -3,6 +3,7 @@ package dev.purrsi.gram.feature.instaview
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.AvailableReactions
+import dev.purrsi.gram.core.domain.model.BasicGroup
 import dev.purrsi.gram.core.domain.model.Birthdate
 import dev.purrsi.gram.core.domain.model.Bookmark
 import dev.purrsi.gram.core.domain.model.BookmarkTag
@@ -10,17 +11,21 @@ import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.ChatAbilities
 import dev.purrsi.gram.core.domain.model.ChatFolder
 import dev.purrsi.gram.core.domain.model.ChatHistory
+import dev.purrsi.gram.core.domain.model.ChatInvite
 import dev.purrsi.gram.core.domain.model.ChatListType
+import dev.purrsi.gram.core.domain.model.ChatMemberStatus
 import dev.purrsi.gram.core.domain.model.ChatPermissions
 import dev.purrsi.gram.core.domain.model.ChatPosition
 import dev.purrsi.gram.core.domain.model.ChatReportResult
 import dev.purrsi.gram.core.domain.model.ChatType
 import dev.purrsi.gram.core.domain.model.DeleteChatAction
 import dev.purrsi.gram.core.domain.model.DeleteChatOptions
+import dev.purrsi.gram.core.domain.model.DirectMessagesChat
 import dev.purrsi.gram.core.domain.model.FileRef
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.ForwardOptions
 import dev.purrsi.gram.core.domain.model.InteractionInfo
+import dev.purrsi.gram.core.domain.model.JoinResult
 import dev.purrsi.gram.core.domain.model.Message
 import dev.purrsi.gram.core.domain.model.MessageContent
 import dev.purrsi.gram.core.domain.model.MessageLink
@@ -35,6 +40,7 @@ import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.ReportOptionId
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
+import dev.purrsi.gram.core.domain.model.Supergroup
 import dev.purrsi.gram.core.domain.model.Thumbnail
 import dev.purrsi.gram.core.domain.model.ThumbnailFormat
 import dev.purrsi.gram.core.domain.model.UnreadChatCount
@@ -45,7 +51,9 @@ import dev.purrsi.gram.core.domain.model.UserStatus
 import dev.purrsi.gram.core.domain.model.UserType
 import dev.purrsi.gram.core.domain.model.Video
 import dev.purrsi.gram.core.domain.repository.BookmarkRepository
+import dev.purrsi.gram.core.domain.repository.ChatJoinRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.repository.UserProfileRepository
@@ -374,6 +382,56 @@ internal class FakeChatRepository(
         messageIds: List<Long>,
         topic: MessageTopic?,
     ): Outcome<Unit> = Outcome.Success(Unit)
+}
+
+/** The channels' membership: Purrsi News is joined; Orbital Mechanics Weekly is not — a suggestion in the feed. */
+internal class FakeGroupRepository : GroupRepository {
+    private val supers: ImmutableMap<Long, Supergroup> =
+        persistentMapOf(
+            7L to fixtureSupergroup(7, isMember = true),
+            9L to fixtureSupergroup(9, isMember = false),
+            11L to fixtureSupergroup(11, isMember = true),
+            13L to fixtureSupergroup(13, isMember = true),
+            17L to fixtureSupergroup(17, isMember = true),
+            19L to fixtureSupergroup(19, isMember = true),
+        )
+
+    override val basicGroups: Flow<ImmutableMap<Long, BasicGroup>> = flowOf(persistentMapOf())
+
+    override fun basicGroup(id: Long): Flow<BasicGroup?> = flowOf(null)
+
+    override val supergroups: Flow<ImmutableMap<Long, Supergroup>> = flowOf(supers)
+
+    override fun supergroup(id: Long): Flow<Supergroup?> = flowOf(supers[id])
+}
+
+/** A joined (or not) channel behind one of [InstaFixtures.chats]' supergroup chats. */
+private fun fixtureSupergroup(
+    id: Long,
+    isMember: Boolean,
+): Supergroup =
+    Supergroup(
+        id = id,
+        usernames = persistentListOf(),
+        memberCount = 40,
+        status = if (isMember) ChatMemberStatus.Member else ChatMemberStatus.Left,
+        isChannel = true,
+        isForum = false,
+        isVerified = false,
+        isScam = false,
+        isFake = false,
+    )
+
+/** Joins succeed — the «دنبال‌کردن» pill's work in tests. */
+internal class FakeChatJoinRepository : ChatJoinRepository {
+    override suspend fun checkInvite(inviteLink: String): Outcome<ChatInvite> = Outcome.Failure(DomainError.NotFound)
+
+    override suspend fun joinByInvite(inviteLink: String): Outcome<JoinResult> = Outcome.Success(JoinResult.RequestSent)
+
+    override suspend fun join(chatId: Long): Outcome<JoinResult> = Outcome.Success(JoinResult.Joined(chatId))
+
+    override suspend fun directMessagesChat(supergroupId: Long): Outcome<DirectMessagesChat> =
+        Outcome.Failure(DomainError.NotFound)
 }
 
 /** The signed-in user of the shell's screenshot tests: enough for the profile tab to draw their identity. */

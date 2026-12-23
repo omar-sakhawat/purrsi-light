@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -79,6 +80,7 @@ internal fun InstaFeedTab(
     val posts by viewModel.posts.collectAsStateWithLifecycle()
     val liked = remember { mutableStateMapOf<Long, Boolean>() }
     val saved = remember { mutableStateMapOf<Long, Boolean>() }
+    val followed = remember { mutableStateMapOf<Long, Boolean>() }
     Column(modifier.fillMaxSize().background(colors.page)) {
         InstaFeedTopBar(onOpenActivity = onOpenActivity)
         LazyColumn(Modifier.weight(1f)) {
@@ -89,7 +91,7 @@ internal fun InstaFeedTab(
                 val isLiked = liked[post.messageId] ?: false
                 val isSaved = saved[post.messageId] ?: false
                 InstaPostCard(
-                    post = post,
+                    post = if (followed[post.messageId] == true) post.copy(suggested = false) else post,
                     liked = isLiked,
                     saved = isSaved,
                     onDoubleTap = {
@@ -117,6 +119,14 @@ internal fun InstaFeedTab(
                     onComment = { onOpenPost(post) },
                     onRepost = { actionsViewModel.repost(post) },
                     onSend = { onSharePost(post) },
+                    onFollow = {
+                        followed[post.messageId] = true
+                        actionsViewModel.followChat(post.chatId) { ok ->
+                            if (!ok) {
+                                followed[post.messageId] = false
+                            }
+                        }
+                    },
                 )
             }
         }
@@ -262,11 +272,12 @@ private fun InstaPostCard(
     onComment: () -> Unit,
     onRepost: () -> Unit,
     onSend: () -> Unit,
+    onFollow: () -> Unit = {},
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Column(Modifier.fillMaxWidth().padding(bottom = dim.largePlus)) {
-        InstaPostHeader(post)
+        InstaPostHeader(post, onFollow = onFollow)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -301,9 +312,16 @@ private fun InstaPostCard(
     }
 }
 
-/** The post's header: the avatar and name at the start (the right), the age under the name, the menu at its end. */
+/**
+ * The post's header: the avatar and name at the start (the right), the age under the name, the menu at its end. A
+ * suggested post (a channel the account has not joined) wears the reference's «پیشنهادشده برای شما» line and its
+ * «دنبال‌کردن» pill, which really joins the channel.
+ */
 @Composable
-private fun InstaPostHeader(post: InstaPost) {
+private fun InstaPostHeader(
+    post: InstaPost,
+    onFollow: () -> Unit = {},
+) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
     Row(
@@ -321,16 +339,47 @@ private fun InstaPostHeader(post: InstaPost) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                Text(
-                    InstaFaTime.relative(post.time),
-                    color = colors.secondary,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1,
-                )
+            if (post.suggested) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Text(
+                        stringResource(R.string.insta_suggested_for_you),
+                        color = colors.secondary,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                    )
+                }
+            } else {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Text(
+                        InstaFaTime.relative(post.time),
+                        color = colors.secondary,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                    )
+                }
             }
         }
         Spacer(Modifier.weight(1f))
+        if (post.suggested) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(dim.medium))
+                        .background(colors.chip)
+                        .clickable(onClick = onFollow)
+                        .padding(horizontal = dim.large, vertical = dim.small),
+            ) {
+                Text(
+                    stringResource(R.string.insta_follow),
+                    color = colors.text,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+            Spacer(Modifier.width(dim.smallPlus))
+        }
         InstaMoreIcon(color = colors.text)
     }
 }

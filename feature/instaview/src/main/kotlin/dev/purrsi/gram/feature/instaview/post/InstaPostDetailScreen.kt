@@ -300,15 +300,17 @@ private fun CommentsHeader(
             fontWeight = FontWeight.Bold,
         )
         Spacer(Modifier.weight(1f))
-        IconButton(onClick = onToggleSort) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(if (topFirst) R.string.insta_top_comments else R.string.insta_newest),
-                    color = colors.secondary,
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                InstaChevronIcon(color = colors.secondary)
-            }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.clickable(onClick = onToggleSort).padding(dim.small),
+        ) {
+            Text(
+                stringResource(if (topFirst) R.string.insta_top_comments else R.string.insta_newest),
+                color = colors.secondary,
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+            )
+            InstaChevronIcon(color = colors.secondary)
         }
     }
 }

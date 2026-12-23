@@ -45,7 +45,7 @@ fun instaGoldenPath(
 ): String = "src/test/snapshots/${testClass.name}.$name.png"
 
 /** The shell's view-models on the fakes of [InstaFixtures], for tests that compose the shell or a single tab. */
-internal fun instaFeedVm() = InstaFeedViewModel(FakeChatRepository())
+internal fun instaFeedVm() = InstaFeedViewModel(FakeChatRepository(), FakeGroupRepository())
 
 /** The button worker on the fakes, for every test that draws a working heart, save, repost or share. */
 internal fun instaActionsVm() = InstaActionsViewModel(instaInteractions())
@@ -67,6 +67,7 @@ private fun instaInteractions() =
         FakeBookmarkRepository(),
         FakeMessageRepository(),
         FakeUserRepository(),
+        FakeChatJoinRepository(),
     )
 
 internal fun instaDmVm() = InstaDmViewModel(FakeChatRepository(), FakeUserRepository())
