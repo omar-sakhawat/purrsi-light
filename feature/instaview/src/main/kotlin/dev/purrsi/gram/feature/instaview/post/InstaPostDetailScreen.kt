@@ -164,7 +164,12 @@ private fun InstaPostMedia(post: InstaPost) {
             .background(colors.chip),
         contentAlignment = Alignment.Center,
     ) {
-        MediaThumb(fileId = post.thumbFileId, decodeSize = dim.gridTile * 4, modifier = Modifier.fillMaxSize())
+        MediaThumb(
+            fileId = post.thumbFileId,
+            minithumbnail = post.minithumbnail,
+            decodeSize = dim.gridTile * 4,
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
 

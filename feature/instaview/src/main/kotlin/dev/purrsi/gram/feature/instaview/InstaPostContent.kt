@@ -19,11 +19,11 @@ internal fun MessageContent.photoRatio(): Float? =
         else -> null
     }
 
-internal fun MessageContent.thumbFileId(): Int? =
+internal fun MessageContent.thumbFileId(wantedWidth: Int = 1_280): Int? =
     when (this) {
         is MessageContent.Photo -> {
             photo.sizes
-                .lastOrNull()
+                .pickFor(wantedWidth)
                 ?.file
                 ?.id
         }
@@ -40,3 +40,23 @@ internal fun MessageContent.thumbFileId(): Int? =
             null
         }
     }
+
+/** The photo's tiny inline bytes for the blur-up while its file arrives; null where the photo has none. */
+internal fun MessageContent.thumbMinithumbnail(): dev.purrsi.gram.core.domain.model.Minithumbnail? =
+    when (this) {
+        is MessageContent.Photo -> photo.minithumbnail
+        is MessageContent.Video -> video.minithumbnail
+        is MessageContent.Animation -> animation.minithumbnail
+        else -> null
+    }
+
+/**
+ * The size closest to [wantedWidth]: the smallest one at least as wide, else the widest there is. The feed shows a
+ * card-sized file instead of the camera's original (the owner's speed ask 2026-12-23) — Instagram does the same.
+ */
+internal fun List<dev.purrsi.gram.core.domain.model.PhotoSize>.pickFor(
+    wantedWidth: Int,
+): dev.purrsi.gram.core.domain.model.PhotoSize? =
+    filter { it.width >= wantedWidth }
+        .minByOrNull { it.width }
+        ?: maxByOrNull { it.width }

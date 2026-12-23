@@ -48,7 +48,7 @@ class InstaViewGateViewModel
     constructor(
         repository: InstaViewRepository,
     ) : ViewModel() {
-        /** Whether InstaView shows; `false` (Purrsi itself) where the setting cannot be read. */
+        /** Whether InstaView shows; starts on (the dressed-up shell) until the saved setting arrives. */
         val enabled: StateFlow<Boolean> =
-            repository.enabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+            repository.enabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
     }

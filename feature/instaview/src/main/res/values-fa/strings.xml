@@ -19,10 +19,10 @@
     <string name="insta_empty_reels">هنوز ویدیویی نیست</string>
     <string name="insta_edit_profile">ویرایش نمایه</string>
     <string name="insta_share_profile">اشتراک‌گذاری نمایه</string>
-    <string name="insta_add_highlights">افزودن برجسته‌ها</string>
+    <string name="insta_add_highlights">افزودن برچسب‌ها</string>
     <string name="insta_posts">پست</string>
     <string name="insta_followers">دنبال‌کنندگان</string>
-    <string name="insta_following">دنبال‌شونده</string>
+    <string name="insta_following">دنبال‌شوندگان</string>
     <string name="insta_tab_home">خانه</string>
     <string name="insta_tab_search">جستجو</string>
     <string name="insta_tab_dm">پیام‌ها</string>

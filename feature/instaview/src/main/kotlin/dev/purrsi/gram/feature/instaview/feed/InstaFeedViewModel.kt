@@ -45,6 +45,7 @@ data class InstaPost(
     val isVideo: Boolean,
     /** The file of the post's picture (a photo's size, a video's thumbnail); null for a plain text post. */
     val thumbFileId: Int? = null,
+    val minithumbnail: dev.purrsi.gram.core.domain.model.Minithumbnail? = null,
     /** The picture's width/height where it is known, so the card keeps its natural shape. */
     val photoRatio: Float? = null,
     /** The saves of the post where the messenger reports them; it reports none, so this stays zero. */
@@ -110,6 +111,7 @@ private fun Chat.toPostOrNull(): InstaPost? {
         time = message.date,
         isVideo = content is MessageContent.Video || content is MessageContent.VideoNote,
         thumbFileId = content.thumbFileId(),
+        minithumbnail = content.thumbMinithumbnail(),
         photoRatio = ratio?.takeIf { it > 0f },
     )
 }

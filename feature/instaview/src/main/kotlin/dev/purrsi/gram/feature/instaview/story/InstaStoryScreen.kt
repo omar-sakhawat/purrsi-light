@@ -49,6 +49,7 @@ import dev.purrsi.gram.feature.instaview.R
 import dev.purrsi.gram.feature.instaview.icon.InstaCloseIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaHeartIcon
 import dev.purrsi.gram.feature.instaview.icon.InstaShareIcon
+import dev.purrsi.gram.feature.instaview.pickFor
 
 /**
  * The full-screen story viewer (owner Track-6, mock `ui-previews/instaview-story.svg`): the story fills the page, the
@@ -97,6 +98,9 @@ internal fun InstaStoryScreen(
     }
 }
 
+/** Story photos fetch the phone-sized rendition, never the full original. */
+private const val STORY_WIDTH = 1_080
+
 /**
  * The story's picture filling the page behind the chrome; a video story plays as it arrives ([StreamVideoPlayer],
  * `docs/adr/0028-streaming-media.md`) over its own thumbnail — no download stands before the first frame.
@@ -111,7 +115,12 @@ private fun StoryMedia(
     val dim = LocalInstaDim.current
     when (val content = story?.content) {
         is StoryContent.Video -> {
-            MediaThumb(fileId = content.thumbnail?.file?.id, decodeSize = dim.gridTile * 4, modifier = modifier)
+            MediaThumb(
+                fileId = content.thumbnail?.file?.id,
+                decodeSize = dim.gridTile * 4,
+                modifier = modifier,
+                minithumbnail = content.minithumbnail,
+            )
             StreamVideoPlayer(
                 fileId = content.file.id,
                 streams = streams,
@@ -124,11 +133,11 @@ private fun StoryMedia(
             MediaThumb(
                 fileId =
                     content.photo.sizes
-                        .lastOrNull()
-                        ?.file
-                        ?.id,
+                        .pickFor(STORY_WIDTH)
+                        .file.id,
                 decodeSize = dim.gridTile * 4,
                 modifier = modifier,
+                minithumbnail = content.photo.minithumbnail,
             )
         }
 

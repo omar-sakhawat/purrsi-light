@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.domain.repository.UserProfileRepository
 import dev.purrsi.gram.core.domain.repository.UserRepository
 import dev.purrsi.gram.feature.instaview.InstaClock
 import dev.purrsi.gram.feature.instaview.thumbFileId
+import dev.purrsi.gram.feature.instaview.thumbMinithumbnail
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -31,6 +32,7 @@ import javax.inject.Inject
 /** One tile of the profile's media grid: the post's picture and how often it was seen (docs/INSTAVIEW.md §5). */
 data class InstaGridTile(
     val thumbFileId: Int?,
+    val minithumbnail: dev.purrsi.gram.core.domain.model.Minithumbnail? = null,
     val views: Int,
 )
 
@@ -102,9 +104,18 @@ private fun Chat.viewsInLastMonth(): Int {
 private fun Chat.toGridTileOrNull(): InstaGridTile? {
     val message = lastMessage?.takeIf { it.isOutgoing } ?: return null
     return message.content
-        .thumbFileId()
-        ?.let { InstaGridTile(thumbFileId = it, views = message.interactionInfo?.viewCount ?: 0) }
+        .thumbFileId(TILE_WIDTH)
+        ?.let {
+            InstaGridTile(
+                thumbFileId = it,
+                minithumbnail = message.content.thumbMinithumbnail(),
+                views = message.interactionInfo?.viewCount ?: 0,
+            )
+        }
 }
+
+/** The width a grid tile shows at, in pixels: its file need not be the camera's original. */
+private const val TILE_WIDTH = 640
 
 /** Thirty days, the window of the dashboard's view count (docs/INSTAVIEW.md §5). */
 private const val VIEW_WINDOW_SECONDS = 2_592_000L

@@ -67,26 +67,16 @@ internal fun InstaProfileTab(
     Column(modifier.fillMaxSize().background(colors.page)) {
         InstaProfileTopBar(username = me.username, onOpenSettings = onOpenSettings)
         InstaProfileIdentity(me, onOpenFollows = onOpenFollows)
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = dim.large),
-            horizontalArrangement = Arrangement.spacedBy(dim.small),
-        ) {
-            ProfileChip(
-                label = stringResource(R.string.insta_edit_profile),
-                modifier = Modifier.weight(1f),
-                onClick = onEditProfile,
-            )
-            ProfileChip(
-                label = stringResource(R.string.insta_share_profile),
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    viewModel.shareLink { url ->
-                        clipboard.setText(AnnotatedString(url))
-                        copied = true
-                    }
-                },
-            )
-        }
+        InstaProfileSections(
+            me = me,
+            onEditProfile = onEditProfile,
+            onShareProfile = {
+                viewModel.shareLink { url ->
+                    clipboard.setText(AnnotatedString(url))
+                    copied = true
+                }
+            },
+        )
         if (copied) {
             Text(
                 stringResource(R.string.insta_copied),
@@ -95,7 +85,6 @@ internal fun InstaProfileTab(
                 modifier = Modifier.padding(horizontal = dim.large),
             )
         }
-        InstaProfileSections(me)
     }
 }
 
@@ -144,7 +133,7 @@ private fun InstaProfileTopBar(
     }
 }
 
-/** The avatar with its ring and "+" badge at the right, the name and the stats beside it (docs/INSTAVIEW.md §5). */
+/** The name as the page's centered line, then the avatar with its ring and "+" badge beside the stats. */
 @Composable
 private fun InstaProfileIdentity(
     me: InstaProfileUi,
@@ -152,6 +141,14 @@ private fun InstaProfileIdentity(
 ) {
     val colors = LocalInstaColors.current
     val dim = LocalInstaDim.current
+    Text(
+        me.name,
+        color = colors.text,
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(top = dim.small),
+    )
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = dim.large, vertical = dim.medium),
         verticalAlignment = Alignment.CenterVertically,
@@ -184,17 +181,7 @@ private fun InstaProfileIdentity(
             }
         }
         Spacer(Modifier.width(dim.mediumPlus))
-        Column(Modifier.weight(1f)) {
-            Text(
-                me.name,
-                color = colors.text,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            InstaProfileStats(me, onOpenFollows = onOpenFollows)
-        }
+        InstaProfileStats(me, onOpenFollows = onOpenFollows)
     }
 }
 
@@ -238,28 +225,4 @@ private fun StatColumn(
         Text(value, color = colors.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text(label, color = colors.text, style = MaterialTheme.typography.bodyMedium)
     }
-}
-
-/** One chip of the profile page: the dark rounded button of the reference layout, really clickable. */
-@Composable
-private fun ProfileChip(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalInstaColors.current
-    val dim = LocalInstaDim.current
-    Text(
-        label,
-        color = colors.text,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Center,
-        modifier =
-            modifier
-                .clip(RoundedCornerShape(dim.medium))
-                .background(colors.chip)
-                .clickable(onClick = onClick)
-                .padding(vertical = dim.small),
-    )
 }

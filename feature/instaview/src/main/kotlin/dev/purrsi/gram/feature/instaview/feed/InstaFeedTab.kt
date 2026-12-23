@@ -279,6 +279,7 @@ private fun InstaPostCard(
         ) {
             MediaThumb(
                 fileId = post.thumbFileId,
+                minithumbnail = post.minithumbnail,
                 decodeSize = dim.gridTile * 4,
                 modifier = Modifier.matchParentSize(),
             )

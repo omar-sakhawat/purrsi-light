@@ -18,7 +18,8 @@ import javax.inject.Singleton
 
 /**
  * [InstaViewRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that cannot be
- * read or a missing key counts as `false`: the app starts as Purrsi itself, never the dressed-up shell.
+ * read or a missing key counts as `true`: a fresh install opens on the photo-sharing shell (the owner's ask
+ * 2026-12-23 — the app must look like the reference out of the box), and the toggle brings Purrsi back.
  */
 @Singleton
 class DataStoreInstaViewRepository
@@ -29,7 +30,7 @@ class DataStoreInstaViewRepository
         override val enabled: Flow<Boolean> =
             dataStore.data
                 .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
-                .map { preferences -> preferences[INSTA_VIEW_ENABLED] ?: false }
+                .map { preferences -> preferences[INSTA_VIEW_ENABLED] ?: true }
                 .distinctUntilChanged()
 
         override suspend fun setEnabled(enabled: Boolean): Outcome<Unit> =
