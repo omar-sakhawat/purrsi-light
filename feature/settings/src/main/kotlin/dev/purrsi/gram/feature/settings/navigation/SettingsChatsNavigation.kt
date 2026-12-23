@@ -6,6 +6,7 @@ import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
 import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
+import dev.purrsi.gram.core.navigation.PremiumRoute
 import dev.purrsi.gram.core.navigation.QuickReactionRoute
 import dev.purrsi.gram.core.navigation.RaiseToListenRoute
 import dev.purrsi.gram.core.navigation.SettingsChatsRoute
@@ -18,6 +19,7 @@ import dev.purrsi.gram.feature.settings.ui.chats.ChatsPageRoute
 import dev.purrsi.gram.feature.settings.ui.wallpaper.WallpaperPageRoute
 import dev.purrsi.gram.feature.settings.ui.AppearanceRoute as AppearanceScreenRoute
 import dev.purrsi.gram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
+import dev.purrsi.gram.feature.settings.ui.PremiumRoute as PremiumScreenRoute
 import dev.purrsi.gram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.cleanup.CleanupRoute as CleanupScreenRoute
 import dev.purrsi.gram.feature.settings.ui.mutedwords.MutedWordsRoute as MutedWordsScreenRoute
@@ -34,6 +36,7 @@ internal fun NavGraphBuilder.appearanceAndChatPages(
 ) {
     appearancePages(onOpen, onBack)
     chatPages(onOpen, onBack)
+    settingsPage<PremiumRoute> { PremiumScreenRoute(onBack = onBack, onOpen = onOpen) }
 }
 
 /** Appearance and the pages it opens with [onOpen]: the Theme page and the wallpaper page. */

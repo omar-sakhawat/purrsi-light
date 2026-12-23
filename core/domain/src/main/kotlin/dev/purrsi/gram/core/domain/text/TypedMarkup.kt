@@ -5,10 +5,10 @@ import dev.purrsi.gram.core.domain.model.TextEntity
 import dev.purrsi.gram.core.domain.model.TextEntityType
 import kotlinx.collections.immutable.toPersistentList
 
-/** Telegram's own limit for one text message, counted in UTF-16 code units. */
-private const val TELEGRAM_TEXT_LIMIT = 4096
-
-/** Where continuation messages are cut: a little under the limit, for safety. */
+/**
+ * Where continuation messages are cut: a little under Telegram's own 4096-character limit for one text
+ * message, for safety.
+ */
 private const val CONTINUATION_LIMIT = 4000
 
 /** One typed marker: what opens and closes it, the entity it becomes, and whether it may span lines. */
