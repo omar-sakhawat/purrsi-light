@@ -860,7 +860,6 @@ class ChatViewModel internal constructor(
                 ),
             users = userRepository,
             chats = chatRepository,
-            chat = foundChat,
             describeDate = { unixTime ->
                 DateTimeSheet(
                     unixTime = unixTime,

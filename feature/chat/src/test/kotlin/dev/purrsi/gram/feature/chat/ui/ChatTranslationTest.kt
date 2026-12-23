@@ -60,7 +60,10 @@ class ChatTranslationTest : ChatViewModelHarness() {
 
     private fun textContent(text: String) = MessageContent.Text(text(text), linkPreview = null)
 
-    /** The private chat with Ada, Telegram suggesting its translation where [translatable]. */
+    /**
+     * The private chat with Ada; [translatable] is only what Telegram reports (Premium accounts) — since the
+     * owner's 2026-12-23 free-Premium decision the bar no longer needs it.
+     */
     private fun TestScope.translating(
         translatable: Boolean = false,
         handle: SavedStateHandle = savedState,
@@ -282,22 +285,21 @@ class ChatTranslationTest : ChatViewModelHarness() {
         }
 
     @Test
-    fun `the bar offers the chat's translation where Telegram suggests it and the chat is in a foreign language`() =
+    fun `the bar offers the chat's translation in a foreign-language chat, without Telegram Premium`() =
         runViewModelTest {
+            assertEquals(TranslateBar(toLanguage = "en-US", fromLanguage = "es", isOn = false), translating(false).bar)
             assertEquals(TranslateBar(toLanguage = "en-US", fromLanguage = "es", isOn = false), translating(true).bar)
         }
 
     @Test
-    fun `no bar where Telegram does not suggest it, the device cannot detect, or the user reads the chat's language`() =
+    fun `no bar where the device cannot detect, or the user reads the chat's language`() =
         runViewModelTest {
-            assertNull(translating(translatable = false).bar)
-
             languageDetector.canDetect = false
-            assertNull(translating(translatable = true).bar)
+            assertNull(translating(translatable = false).bar)
 
             languageDetector.canDetect = true
             languageDetector.preferred = listOf("en-US", "es-ES")
-            assertNull(translating(translatable = true).bar)
+            assertNull(translating(translatable = false).bar)
         }
 
     @Test
