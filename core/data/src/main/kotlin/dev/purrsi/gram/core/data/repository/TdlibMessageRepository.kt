@@ -24,7 +24,6 @@ import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.MessageRepository
 import dev.purrsi.gram.core.domain.text.splitForSending
 import dev.purrsi.gram.core.domain.text.withTypedMarkup
-import dev.purrsi.gram.core.tdlib.TdResult
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -144,7 +143,7 @@ class TdlibMessageRepository
             when (val sender = message.sender) {
                 is MessageSender.User -> {
                     when (val user = client.request(TdApi.GetUser(sender.userId))) {
-                        is TdResult.Success -> {
+                        is Outcome.Success -> {
                             listOf(
                                 user.value.firstName,
                                 user.value.lastName,
@@ -159,7 +158,7 @@ class TdlibMessageRepository
 
                 is MessageSender.Chat -> {
                     when (val chat = client.request(TdApi.GetChat(sender.chatId))) {
-                        is TdResult.Success -> chat.value.title
+                        is Outcome.Success -> chat.value.title
                         else -> ""
                     }
                 }

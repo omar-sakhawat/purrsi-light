@@ -4,7 +4,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import org.drinkless.tdlib.TdApi
 
-
 /**
  * The messages this update is about to erase or replace, kept aside before the windows apply it (the owner's
  * 2026-12-23 decisions: keep deleted messages, keep edit history, both on this device only): a permanent
