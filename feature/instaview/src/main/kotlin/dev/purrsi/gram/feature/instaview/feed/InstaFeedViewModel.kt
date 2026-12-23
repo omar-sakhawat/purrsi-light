@@ -12,6 +12,7 @@ import dev.purrsi.gram.feature.instaview.captionText
 import dev.purrsi.gram.feature.instaview.photoRatio
 import dev.purrsi.gram.feature.instaview.stripAutoSignature
 import dev.purrsi.gram.feature.instaview.thumbFileId
+import dev.purrsi.gram.feature.instaview.thumbMinithumbnail
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
