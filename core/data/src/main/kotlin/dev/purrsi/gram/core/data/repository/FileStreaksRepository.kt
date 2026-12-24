@@ -9,6 +9,7 @@ import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.data.updates.updateRouter
+import dev.purrsi.gram.core.data.updates.updatesOf
 import dev.purrsi.gram.core.domain.model.ChatStreak
 import dev.purrsi.gram.core.domain.repository.StreaksRepository
 import dev.purrsi.gram.core.tdlib.AccountSlot
