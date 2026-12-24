@@ -195,7 +195,7 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
             }
 
         @Test
-        fun `nothing allowed offers only selecting, a reminder and listening`() =
+        fun `nothing allowed still copies, forwards and bookmarks, the owner's 2026-12-24 order`() =
             runViewModelTest {
                 allowing(
                     replied = false,
@@ -211,7 +211,14 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
                 send(viewModel, ChatEvent.ShowMessageActions(2))
 
                 assertEquals(
-                    listOf(MessageAction.RemindMe, MessageAction.Listen, MessageAction.Select),
+                    listOf(
+                        MessageAction.RemindMe,
+                        MessageAction.Copy,
+                        MessageAction.Listen,
+                        MessageAction.Forward,
+                        MessageAction.Bookmark,
+                        MessageAction.Select,
+                    ),
                     viewModel.sheet?.actions,
                 )
             }

@@ -248,25 +248,22 @@ internal val Message.downloadsFile: DownloadsFile?
             }
 
             is MessageContent.Video -> {
-                if (content.isSecret) null else DownloadsFile(content.video.file.id, VIDEO_TYPE, ownName)
+                // The owner's 2026-12-24 order: view-once media saves like any other; TDLib hands the file over.
+                DownloadsFile(content.video.file.id, VIDEO_TYPE, ownName)
             }
 
             is MessageContent.Animation -> {
                 val animation = content.animation
-                if (content.isSecret) {
-                    null
-                } else {
-                    DownloadsFile(
-                        animation.file.id,
-                        animation.mimeType.ifBlank { VIDEO_TYPE },
-                        ownName,
-                    )
-                }
+                DownloadsFile(
+                    animation.file.id,
+                    animation.mimeType.ifBlank { VIDEO_TYPE },
+                    ownName,
+                )
             }
 
             is MessageContent.Photo -> {
                 val size = largestPhotoSize(content.photo.sizes)
-                if (content.isSecret || size == null) null else DownloadsFile(size.file.id, PHOTO_TYPE, ownName)
+                if (size == null) null else DownloadsFile(size.file.id, PHOTO_TYPE, ownName)
             }
 
             else -> {

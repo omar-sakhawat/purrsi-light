@@ -37,6 +37,7 @@ internal fun PremiumRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val keepDeleted by keptViewModel.keepDeleted.collectAsStateWithLifecycle()
     val keepEdits by keptViewModel.keepEdits.collectAsStateWithLifecycle()
+    val keepViewOnce by keptViewModel.keepViewOnce.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     PremiumScreen(
         state = state,
@@ -45,8 +46,10 @@ internal fun PremiumRoute(
         onOpen = onOpen,
         keepDeleted = keepDeleted,
         keepEdits = keepEdits,
+        keepViewOnce = keepViewOnce,
         onKeepDeletedChange = keptViewModel::setKeepDeleted,
         onKeepEditsChange = keptViewModel::setKeepEdits,
+        onKeepViewOnceChange = keptViewModel::setKeepViewOnce,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
     )
@@ -62,8 +65,10 @@ internal fun PremiumScreen(
     onOpen: (route: Any) -> Unit = {},
     keepDeleted: Boolean = true,
     keepEdits: Boolean = true,
+    keepViewOnce: Boolean = true,
     onKeepDeletedChange: (Boolean) -> Unit = {},
     onKeepEditsChange: (Boolean) -> Unit = {},
+    onKeepViewOnceChange: (Boolean) -> Unit = {},
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     SettingsPageScaffold(
@@ -99,14 +104,24 @@ internal fun PremiumScreen(
             }
         }
         PremiumKeptGroup(
-            keepDeleted = keepDeleted,
-            keepEdits = keepEdits,
+            switches = KeptSwitches(keepDeleted = keepDeleted, keepEdits = keepEdits, keepViewOnce = keepViewOnce),
             onKeepDeletedChange = onKeepDeletedChange,
             onKeepEditsChange = onKeepEditsChange,
+            onKeepViewOnceChange = onKeepViewOnceChange,
         )
         PremiumFreePagesGroup(onOpen = onOpen)
     }
 }
+
+/**
+ * The three keeping switches «Purrsi Premium» shows: deleted messages, edit history (the owner's 2026-12-23
+ * decisions) and view-once media (2026-12-24).
+ */
+private data class KeptSwitches(
+    val keepDeleted: Boolean,
+    val keepEdits: Boolean,
+    val keepViewOnce: Boolean,
+)
 
 /**
  * Keeping what others delete and the edit history, on this phone only (the owner's 2026-12-23 free-Premium
@@ -114,10 +129,10 @@ internal fun PremiumScreen(
  */
 @Composable
 private fun PremiumKeptGroup(
-    keepDeleted: Boolean,
-    keepEdits: Boolean,
+    switches: KeptSwitches,
     onKeepDeletedChange: (Boolean) -> Unit,
     onKeepEditsChange: (Boolean) -> Unit,
+    onKeepViewOnceChange: (Boolean) -> Unit,
 ) {
     val openKeptDeleted = LocalKeptDeletedLauncher.current
     SettingsGroup {
@@ -125,7 +140,7 @@ private fun PremiumKeptGroup(
             SwitchItem(
                 title = stringResource(R.string.settings_premium_keep_deleted),
                 summary = stringResource(R.string.settings_premium_keep_deleted_summary),
-                checked = keepDeleted,
+                checked = switches.keepDeleted,
                 shapes = shapes,
                 onCheckedChange = onKeepDeletedChange,
             )
@@ -134,9 +149,18 @@ private fun PremiumKeptGroup(
             SwitchItem(
                 title = stringResource(R.string.settings_premium_keep_edits),
                 summary = stringResource(R.string.settings_premium_keep_edits_summary),
-                checked = keepEdits,
+                checked = switches.keepEdits,
                 shapes = shapes,
                 onCheckedChange = onKeepEditsChange,
+            )
+        }
+        item { shapes ->
+            SwitchItem(
+                title = stringResource(R.string.settings_premium_keep_view_once),
+                summary = stringResource(R.string.settings_premium_keep_view_once_summary),
+                checked = switches.keepViewOnce,
+                shapes = shapes,
+                onCheckedChange = onKeepViewOnceChange,
             )
         }
         if (openKeptDeleted != null) {

@@ -236,6 +236,9 @@ interface AccountRepositories {
 
     fun keptMessagesRepository(): KeptMessagesRepository
 
+    /** The view-once media this account's device keeps (the owner's 2026-12-24 order). */
+    fun keptMediaRepository(): KeptMediaRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository

@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.KeptDeletedMessage
+import dev.purrsi.gram.core.domain.model.KeptMedia
+import dev.purrsi.gram.core.domain.repository.KeptMediaRepository
 import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -23,6 +25,7 @@ internal class KeptDeletedViewModel
     @Inject
     constructor(
         private val kept: KeptMessagesRepository,
+        private val keptMediaRepository: KeptMediaRepository,
     ) : ViewModel() {
         /** Every kept deleted message, the newest deletion first. */
         val deleted: StateFlow<ImmutableList<KeptDeletedMessage>> =
@@ -32,8 +35,22 @@ internal class KeptDeletedViewModel
                 persistentListOf(),
             )
 
+        /**
+         * The view-once photos and videos this phone kept a copy of, the newest first (the owner's 2026-12-24
+         * order).
+         */
+        val keptMedia: StateFlow<ImmutableList<KeptMedia>> =
+            keptMediaRepository.media.stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
+                persistentListOf(),
+            )
+
         fun clearAll() {
-            viewModelScope.launch { kept.clearDeleted() }
+            viewModelScope.launch {
+                kept.clearDeleted()
+                keptMediaRepository.clear()
+            }
         }
 
         private companion object {

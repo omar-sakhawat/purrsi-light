@@ -807,4 +807,8 @@
     <string name="kept_deleted_clear">پاک‌کردن همه</string>
     <string name="kept_deleted_empty">هنوز چیزی نگه داشته نشده — پیام‌هایی که دیگران حذف کنند اینجا می‌مانند</string>
     <string name="kept_deleted_unknown_sender">ناشناخته</string>
+    <string name="kept_media_section">رسانهٔ یک‌باردید نگه‌داشته‌شده در این گوشی</string>
+    <string name="kept_media_photo">عکس</string>
+    <string name="kept_media_video">ویدیو</string>
+    <string name="kept_media_line">%1$s · نگه‌داشته‌شده در %2$s</string>
 </resources>

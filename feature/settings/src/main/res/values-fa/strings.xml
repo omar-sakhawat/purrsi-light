@@ -1733,4 +1733,6 @@
     <string name="settings_premium_keep_edits_summary">نسخه‌های قبلی پیام‌های ویرایش‌شده می‌ماند، فقط روی همین گوشی</string>
     <string name="settings_premium_kept_deleted">پیام‌های حذف‌شده</string>
     <string name="settings_premium_kept_deleted_summary">نسخه‌هایی که این گوشی نگه داشته</string>
+    <string name="settings_premium_keep_view_once">نگه‌داشتن رسانهٔ یک‌باردید</string>
+    <string name="settings_premium_keep_view_once_summary">نسخه‌ای از هر عکس و ویدیوی یک‌باردید که می‌رسد، پیش از آنکه از بین برود روی همین گوشی ذخیره می‌شود؛ در صفحهٔ موارد نگه‌داشته‌شده در پایین. دیگران خبردار نمی‌شوند.</string>
 </resources>

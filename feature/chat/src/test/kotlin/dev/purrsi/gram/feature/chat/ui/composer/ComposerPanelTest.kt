@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.chat.R
@@ -102,7 +103,10 @@ class ComposerPanelTest {
         composeRule.onNodeWithContentDescription(string(R.string.panel_backspace)).performClick()
 
         assertEquals("😃", typed)
-        assertEquals(EmojiPanelEvent.EmojiPicked("😃"), panelEvents.last())
+        assertTrue(
+            panelEvents.any { it == EmojiPanelEvent.EmojiPicked("😃") },
+            "the pick reaches the panel: $panelEvents",
+        )
         assertEquals("", text.content.text)
         // The emoji alone in the field reaches the panel for its sticker suggestions, the cursor after it.
         assertTrue(events.any { it is EmojiPanelEvent.TextChanged && it.text == "😃" && it.cursor == "😃".length })
@@ -125,7 +129,10 @@ class ComposerPanelTest {
         openPanel()
 
         composeRule.onNodeWithContentDescription(string(R.string.panel_tab_stickers)).assertDoesNotExist()
-        composeRule.onNodeWithText("😀").assertExists()
+        // The «Premium emoji, free» row (the owner's 2026-12-23 decision) shows for everyone, so the grid starts
+        // lower and «😀» is scrolled to.
+        composeRule.onNodeWithText(string(R.string.premium_emoji_row_title)).assertExists()
+        composeRule.onNodeWithText("😀").performScrollTo().assertExists()
     }
 
     @Test

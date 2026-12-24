@@ -1075,4 +1075,8 @@
     <string name="kept_deleted_clear">Clear all</string>
     <string name="kept_deleted_empty">Nothing kept yet — messages others delete will wait here</string>
     <string name="kept_deleted_unknown_sender">Unknown</string>
+    <string name="kept_media_section">View-once media kept on this phone</string>
+    <string name="kept_media_photo">Photo</string>
+    <string name="kept_media_video">Video</string>
+    <string name="kept_media_line">%1$s · kept %2$s</string>
 </resources>

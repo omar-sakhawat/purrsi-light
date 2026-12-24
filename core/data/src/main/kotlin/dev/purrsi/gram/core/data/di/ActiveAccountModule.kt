@@ -65,6 +65,7 @@ import dev.purrsi.gram.core.domain.repository.GroupRepository
 import dev.purrsi.gram.core.domain.repository.InlineBotRepository
 import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
+import dev.purrsi.gram.core.domain.repository.KeptMediaRepository
 import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
@@ -511,6 +512,10 @@ object ActiveAccountModule {
     /** The messages others deleted and the edit history this device keeps (the owner's 2026-12-23 decisions). */
     @Provides
     fun keptMessagesRepository(accounts: Accounts): KeptMessagesRepository = accounts.active.keptMessagesRepository()
+
+    /** The view-once media this device keeps (the owner's 2026-12-24 order). */
+    @Provides
+    fun keptMediaRepository(accounts: Accounts): KeptMediaRepository = accounts.active.keptMediaRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()
