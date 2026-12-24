@@ -26,6 +26,7 @@ import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
+import dev.purrsi.gram.core.data.repository.FileStreaksRepository
 import dev.purrsi.gram.core.data.repository.FileTranscriptRepository
 import dev.purrsi.gram.core.data.repository.FileUnansweredDismissalRepository
 import dev.purrsi.gram.core.data.repository.TdlibAccentColorRepository
@@ -256,6 +257,7 @@ import dev.purrsi.gram.core.domain.repository.StorageRepository
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.StoryPostRepository
 import dev.purrsi.gram.core.domain.repository.StoryRepository
+import dev.purrsi.gram.core.domain.repository.StreaksRepository
 import dev.purrsi.gram.core.domain.repository.SuggestedPostRepository
 import dev.purrsi.gram.core.domain.repository.TranscriptRepository
 import dev.purrsi.gram.core.domain.repository.TransferRepository
@@ -627,6 +629,9 @@ interface RepositoryModule {
 
     @Binds
     fun localFolderRepository(repository: FileLocalFolderRepository): LocalFolderRepository
+
+    @Binds
+    fun streaksRepository(repository: FileStreaksRepository): StreaksRepository
 
     @Binds
     fun snippetRepository(repository: FileSnippetRepository): SnippetRepository

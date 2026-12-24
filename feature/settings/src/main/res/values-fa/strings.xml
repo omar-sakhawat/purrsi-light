@@ -1761,4 +1761,15 @@
     <string name="settings_app_icon_green">سبز</string>
     <string name="settings_app_icon_purple">بنفش</string>
     <string name="settings_app_icon_night">شب</string>
+    <string name="settings_premium_streaks">استریک گفتگوها</string>
+    <string name="settings_premium_streaks_summary">روزهای پیاپی که در یک گفتگو پیام داده‌اید — فقط روی همین گوشی شمرده می‌شود</string>
+    <string name="streaks_title">استریک گفتگوها</string>
+    <string name="streaks_back">بازگشت</string>
+    <string name="streaks_clear">پاک‌کردن</string>
+    <string name="streaks_empty">هنوز استریکی نیست. دو روز پیاپی به یک گفتگو پیام بدهید، همین‌جا دیده می‌شود.</string>
+    <string name="streaks_unknown_chat">گفتگوی ناشناس</string>
+    <plurals name="streaks_days">
+        <item quantity="one">%d روز پیاپی</item>
+        <item quantity="other">%d روز پیاپی</item>
+    </plurals>
 </resources>

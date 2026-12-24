@@ -242,6 +242,9 @@ interface AccountRepositories {
     /** The user's own chat folders, unlimited and on this device only (the owner's 2026-12-24 order). */
     fun localFolderRepository(): LocalFolderRepository
 
+    /** The chat streaks this device counts (the owner's 2026-12-24 order). */
+    fun streaksRepository(): StreaksRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository

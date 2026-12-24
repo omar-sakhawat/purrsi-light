@@ -74,6 +74,10 @@ data class ChatFolderEditRoute(
 @Serializable
 data object LocalFoldersRoute
 
+/** The chat streaks this device counts (the owner's 2026-12-24 order). */
+@Serializable
+data object StreaksRoute
+
 /**
  * The user's sticker sets (`REQUIREMENTS.md` FR-C5), or their custom emoji sets ([emoji]): their order, archiving and
  * removing them.

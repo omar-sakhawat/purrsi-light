@@ -16,6 +16,7 @@ import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
+import dev.purrsi.gram.core.data.repository.FileStreaksRepository
 import dev.purrsi.gram.core.data.repository.FileTranscriptRepository
 import dev.purrsi.gram.core.data.repository.FileUnansweredDismissalRepository
 import dev.purrsi.gram.core.data.repository.TdlibAccentColorRepository
@@ -166,6 +167,11 @@ interface UpdateCacheModule {
     @Binds
     @IntoSet
     fun localFolderCache(repository: FileLocalFolderRepository): TdlibUpdateCache
+
+    /** Not a cache of TDLib's state: it deletes the account's streak days when it logs out. */
+    @Binds
+    @IntoSet
+    fun streaksCache(repository: FileStreaksRepository): TdlibUpdateCache
 
     /** Not a cache of TDLib's state: it deletes the account's snippets when it logs out. */
     @Binds

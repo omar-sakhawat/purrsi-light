@@ -2080,4 +2080,15 @@
     <string name="settings_app_icon_green">Green</string>
     <string name="settings_app_icon_purple">Purple</string>
     <string name="settings_app_icon_night">Night</string>
+    <string name="settings_premium_streaks">Chat streaks</string>
+    <string name="settings_premium_streaks_summary">Days in a row you kept messaging a chat — counted on this phone alone</string>
+    <string name="streaks_title">Chat streaks</string>
+    <string name="streaks_back">Back</string>
+    <string name="streaks_clear">Clear</string>
+    <string name="streaks_empty">No streaks yet. Message a chat two days in a row and it shows up here.</string>
+    <string name="streaks_unknown_chat">Unknown chat</string>
+    <plurals name="streaks_days">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
 </resources>

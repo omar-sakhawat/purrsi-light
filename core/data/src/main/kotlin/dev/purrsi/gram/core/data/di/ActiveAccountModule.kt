@@ -118,6 +118,7 @@ import dev.purrsi.gram.core.domain.repository.StorageRepository
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.StoryPostRepository
 import dev.purrsi.gram.core.domain.repository.StoryRepository
+import dev.purrsi.gram.core.domain.repository.StreaksRepository
 import dev.purrsi.gram.core.domain.repository.SuggestedPostRepository
 import dev.purrsi.gram.core.domain.repository.TranscriptRepository
 import dev.purrsi.gram.core.domain.repository.TransferRepository
@@ -521,6 +522,10 @@ object ActiveAccountModule {
     /** The user's own chat folders, unlimited and on this device only (the owner's 2026-12-24 order). */
     @Provides
     fun localFolderRepository(accounts: Accounts): LocalFolderRepository = accounts.active.localFolderRepository()
+
+    /** The chat streaks this device counts (the owner's 2026-12-24 order). */
+    @Provides
+    fun streaksRepository(accounts: Accounts): StreaksRepository = accounts.active.streaksRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()

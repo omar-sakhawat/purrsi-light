@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
+import dev.purrsi.gram.core.navigation.StreaksRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
 import dev.purrsi.gram.core.ui.component.LocalKeptDeletedLauncher
 import dev.purrsi.gram.feature.settings.R
@@ -185,6 +186,14 @@ private fun PremiumKeptGroup(
 @Composable
 private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
     SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_streaks),
+                summary = stringResource(R.string.settings_premium_streaks_summary),
+                shapes = shapes,
+                onClick = { onOpen(StreaksRoute) },
+            )
+        }
         item { shapes ->
             PageItem(
                 title = stringResource(R.string.settings_premium_local_folders),
