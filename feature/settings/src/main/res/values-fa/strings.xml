@@ -1755,4 +1755,10 @@
         <item quantity="one">%d گفتگو</item>
         <item quantity="other">%d گفتگو</item>
     </plurals>
+    <string name="settings_app_icon_section">آیکون برنامه</string>
+    <string name="settings_app_icon_default">پرسی</string>
+    <string name="settings_app_icon_gold">طلایی</string>
+    <string name="settings_app_icon_green">سبز</string>
+    <string name="settings_app_icon_purple">بنفش</string>
+    <string name="settings_app_icon_night">شب</string>
 </resources>

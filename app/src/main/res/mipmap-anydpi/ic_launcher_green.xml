@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The green launcher icon (the owner's 2026-12-24 order); minSdk 26, so no bitmap fallback. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/app_icon_green_background" />
+    <foreground android:drawable="@drawable/app_icon_fg_green" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

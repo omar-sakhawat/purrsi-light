@@ -2074,4 +2074,10 @@
         <item quantity="one">%d chat</item>
         <item quantity="other">%d chats</item>
     </plurals>
+    <string name="settings_app_icon_section">App icon</string>
+    <string name="settings_app_icon_default">Purrsi</string>
+    <string name="settings_app_icon_gold">Gold</string>
+    <string name="settings_app_icon_green">Green</string>
+    <string name="settings_app_icon_purple">Purple</string>
+    <string name="settings_app_icon_night">Night</string>
 </resources>

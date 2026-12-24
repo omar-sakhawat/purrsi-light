@@ -113,6 +113,7 @@ internal fun AppearanceContent(
         }
         item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
     }
+    AppIconGroup()
 }
 
 /** "Reset" at the end of the page's top bar: a tonal button, with Undo in its snackbar. */
