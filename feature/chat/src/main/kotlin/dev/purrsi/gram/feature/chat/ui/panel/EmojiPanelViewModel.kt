@@ -124,6 +124,10 @@ class EmojiPanelViewModel
                     viewModelScope.launch { recentEmoji.addRecent(event.emoji) }
                 }
 
+                EmojiPanelEvent.OpenPremiumEmoji -> {
+                    // The route opens the free premium-emoji sheet; nothing for the panel to do.
+                }
+
                 is EmojiPanelEvent.SetsVisible -> {
                     event.setIds.forEach(::loadSet)
                 }

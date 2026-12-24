@@ -1,5 +1,7 @@
 package dev.purrsi.gram.feature.chat.ui
 
+import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelEvent
+import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelViewModel
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetViewModel
 
 /**
@@ -39,3 +41,19 @@ internal fun ChatViewModel.routeOwnSheetEvent(
         }
     }
 }
+
+/**
+ * The emoji panel's events for [panelViewModel], except the «Premium emoji, free» row's, which asks [premiumEmoji]
+ * for the free premium-emoji sheet.
+ */
+internal fun premiumEmojiPanelEvents(
+    premiumEmoji: OnDemand<PremiumEmojiEvent>,
+    panelViewModel: EmojiPanelViewModel,
+): (EmojiPanelEvent) -> Unit =
+    { event ->
+        if (event == EmojiPanelEvent.OpenPremiumEmoji) {
+            premiumEmoji.send(PremiumEmojiEvent.Open)
+        } else {
+            panelViewModel.onEvent(event)
+        }
+    }

@@ -48,6 +48,7 @@ import dev.purrsi.gram.core.ui.transition.LocalSharedMediaShapes
 import dev.purrsi.gram.core.ui.wallpaper.PhotoSeedEffect
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.EditHistoryEvent
+import dev.purrsi.gram.feature.chat.ui.PremiumEmojiEvent
 import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarHost
 import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarViewModel
 import dev.purrsi.gram.feature.chat.ui.ai.AiEditorHost
@@ -101,6 +102,7 @@ import dev.purrsi.gram.feature.chat.ui.nowplaying.NowPlayingViewModel
 import dev.purrsi.gram.feature.chat.ui.nowplaying.rememberNowPlayingSlot
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelViewModel
 import dev.purrsi.gram.feature.chat.ui.pinned.LocalPinnedMessagesLauncher
+import dev.purrsi.gram.feature.chat.ui.premiumemoji.PremiumEmojiSheetOnDemand
 import dev.purrsi.gram.feature.chat.ui.reminders.LocalReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetHost
@@ -261,6 +263,7 @@ internal fun ConversationRoute(
     val suggestedPosts = rememberOnDemand<SuggestedPostEvent>()
     val bookmarks = rememberOnDemand<BookmarkEvent>()
     val editHistory = rememberOnDemand<EditHistoryEvent>()
+    val premiumEmoji = rememberOnDemand<PremiumEmojiEvent>()
     // A suggested post's answers and bookmarks go to view models of their own (docs/DESIGN_SYSTEM.md §6 "Suggested
     // posts", "Bookmarks"); "Bookmark" also puts the message's actions away.
     val sharedMedia = LocalSharedMediaShapes.current
@@ -270,6 +273,7 @@ internal fun ConversationRoute(
             suggestedPosts,
             bookmarks,
             editHistory,
+            premiumEmoji,
             reminderViewModel,
             mutedWordsViewModel,
             listenViewModel,
@@ -339,6 +343,7 @@ internal fun ConversationRoute(
     val birthdays = rememberBirthdaySuggestions(chatId, snackbarHostState)
     BookmarkSheetOnDemand(bookmarks, chatId, snackbarHostState)
     EditHistorySheetOnDemand(editHistory, chatId)
+    PremiumEmojiSheetOnDemand(premiumEmoji, chatId)
     ReminderSheetHost(reminderViewModel, snackbarHostState)
     // Listen to posts: its player bar, a channel's "Listen to unread posts", its snackbars; it stops with the screen.
     ListenEffects(listenViewModel, snackbarHostState)
@@ -427,7 +432,7 @@ internal fun ConversationRoute(
                             recording = viewModel.voiceRecording.collectAsStateWithLifecycle().value,
                             reportComment = viewModel.reportComment,
                             emojiPanel = panelViewModel.uiState.collectAsStateWithLifecycle().value,
-                            onEmojiPanelEvent = panelViewModel::onEvent,
+                            onEmojiPanelEvent = premiumEmojiPanelEvents(premiumEmoji, panelViewModel),
                             onOpenProfile = onOpenProfile,
                             onOpenChatInfo = onOpenChatInfo,
                             commandSuggestions = viewModel.commandSuggestions.collectAsStateWithLifecycle().value,

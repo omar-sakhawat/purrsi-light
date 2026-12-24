@@ -51,4 +51,10 @@ sealed interface EmojiPanelEvent {
     data class RemoveSavedGif(
         val gif: Animation,
     ) : EmojiPanelEvent
+
+    /**
+     * The «Premium emoji, free» row at the top of the emoji tab: the route opens the free premium-emoji sheet
+     * (`premiumemoji.PremiumEmojiViewModel`) rather than the panel's own view model.
+     */
+    data object OpenPremiumEmoji : EmojiPanelEvent
 }

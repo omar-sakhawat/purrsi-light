@@ -65,6 +65,7 @@ internal fun EmojiSections(
     }
     ReportVisiblePacks(gridState, packs, starts, firstPack = recent.size, onEvent)
     Column {
+        PremiumEmojiRow(onClick = { onEvent(EmojiPanelEvent.OpenPremiumEmoji) })
         EmojiSectionRow(recent, packs, groups, gridState, starts)
         LazyVerticalGrid(
             columns = GridCells.Adaptive(MaterialTheme.sizes.panelEmoji),

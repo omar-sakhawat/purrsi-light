@@ -455,6 +455,15 @@
     <string name="edit_history_note">نسخه‌های قبلی این پیام فقط روی همین گوشی نگه داشته می‌شوند.</string>
     <string name="edit_history_empty">هنوز نسخهٔ قبلی‌ای از این پیام روی این گوشی ذخیره نشده است.</string>
     <string name="edit_history_current">متن فعلی</string>
+    <string name="premium_emoji_row_title">ایموجی پرمیوم</string>
+    <string name="premium_emoji_row_free">رایگان</string>
+    <string name="premium_emoji_title">ایموجی پرمیوم، رایگان</string>
+    <string name="premium_emoji_note">تلگرام به حساب‌های معمولی اجازهٔ ارسال ایموجی پرمیوم متحرک را نمی‌دهد. این راه صادقانهٔ دور زدنش است: ایموجی‌های پایین واقعی‌اند و یک ربات شناخته‌شده که صاحبش پرمیوم دارد، آن‌ها را برایت می‌فرستد.</string>
+    <string name="premium_emoji_text_label">متن شما</string>
+    <string name="premium_emoji_guide">۱. روی ایموجی‌ها بزن تا اضافه شوند و متنت را بنویس. ۲. «باز کردن @PostBot» را بزن — متنت کپی می‌شود و چت ربات همین‌جا باز می‌شود. ۳. در ربات متن را الصاق کن، با منوی خودِ ربات ایموجی پرمیوم اضافه کن و پست آماده را به هر چتی بفرست — ایموجی‌های پرمیوم می‌مانند.</string>
+    <string name="premium_emoji_open_bot">باز کردن @PostBot</string>
+    <string name="premium_emoji_copy">کپی متن</string>
+    <string name="premium_emoji_safety">این ربات را شخص دیگری می‌گرداند، نه Purrsi؛ فقط همان چیزی را می‌بیند که خودت برایش می‌فرستی.</string>
     <string name="message_action_pin">سنجاق</string>
     <string name="message_action_pin_for_self">سنجاق فقط برای من</string>
     <string name="message_action_unpin">برداشتن سنجاق</string>

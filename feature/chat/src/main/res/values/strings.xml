@@ -614,6 +614,15 @@
     <string name="edit_history_note">Earlier versions of this message are kept on this phone only.</string>
     <string name="edit_history_empty">No earlier version of this message was kept on this phone.</string>
     <string name="edit_history_current">Now</string>
+    <string name="premium_emoji_row_title">Premium emoji</string>
+    <string name="premium_emoji_row_free">Free</string>
+    <string name="premium_emoji_title">Premium emoji, free</string>
+    <string name="premium_emoji_note">Telegram lets no free account send animated premium emoji itself. This is the honest way around it: the emoji below are real, and an established bot whose owner has Premium sends them for you.</string>
+    <string name="premium_emoji_text_label">Your text</string>
+    <string name="premium_emoji_guide">1. Tap emoji to add them and write your text. 2. Tap Open @PostBot — your text is copied and the bot chat opens here. 3. Paste in the bot, add premium emoji with the menu of the bot itself, and send the finished post to any chat — the premium emoji stay.</string>
+    <string name="premium_emoji_open_bot">Open @PostBot</string>
+    <string name="premium_emoji_copy">Copy text</string>
+    <string name="premium_emoji_safety">This bot is run by someone else, not by Purrsi: it sees only what you choose to send it.</string>
     <string name="message_action_pin">Pin</string>
     <!-- Pins a message of a private chat for the user alone; the other person does not see it pinned. -->
     <string name="message_action_pin_for_self">Pin only for me</string>
