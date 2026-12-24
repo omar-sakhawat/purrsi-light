@@ -13,6 +13,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
+import dev.purrsi.gram.core.navigation.MessageEffectsRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.QuickRepliesRoute
@@ -188,6 +189,14 @@ private fun PremiumKeptGroup(
 @Suppress("LongMethod") // One row per free page of the app, listed in the order the owner reads them.
 private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
     SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_message_effects),
+                summary = stringResource(R.string.settings_premium_message_effects_summary),
+                shapes = shapes,
+                onClick = { onOpen(MessageEffectsRoute) },
+            )
+        }
         item { shapes ->
             PageItem(
                 title = stringResource(R.string.settings_premium_quick_replies),

@@ -69,6 +69,7 @@ import dev.purrsi.gram.feature.chat.ui.composer.rememberComposerFocusState
 import dev.purrsi.gram.feature.chat.ui.content.LocalVideoNoteSurface
 import dev.purrsi.gram.feature.chat.ui.dates.addToCalendar
 import dev.purrsi.gram.feature.chat.ui.edits.EditHistorySheetOnDemand
+import dev.purrsi.gram.feature.chat.ui.effects.MessageEffectOverlay
 import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackEffects
 import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackViewModel
 import dev.purrsi.gram.feature.chat.ui.emoji.LocalEmojiPackOpener
@@ -458,6 +459,8 @@ internal fun ConversationRoute(
                 }
             }
         }
+        // The arrival animation over the whole conversation (the owner's 2026-12-24 order); invisible while idle.
+        MessageEffectOverlay(chatId)
         ChatSheets(viewModel)
         SuggestedPostDialogOnDemand(suggestedPosts, chatId)
         topicActions?.let { TopicManagementDialogs(it.management, it.onEvent) }

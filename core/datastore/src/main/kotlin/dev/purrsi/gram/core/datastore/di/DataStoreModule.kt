@@ -24,6 +24,7 @@ import dev.purrsi.gram.core.datastore.DataStoreChatWallpaperSeedsRepository
 import dev.purrsi.gram.core.datastore.DataStoreContactSyncSettingsRepository
 import dev.purrsi.gram.core.datastore.DataStoreKeepConnectedRepository
 import dev.purrsi.gram.core.datastore.DataStoreKeywordAlertsRepository
+import dev.purrsi.gram.core.datastore.DataStoreMessageEffectsRepository
 import dev.purrsi.gram.core.datastore.DataStoreMutedWordsRepository
 import dev.purrsi.gram.core.datastore.DataStoreNotificationPromptRepository
 import dev.purrsi.gram.core.datastore.DataStorePasscodeRepository
@@ -43,6 +44,7 @@ import dev.purrsi.gram.core.domain.repository.ChatWallpaperSeedsRepository
 import dev.purrsi.gram.core.domain.repository.ContactSyncSettingsRepository
 import dev.purrsi.gram.core.domain.repository.KeepConnectedRepository
 import dev.purrsi.gram.core.domain.repository.KeywordAlertsRepository
+import dev.purrsi.gram.core.domain.repository.MessageEffectsRepository
 import dev.purrsi.gram.core.domain.repository.MutedWordsRepository
 import dev.purrsi.gram.core.domain.repository.NotificationPromptRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
@@ -120,6 +122,9 @@ interface DataStoreModule {
 
     @Binds
     fun autoDownloadRepository(repository: DataStoreAutoDownloadRepository): AutoDownloadRepository
+
+    @Binds
+    fun messageEffectsRepository(repository: DataStoreMessageEffectsRepository): MessageEffectsRepository
 
     @Binds
     fun contactSyncSettingsRepository(

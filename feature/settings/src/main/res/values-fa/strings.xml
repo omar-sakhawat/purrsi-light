@@ -1785,4 +1785,14 @@
     <string name="quick_replies_cancel">انصراف</string>
     <string name="quick_replies_save">ذخیره</string>
     <string name="quick_replies_text_hint">متن پاسخ</string>
+    <string name="settings_premium_message_effects">جلوهٔ پیام</string>
+    <string name="settings_premium_message_effects_summary">انیمیشنی کوچک هنگام رسیدن پیام — رایگان برای همه، پخش روی همین گوشی</string>
+    <string name="message_effects_title">جلوهٔ پیام</string>
+    <string name="message_effects_back">بازگشت</string>
+    <string name="message_effects_switch">پخش انیمیشن هنگام رسیدن پیام</string>
+    <string name="message_effects_switch_summary">فقط در گفتگوی باز؛ طرف مقابل هیچ تفاوتی نمی‌بیند</string>
+    <string name="message_effects_style_section">نوع انیمیشن</string>
+    <string name="message_effects_sparkle">جرقه‌های رو به بالا</string>
+    <string name="message_effects_ripple">یک موج</string>
+    <string name="message_effects_try">امتحانش کنید</string>
 </resources>

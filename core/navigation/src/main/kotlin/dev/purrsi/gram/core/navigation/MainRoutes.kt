@@ -82,6 +82,10 @@ data object StreaksRoute
 @Serializable
 data object QuickRepliesRoute
 
+/** The local message effects' switch and style (the owner's 2026-12-24 order). */
+@Serializable
+data object MessageEffectsRoute
+
 /**
  * The user's sticker sets (`REQUIREMENTS.md` FR-C5), or their custom emoji sets ([emoji]): their order, archiving and
  * removing them.

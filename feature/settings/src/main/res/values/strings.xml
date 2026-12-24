@@ -2104,4 +2104,14 @@
     <string name="quick_replies_cancel">Cancel</string>
     <string name="quick_replies_save">Save</string>
     <string name="quick_replies_text_hint">The reply\'s text</string>
+    <string name="settings_premium_message_effects">Message effects</string>
+    <string name="settings_premium_message_effects_summary">A small animation when a message arrives — free for everyone, played on this phone</string>
+    <string name="message_effects_title">Message effects</string>
+    <string name="message_effects_back">Back</string>
+    <string name="message_effects_switch">Play an animation when a message arrives</string>
+    <string name="message_effects_switch_summary">In the open conversation only; the other side sees nothing different</string>
+    <string name="message_effects_style_section">The animation</string>
+    <string name="message_effects_sparkle">Rising sparks</string>
+    <string name="message_effects_ripple">One wave</string>
+    <string name="message_effects_try">Try it</string>
 </resources>

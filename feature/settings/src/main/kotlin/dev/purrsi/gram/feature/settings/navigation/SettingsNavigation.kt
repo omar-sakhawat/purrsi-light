@@ -32,6 +32,7 @@ import dev.purrsi.gram.core.navigation.FocusRoute
 import dev.purrsi.gram.core.navigation.KeywordAlertsRoute
 import dev.purrsi.gram.core.navigation.LanguageRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
+import dev.purrsi.gram.core.navigation.MessageEffectsRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
 import dev.purrsi.gram.core.navigation.MyQrCodeRoute
 import dev.purrsi.gram.core.navigation.NetworkUsageRoute
@@ -78,6 +79,7 @@ import dev.purrsi.gram.feature.settings.ui.ActiveSessionsRoute as ActiveSessions
 import dev.purrsi.gram.feature.settings.ui.AutoDownloadRoute as AutoDownloadScreenRoute
 import dev.purrsi.gram.feature.settings.ui.DataStorageRoute as DataStorageScreenRoute
 import dev.purrsi.gram.feature.settings.ui.LanguageRoute as LanguageScreenRoute
+import dev.purrsi.gram.feature.settings.ui.MessageEffectsRoute as MessageEffectsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.NotificationExceptionsRoute as NotificationExceptionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsRoute as NotificationSettingsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.OpenSourceLibraryRoute as OpenSourceLibraryScreenRoute
@@ -138,6 +140,7 @@ private fun NavGraphBuilder.folderPages(
     settingsPage<LocalFoldersRoute> { LocalFoldersScreenRoute(onBack = onBack) }
     settingsPage<StreaksRoute> { StreaksScreenRoute(onBack = onBack) }
     settingsPage<QuickRepliesRoute> { QuickRepliesScreenRoute(onBack = onBack) }
+    settingsPage<MessageEffectsRoute> { MessageEffectsScreenRoute(onBack = onBack) }
 }
 
 /** Stickers, its Emoji page, the Trending and Archived pages above each, and making a sticker set. */
