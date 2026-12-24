@@ -21,9 +21,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import java.time.Instant
 import java.util.Locale
@@ -37,76 +37,85 @@ import java.util.Locale
 @Suppress("LongParameterList") // Its repositories, and the clock, patterns and locale its time labels need.
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel(assistedFactory = EditHistoryViewModel.Factory::class)
-internal class EditHistoryViewModel
+internal class EditHistoryViewModel internal constructor(
+    private val chatId: Long,
+    private val savedStateHandle: SavedStateHandle,
+    private val kept: KeptMessagesRepository,
+    private val messages: MessageRepository,
+    private val clock: WallClock,
+    private val timePatterns: TimePatterns,
+    private val locale: () -> Locale,
+) : ViewModel() {
     @AssistedInject
     constructor(
-        @Assisted private val chatId: Long,
-        private val savedStateHandle: SavedStateHandle,
-        private val kept: KeptMessagesRepository,
-        private val messages: MessageRepository,
-        private val clock: WallClock,
-        private val timePatterns: TimePatterns,
-        private val locale: () -> Locale,
-    ) : ViewModel() {
-        @AssistedFactory
-        interface Factory {
-            fun create(chatId: Long): EditHistoryViewModel
-        }
+        @Assisted chatId: Long,
+        savedStateHandle: SavedStateHandle,
+        kept: KeptMessagesRepository,
+        messages: MessageRepository,
+        clock: WallClock,
+        timePatterns: TimePatterns,
+    ) : this(chatId, savedStateHandle, kept, messages, clock, timePatterns, Locale::getDefault)
 
-        private val messageId = savedStateHandle.getStateFlow(KEY_MESSAGE, 0L)
+    @AssistedFactory
+    interface Factory {
+        fun create(chatId: Long): EditHistoryViewModel
+    }
 
-        private var labels: ReminderTimeLabels? = null
+    private val messageId = savedStateHandle.getStateFlow(KEY_MESSAGE, 0L)
 
-        /** The sheet while it shows, else null. */
-        val sheet: StateFlow<EditHistorySheetUiState?> =
-            messageId
-                .flatMapLatest { id -> if (id == 0L) flowOf(null) else sheetOf(id) }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
+    private var labels: ReminderTimeLabels? = null
 
-        fun onEvent(event: EditHistoryEvent) {
-            when (event) {
-                is EditHistoryEvent.Open -> savedStateHandle[KEY_MESSAGE] = event.messageId
-                EditHistoryEvent.Dismiss -> savedStateHandle[KEY_MESSAGE] = 0L
-            }
-        }
+    /** The sheet while it shows, else null. */
+    val sheet: StateFlow<EditHistorySheetUiState?> =
+        messageId
+            .flatMapLatest { id -> if (id == 0L) flowOf(null) else sheetOf(id) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
-        private fun sheetOf(id: Long): Flow<EditHistorySheetUiState> =
-            combine(kept.edits(chatId, id), currentText(id)) { edits, current ->
-                val now = clock.now()
-                val timeLabels = labels()
-                EditHistorySheetUiState(
-                    versions =
-                        edits
-                            .map { edit ->
-                                EditHistoryVersion(
-                                    text = edit.text,
-                                    editedAt = timeLabels.label(Instant.ofEpochSecond(edit.editedAt), now),
-                                )
-                            }.toImmutableList(),
-                    currentText = current,
-                )
-            }
-
-        /** What the message says now; null where it cannot be read any more. */
-        private fun currentText(id: Long): Flow<String?> =
-            flow {
-                emit(messages.message(chatId, id).getOrNull()?.textOrCaption?.text)
-            }
-
-        /**
-         * The labels for the current time zone, language and clock setting, made again only when one of them
-         * changed.
-         */
-        private fun labels(): ReminderTimeLabels {
-            val zone = clock.zone()
-            val current = locale()
-            val is24HourClock = timePatterns.is24HourClock()
-            return labels?.takeIf { it.isFor(zone, current, is24HourClock) }
-                ?: ReminderTimeLabels(zone, current, is24HourClock, timePatterns).also { labels = it }
-        }
-
-        private companion object {
-            const val KEY_MESSAGE = "editHistory.message"
-            const val STOP_TIMEOUT_MILLIS = 5_000L
+    fun onEvent(event: EditHistoryEvent) {
+        when (event) {
+            is EditHistoryEvent.Open -> savedStateHandle[KEY_MESSAGE] = event.messageId
+            EditHistoryEvent.Dismiss -> savedStateHandle[KEY_MESSAGE] = 0L
         }
     }
+
+    private fun sheetOf(id: Long): Flow<EditHistorySheetUiState> =
+        combine(kept.edits(chatId, id), currentText(id)) { edits, current ->
+            val now = clock.now()
+            val timeLabels = labels()
+            EditHistorySheetUiState(
+                versions =
+                    edits
+                        .map { edit ->
+                            EditHistoryVersion(
+                                text = edit.text,
+                                editedAt = timeLabels.label(Instant.ofEpochSecond(edit.editedAt), now),
+                            )
+                        }.toImmutableList(),
+                currentText = current,
+            )
+        }
+
+    /** What the message says now; null where it cannot be read any more. */
+    private fun currentText(id: Long): Flow<String?> =
+        flow {
+            val message = messages.message(chatId, id).getOrNull()
+            emit(message?.textOrCaption?.text)
+        }
+
+    /**
+     * The labels for the current time zone, language and clock setting, made again only when one of them
+     * changed.
+     */
+    private fun labels(): ReminderTimeLabels {
+        val zone = clock.zone()
+        val current = locale()
+        val is24HourClock = timePatterns.is24HourClock()
+        return labels?.takeIf { it.isFor(zone, current, is24HourClock) }
+            ?: ReminderTimeLabels(zone, current, is24HourClock, timePatterns).also { labels = it }
+    }
+
+    private companion object {
+        const val KEY_MESSAGE = "editHistory.message"
+        const val STOP_TIMEOUT_MILLIS = 5_000L
+    }
+}
