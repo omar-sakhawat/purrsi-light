@@ -11,6 +11,41 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+## [3.0.0] - 2026-12-23
+
+The messenger stands alone: the photo-sharing shell is gone, advertising is gone, and the Premium features this
+phone can give itself are free. (The owner's decisions, 2026-12-23.)
+
+### Added
+
+- **Deleted messages are kept, on this phone only** («ذخیرهٔ پیام‌های حذف‌شده»): a message someone deletes that this
+  device had loaded is set aside before it goes, with who sent it and what it said (the newest 500), behind its own
+  switch on the Premium page, with a page that lists them and really forgets them on «Clear all» — and everything is
+  wiped when the account logs out. No server is involved.
+- **Edit history** («تاریخچهٔ ویرایش»): the earlier versions of edited messages are kept the same way (up to 20 per
+  message), and a long press on an edited message now offers «Edit history» — a sheet with every kept version, when
+  each edit replaced it, what the message says now, and an honest line where this phone kept none.
+- **The Purrsi Premium page**: one place for every Premium feature unlocked free, with real switches; the honest
+  list of what only Telegram's servers can give (the star badge, animated avatars, profile colors) is written there
+  rather than faked.
+- **Smart sending for everyone, free**: typed markup and continuation messages need no Telegram Premium.
+- **Sensitive content everywhere, and no platform limits**: the two official Premium-style TDLib options are
+  switched on for every account, free.
+- **Whole-chat translation for everyone**: the translation bar no longer asks for Telegram Premium.
+
+### Changed
+
+- **The photo-sharing shell is removed from Purrsi entirely**: Purrsi is a Telegram client, full stop. The separate
+  Instagram-style app will come as its own application (the owner's split directive).
+- **Advertising is removed for good**: the sponsored-message repository reports none, in every chat.
+
+### Fixed
+
+- **The black-screen class**: feed and stories show visible empty states instead of nothing, and the shell's palette
+  is finally applied — together with the removal above, the all-black v2.2.0 cannot happen again.
+- The static checks are green again across every module, and a local prepush catches in seconds what CI caught in
+  minutes.
+
 ## [2.2.0] - 2026-12-23
 
 ### Added
