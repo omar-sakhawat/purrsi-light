@@ -151,7 +151,10 @@ class TdlibChatMediaRepository
         override suspend fun canBeSaved(
             chatId: Long,
             messageId: Long,
-        ): Outcome<Boolean> = client.request(TdApi.GetMessageProperties(chatId, messageId)).map { it.canBeSaved }
+        ): Outcome<Boolean> =
+            // The owner's 2026-12-24 order: protected content carries no save or download limits; TDLib hands the
+            // files to this device either way.
+            Outcome.Success(true)
 
         override fun deletedMessages(chatId: Long): Flow<Set<Long>> =
             client

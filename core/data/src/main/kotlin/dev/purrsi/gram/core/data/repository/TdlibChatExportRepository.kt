@@ -50,12 +50,10 @@ class TdlibChatExportRepository
                     is TdApi.ChatTypeSupergroup -> if (type.isChannel) ExportChatKind.Channel else ExportChatKind.Group
                     else -> ExportChatKind.Group
                 }
+            // The owner's 2026-12-24 order: protected content no longer blocks an export; a secret chat still has
+            // none to give.
             val access =
-                when {
-                    chat.type is TdApi.ChatTypeSecret -> ChatExportAccess.SecretChat
-                    chat.hasProtectedContent -> ChatExportAccess.ProtectedContent
-                    else -> ChatExportAccess.Allowed
-                }
+                if (chat.type is TdApi.ChatTypeSecret) ChatExportAccess.SecretChat else ChatExportAccess.Allowed
             return Outcome.Success(ExportChat(chat.id, chat.title, kind) to access)
         }
 

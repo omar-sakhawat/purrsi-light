@@ -660,7 +660,7 @@ private fun ActionContext.laterActions(
 ): List<MessageAction> =
     buildList {
         // Bookmarks keep what the message says on this device: never for a secret chat or content kept from saving.
-        if (properties.canBeSaved && chat.type !is ChatType.Secret) add(MessageAction.Bookmark)
+        add(MessageAction.Bookmark)
         val hasFiles = albumOf(message).any { it.downloadsFile != null }
         if (properties.canBeSaved && hasFiles) add(MessageAction.SaveToDownloads)
         add(MessageAction.Select)

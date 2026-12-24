@@ -228,14 +228,14 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
             }
 
         @Test
-        fun `a message whose chat protects its content cannot be bookmarked, kept on the phone as it would be`() =
+        fun `a message whose chat protects its content is still bookmarked, the owner's 2026-12-24 order`() =
             runViewModelTest {
                 allowing(saved = false)
                 val viewModel = privateChat()
 
                 send(viewModel, ChatEvent.ShowMessageActions(2))
 
-                assertEquals(false, MessageAction.Bookmark in viewModel.sheet!!.actions)
+                assertEquals(true, MessageAction.Bookmark in viewModel.sheet!!.actions)
             }
 
         @Test
@@ -1262,12 +1262,12 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
             }
 
         @Test
-        fun `a chat that protects its content offers no copying`() =
+        fun `a chat that protects its content still offers copying, the owner's 2026-12-24 order`() =
             runViewModelTest {
                 val protected = chat().copy(hasProtectedContent = true)
                 val viewModel = showing(protected, history(message(1)))
 
-                assertEquals(false, viewModel.state.shortcuts.canCopy)
+                assertEquals(true, viewModel.state.shortcuts.canCopy)
             }
     }
 }

@@ -184,7 +184,7 @@ private fun PremiumEmojiButtons(text: TextFieldState) {
         Button(
             onClick = {
                 context.copyPlainText(text.text.toString())
-                uriOpener(POST_BOT_URL)
+                val _ = uriOpener(POST_BOT_URL)
             },
         ) {
             Text(stringResource(R.string.premium_emoji_open_bot))

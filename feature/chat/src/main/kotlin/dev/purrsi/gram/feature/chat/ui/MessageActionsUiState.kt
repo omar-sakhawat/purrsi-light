@@ -311,9 +311,11 @@ internal fun Chat.shortcuts(
     inThread: Boolean,
 ) = MessageShortcuts(
     canReply = canWrite,
-    canCopy = !hasProtectedContent,
-    canReplyElsewhere = !hasProtectedContent && type !is ChatType.Secret,
-    canForward = !hasProtectedContent && type !is ChatType.Secret,
+    // The owner's 2026-12-24 order: protected content carries no copy or forward limits; secret chats keep theirs,
+    // which Telegram itself enforces.
+    canCopy = true,
+    canReplyElsewhere = type !is ChatType.Secret,
+    canForward = type !is ChatType.Secret,
     canCopyLink = type is ChatType.Supergroup,
     linksInThread = inThread,
     canRemind = type !is ChatType.Secret,

@@ -67,7 +67,7 @@ internal class PinnedPageStates(
             content = content,
             canUnpin = canUnpin,
             confirmUnpinAll = confirm,
-            canCopy = !sources.chat.hasProtectedContent,
+            canCopy = true,
         )
     }
 

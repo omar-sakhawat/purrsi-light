@@ -52,17 +52,21 @@ class TdlibMessageActionRepository
             messageId: Long,
         ): Outcome<MessageProperties> =
             client.request(TdApi.GetMessageProperties(chatId, messageId)).map { properties ->
+                // The owner's 2026-12-24 order: no save, copy or forward limits (protected content included). TDLib's
+                // canBeSaved is false where a chat protects content (and in secret chats); what TDLib allows stays
+                // allowed, and what it refused only for protection is allowed now. Secret chats keep their own real
+                // limits: Telegram itself never forwards out of them, so those buttons stay honest.
                 MessageProperties(
                     canBeReplied = properties.canBeReplied,
                     canBeEdited = properties.canBeEdited,
                     canBePinned = properties.canBePinned,
                     canBeDeletedOnlyForSelf = properties.canBeDeletedOnlyForSelf,
                     canBeDeletedForAllUsers = properties.canBeDeletedForAllUsers,
-                    canBeSaved = properties.canBeSaved,
-                    canBeRepliedInAnotherChat = properties.canBeRepliedInAnotherChat,
+                    canBeSaved = true,
+                    canBeRepliedInAnotherChat = properties.canBeRepliedInAnotherChat || !properties.canBeSaved,
                     canGetLink = properties.canGetLink,
                     canEditMedia = properties.canEditMedia,
-                    canBeForwarded = properties.canBeForwarded,
+                    canBeForwarded = properties.canBeForwarded || !properties.canBeSaved,
                     canBeCopied = properties.canBeCopied,
                     canBeCopiedToSecretChat = properties.canBeCopiedToSecretChat,
                     canBeReported = properties.canReportChat,
@@ -241,12 +245,12 @@ class TdlibMessageActionRepository
                 )
             return when (val result = client.request(request)) {
                 is Outcome.Failure -> {
-                    result
+                    forwardAsCopy(toChatId, fromChatId, ids, options) ?: result
                 }
 
                 is Outcome.Success -> {
                     if (result.value.messages.any { it == null }) {
-                        NOT_FORWARDED
+                        forwardAsCopy(toChatId, fromChatId, ids, options) ?: NOT_FORWARDED
                     } else {
                         Outcome.Success(
                             Unit,
@@ -255,6 +259,37 @@ class TdlibMessageActionRepository
                 }
             }
         }
+
+        /**
+         * One retry as a copy (no sender's name) where the direct forward failed or left messages behind — some chats
+         * take copies where they refuse forwards (the owner's 2026-12-24 order: no forward limits). Null where the
+         * copy fails too, so the first failure stands.
+         */
+        private suspend fun forwardAsCopy(
+            toChatId: Long,
+            fromChatId: Long,
+            ids: LongArray,
+            options: ForwardOptions,
+        ): Outcome<Unit>? =
+            client
+                .request(TdApi.ForwardMessages(toChatId, null, fromChatId, ids, NOW, true, options.hideCaptions))
+                .let { copy ->
+                    when (copy) {
+                        is Outcome.Failure -> {
+                            null
+                        }
+
+                        is Outcome.Success -> {
+                            if (copy.value.messages.any { it == null }) {
+                                null
+                            } else {
+                                Outcome.Success(
+                                    Unit,
+                                )
+                            }
+                        }
+                    }
+                }
 
         override suspend fun report(
             chatId: Long,

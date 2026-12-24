@@ -49,11 +49,11 @@ class ChatShareButtonTest : ChatViewModelHarness() {
         }
 
     @Test
-    fun `a chat that protects its content lets no share button forward`() =
+    fun `a chat that protects its content still forwards, the owner's 2026-12-24 order`() =
         runViewModelTest {
             val viewModel = showing(channelChat.copy(hasProtectedContent = true), history(message(1, CHANNEL_CHAT)))
 
-            assertFalse(viewModel.state.shortcuts.canForward)
+            assertTrue(viewModel.state.shortcuts.canForward)
         }
 
     @Test
