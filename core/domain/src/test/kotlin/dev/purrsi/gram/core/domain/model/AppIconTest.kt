@@ -1,8 +1,8 @@
 package dev.purrsi.gram.core.domain.model
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /** The launcher icons: five, each with its own id, the default first. */
 class AppIconTest {

@@ -1,10 +1,10 @@
 package dev.purrsi.gram.core.domain.model
 
 import kotlinx.collections.immutable.persistentListOf
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /** The local folder model: unlimited by design, safe to log, empty by default. */
 class LocalFolderModelTest {

@@ -1,15 +1,23 @@
 package dev.purrsi.gram.core.domain.model
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /** The kept view-once media model: safe to log, and its defaults are a photo. */
 class KeptMediaModelTest {
     @Test
     fun toStringLeavesThePathOut() {
-        val media = KeptMedia(chatId = 7, messageId = 9, sender = "Ana", isVideo = true, path = "/data/kept-media/x.mp4", keptAt = 1)
+        val media =
+            KeptMedia(
+                chatId = 7,
+                messageId = 9,
+                sender = "Ana",
+                isVideo = true,
+                path = "/data/kept-media/x.mp4",
+                keptAt = 1,
+            )
         val text = media.toString()
         assertTrue(text.contains("chatId=7"))
         assertTrue(text.contains("isVideo=true"))
