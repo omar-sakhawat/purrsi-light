@@ -96,6 +96,7 @@ import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.domain.repository.PushRepository
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
+import dev.purrsi.gram.core.domain.repository.QuickReplyRepository
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
 import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.domain.repository.SavedGifRepository
@@ -526,6 +527,10 @@ object ActiveAccountModule {
     /** The chat streaks this device counts (the owner's 2026-12-24 order). */
     @Provides
     fun streaksRepository(accounts: Accounts): StreaksRepository = accounts.active.streaksRepository()
+
+    /** The user's own quick replies, unlimited and on this device only (the owner's 2026-12-24 order). */
+    @Provides
+    fun quickReplyRepository(accounts: Accounts): QuickReplyRepository = accounts.active.quickReplyRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()

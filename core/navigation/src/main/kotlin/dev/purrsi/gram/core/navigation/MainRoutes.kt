@@ -78,6 +78,10 @@ data object LocalFoldersRoute
 @Serializable
 data object StreaksRoute
 
+/** The user's own quick replies, unlimited and on this device only (the owner's 2026-12-24 order). */
+@Serializable
+data object QuickRepliesRoute
+
 /**
  * The user's sticker sets (`REQUIREMENTS.md` FR-C5), or their custom emoji sets ([emoji]): their order, archiving and
  * removing them.

@@ -1772,4 +1772,17 @@
         <item quantity="one">%d روز پیاپی</item>
         <item quantity="other">%d روز پیاپی</item>
     </plurals>
+    <string name="settings_premium_quick_replies">پاسخ‌های آماده، بدون محدودیت</string>
+    <string name="settings_premium_quick_replies_summary">جواب‌های آماده که روی همین گوشی می‌مانند و از منوی پیوست هر گفتگو در آن می‌نشینند</string>
+    <string name="quick_replies_title">پاسخ‌های آماده</string>
+    <string name="quick_replies_back">بازگشت</string>
+    <string name="quick_replies_add">افزودن پاسخ</string>
+    <string name="quick_replies_empty">هنوز پاسخ آماده‌ای نیست. با دکمهٔ به‌علاوه یکی اضافه کنید — هر چقدر که دوست دارید.</string>
+    <string name="quick_replies_tap_to_delete">برای حذف بزنید</string>
+    <string name="quick_replies_delete">حذف پاسخ</string>
+    <string name="quick_replies_delete_question">این پاسخ آماده حذف شود؟</string>
+    <string name="quick_replies_delete_yes">حذف</string>
+    <string name="quick_replies_cancel">انصراف</string>
+    <string name="quick_replies_save">ذخیره</string>
+    <string name="quick_replies_text_hint">متن پاسخ</string>
 </resources>

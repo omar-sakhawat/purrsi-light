@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
+import dev.purrsi.gram.core.navigation.QuickRepliesRoute
 import dev.purrsi.gram.core.navigation.StreaksRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
 import dev.purrsi.gram.core.ui.component.LocalKeptDeletedLauncher
@@ -184,8 +185,17 @@ private fun PremiumKeptGroup(
  * sells elsewhere.
  */
 @Composable
+@Suppress("LongMethod") // One row per free page of the app, listed in the order the owner reads them.
 private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
     SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_quick_replies),
+                summary = stringResource(R.string.settings_premium_quick_replies_summary),
+                shapes = shapes,
+                onClick = { onOpen(QuickRepliesRoute) },
+            )
+        }
         item { shapes ->
             PageItem(
                 title = stringResource(R.string.settings_premium_streaks),

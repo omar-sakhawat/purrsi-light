@@ -103,6 +103,8 @@ import dev.purrsi.gram.feature.chat.ui.nowplaying.rememberNowPlayingSlot
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelViewModel
 import dev.purrsi.gram.feature.chat.ui.pinned.LocalPinnedMessagesLauncher
 import dev.purrsi.gram.feature.chat.ui.premiumemoji.PremiumEmojiSheetOnDemand
+import dev.purrsi.gram.feature.chat.ui.quickreplies.QuickReplySheetHost
+import dev.purrsi.gram.feature.chat.ui.quickreplies.QuickReplyViewModel
 import dev.purrsi.gram.feature.chat.ui.reminders.LocalReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetHost
@@ -264,6 +266,7 @@ internal fun ConversationRoute(
     val bookmarks = rememberOnDemand<BookmarkEvent>()
     val editHistory = rememberOnDemand<EditHistoryEvent>()
     val premiumEmoji = rememberOnDemand<PremiumEmojiEvent>()
+    val quickReplyViewModel: QuickReplyViewModel = hiltViewModel(key = "quick-replies-$chatId")
     // A suggested post's answers and bookmarks go to view models of their own (docs/DESIGN_SYSTEM.md §6 "Suggested
     // posts", "Bookmarks"); "Bookmark" also puts the message's actions away.
     val sharedMedia = LocalSharedMediaShapes.current
@@ -344,6 +347,7 @@ internal fun ConversationRoute(
     BookmarkSheetOnDemand(bookmarks, chatId, snackbarHostState)
     EditHistorySheetOnDemand(editHistory, chatId)
     PremiumEmojiSheetOnDemand(premiumEmoji, chatId)
+    QuickReplySheetHost(quickReplyViewModel, onPick = { text -> viewModel.composerText.insert(text) })
     ReminderSheetHost(reminderViewModel, snackbarHostState)
     // Listen to posts: its player bar, a channel's "Listen to unread posts", its snackbars; it stops with the screen.
     ListenEffects(listenViewModel, snackbarHostState)
@@ -429,6 +433,7 @@ internal fun ConversationRoute(
                             composerText = viewModel.composerText,
                             composerFocus = composerFocus,
                             attach = attach,
+                            onQuickReplies = quickReplyViewModel::open,
                             recording = viewModel.voiceRecording.collectAsStateWithLifecycle().value,
                             reportComment = viewModel.reportComment,
                             emojiPanel = panelViewModel.uiState.collectAsStateWithLifecycle().value,

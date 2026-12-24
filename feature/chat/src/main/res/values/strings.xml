@@ -1079,4 +1079,7 @@
     <string name="kept_media_photo">Photo</string>
     <string name="kept_media_video">Video</string>
     <string name="kept_media_line">%1$s · kept %2$s</string>
+    <string name="attach_quick_reply">Quick reply</string>
+    <string name="quick_replies_sheet_title">Quick replies</string>
+    <string name="quick_replies_sheet_empty">No quick replies yet. Add them in Settings → Purrsi Premium → Quick replies.</string>
 </resources>

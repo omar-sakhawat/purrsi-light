@@ -811,4 +811,7 @@
     <string name="kept_media_photo">عکس</string>
     <string name="kept_media_video">ویدیو</string>
     <string name="kept_media_line">%1$s · نگه‌داشته‌شده در %2$s</string>
+    <string name="attach_quick_reply">پاسخ آماده</string>
+    <string name="quick_replies_sheet_title">پاسخ‌های آماده</string>
+    <string name="quick_replies_sheet_empty">هنوز پاسخ آماده‌ای نیست از تنظیمات، Purrsi Premium، پاسخ‌های آماده اضافه کنید.</string>
 </resources>

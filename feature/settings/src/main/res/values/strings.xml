@@ -2091,4 +2091,17 @@
         <item quantity="one">%d day in a row</item>
         <item quantity="other">%d days in a row</item>
     </plurals>
+    <string name="settings_premium_quick_replies">Quick replies, without limits</string>
+    <string name="settings_premium_quick_replies_summary">Ready answers kept on this phone, dropped into any chat from its attach menu</string>
+    <string name="quick_replies_title">Quick replies</string>
+    <string name="quick_replies_back">Back</string>
+    <string name="quick_replies_add">Add a reply</string>
+    <string name="quick_replies_empty">No quick replies yet. Add one with the plus button — as many as you like.</string>
+    <string name="quick_replies_tap_to_delete">Tap to delete</string>
+    <string name="quick_replies_delete">Delete reply</string>
+    <string name="quick_replies_delete_question">Delete this quick reply?</string>
+    <string name="quick_replies_delete_yes">Delete</string>
+    <string name="quick_replies_cancel">Cancel</string>
+    <string name="quick_replies_save">Save</string>
+    <string name="quick_replies_text_hint">The reply\'s text</string>
 </resources>
