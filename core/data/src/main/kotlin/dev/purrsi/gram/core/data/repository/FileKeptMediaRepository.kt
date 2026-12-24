@@ -160,13 +160,12 @@ class FileKeptMediaRepository internal constructor(
         val now = System.currentTimeMillis() / MILLIS_PER_SECOND
         val kept = KeptMedia(chatId, messageId, sender, isVideo, copy.absolutePath, now)
         change { store ->
-            val all = (store.media + kept).sortedBy { it.keptAt }
-            val dropped = all.dropLast(MAX_KEPT)
+            val all = store.media + kept
+            val (dropped, kept2) = prunedMedia(all)
             withContext(io) { dropped.forEach { File(it.path).delete() } }
-            store.copy(media = all.takeLast(MAX_KEPT))
+            store.copy(media = kept2)
         }
     }
-
 
     private fun <T> loaded(map: (KeptMediaStore) -> T): Flow<T> =
         flow {
@@ -202,6 +201,9 @@ class FileKeptMediaRepository internal constructor(
         /** The most view-once items kept; older ones' files are deleted. */
         const val MAX_KEPT = 200
 
+        /** The most bytes the kept copies may take together, so old phones never fill up. */
+        const val MAX_TOTAL_BYTES = 256L * 1024 * 1024
+
         private const val DOWNLOAD_PRIORITY = 16
         private const val MILLIS_PER_SECOND = 1000L
     }
@@ -210,6 +212,27 @@ class FileKeptMediaRepository internal constructor(
 /** How long a kept copy's download is waited for: two minutes of half-second looks. */
 private const val DOWNLOAD_ATTEMPTS = 240
 private const val DOWNLOAD_POLL_MILLIS = 500L
+
+/**
+ * What goes and what stays of [all] kept items, the oldest going first, until at most [FileKeptMediaRepository.MAX_KEPT]
+ * items remain and their files take at most [FileKeptMediaRepository.MAX_TOTAL_BYTES] — old, weak phones keep
+ * working (the owner's 2026-12-24 order, «keep26»): the count alone would let two hundred videos fill a small phone.
+ */
+private fun prunedMedia(all: List<KeptMedia>): Pair<List<KeptMedia>, List<KeptMedia>> {
+    val newestFirst = all.sortedByDescending { it.keptAt }
+    var bytes = 0L
+    val staying =
+        newestFirst
+            .take(FileKeptMediaRepository.MAX_KEPT)
+            .takeWhile { media ->
+                val size = File(media.path).length()
+                val fits = bytes + size <= FileKeptMediaRepository.MAX_TOTAL_BYTES
+                if (fits) bytes += size
+                fits
+            }.toMutableList()
+    val dropped = all.filterNot { it in staying }
+    return dropped to staying
+}
 
 /** The directory the kept copies live in, beside the account's other files; null in the demo. */
 private fun mediaDirOf(dir: File?): File? = dir?.resolve(MEDIA_DIR_NAME)
@@ -331,15 +354,24 @@ private fun writeKeptMedia(
 ) {
     val text =
         buildString {
-            append(KIND_SWITCH).append('\t').append(if (store.keepViewOnce) "1" else "0").append('\n')
+            append(KIND_SWITCH)
+                .append('\t')
+                .append(if (store.keepViewOnce) "1" else "0")
+                .append('\n')
             for (kept in store.media) {
                 append(KIND_MEDIA)
-                    .append('\t').append(kept.chatId)
-                    .append('\t').append(kept.messageId)
-                    .append('\t').append(escape(kept.sender))
-                    .append('\t').append(if (kept.isVideo) "1" else "0")
-                    .append('\t').append(escape(kept.path))
-                    .append('\t').append(kept.keptAt)
+                    .append('\t')
+                    .append(kept.chatId)
+                    .append('\t')
+                    .append(kept.messageId)
+                    .append('\t')
+                    .append(escape(kept.sender))
+                    .append('\t')
+                    .append(if (kept.isVideo) "1" else "0")
+                    .append('\t')
+                    .append(escape(kept.path))
+                    .append('\t')
+                    .append(kept.keptAt)
                     .append('\n')
             }
         }
