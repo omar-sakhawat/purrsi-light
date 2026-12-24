@@ -31,6 +31,7 @@ import dev.purrsi.gram.core.navigation.EditProxyRoute
 import dev.purrsi.gram.core.navigation.FocusRoute
 import dev.purrsi.gram.core.navigation.KeywordAlertsRoute
 import dev.purrsi.gram.core.navigation.LanguageRoute
+import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
 import dev.purrsi.gram.core.navigation.MyQrCodeRoute
 import dev.purrsi.gram.core.navigation.NetworkUsageRoute
@@ -83,6 +84,7 @@ import dev.purrsi.gram.feature.settings.ui.PowerSavingRoute as PowerSavingScreen
 import dev.purrsi.gram.feature.settings.ui.backup.BackupRoute as BackupScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFolderEditRoute as ChatFolderEditScreenRoute
 import dev.purrsi.gram.feature.settings.ui.folders.ChatFoldersRoute as ChatFoldersScreenRoute
+import dev.purrsi.gram.feature.settings.ui.folders.LocalFoldersRoute as LocalFoldersScreenRoute
 import dev.purrsi.gram.feature.settings.ui.keywords.KeywordAlertsRoute as KeywordAlertsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.notifications.ReactionNotificationsRoute as ReactionNotificationsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.passcode.PasscodeLockRoute as PasscodeLockScreenRoute
@@ -129,6 +131,7 @@ private fun NavGraphBuilder.folderPages(
         ChatFoldersScreenRoute(onOpenFolder = { onOpen(ChatFolderEditRoute(it)) }, onBack = onBack)
     }
     settingsPage<ChatFolderEditRoute> { ChatFolderEditScreenRoute(onBack = onBack) }
+    settingsPage<LocalFoldersRoute> { LocalFoldersScreenRoute(onBack = onBack) }
 }
 
 /** Stickers, its Emoji page, the Trending and Archived pages above each, and making a sticker set. */

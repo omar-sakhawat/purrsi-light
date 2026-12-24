@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.navigation.AppearanceRoute
+import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
@@ -184,6 +185,14 @@ private fun PremiumKeptGroup(
 @Composable
 private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
     SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_local_folders),
+                summary = stringResource(R.string.settings_premium_local_folders_summary),
+                shapes = shapes,
+                onClick = { onOpen(LocalFoldersRoute) },
+            )
+        }
         item { shapes ->
             PageItem(
                 title = stringResource(R.string.settings_premium_transcription),

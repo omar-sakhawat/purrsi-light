@@ -204,7 +204,9 @@ class FileKeptMediaRepository internal constructor(
         /** The most bytes the kept copies may take together, so old phones never fill up. */
         const val MAX_TOTAL_BYTES = 256L * 1024 * 1024
 
-        private const val DOWNLOAD_PRIORITY = 16
+        // The lowest priority, so a kept copy's download always yields to what the user is looking at — old,
+        // weak phones stay quick (the owner's 2026-12-24 order, «keep26»).
+        private const val DOWNLOAD_PRIORITY = 1
         private const val MILLIS_PER_SECOND = 1000L
     }
 }

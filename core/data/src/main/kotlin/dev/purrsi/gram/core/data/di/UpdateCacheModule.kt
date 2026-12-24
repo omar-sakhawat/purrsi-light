@@ -12,6 +12,7 @@ import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMediaRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMessagesRepository
+import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
@@ -160,6 +161,11 @@ interface UpdateCacheModule {
     @Binds
     @IntoSet
     fun keptMediaCache(repository: FileKeptMediaRepository): TdlibUpdateCache
+
+    /** Not a cache of TDLib's state: it deletes the account's local folders when it logs out. */
+    @Binds
+    @IntoSet
+    fun localFolderCache(repository: FileLocalFolderRepository): TdlibUpdateCache
 
     /** Not a cache of TDLib's state: it deletes the account's snippets when it logs out. */
     @Binds

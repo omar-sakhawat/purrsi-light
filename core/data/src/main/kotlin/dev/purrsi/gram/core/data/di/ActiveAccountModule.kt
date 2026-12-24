@@ -70,6 +70,7 @@ import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
+import dev.purrsi.gram.core.domain.repository.LocalFolderRepository
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
 import dev.purrsi.gram.core.domain.repository.MentionRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
@@ -516,6 +517,10 @@ object ActiveAccountModule {
     /** The view-once media this device keeps (the owner's 2026-12-24 order). */
     @Provides
     fun keptMediaRepository(accounts: Accounts): KeptMediaRepository = accounts.active.keptMediaRepository()
+
+    /** The user's own chat folders, unlimited and on this device only (the owner's 2026-12-24 order). */
+    @Provides
+    fun localFolderRepository(accounts: Accounts): LocalFolderRepository = accounts.active.localFolderRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()

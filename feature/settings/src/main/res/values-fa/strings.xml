@@ -1735,4 +1735,24 @@
     <string name="settings_premium_kept_deleted_summary">نسخه‌هایی که این گوشی نگه داشته</string>
     <string name="settings_premium_keep_view_once">نگه‌داشتن رسانهٔ یک‌باردید</string>
     <string name="settings_premium_keep_view_once_summary">نسخه‌ای از هر عکس و ویدیوی یک‌باردید که می‌رسد، پیش از آنکه از بین برود روی همین گوشی ذخیره می‌شود؛ در صفحهٔ موارد نگه‌داشته‌شده در پایین. دیگران خبردار نمی‌شوند.</string>
+    <string name="settings_premium_local_folders">پوشه‌های محلی گفتگو، بدون محدودیت</string>
+    <string name="settings_premium_local_folders_summary">هر چقدر می‌خواهید روی همین گوشی پوشهٔ گفتگو بسازید — تلگرام ده تا بیشتر نمی‌گذارد، این یکی چرا</string>
+    <string name="local_folders_title">پوشه‌های محلی</string>
+    <string name="local_folders_back">بازگشت</string>
+    <string name="local_folders_new">پوشهٔ جدید</string>
+    <string name="local_folders_rename">تغییر نام پوشه</string>
+    <string name="local_folders_delete">حذف پوشه</string>
+    <string name="local_folders_delete_question">این پوشهٔ محلی حذف شود؟ گفتگوهایش سر جای خود می‌مانند.</string>
+    <string name="local_folders_delete_yes">حذف</string>
+    <string name="local_folders_cancel">انصراف</string>
+    <string name="local_folders_done">تمام</string>
+    <string name="local_folders_name_hint">نام پوشه</string>
+    <string name="local_folders_add_chats">افزودن گفتگوها</string>
+    <string name="local_folders_empty">هنوز پوشهٔ محلی‌ای نیست. با دکمهٔ به‌علاوه یکی بسازید — هر چقدر که دوست دارید.</string>
+    <string name="local_folders_no_chats">هنوز گفتگویی در این پوشه نیست. با دکمهٔ به‌علاوه چندتا اضافه کنید.</string>
+    <string name="local_folders_tap_to_remove">برای برداشتن از پوشه بزنید</string>
+    <plurals name="local_folders_chat_count">
+        <item quantity="one">%d گفتگو</item>
+        <item quantity="other">%d گفتگو</item>
+    </plurals>
 </resources>

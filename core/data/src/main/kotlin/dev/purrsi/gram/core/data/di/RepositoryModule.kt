@@ -22,6 +22,7 @@ import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMediaRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMessagesRepository
+import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
@@ -205,6 +206,7 @@ import dev.purrsi.gram.core.domain.repository.KeptMediaRepository
 import dev.purrsi.gram.core.domain.repository.KeptMessagesRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
+import dev.purrsi.gram.core.domain.repository.LocalFolderRepository
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
 import dev.purrsi.gram.core.domain.repository.MentionRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
@@ -622,6 +624,9 @@ interface RepositoryModule {
 
     @Binds
     fun keptMediaRepository(repository: FileKeptMediaRepository): KeptMediaRepository
+
+    @Binds
+    fun localFolderRepository(repository: FileLocalFolderRepository): LocalFolderRepository
 
     @Binds
     fun snippetRepository(repository: FileSnippetRepository): SnippetRepository

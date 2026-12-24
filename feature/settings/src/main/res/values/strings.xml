@@ -2054,4 +2054,24 @@
     <string name="settings_premium_kept_deleted_summary">The copies this phone kept</string>
     <string name="settings_premium_keep_view_once">Keep view-once media</string>
     <string name="settings_premium_keep_view_once_summary">A copy of every view-once photo and video that arrives is saved on this phone before it can disappear, in the kept page below. Others are not told.</string>
+    <string name="settings_premium_local_folders">Local chat folders, without limits</string>
+    <string name="settings_premium_local_folders_summary">Make as many chat folders as you like on this phone — Telegram allows ten, this does not</string>
+    <string name="local_folders_title">Local folders</string>
+    <string name="local_folders_back">Back</string>
+    <string name="local_folders_new">New folder</string>
+    <string name="local_folders_rename">Rename folder</string>
+    <string name="local_folders_delete">Delete folder</string>
+    <string name="local_folders_delete_question">Delete this local folder? Its chats stay where they are.</string>
+    <string name="local_folders_delete_yes">Delete</string>
+    <string name="local_folders_cancel">Cancel</string>
+    <string name="local_folders_done">Done</string>
+    <string name="local_folders_name_hint">Folder name</string>
+    <string name="local_folders_add_chats">Add chats</string>
+    <string name="local_folders_empty">No local folders yet. Make one with the plus button — as many as you like.</string>
+    <string name="local_folders_no_chats">No chats in this folder yet. Add some with the plus button.</string>
+    <string name="local_folders_tap_to_remove">Tap to take out of the folder</string>
+    <plurals name="local_folders_chat_count">
+        <item quantity="one">%d chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
 </resources>

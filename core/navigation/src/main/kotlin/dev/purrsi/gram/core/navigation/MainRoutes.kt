@@ -70,6 +70,10 @@ data class ChatFolderEditRoute(
     val folderId: Int? = null,
 )
 
+/** The user's own chat folders on this device, without Telegram's limits (the owner's 2026-12-24 order). */
+@Serializable
+data object LocalFoldersRoute
+
 /**
  * The user's sticker sets (`REQUIREMENTS.md` FR-C5), or their custom emoji sets ([emoji]): their order, archiving and
  * removing them.

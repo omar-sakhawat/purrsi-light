@@ -239,6 +239,9 @@ interface AccountRepositories {
     /** The view-once media this account's device keeps (the owner's 2026-12-24 order). */
     fun keptMediaRepository(): KeptMediaRepository
 
+    /** The user's own chat folders, unlimited and on this device only (the owner's 2026-12-24 order). */
+    fun localFolderRepository(): LocalFolderRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository
