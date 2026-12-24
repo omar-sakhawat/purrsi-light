@@ -609,6 +609,11 @@
     <string name="bookmark_tags_empty_title">No tags yet</string>
     <string name="bookmark_tags_empty_body">Tags sort your bookmarks. Add one here, or when you bookmark a message.</string>
     <string name="message_action_edit">Edit</string>
+    <string name="message_action_edit_history">Edit history</string>
+    <string name="edit_history_title">Edit history</string>
+    <string name="edit_history_note">Earlier versions of this message are kept on this phone only.</string>
+    <string name="edit_history_empty">No earlier version of this message was kept on this phone.</string>
+    <string name="edit_history_current">Now</string>
     <string name="message_action_pin">Pin</string>
     <!-- Pins a message of a private chat for the user alone; the other person does not see it pinned. -->
     <string name="message_action_pin_for_self">Pin only for me</string>

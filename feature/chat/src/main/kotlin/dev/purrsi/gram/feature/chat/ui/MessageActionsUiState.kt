@@ -179,6 +179,9 @@ enum class MessageAction {
     /** Edit its text or caption in the composer. */
     Edit,
 
+    /** List the earlier versions of its text this phone kept before edits (`edits.EditHistoryViewModel`). */
+    EditHistory,
+
     /** Pin it for everyone in the chat. */
     Pin,
 

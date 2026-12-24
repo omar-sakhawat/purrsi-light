@@ -450,6 +450,11 @@
     <string name="bookmark_tags_empty_title">هنوز برچسبی نیست</string>
     <string name="bookmark_tags_empty_body">برچسب‌ها نشانک‌های شما را مرتب می‌کنند. یکی اینجا بیفزایید، یا هنگام نشانک‌کردن پیام.</string>
     <string name="message_action_edit">ویرایش</string>
+    <string name="message_action_edit_history">تاریخچهٔ ویرایش</string>
+    <string name="edit_history_title">تاریخچهٔ ویرایش</string>
+    <string name="edit_history_note">نسخه‌های قبلی این پیام فقط روی همین گوشی نگه داشته می‌شوند.</string>
+    <string name="edit_history_empty">هنوز نسخهٔ قبلی‌ای از این پیام روی این گوشی ذخیره نشده است.</string>
+    <string name="edit_history_current">متن فعلی</string>
     <string name="message_action_pin">سنجاق</string>
     <string name="message_action_pin_for_self">سنجاق فقط برای من</string>
     <string name="message_action_unpin">برداشتن سنجاق</string>

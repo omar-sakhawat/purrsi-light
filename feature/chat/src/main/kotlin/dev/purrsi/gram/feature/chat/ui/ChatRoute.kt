@@ -47,6 +47,7 @@ import dev.purrsi.gram.core.ui.trace.OpenChatTrace
 import dev.purrsi.gram.core.ui.transition.LocalSharedMediaShapes
 import dev.purrsi.gram.core.ui.wallpaper.PhotoSeedEffect
 import dev.purrsi.gram.feature.chat.R
+import dev.purrsi.gram.feature.chat.ui.EditHistoryEvent
 import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarHost
 import dev.purrsi.gram.feature.chat.ui.actionbar.ChatActionBarViewModel
 import dev.purrsi.gram.feature.chat.ui.ai.AiEditorHost
@@ -66,6 +67,7 @@ import dev.purrsi.gram.feature.chat.ui.composer.SendKeysViewModel
 import dev.purrsi.gram.feature.chat.ui.composer.rememberComposerFocusState
 import dev.purrsi.gram.feature.chat.ui.content.LocalVideoNoteSurface
 import dev.purrsi.gram.feature.chat.ui.dates.addToCalendar
+import dev.purrsi.gram.feature.chat.ui.edits.EditHistorySheetOnDemand
 import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackEffects
 import dev.purrsi.gram.feature.chat.ui.emoji.EmojiPackViewModel
 import dev.purrsi.gram.feature.chat.ui.emoji.LocalEmojiPackOpener
@@ -258,6 +260,7 @@ internal fun ConversationRoute(
     val interactions = rememberOnDemand<MessageInteractionsRequest>()
     val suggestedPosts = rememberOnDemand<SuggestedPostEvent>()
     val bookmarks = rememberOnDemand<BookmarkEvent>()
+    val editHistory = rememberOnDemand<EditHistoryEvent>()
     // A suggested post's answers and bookmarks go to view models of their own (docs/DESIGN_SYSTEM.md §6 "Suggested
     // posts", "Bookmarks"); "Bookmark" also puts the message's actions away.
     val sharedMedia = LocalSharedMediaShapes.current
@@ -266,6 +269,7 @@ internal fun ConversationRoute(
             viewModel,
             suggestedPosts,
             bookmarks,
+            editHistory,
             reminderViewModel,
             mutedWordsViewModel,
             listenViewModel,
@@ -274,28 +278,11 @@ internal fun ConversationRoute(
             // A tap on a muted message's line goes to its own view model too (REQUIREMENTS.md FR-X21), and so does
             // "Listen", which puts the message's actions away (FR-X26).
             val listenRouting = listenViewModel.routing { viewModel.onEvent(ChatEvent.DismissMessageActions) }
+
             sharedMedia.readyingOpenedMedia(
                 listenRouting(
                     mutedWordsViewModel.routing { event ->
-                        when (event) {
-                            is SuggestedPostEvent -> {
-                                suggestedPosts.send(event)
-                            }
-
-                            is BookmarkEvent -> {
-                                viewModel.onEvent(ChatEvent.DismissMessageActions)
-                                bookmarks.send(event)
-                            }
-
-                            is ReminderEvent -> {
-                                viewModel.onEvent(ChatEvent.DismissMessageActions)
-                                reminderViewModel.onEvent(event)
-                            }
-
-                            else -> {
-                                viewModel.onEvent(event)
-                            }
-                        }
+                        viewModel.routeOwnSheetEvent(event, suggestedPosts, bookmarks, editHistory, reminderViewModel)
                     },
                 ),
             )
@@ -351,6 +338,7 @@ internal fun ConversationRoute(
     // Their view model is made by the first birthday card to show, not here: most conversations have none.
     val birthdays = rememberBirthdaySuggestions(chatId, snackbarHostState)
     BookmarkSheetOnDemand(bookmarks, chatId, snackbarHostState)
+    EditHistorySheetOnDemand(editHistory, chatId)
     ReminderSheetHost(reminderViewModel, snackbarHostState)
     // Listen to posts: its player bar, a channel's "Listen to unread posts", its snackbars; it stops with the screen.
     ListenEffects(listenViewModel, snackbarHostState)
