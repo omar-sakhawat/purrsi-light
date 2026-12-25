@@ -62,6 +62,7 @@ import dev.purrsi.gram.core.domain.repository.GroupAdministrationRepository
 import dev.purrsi.gram.core.domain.repository.GroupCallRepository
 import dev.purrsi.gram.core.domain.repository.GroupInfoRepository
 import dev.purrsi.gram.core.domain.repository.GroupRepository
+import dev.purrsi.gram.core.domain.repository.HiddenChatsRepository
 import dev.purrsi.gram.core.domain.repository.InlineBotRepository
 import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
@@ -531,6 +532,10 @@ object ActiveAccountModule {
     /** The user's own quick replies, unlimited and on this device only (the owner's 2026-12-24 order). */
     @Provides
     fun quickReplyRepository(accounts: Accounts): QuickReplyRepository = accounts.active.quickReplyRepository()
+
+    /** The chats hidden from the main list on this device (the owner's 2026-12-24 order). */
+    @Provides
+    fun hiddenChatsRepository(accounts: Accounts): HiddenChatsRepository = accounts.active.hiddenChatsRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()

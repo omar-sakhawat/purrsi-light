@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.data.repository.FileBirthdayReminderRepository
 import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
+import dev.purrsi.gram.core.data.repository.FileHiddenChatsRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMediaRepository
 import dev.purrsi.gram.core.data.repository.FileKeptMessagesRepository
 import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
@@ -178,6 +179,11 @@ interface UpdateCacheModule {
     @Binds
     @IntoSet
     fun quickReplyCache(repository: FileQuickReplyRepository): TdlibUpdateCache
+
+    /** Not a cache of TDLib's state: it forgets the account's hidden chats when it logs out. */
+    @Binds
+    @IntoSet
+    fun hiddenChatsCache(repository: FileHiddenChatsRepository): TdlibUpdateCache
 
     /** Not a cache of TDLib's state: it deletes the account's snippets when it logs out. */
     @Binds

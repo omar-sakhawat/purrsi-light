@@ -1795,4 +1795,12 @@
     <string name="message_effects_sparkle">جرقه‌های رو به بالا</string>
     <string name="message_effects_ripple">یک موج</string>
     <string name="message_effects_try">امتحانش کنید</string>
+    <string name="settings_premium_hidden_chats">گفتگوهای پنهان</string>
+    <string name="settings_premium_hidden_chats_summary">گفتگوهایی که بدون هیچ رمزی از فهرست اصلی بیرون می‌مانند — قفل با رمز در حریم خصوصی است</string>
+    <string name="hidden_chats_title">گفتگوهای پنهان</string>
+    <string name="hidden_chats_back">بازگشت</string>
+    <string name="hidden_chats_add">پنهان‌کردن گفتگو</string>
+    <string name="hidden_chats_done">تمام</string>
+    <string name="hidden_chats_empty">گفتگوی پنهانی نیست. با دکمهٔ به‌علاوه یکی را پنهان کنید — از فهرست اصلی بیرون می‌آمد و همین‌جا می‌ماند.</string>
+    <string name="hidden_chats_tap_to_show">برای نمایش دوباره در فهرست اصلی بزنید</string>
 </resources>

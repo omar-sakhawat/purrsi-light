@@ -2,8 +2,10 @@ package dev.purrsi.gram.feature.chats.ui
 
 import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.ChatListType
+import dev.purrsi.gram.core.domain.model.HiddenChat
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.domain.repository.ChatRepository
+import dev.purrsi.gram.core.domain.repository.HiddenChatsRepository
 import dev.purrsi.gram.feature.chats.ui.keyword.KeywordAlertChats
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -23,19 +25,28 @@ import kotlinx.coroutines.flow.shareIn
 internal class ChatListSources(
     private val chatRepository: ChatRepository,
     chatLock: ChatLockRepository,
+    hiddenChats: HiddenChatsRepository,
     private val keywordChats: KeywordAlertChats,
     scope: CoroutineScope,
     dispatcher: CoroutineDispatcher,
 ) {
     val lockedChatIds: Flow<Set<Long>> = chatLock.lockedChatIds.distinctUntilChanged()
 
+    /** The chats hidden from the lists on this device (the owner's 2026-12-24 order). */
+    private val hiddenChatIds: Flow<Set<Long>> =
+        hiddenChats.hidden.map { list -> list.map(HiddenChat::chatId).toSet() }.distinctUntilChanged()
+
+    /** What no list here shows: the locked chats and the hidden ones together. */
+    private val excludedChatIds: Flow<Set<Long>> =
+        combine(lockedChatIds, hiddenChatIds) { locked, hidden -> locked + hidden }.distinctUntilChanged()
+
     /** The main list's chats that show: the list on its tab, the header's mentions and Drafts. */
     val visibleMain: Flow<List<Chat>> =
-        chatRepository.chatList(ChatListType.Main).without(lockedChatIds).sharedIn(scope, dispatcher)
+        chatRepository.chatList(ChatListType.Main).without(excludedChatIds).sharedIn(scope, dispatcher)
 
     /** The archive's chats that show: the archive row, the header's Drafts, the archive's own list. */
     val visibleArchive: Flow<List<Chat>> =
-        chatRepository.chatList(ChatListType.Archive).without(lockedChatIds).sharedIn(scope, dispatcher)
+        chatRepository.chatList(ChatListType.Archive).without(excludedChatIds).sharedIn(scope, dispatcher)
 
     /** Whether a chat that shows, main or archived, has a draft: the header's Drafts button. */
     val hasDrafts: Flow<Boolean> =
@@ -47,8 +58,8 @@ internal class ChatListSources(
         when (list) {
             ChatListType.Main -> visibleMain
             ChatListType.Archive -> visibleArchive
-            ChatListViewModel.KEYWORD_ALERTS_LIST -> keywordChats.chats.without(lockedChatIds)
-            else -> chatRepository.chatList(list).without(lockedChatIds)
+            ChatListViewModel.KEYWORD_ALERTS_LIST -> keywordChats.chats.without(excludedChatIds)
+            else -> chatRepository.chatList(list).without(excludedChatIds)
         }
 }
 

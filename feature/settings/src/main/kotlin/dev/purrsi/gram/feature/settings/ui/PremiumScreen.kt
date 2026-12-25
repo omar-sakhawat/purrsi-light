@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.navigation.AppearanceRoute
+import dev.purrsi.gram.core.navigation.HiddenChatsRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.MessageEffectsRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
@@ -189,6 +190,14 @@ private fun PremiumKeptGroup(
 @Suppress("LongMethod") // One row per free page of the app, listed in the order the owner reads them.
 private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
     SettingsGroup {
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_hidden_chats),
+                summary = stringResource(R.string.settings_premium_hidden_chats_summary),
+                shapes = shapes,
+                onClick = { onOpen(HiddenChatsRoute) },
+            )
+        }
         item { shapes ->
             PageItem(
                 title = stringResource(R.string.settings_premium_message_effects),

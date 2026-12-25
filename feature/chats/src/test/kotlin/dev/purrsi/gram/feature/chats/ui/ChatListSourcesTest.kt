@@ -3,6 +3,7 @@ package dev.purrsi.gram.feature.chats.ui
 import dev.purrsi.gram.core.domain.model.ChatListType
 import dev.purrsi.gram.core.domain.repository.ChatLockRepository
 import dev.purrsi.gram.core.testing.FakeChatLockRepository
+import dev.purrsi.gram.core.testing.FakeHiddenChatsRepository
 import dev.purrsi.gram.core.testing.FakeKeywordAlertsRepository
 import dev.purrsi.gram.core.testing.FakeKeywordHitRepository
 import dev.purrsi.gram.feature.chats.ui.ChatListFixtures.chat
@@ -81,6 +82,7 @@ class ChatListSourcesTest {
         ChatListSources(
             chats,
             countingLock,
+            FakeHiddenChatsRepository(),
             KeywordAlertChats(chats, FakeKeywordHitRepository(), FakeKeywordAlertsRepository(), lock),
             backgroundScope,
             StandardTestDispatcher(testScheduler),

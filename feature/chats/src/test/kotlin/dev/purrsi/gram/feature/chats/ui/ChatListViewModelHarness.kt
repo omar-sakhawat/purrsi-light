@@ -12,6 +12,7 @@ import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.UnansweredDismissalRepository
 import dev.purrsi.gram.core.testing.FakeChatListSettingsRepository
 import dev.purrsi.gram.core.testing.FakeChatLockRepository
+import dev.purrsi.gram.core.testing.FakeHiddenChatsRepository
 import dev.purrsi.gram.core.testing.FakeKeywordAlertsRepository
 import dev.purrsi.gram.core.testing.FakeKeywordHitRepository
 import dev.purrsi.gram.core.testing.FakeLocalChatNamesRepository
@@ -57,6 +58,7 @@ abstract class ChatListViewModelHarness {
     protected val actions = FakeChatActionRepository()
     protected val connection = FakeConnectionRepository()
     protected val chatLock = FakeChatLockRepository()
+    protected val hiddenChats = FakeHiddenChatsRepository()
     protected val archiveRow = FakeArchiveRowRepository()
     protected val archiveSettings = FakeArchiveSettingsRepository()
     protected val communities = FakeCommunityRepository()
@@ -113,6 +115,7 @@ abstract class ChatListViewModelHarness {
         chatActionRepository = actions,
         connectionRepository = connection,
         chatLock = chatLock,
+        hiddenChats = hiddenChats,
         archiveRowRepository = archiveRow,
         archiveSettingsRepository = archiveSettings,
         communityRepository = communities,

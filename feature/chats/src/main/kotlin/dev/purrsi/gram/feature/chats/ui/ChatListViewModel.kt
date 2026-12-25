@@ -31,6 +31,7 @@ import dev.purrsi.gram.core.domain.repository.CommunityRepository
 import dev.purrsi.gram.core.domain.repository.ConnectionRepository
 import dev.purrsi.gram.core.domain.repository.ForumTopicRepository
 import dev.purrsi.gram.core.domain.repository.GroupRepository
+import dev.purrsi.gram.core.domain.repository.HiddenChatsRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
 import dev.purrsi.gram.core.domain.repository.MutedWordsRepository
 import dev.purrsi.gram.core.domain.repository.SecretChatRepository
@@ -130,6 +131,7 @@ class ChatListViewModel internal constructor(
     chatActionRepository: ChatActionRepository,
     connectionRepository: ConnectionRepository,
     chatLock: ChatLockRepository,
+    hiddenChats: HiddenChatsRepository,
     archiveRowRepository: ArchiveRowRepository,
     archiveSettingsRepository: ArchiveSettingsRepository,
     communityRepository: CommunityRepository,
@@ -157,6 +159,7 @@ class ChatListViewModel internal constructor(
         chatActionRepository: ChatActionRepository,
         connectionRepository: ConnectionRepository,
         chatLock: ChatLockRepository,
+        hiddenChats: HiddenChatsRepository,
         archiveRowRepository: ArchiveRowRepository,
         archiveSettingsRepository: ArchiveSettingsRepository,
         communityRepository: CommunityRepository,
@@ -181,6 +184,7 @@ class ChatListViewModel internal constructor(
         chatActionRepository,
         connectionRepository,
         chatLock,
+        hiddenChats,
         archiveRowRepository,
         archiveSettingsRepository,
         communityRepository,
@@ -335,7 +339,8 @@ class ChatListViewModel internal constructor(
             RowSnapshot(users, supergroups, secretChats, actions, myUserId, now, localNames, muted)
         }.sharedIn(viewModelScope, dispatcher)
 
-    private val sources = ChatListSources(chatRepository, chatLock, keywordChats, viewModelScope, dispatcher)
+    private val sources =
+        ChatListSources(chatRepository, chatLock, hiddenChats, keywordChats, viewModelScope, dispatcher)
 
     private val listState: Flow<ListState> =
         selectedList.flatMapLatest { list ->

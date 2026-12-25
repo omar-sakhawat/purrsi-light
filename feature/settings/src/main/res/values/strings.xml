@@ -2114,4 +2114,12 @@
     <string name="message_effects_sparkle">Rising sparks</string>
     <string name="message_effects_ripple">One wave</string>
     <string name="message_effects_try">Try it</string>
+    <string name="settings_premium_hidden_chats">Hidden chats</string>
+    <string name="settings_premium_hidden_chats_summary">Chats kept out of the main list without any passcode — locking with one stays in Privacy</string>
+    <string name="hidden_chats_title">Hidden chats</string>
+    <string name="hidden_chats_back">Back</string>
+    <string name="hidden_chats_add">Hide a chat</string>
+    <string name="hidden_chats_done">Done</string>
+    <string name="hidden_chats_empty">No hidden chats. Hide one with the plus button — it leaves the main list and waits here.</string>
+    <string name="hidden_chats_tap_to_show">Tap to show in the main list again</string>
 </resources>

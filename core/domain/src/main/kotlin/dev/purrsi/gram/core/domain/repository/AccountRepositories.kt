@@ -248,6 +248,9 @@ interface AccountRepositories {
     /** The user's own quick replies, unlimited and on this device only (the owner's 2026-12-24 order). */
     fun quickReplyRepository(): QuickReplyRepository
 
+    /** The chats hidden from the main list on this device (the owner's 2026-12-24 order). */
+    fun hiddenChatsRepository(): HiddenChatsRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository

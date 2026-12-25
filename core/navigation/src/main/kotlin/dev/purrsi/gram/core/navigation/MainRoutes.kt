@@ -86,6 +86,10 @@ data object QuickRepliesRoute
 @Serializable
 data object MessageEffectsRoute
 
+/** The chats hidden from the main list on this device, without a passcode (the owner's 2026-12-24 order). */
+@Serializable
+data object HiddenChatsRoute
+
 /**
  * The user's sticker sets (`REQUIREMENTS.md` FR-C5), or their custom emoji sets ([emoji]): their order, archiving and
  * removing them.
