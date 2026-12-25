@@ -5,25 +5,24 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.purrsi.gram.core.domain.model.MessageEffectsSettings
 import dev.purrsi.gram.core.domain.repository.MessageEffectsRepository
-import dev.purrsi.gram.core.tdlib.TdlibClient
+import dev.purrsi.gram.core.domain.repository.MessageRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
 
 /**
- * The arrival animation of a conversation (the owner's 2026-12-24 order): it listens for messages that arrive in
- * [chatId] from the other side, counts them ([plays]), and reads the user's switch and style from the
+ * The arrival animation of a conversation (the owner's 2026-12-24 order): it follows the conversation's domain
+ * history, counts messages that arrive from the other side ([plays]), and reads the user's switch and style from the
  * [MessageEffectsRepository]. Local only — nothing of it reaches Telegram or the other side.
  */
 @HiltViewModel
 internal class MessageEffectViewModel
     @Inject
     constructor(
-        private val client: TdlibClient,
+        private val repository: MessageRepository,
         settings: MessageEffectsRepository,
     ) : ViewModel() {
         /** How many arrivals played so far; each change starts one animation. */
@@ -39,18 +38,29 @@ internal class MessageEffectViewModel
             )
 
         private var listenedChatId: Long? = null
+        private var historyInitialized = false
+        private val seenMessageIds = mutableSetOf<Long>()
 
-        /** Starts listening for arrivals in [chatId]; once per chat. */
+        /** Starts following arrivals in [chatId]; once per chat. The first history snapshot is not an arrival. */
         fun listen(chatId: Long) {
             if (listenedChatId == chatId) return
             listenedChatId = chatId
+            historyInitialized = false
+            seenMessageIds.clear()
             viewModelScope.launch {
-                client.updates.collect { update ->
-                    if (update is TdApi.UpdateNewMessage &&
-                        update.message.chatId == chatId &&
-                        !update.message.isOutgoing
-                    ) {
-                        playCount.value = playCount.value + 1
+                repository.history(chatId).collect { history ->
+                    val messages = history.messages
+                    if (!historyInitialized) {
+                        seenMessageIds += messages.map { it.id }
+                        historyInitialized = true
+                    } else {
+                        val arrivals =
+                            messages.filter { message ->
+                                !message.isOutgoing &&
+                                    seenMessageIds.add(message.id)
+                            }
+                        seenMessageIds += messages.map { it.id }
+                        if (arrivals.isNotEmpty()) playCount.value = playCount.value + arrivals.size
                     }
                 }
             }
