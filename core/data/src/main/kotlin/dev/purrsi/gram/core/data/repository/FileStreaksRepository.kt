@@ -33,6 +33,7 @@ import kotlinx.coroutines.withContext
 import org.drinkless.tdlib.TdApi
 import java.io.File
 import java.io.IOException
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
@@ -184,7 +185,7 @@ private fun today(): Long = LocalDate.now(ZoneId.systemDefault()).toEpochDay()
 
 /** The day of Unix [seconds], in the phone's own time zone. */
 private fun dayOf(seconds: Int): Long =
-    java.time.Instant
+    Instant
         .ofEpochSeconds(seconds.toLong())
         .atZone(ZoneId.systemDefault())
         .toLocalDate()

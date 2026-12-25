@@ -96,7 +96,7 @@ class FileKeptMediaRepository internal constructor(
 
     override suspend fun clear(): Outcome<Unit> =
         change { store -> store.copy(media = emptyList()) }.also {
-            withContext(io) { mediaDir()?.listFiles()?.forEach { file -> file.delete() } }
+            withContext(io) { mediaDirOf(dir)?.listFiles()?.forEach { file -> file.delete() } }
         }
 
     /** Keeps the view-once photo or video [content] of message [messageId] of chat [chatId], where it is one. */
@@ -120,7 +120,7 @@ class FileKeptMediaRepository internal constructor(
     ) {
         val already = loadedOnce().media.any { it.chatId == chatId && it.messageId == messageId }
         if (already) return
-        client.request(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0))
+        val _download = client.request(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))
         val name = "${chatId}_$messageId.${if (isVideo) "mp4" else "jpg"}"
         val copy = copyDownloaded(fileId, name)
         if (copy != null) recordKept(chatId, messageId, isVideo, copy)
