@@ -2122,4 +2122,12 @@
     <string name="hidden_chats_done">Done</string>
     <string name="hidden_chats_empty">No hidden chats. Hide one with the plus button — it leaves the main list and waits here.</string>
     <string name="hidden_chats_tap_to_show">Tap to show in the main list again</string>
+    <!-- The channel feed: the newest posts of every channel on one page, on this device (the owner's order). -->
+    <string name="settings_premium_channel_feed">Channel feed</string>
+    <string name="settings_premium_channel_feed_summary">The newest posts of all your channels on one page, gathered on this device.</string>
+    <string name="channel_feed_title">Channel feed</string>
+    <string name="channel_feed_back">Back</string>
+    <string name="channel_feed_refresh">Refresh the feed</string>
+    <string name="channel_feed_loading">Gathering your channels\' newest posts…</string>
+    <string name="channel_feed_empty">No channel posts to show. Channels you join will appear here.</string>
 </resources>

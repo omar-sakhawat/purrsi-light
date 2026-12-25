@@ -19,8 +19,10 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.AutoDownloadRoute
 import dev.purrsi.gram.core.navigation.BackupRoute
 import dev.purrsi.gram.core.navigation.BlockedUsersRoute
+import dev.purrsi.gram.core.navigation.ChannelFeedRoute
 import dev.purrsi.gram.core.navigation.ChatFolderEditRoute
 import dev.purrsi.gram.core.navigation.ChatFoldersRoute
+import dev.purrsi.gram.core.navigation.ChatRoute
 import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
 import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
@@ -68,6 +70,7 @@ import dev.purrsi.gram.core.navigation.TwoStepVerificationFlowRoute
 import dev.purrsi.gram.core.navigation.TwoStepVerificationRoute
 import dev.purrsi.gram.core.ui.component.NoDialogWindowDim
 import dev.purrsi.gram.core.ui.component.SheetDialogProperties
+import dev.purrsi.gram.feature.settings.ui.ChannelFeedScreenRoute
 import dev.purrsi.gram.feature.settings.ui.LocalSettingsBackButton
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsPage
 import dev.purrsi.gram.feature.settings.ui.SettingsPage
@@ -144,6 +147,9 @@ private fun NavGraphBuilder.folderPages(
     settingsPage<QuickRepliesRoute> { QuickRepliesScreenRoute(onBack = onBack) }
     settingsPage<MessageEffectsRoute> { MessageEffectsScreenRoute(onBack = onBack) }
     settingsPage<HiddenChatsRoute> { HiddenChatsScreenRoute(onBack = onBack) }
+    settingsPage<ChannelFeedRoute> {
+        ChannelFeedScreenRoute(onOpenChat = { chatId -> onOpen(ChatRoute(chatId)) }, onBack = onBack)
+    }
 }
 
 /** Stickers, its Emoji page, the Trending and Archived pages above each, and making a sticker set. */

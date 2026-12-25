@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.navigation.AppearanceRoute
+import dev.purrsi.gram.core.navigation.ChannelFeedRoute
 import dev.purrsi.gram.core.navigation.HiddenChatsRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.MessageEffectsRoute
@@ -196,6 +197,14 @@ private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
                 summary = stringResource(R.string.settings_premium_hidden_chats_summary),
                 shapes = shapes,
                 onClick = { onOpen(HiddenChatsRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_channel_feed),
+                summary = stringResource(R.string.settings_premium_channel_feed_summary),
+                shapes = shapes,
+                onClick = { onOpen(ChannelFeedRoute) },
             )
         }
         item { shapes ->

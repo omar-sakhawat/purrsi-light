@@ -1803,4 +1803,12 @@
     <string name="hidden_chats_done">تمام</string>
     <string name="hidden_chats_empty">گفتگوی پنهانی نیست. با دکمهٔ به‌علاوه یکی را پنهان کنید — از فهرست اصلی بیرون می‌آمد و همین‌جا می‌ماند.</string>
     <string name="hidden_chats_tap_to_show">برای نمایش دوباره در فهرست اصلی بزنید</string>
+    <!-- فید کانال‌ها: تازه‌ترین پست‌های همهٔ کانال‌ها در یک صفحه، روی همین دستگاه (دستور مالک). -->
+    <string name="settings_premium_channel_feed">فید کانال‌ها</string>
+    <string name="settings_premium_channel_feed_summary">تازه‌ترین پست‌های همهٔ کانال‌هایتان در یک صفحه، گردآوری‌شده روی همین دستگاه.</string>
+    <string name="channel_feed_title">فید کانال‌ها</string>
+    <string name="channel_feed_back">بازگشت</string>
+    <string name="channel_feed_refresh">تازه‌سازی فید</string>
+    <string name="channel_feed_loading">در حال گردآوری تازه‌ترین پست‌های کانال‌هایتان…</string>
+    <string name="channel_feed_empty">پستی برای نمایش نیست. کانال‌هایی که عضو شوید اینجا می‌آیند.</string>
 </resources>

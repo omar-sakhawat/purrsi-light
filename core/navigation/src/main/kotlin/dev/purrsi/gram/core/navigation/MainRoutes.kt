@@ -86,6 +86,10 @@ data object QuickRepliesRoute
 @Serializable
 data object MessageEffectsRoute
 
+/** The newest posts of every channel the account reads, on one page (the owner's «Channel Feed» order). */
+@Serializable
+data object ChannelFeedRoute
+
 /** The chats hidden from the main list on this device, without a passcode (the owner's 2026-12-24 order). */
 @Serializable
 data object HiddenChatsRoute
