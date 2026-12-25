@@ -65,6 +65,7 @@ private fun IconSwatch(icon: AppIcon) {
 }
 
 /** The launcher icons' colors, as the manifest's adaptive icons hold them. */
+@Suppress("PurrsiHardcodedToken") // Each launcher icon's own fixed colors, shown as the manifest holds them.
 @Composable
 private fun AppIcon.colors(): Pair<Color, Color> =
     when (this) {

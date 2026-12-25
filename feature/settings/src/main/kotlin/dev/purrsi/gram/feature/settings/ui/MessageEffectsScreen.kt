@@ -54,6 +54,7 @@ internal fun MessageEffectsRoute(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("LongMethod") // The page declares its groups, its try-it button and their preview together.
+@Suppress("PurrsiHardcodedToken") // The preview replays the overlay's own timed sweep, not a theme transition.
 @Composable
 internal fun MessageEffectsScreen(
     settings: MessageEffectsSettings,

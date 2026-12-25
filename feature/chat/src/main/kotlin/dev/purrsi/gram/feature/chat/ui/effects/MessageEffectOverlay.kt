@@ -22,6 +22,7 @@ import kotlin.math.sin
  * plays, and one spark or wave across the messages for each arrival while the switch is on. It draws over the
  * messages and takes no touches.
  */
+@Suppress("PurrsiHardcodedToken") // A festive palette and one timed sweep; theme roles would collapse the effect.
 @Composable
 internal fun MessageEffectOverlay(
     chatId: Long,
