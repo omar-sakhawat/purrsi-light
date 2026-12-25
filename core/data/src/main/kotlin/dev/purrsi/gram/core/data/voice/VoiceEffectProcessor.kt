@@ -39,6 +39,10 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
     private const val ECHO_DELAY_MS = 130
     private const val ECHO_FIRST = 0.45
     private const val ECHO_SECOND = 0.22
+    private const val DEFAULT_SAMPLE_RATE = 44_100
+    private const val INITIAL_SAMPLE_CAPACITY = 1 shl 16
+    private const val MILLIS_PER_SECOND = 1_000
+    private const val MICROS_PER_SECOND = 1_000_000L
 
     override fun apply(
         source: String,
@@ -78,7 +82,7 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
                 ) {
                     format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
                 } else {
-                    44_100
+                    DEFAULT_SAMPLE_RATE
                 }
             val channels =
                 if (format.containsKey(
@@ -101,13 +105,13 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
         }
     }
 
-    @Suppress("LongMethod", "NestedBlockDepth") // One drain loop of the platform's buffers, as every MediaCodec sample writes it.
+    @Suppress("LongMethod", "NestedBlockDepth") // The platform's drain loop, as every MediaCodec sample writes it.
     private fun readDecodedSamples(
         decoder: MediaCodec,
         extractor: MediaExtractor,
         channels: Int,
     ): ShortArray {
-        val collected = ArrayList<Short>(1 shl 16)
+        val collected = ArrayList<Short>(INITIAL_SAMPLE_CAPACITY)
         val info = MediaCodec.BufferInfo()
         var inputDone = false
         var outputDone = false
@@ -186,7 +190,7 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
         samples: ShortArray,
         sampleRate: Int,
     ): ShortArray {
-        val delay = sampleRate * ECHO_DELAY_MS / 1000
+        val delay = sampleRate * ECHO_DELAY_MS / MILLIS_PER_SECOND
         val result = ShortArray(samples.size + delay * 2)
         for (index in result.indices) {
             var value = 0.0
@@ -253,7 +257,7 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
                         buffer.order(ByteOrder.nativeOrder())
                         val count = minOf(remaining, buffer.capacity() / 2)
                         for (index in 0 until count) buffer.putShort(samples[offset + index])
-                        val presentationUs = offset.toLong() * 1_000_000L / bytesPerSecond
+                        val presentationUs = offset.toLong() * MICROS_PER_SECOND / bytesPerSecond
                         encoder.queueInputBuffer(inputIndex, 0, count * 2, presentationUs, 0)
                         offset += count
                     }
