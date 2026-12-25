@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.chat.ui.attach
 
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.SavedStateHandle
+import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.common.result.onFailure
 import dev.purrsi.gram.core.domain.model.Animation
@@ -539,12 +540,18 @@ internal class ChatAttachments(
 
             else -> {
                 val attachments = (result as Outcome.Success).value
-                val first = PreviewItem.Ready(key, attachments.first())
-                var items = draft.items.replacingAt(index, first)
-                attachments.drop(1).forEach { attachment ->
-                    items = items.add(PreviewItem.Ready(nextKey++, attachment))
+                val firstAttachment = attachments.firstOrNull()
+                if (firstAttachment == null) {
+                    onEffect(ChatEffect.ShowError(DomainError.FileUnavailable))
+                    if (draft != null && index >= 0) remove(key)
+                } else {
+                    val first = PreviewItem.Ready(key, firstAttachment)
+                    var items = draft.items.replacingAt(index, first)
+                    attachments.drop(1).forEach { attachment ->
+                        items = items.add(PreviewItem.Ready(nextKey++, attachment))
+                    }
+                    setPreview(draft.copy(items = items))
                 }
-                setPreview(draft.copy(items = items))
             }
         }
     }

@@ -29,6 +29,15 @@ class AttachmentPreparerTest {
 
     private fun preparer() = AttachmentPreparer(UploadFiles { cacheDir }, content, media)
 
+    private fun splitPreparer(partBytes: Long = 3L) =
+        AttachmentPreparer(
+            UploadFiles { cacheDir },
+            content,
+            media,
+            partBytes = partBytes,
+            maxSplitSource = 100L,
+        )
+
     private fun prepared(
         uri: String,
         kind: AttachmentKind = AttachmentKind.Media,
@@ -314,6 +323,42 @@ class AttachmentPreparerTest {
         assertEquals(Outcome.Failure(DomainError.FileUnavailable), preparer().prepareCameraPhoto(shot))
         assertFalse(uploads.exists() && uploads.listFiles().orEmpty().isNotEmpty())
     }
+
+    @Test
+    fun `a large document is split without overlapping part boundaries`() =
+        runTest {
+            val bytes = byteArrayOf(1, 2, 3, 4, 5, 6, 7)
+            content.add("content://large", "large.bin", "application/octet-stream", bytes = bytes)
+
+            val result = splitPreparer().prepareLargeFile("content://large")
+            val parts = (result as Outcome.Success).value.map { it as Attachment.Document }
+
+            assertEquals(listOf(3L, 3L, 1L), parts.map { it.size })
+            assertEquals(
+                listOf("large.bin.part1of3", "large.bin.part2of3", "large.bin.part3of3"),
+                parts.map { it.fileName },
+            )
+            assertEquals(bytes.toList(), parts.flatMap { File(it.path).readBytes().toList() })
+            parts.forEach { assertEquals(it.size, File(it.path).length()) }
+        }
+
+    @Test
+    fun `a short source fails instead of sending an incomplete set of parts`() =
+        runTest {
+            content.add(
+                "content://short",
+                "short.bin",
+                "application/octet-stream",
+                bytes = byteArrayOf(1, 2, 3),
+                size = 7L,
+            )
+
+            assertEquals(
+                Outcome.Failure(DomainError.FileUnavailable),
+                splitPreparer().prepareLargeFile("content://short"),
+            )
+            assertEquals(emptyList<File>(), uploads.listFiles().orEmpty().toList())
+        }
 
     @Test
     fun `file names lose path separators and control characters, and stay within 255 bytes`() {

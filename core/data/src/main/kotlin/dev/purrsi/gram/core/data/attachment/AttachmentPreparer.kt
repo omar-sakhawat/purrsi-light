@@ -2,6 +2,7 @@ package dev.purrsi.gram.core.data.attachment
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
 import dev.purrsi.gram.core.domain.model.AttachmentThumbnail
@@ -38,6 +39,8 @@ internal class AttachmentPreparer(
     private val files: UploadFiles,
     private val content: ContentSource,
     private val media: MediaProcessor,
+    private val partBytes: Long = SPLIT_PART_BYTES,
+    private val maxSplitSource: Long = MAX_SPLIT_SOURCE,
 ) {
     /** The file at [uri] prepared as [kind] says; a photo at most [photoMaxSide] pixels on its longer side. */
     suspend fun prepare(
@@ -69,7 +72,7 @@ internal class AttachmentPreparer(
     }
 
     /**
-     * The file at [uri] as documents of at most [SPLIT_PART_BYTES] each — the owner's order that no file is too
+     * The file at [uri] as documents of at most [partBytes] each — the owner's order that no file is too
      * large to send: a file up to that size is the one document [prepare] makes; a larger one is read once, straight
      * into `name.ext.partNofM` files of one directory, never held whole anywhere, so a 5 GB file needs one part's
      * worth of free space, not five.
@@ -78,11 +81,11 @@ internal class AttachmentPreparer(
         val info = content.describe(uri)
         val size = info.size ?: 0L
         return when {
-            size <= 0L || size <= SPLIT_PART_BYTES -> {
+            size <= 0L || size <= partBytes -> {
                 prepare(uri, AttachmentKind.Document).map { listOf(it).toImmutableList() }
             }
 
-            size > MAX_SPLIT_SOURCE -> {
+            size > maxSplitSource -> {
                 Outcome.Failure(DomainError.FileTooLarge)
             }
 
@@ -92,8 +95,8 @@ internal class AttachmentPreparer(
         }
     }
 
-    /** Reads [uri] once, straight into `name.ext.partNofM` documents of [SPLIT_PART_BYTES] each in [directory]. */
-    @Suppress("LongMethod", "NestedBlockDepth") // One streaming pass cut into numbered files, loop within loop.
+    /** Reads [uri] once, straight into `name.ext.partNofM` documents of [partBytes] each in [directory]. */
+    @Suppress("NestedBlockDepth") // One streaming pass: the stream, its part loop, and the incomplete-set branch.
     private suspend fun splitIntoParts(
         uri: String,
         info: ContentInfo,
@@ -102,38 +105,63 @@ internal class AttachmentPreparer(
     ): Outcome<ImmutableList<Attachment>> {
         val baseName = safeFileName(info.displayName)
         val type = info.mimeType ?: mimeTypeOf(baseName)
-        val totalParts = ((size + SPLIT_PART_BYTES - 1) / SPLIT_PART_BYTES).toInt()
+        val totalParts = ((size + partBytes - 1) / partBytes).toInt()
         val input = content.open(uri) ?: return Outcome.Failure(DomainError.FileUnavailable)
         val parts = ArrayList<Attachment>(totalParts)
         return try {
             input.use { stream ->
+                // UploadFiles uses this marker to keep one part's cleanup from deleting its siblings.
+                File(directory, SPLIT_PARTS_MARKER).writeText("")
                 val buffer = ByteArray(BUFFER_SIZE)
                 for (part in FIRST_PART..totalParts) {
-                    val name = "$baseName.part${part}of$totalParts"
-                    val file = File(directory, name)
-                    var written = 0L
-                    file.outputStream().use { sink ->
-                        while (written < SPLIT_PART_BYTES) {
-                            currentCoroutineContext().ensureActive()
-                            val read = stream.read(buffer)
-                            if (read < 0) break
-                            sink.write(buffer, 0, read)
-                            written += read
-                        }
-                    }
-                    if (written == 0L) break
-                    parts += Attachment.Document(file.path, written, name, type.orEmpty())
+                    val attachment =
+                        writePart(stream, buffer, directory, baseName, type, totalParts, part, size)
+                    if (attachment == null) break
+                    parts += attachment
                 }
-            }
-            if (parts.isEmpty()) {
-                Outcome.Failure(
-                    DomainError.FileUnavailable,
-                )
-            } else {
-                Outcome.Success(parts.toImmutableList())
+                currentCoroutineContext().ensureActive()
+                // A short or longer stream than the provider's size must not produce a plausible but wrong set.
+                if (parts.size == totalParts && stream.read() == -1) {
+                    Outcome.Success(parts.toImmutableList())
+                } else {
+                    Outcome.Failure(DomainError.FileUnavailable)
+                }
             }
         } catch (_: IOException) {
             Outcome.Failure(DomainError.FileUnavailable)
+        }
+    }
+
+    /** Writes one expected part, or null when the source ends before its declared size. */
+    @Suppress("LongParameterList") // The part's name, size, and the stream and buffer shared by the split pass.
+    private suspend fun writePart(
+        stream: InputStream,
+        buffer: ByteArray,
+        directory: File,
+        baseName: String,
+        type: String?,
+        totalParts: Int,
+        part: Int,
+        size: Long,
+    ): Attachment.Document? {
+        val name = "$baseName.part${part}of$totalParts"
+        val file = File(directory, name)
+        val expected = minOf(partBytes, size - (part - FIRST_PART) * partBytes)
+        var written = 0L
+        file.outputStream().use { sink ->
+            while (written < expected) {
+                currentCoroutineContext().ensureActive()
+                val remaining = (expected - written).coerceAtMost(buffer.size.toLong()).toInt()
+                val read = stream.read(buffer, 0, remaining)
+                if (read <= 0) break
+                sink.write(buffer, 0, read)
+                written += read
+            }
+        }
+        return if (written == expected) {
+            Attachment.Document(file.path, written, name, type.orEmpty())
+        } else {
+            null
         }
     }
 
@@ -391,6 +419,9 @@ internal const val MAX_SPLIT_SOURCE: Long = 20_000_000_000L
 
 /** Split parts are numbered from 1, as in `part1of3`. */
 private const val FIRST_PART = 1
+
+/** Marks an upload directory whose documents are parts of one file, so cleanup keeps its siblings. */
+internal const val SPLIT_PARTS_MARKER = ".purrsi-split-parts"
 
 /**
  * [displayName] as a file name in its own directory: path separators and control characters replaced, at most

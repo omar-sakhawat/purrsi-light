@@ -59,15 +59,27 @@ class UploadFiles internal constructor(
     fun delete(attachments: Collection<Attachment>) = deleteUploads(attachments.map { it.path })
 
     /**
-     * Deletes the files at [paths] that are in `uploads/`, each with the directory it was prepared in, which holds
-     * nothing else of use (the copy a photo was made from, a video's thumbnail).
+     * Deletes the files at [paths] that are in `uploads/`. An ordinary attachment's directory goes with its copy; a
+     * split file's parts share one marked directory, so deleting one part leaves its siblings and the directory until
+     * the last part goes.
      */
     fun deleteUploads(paths: Collection<String>) {
         for (path in paths) {
             val file = File(path)
-            if (!file.isUnder(uploads)) continue
+            if (!file.isUnder(uploads) || file.name == SPLIT_PARTS_MARKER) continue
             val directory = file.parentFile?.takeIf { it.isDirectlyIn(uploads) }
-            if (directory != null) directory.deleteRecursively() else file.delete()
+            if (directory == null) {
+                file.delete()
+            } else if (File(directory, SPLIT_PARTS_MARKER).isFile) {
+                file.delete()
+                val remaining = directory.listFiles()
+                // If the provider cannot list the directory, leave it rather than risk deleting other parts.
+                if (remaining != null && remaining.all { it.name == SPLIT_PARTS_MARKER }) {
+                    directory.deleteRecursively()
+                }
+            } else {
+                directory.deleteRecursively()
+            }
         }
     }
 

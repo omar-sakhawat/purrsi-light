@@ -43,6 +43,25 @@ class UploadFilesTest {
     }
 
     @Test
+    fun `deleting one split part keeps its siblings until the last part`() {
+        val directory = files.newUploadDirectory()
+        File(directory, SPLIT_PARTS_MARKER).writeText("")
+        val first = File(directory, "file.bin.part1of2").apply { writeText("a") }
+        val second = File(directory, "file.bin.part2of2").apply { writeText("b") }
+
+        files.delete(listOf(Attachment.Document(first.path, 1L, first.name, "application/octet-stream")))
+
+        assertFalse(first.exists())
+        assertTrue(second.exists())
+        assertTrue(directory.exists())
+
+        files.delete(listOf(Attachment.Document(second.path, 1L, second.name, "application/octet-stream")))
+
+        assertFalse(second.exists())
+        assertFalse(directory.exists())
+    }
+
+    @Test
     fun `files outside the upload directories are never deleted`() {
         val outside = File(cacheDir, "tdlib.db").apply { writeText("keep") }
         val camera = files.newCameraFile()

@@ -70,7 +70,9 @@ internal fun MergeFilePartsScreen(
                     title = stringResource(R.string.merge_parts_choose),
                     summary = stringResource(R.string.merge_parts_choose_summary),
                     shapes = shapes,
-                    onClick = { picker.launch(arrayOf("*/*")) },
+                    onClick = {
+                        if (!state.merging) picker.launch(arrayOf("*/*"))
+                    },
                 )
             }
         }

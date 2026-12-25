@@ -24,7 +24,10 @@ class MergeFilePartsViewModel
         fun onEvent(event: MergeFilePartsEvent) {
             when (event) {
                 is MergeFilePartsEvent.PartsPicked -> {
-                    mutableState.value = MergeFilePartsUiState(partUris = event.uris)
+                    // A late picker result must not replace the selection of a merge already in progress.
+                    if (!state.value.merging) {
+                        mutableState.value = MergeFilePartsUiState(partUris = event.uris)
+                    }
                 }
 
                 MergeFilePartsEvent.Merge -> {

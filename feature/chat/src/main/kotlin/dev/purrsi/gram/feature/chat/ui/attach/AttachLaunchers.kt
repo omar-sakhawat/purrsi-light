@@ -63,8 +63,8 @@ internal class AttachLaunchers(
 
     /**
      * Opens the gallery, the file picker or the contact picker for [option]; false when no app opens, and for the
-     * camera, whose file the view model makes first, and the location, poll and checklist sheets, which are the
-     * screen's.
+     * camera, whose file the view model makes first, and the location, poll, checklist and quick-reply sheets, which
+     * are the screen's.
      */
     fun pick(option: AttachOption): Boolean =
         when (option) {
@@ -83,6 +83,10 @@ internal class AttachLaunchers(
             }
 
             AttachOption.Camera, AttachOption.Location, AttachOption.Poll, AttachOption.Checklist -> {
+                false
+            }
+
+            AttachOption.QuickReply -> {
                 false
             }
         }
