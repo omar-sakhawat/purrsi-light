@@ -17,7 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -123,7 +123,7 @@ internal fun LazyListScope.pollOptionItems(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = MaterialTheme.spacing.large),
                     label = { Text(stringResource(R.string.poll_explanation_field)) },
                     supportingText = { Text(stringResource(R.string.poll_explanation_note)) },
-                    inputTransformation = InputTransformation.maxLength(NewPoll.MAX_EXPLANATION_LENGTH),
+                    inputTransformation = InputTransformation.maxLengthTrim(NewPoll.MAX_EXPLANATION_LENGTH),
                     lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = EXPLANATION_LINES),
                 )
             }
@@ -203,7 +203,7 @@ private fun OptionRow(
                 label = { Text(stringResource(R.string.poll_option, number)) },
                 isError = duplicate,
                 supportingText = if (duplicate) ({ Text(stringResource(R.string.poll_option_repeated)) }) else null,
-                inputTransformation = InputTransformation.maxLength(NewPoll.MAX_OPTION_LENGTH),
+                inputTransformation = InputTransformation.maxLengthTrim(NewPoll.MAX_OPTION_LENGTH),
                 lineLimits = TextFieldLineLimits.SingleLine,
             )
             IconToggleButton(

@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import org.junit.Assert.assertEquals
@@ -28,7 +29,8 @@ class ListReorderStateTest {
     val activityRegistration = ComponentActivityRegistration()
 
     @get:Rule(order = 1)
-    val composeRule = createAndroidComposeRule<ComponentActivity>(effectContext = durationScale)
+    val composeRule =
+        createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = durationScale))
 
     private lateinit var reorder: ListReorderState<Int>
     private val drops = mutableListOf<List<Int>>()

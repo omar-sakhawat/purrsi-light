@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
@@ -50,7 +51,8 @@ class ChatListFolderSwitchTest {
     val componentActivity = ComponentActivityRegistration()
 
     @get:Rule(order = 1)
-    val composeRule = createAndroidComposeRule<ComponentActivity>(effectContext = durationScale)
+    val composeRule =
+        createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = durationScale))
 
     private var state by mutableStateOf(ChatListPreviewData.contentWithFolders)
 
