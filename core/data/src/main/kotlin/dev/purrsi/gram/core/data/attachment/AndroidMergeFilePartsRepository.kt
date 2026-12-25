@@ -34,7 +34,7 @@ class AndroidMergeFilePartsRepository internal constructor(
     @Inject
     constructor(
         @ApplicationContext context: Context,
-        @param:Dispatcher(IO) io: CoroutineDispatcher,
+        @Dispatcher(IO) io: CoroutineDispatcher,
     ) : this(
         AndroidContentSource(context.contentResolver),
         File(context.filesDir, DIRECTORY),
