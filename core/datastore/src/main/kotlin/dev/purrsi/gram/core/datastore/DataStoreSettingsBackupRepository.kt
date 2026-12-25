@@ -149,6 +149,8 @@ internal val BackedUpSettings: Set<String> =
         "keyword_alerts.alert_when_muted",
         "keyword_alerts.show_in_chat_list",
         "language.app_language",
+        "message_effects_enabled",
+        "message_effects_style",
         "muted_words.enabled",
         "muted_words.words",
         "notifications.from_all_accounts",
@@ -177,6 +179,7 @@ internal val BackedUpSettings: Set<String> =
         "transcription.automatic",
         "unanswered.button",
         "unanswered.after_days",
+        "voice_changer_effect",
     )
 
 /**

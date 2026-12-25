@@ -12,10 +12,10 @@ enum class VoiceEffect(
     val id: String,
     val speedFactor: Double,
 ) {
-    Original("original", 1.0),
-    Chipmunk("chipmunk", 0.72),
-    Deep("deep", 1.38),
-    Echo("echo", 1.0),
+    Original("original", UNCHANGED_SPEED),
+    Chipmunk("chipmunk", CHIPMUNK_SPEED),
+    Deep("deep", DEEP_SPEED),
+    Echo("echo", UNCHANGED_SPEED),
     ;
 
     /**
@@ -24,8 +24,14 @@ enum class VoiceEffect(
      */
     fun adjustedDuration(recordedSeconds: Int): Int =
         if (this == Original || this == Echo) {
-            recordedSeconds.coerceAtLeast(1)
+            recordedSeconds.coerceAtLeast(MINIMUM_SECONDS)
         } else {
-            (recordedSeconds * speedFactor).roundToInt().coerceAtLeast(1)
+            (recordedSeconds * speedFactor).roundToInt().coerceAtLeast(MINIMUM_SECONDS)
         }
 }
+
+// The speeds, file-level so the entries above can read them; and the shortest voice message Telegram takes.
+private const val UNCHANGED_SPEED = 1.0
+private const val CHIPMUNK_SPEED = 0.72
+private const val DEEP_SPEED = 1.38
+private const val MINIMUM_SECONDS = 1

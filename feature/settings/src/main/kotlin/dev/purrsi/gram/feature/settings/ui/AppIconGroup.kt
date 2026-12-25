@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.AppIcon
+import dev.purrsi.gram.core.ui.theme.PurrsiAppIconPalette
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import kotlinx.coroutines.flow.SharingStarted
@@ -64,27 +65,16 @@ private fun IconSwatch(icon: AppIcon) {
     }
 }
 
-/** The launcher icons' colors, as the manifest's adaptive icons hold them. */
-@Suppress("PurrsiHardcodedToken") // Each launcher icon's own fixed colors, shown as the manifest holds them.
+/** The launcher icons' colors, as the manifest's adaptive icons hold them, read from `:core:ui`'s palette. */
 @Composable
 private fun AppIcon.colors(): Pair<Color, Color> =
     when (this) {
         AppIcon.Default -> MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
-        AppIcon.Gold -> GOLD_BACKGROUND to GOLD_PLANE
-        AppIcon.Green -> GREEN_BACKGROUND to GREEN_PLANE
-        AppIcon.Purple -> PURPLE_BACKGROUND to PURPLE_PLANE
-        AppIcon.Night -> NIGHT_BACKGROUND to NIGHT_PLANE
+        AppIcon.Gold -> PurrsiAppIconPalette.goldBackground to PurrsiAppIconPalette.goldPlane
+        AppIcon.Green -> PurrsiAppIconPalette.greenBackground to PurrsiAppIconPalette.greenPlane
+        AppIcon.Purple -> PurrsiAppIconPalette.purpleBackground to PurrsiAppIconPalette.purplePlane
+        AppIcon.Night -> PurrsiAppIconPalette.nightBackground to PurrsiAppIconPalette.nightPlane
     }
-
-// The same colors as app/src/main/res/values/app_icon_colors.xml.
-private val GOLD_BACKGROUND = Color(0xFF1B2A4A)
-private val GOLD_PLANE = Color(0xFFFFC24D)
-private val GREEN_BACKGROUND = Color(0xFF123527)
-private val GREEN_PLANE = Color(0xFF7BE495)
-private val PURPLE_BACKGROUND = Color(0xFF2B1B4A)
-private val PURPLE_PLANE = Color(0xFFC9A0FF)
-private val NIGHT_BACKGROUND = Color(0xFF000000)
-private val NIGHT_PLANE = Color(0xFFFFFFFF)
 
 /** The name each launcher icon goes by. */
 private val AppIcon.title: Int

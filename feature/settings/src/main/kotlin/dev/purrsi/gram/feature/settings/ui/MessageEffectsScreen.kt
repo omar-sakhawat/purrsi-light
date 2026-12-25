@@ -1,7 +1,6 @@
 package dev.purrsi.gram.feature.settings.ui
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +25,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.MessageEffectStyle
 import dev.purrsi.gram.core.domain.model.MessageEffectsSettings
+import dev.purrsi.gram.core.ui.theme.effectSweep
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.core.ui.R as UiR
@@ -54,7 +54,6 @@ internal fun MessageEffectsRoute(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("LongMethod") // The page declares its groups, its try-it button and their preview together.
-@Suppress("PurrsiHardcodedToken") // The preview replays the overlay's own timed sweep, not a theme transition.
 @Composable
 internal fun MessageEffectsScreen(
     settings: MessageEffectsSettings,
@@ -113,7 +112,7 @@ internal fun MessageEffectsScreen(
                 onClick = {
                     scope.launch {
                         preview.snapTo(0f)
-                        preview.animateTo(1f, tween(PREVIEW_MILLIS))
+                        preview.animateTo(1f, effectSweep(PREVIEW_MILLIS))
                     }
                 },
                 modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),

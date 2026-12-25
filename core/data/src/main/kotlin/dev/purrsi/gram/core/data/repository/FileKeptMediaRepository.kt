@@ -120,7 +120,9 @@ class FileKeptMediaRepository internal constructor(
     ) {
         val already = loadedOnce().media.any { it.chatId == chatId && it.messageId == messageId }
         if (already) return
-        val _ = client.request(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))
+        when (client.request(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))) {
+            is Outcome.Success, is Outcome.Failure -> Unit
+        }
         val name = "${chatId}_$messageId.${if (isVideo) "mp4" else "jpg"}"
         val copy = copyDownloaded(fileId, name)
         if (copy != null) recordKept(chatId, messageId, isVideo, copy)

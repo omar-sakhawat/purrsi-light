@@ -132,7 +132,7 @@ class TdlibVoiceNoteRepository internal constructor(
             }
 
             !effectProcessor.apply(voiceNote.path, target.path, effect) -> {
-                effectProcessor.deleteQuietly(target.path)
+                target.delete()
                 voiceNote
             }
 

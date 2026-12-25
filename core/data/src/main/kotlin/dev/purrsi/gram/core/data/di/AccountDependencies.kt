@@ -20,6 +20,7 @@ import dev.purrsi.gram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.purrsi.gram.core.domain.repository.LockedChatIdsRepository
 import dev.purrsi.gram.core.domain.repository.PasscodeRepository
 import dev.purrsi.gram.core.domain.repository.PushTokenSource
+import dev.purrsi.gram.core.domain.repository.VoiceChangerRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import java.util.Optional
 
@@ -63,6 +64,9 @@ interface AccountDependencies {
     fun composerSettingsRepository(): ComposerSettingsRepository
 
     fun contactSyncSettingsRepository(): ContactSyncSettingsRepository
+
+    /** The voice changer's chosen effect is the device's; sending each account's voice notes follows it. */
+    fun voiceChangerRepository(): VoiceChangerRepository
 
     fun lockedChatIdsRepository(): LockedChatIdsRepository
 

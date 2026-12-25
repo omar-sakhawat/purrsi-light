@@ -1,7 +1,6 @@
 package dev.purrsi.gram.feature.chat.ui.effects
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -10,10 +9,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.MessageEffectStyle
+import dev.purrsi.gram.core.ui.theme.PurrsiEffectPalette
+import dev.purrsi.gram.core.ui.theme.effectSweep
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.sin
 
@@ -22,7 +22,6 @@ import kotlin.math.sin
  * plays, and one spark or wave across the messages for each arrival while the switch is on. It draws over the
  * messages and takes no touches.
  */
-@Suppress("PurrsiHardcodedToken") // A festive palette and one timed sweep; theme roles would collapse the effect.
 @Composable
 internal fun MessageEffectOverlay(
     chatId: Long,
@@ -36,7 +35,7 @@ internal fun MessageEffectOverlay(
     LaunchedEffect(plays) {
         if (plays > 0 && settings.enabled) {
             progress.snapTo(0f)
-            progress.animateTo(1f, tween(ANIMATION_MILLIS))
+            progress.animateTo(1f, effectSweep(ANIMATION_MILLIS))
         }
     }
     val value = progress.value
@@ -58,13 +57,7 @@ private const val SPARK_HEIGHT = 0.75f
 private const val SPARK_WIGGLE = 40f
 private const val SPARK_LANES = 3
 private const val WAVE_WIDTH = 6f
-private val SPARK_COLORS =
-    listOf(
-        Color(0xFFFFC24D),
-        Color(0xFF7BE495),
-        Color(0xFFC9A0FF),
-        Color(0xFF7EC8FF),
-    )
+private val SPARK_COLORS = PurrsiEffectPalette.sparkleColors
 
 /** Sparks rising from the conversation's bottom and fading as [progress] runs 0 to 1. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSparkle(progress: Float) {

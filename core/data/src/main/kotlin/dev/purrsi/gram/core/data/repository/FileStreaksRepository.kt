@@ -186,7 +186,7 @@ private fun today(): Long = LocalDate.now(ZoneId.systemDefault()).toEpochDay()
 /** The day of Unix [seconds], in the phone's own time zone. */
 private fun dayOf(seconds: Int): Long =
     Instant
-        .ofEpochSeconds(seconds.toLong())
+        .ofEpochSecond(seconds.toLong())
         .atZone(ZoneId.systemDefault())
         .toLocalDate()
         .toEpochDay()

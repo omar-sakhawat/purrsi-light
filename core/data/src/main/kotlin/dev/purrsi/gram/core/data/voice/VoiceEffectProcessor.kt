@@ -6,7 +6,6 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import dev.purrsi.gram.core.domain.model.VoiceEffect
-import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -286,14 +285,5 @@ internal object MediaVoiceEffectProcessor : VoiceNoteEffectProcessor {
 
     private fun MediaMuxer.stopSafely(started: Boolean) {
         if (started) stop()
-    }
-
-    /** Deletes [path] quietly; for a half-written target after a failure. */
-    fun deleteQuietly(path: String) {
-        try {
-            File(path).delete()
-        } catch (_: SecurityException) {
-            // Nothing to do: the caller reports its own failure.
-        }
     }
 }
