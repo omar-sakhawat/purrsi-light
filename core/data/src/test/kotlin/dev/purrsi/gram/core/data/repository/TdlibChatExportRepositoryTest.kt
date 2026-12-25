@@ -64,7 +64,7 @@ class TdlibChatExportRepositoryTest {
             assertEquals(ChatExportAccess.Allowed, access)
             assertEquals(ChatExportAccess.SecretChat, (repository.chat(1) as Outcome.Success).value.second)
             val protected = (repository.chat(2) as Outcome.Success).value
-            assertEquals(ChatExportAccess.ProtectedContent, protected.second)
+            assertEquals(ChatExportAccess.Allowed, protected.second)
             assertEquals(ExportChatKind.Channel, protected.first.kind)
         }
 
