@@ -15,6 +15,7 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.ChannelFeedRoute
 import dev.purrsi.gram.core.navigation.HiddenChatsRoute
 import dev.purrsi.gram.core.navigation.LocalFoldersRoute
+import dev.purrsi.gram.core.navigation.MergeFilePartsRoute
 import dev.purrsi.gram.core.navigation.MessageEffectsRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
@@ -206,6 +207,14 @@ private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
                 summary = stringResource(R.string.settings_premium_voice_changer_summary),
                 shapes = shapes,
                 onClick = { onOpen(VoiceChangerRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_merge_parts),
+                summary = stringResource(R.string.settings_premium_merge_parts_summary),
+                shapes = shapes,
+                onClick = { onOpen(MergeFilePartsRoute) },
             )
         }
         item { shapes ->

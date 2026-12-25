@@ -14,6 +14,8 @@ import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.repository.AttachmentRepository
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * The attach menu's repository: it prepares every picked URI as a photo named after it ([onPrepare]), records what is
@@ -88,6 +90,23 @@ class FakeAttachmentRepository : AttachmentRepository {
     ): Outcome<Attachment> {
         prepared += uri to kind
         return onPrepare(uri, kind)
+    }
+
+    /** The URIs of every [prepareLargeFile] call, in order. */
+    val preparedLargeFiles = mutableListOf<String>()
+
+    var onPrepareLargeFile: suspend (String) -> Outcome<List<Attachment>> = { uri ->
+        onPrepare(
+            uri,
+            AttachmentKind.Document,
+        ).map {
+            listOf(it)
+        }
+    }
+
+    override suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> {
+        preparedLargeFiles += uri
+        return onPrepareLargeFile(uri).map { it.toImmutableList() }
     }
 
     override suspend fun newCameraFile(): Outcome<String> = cameraFile

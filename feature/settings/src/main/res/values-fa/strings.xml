@@ -1821,4 +1821,19 @@
     <string name="voice_effect_chipmunk">صداپیشه — تندتر و زیرتر</string>
     <string name="voice_effect_deep">بم — کندتر و عمیق‌تر</string>
     <string name="voice_effect_echo">پژواک — مانند اتاق بزرگ</string>
+    <!-- فایل‌های بزرگ: قطعات یک فایل را روی همین دستگاه به هم متصل کنید. -->
+    <string name="settings_premium_merge_parts">ادغام قطعات فایل</string>
+    <string name="settings_premium_merge_parts_summary">قطعات یک فایل بزرگ را به یک فایل واحد روی همین دستگاه تبدیل کنید</string>
+    <string name="merge_parts_title">ادغام قطعات فایل</string>
+    <string name="merge_parts_note">همهٔ قطعات یک فایل را انتخاب کنید. Purrsi شمارهٔ قطعات را بررسی می‌کند، آن‌ها را به ترتیب به هم می‌چسباند و فایل ادغام‌شده را روی همین دستگاه ذخیره می‌کند.</string>
+    <string name="merge_parts_choose">انتخاب قطعات</string>
+    <string name="merge_parts_choose_summary">همهٔ قطعات دانلودشده از تلگرام را انتخاب کنید</string>
+    <string name="merge_parts_selected">تعداد قطعات انتخاب‌شده: %1$d</string>
+    <string name="merge_parts_merge">ادغام و ذخیره</string>
+    <string name="merge_parts_merging">در حال ادغام…</string>
+    <string name="merge_parts_ready">فایل ادغام‌شده روی همین دستگاه ذخیره شد.</string>
+    <string name="merge_parts_open">باز کردن فایل ادغام‌شده</string>
+    <string name="merge_parts_error">ادغام انجام نشد. همهٔ قطعات همان فایل را با نام‌هایی مانند file.part1of3 انتخاب کنید.</string>
+    <string name="merge_parts_no_app">برنامه‌ای برای باز کردن این فایل نیست.</string>
+    <string name="merge_parts_unavailable">فایل ادغام‌شده در دسترس نیست.</string>
 </resources>

@@ -41,6 +41,7 @@ import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.repository.AttachmentRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
@@ -111,6 +112,9 @@ class TdlibAttachmentRepository internal constructor(
         uri: String,
         kind: AttachmentKind,
     ): Outcome<Attachment> = withContext(io) { preparer.prepare(uri, kind) }
+
+    override suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> =
+        withContext(io) { preparer.prepareLargeFile(uri) }
 
     override suspend fun newCameraFile(): Outcome<String> =
         withContext(io) {

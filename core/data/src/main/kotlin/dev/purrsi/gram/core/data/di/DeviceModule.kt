@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dev.purrsi.gram.core.data.account.AccountsSignedInUsers
 import dev.purrsi.gram.core.data.account.SignedInUsers
+import dev.purrsi.gram.core.data.attachment.AndroidMergeFilePartsRepository
 import dev.purrsi.gram.core.data.backup.AndroidBackupDocuments
 import dev.purrsi.gram.core.data.backup.AndroidBackupKeyStore
 import dev.purrsi.gram.core.data.backup.BackupDocuments
@@ -52,6 +53,7 @@ import dev.purrsi.gram.core.domain.repository.DevicePushRepository
 import dev.purrsi.gram.core.domain.repository.DeviceTextFinder
 import dev.purrsi.gram.core.domain.repository.DownloadsFolderRepository
 import dev.purrsi.gram.core.domain.repository.EmojiCatalogRepository
+import dev.purrsi.gram.core.domain.repository.MergeFilePartsRepository
 import dev.purrsi.gram.core.domain.repository.NetworkRepository
 import dev.purrsi.gram.core.domain.repository.PickedPhotoRepository
 import dev.purrsi.gram.core.domain.repository.PickedSongRepository
@@ -158,4 +160,8 @@ interface DeviceModule {
     /** The launcher icon choice, from the manifest's aliases (the owner's 2026-12-24 order). */
     @Binds
     fun appIconRepository(repository: PackageAppIconRepository): AppIconRepository
+
+    /** Joining split files is a device operation, with no account or Telegram upload limit. */
+    @Binds
+    fun mergeFilePartsRepository(repository: AndroidMergeFilePartsRepository): MergeFilePartsRepository
 }

@@ -19,10 +19,10 @@ import java.util.Locale
 
 /**
  * The directories under `filesDir` whose files may be handed out: TDLib's files directory (`core:tdlib`'s
- * `TdlibDirectories.files`) and the view-once media this device keeps (`core:data`'s `FileKeptMediaRepository`, the
- * owner's 2026-12-24 order). Keep in sync with `:app`'s `res/xml/file_paths.xml`.
+ * `TdlibDirectories.files`), the view-once media this device keeps (`core:data`'s `FileKeptMediaRepository`), and
+ * files merged by the «Merge file parts» page. Keep in sync with `:app`'s `res/xml/file_paths.xml`.
  */
-private val SHAREABLE_DIRECTORIES = listOf("tdlib/files", "kept-media")
+private val SHAREABLE_DIRECTORIES = listOf("tdlib/files", "kept-media", "merged-files")
 
 /** The authority of the app's `FileProvider`: `${applicationId}.files`, the package name at run time. */
 fun Context.tdlibFilesAuthority(): String = "$packageName.files"

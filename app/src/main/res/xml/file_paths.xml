@@ -12,6 +12,9 @@
     <files-path
         name="kept-media"
         path="kept-media/" />
+    <files-path
+        name="merged-files"
+        path="merged-files/" />
     <cache-path
         name="camera"
         path="camera/" />

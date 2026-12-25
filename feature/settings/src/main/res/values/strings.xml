@@ -2140,4 +2140,19 @@
     <string name="voice_effect_chipmunk">Chipmunk — faster and higher</string>
     <string name="voice_effect_deep">Deep — slower and deeper</string>
     <string name="voice_effect_echo">Echo — as in a large room</string>
+    <!-- Large files: join the parts of one file back together on this device. -->
+    <string name="settings_premium_merge_parts">Merge file parts</string>
+    <string name="settings_premium_merge_parts_summary">Join the parts of one large file back into a single file on this device</string>
+    <string name="merge_parts_title">Merge file parts</string>
+    <string name="merge_parts_note">Select every part of one file. Purrsi checks the part numbers, joins them in order and saves the merged file on this device.</string>
+    <string name="merge_parts_choose">Choose parts</string>
+    <string name="merge_parts_choose_summary">Choose all parts downloaded from Telegram</string>
+    <string name="merge_parts_selected">Selected parts: %1$d</string>
+    <string name="merge_parts_merge">Merge and save</string>
+    <string name="merge_parts_merging">Merging…</string>
+    <string name="merge_parts_ready">Merged file saved on this device.</string>
+    <string name="merge_parts_open">Open merged file</string>
+    <string name="merge_parts_error">Could not merge these parts. Choose every part of the same file, with names like file.part1of3.</string>
+    <string name="merge_parts_no_app">No app can open this file.</string>
+    <string name="merge_parts_unavailable">The merged file is not available.</string>
 </resources>

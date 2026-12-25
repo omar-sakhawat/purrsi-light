@@ -5,6 +5,8 @@ import dev.purrsi.gram.core.common.result.Outcome
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
 import dev.purrsi.gram.core.domain.model.AttachmentThumbnail
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
@@ -63,6 +65,75 @@ internal class AttachmentPreparer(
                         ?: Outcome.Failure(DomainError.FileUnavailable)
                 }
             }
+        }
+    }
+
+    /**
+     * The file at [uri] as documents of at most [SPLIT_PART_BYTES] each — the owner's order that no file is too
+     * large to send: a file up to that size is the one document [prepare] makes; a larger one is read once, straight
+     * into `name.ext.partNofM` files of one directory, never held whole anywhere, so a 5 GB file needs one part's
+     * worth of free space, not five.
+     */
+    suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> {
+        val info = content.describe(uri)
+        val size = info.size ?: 0L
+        return when {
+            size <= 0L || size <= SPLIT_PART_BYTES -> {
+                prepare(uri, AttachmentKind.Document).map { listOf(it).toImmutableList() }
+            }
+
+            size > MAX_SPLIT_SOURCE -> {
+                Outcome.Failure(DomainError.FileTooLarge)
+            }
+
+            else -> {
+                inNewDirectory { directory -> splitIntoParts(uri, info, size, directory) }
+            }
+        }
+    }
+
+    /** Reads [uri] once, straight into `name.ext.partNofM` documents of [SPLIT_PART_BYTES] each in [directory]. */
+    @Suppress("LongMethod", "NestedBlockDepth") // One streaming pass cut into numbered files, loop within loop.
+    private suspend fun splitIntoParts(
+        uri: String,
+        info: ContentInfo,
+        size: Long,
+        directory: File,
+    ): Outcome<ImmutableList<Attachment>> {
+        val baseName = safeFileName(info.displayName)
+        val type = info.mimeType ?: mimeTypeOf(baseName)
+        val totalParts = ((size + SPLIT_PART_BYTES - 1) / SPLIT_PART_BYTES).toInt()
+        val input = content.open(uri) ?: return Outcome.Failure(DomainError.FileUnavailable)
+        val parts = ArrayList<Attachment>(totalParts)
+        return try {
+            input.use { stream ->
+                val buffer = ByteArray(BUFFER_SIZE)
+                for (part in FIRST_PART..totalParts) {
+                    val name = "$baseName.part${part}of$totalParts"
+                    val file = File(directory, name)
+                    var written = 0L
+                    file.outputStream().use { sink ->
+                        while (written < SPLIT_PART_BYTES) {
+                            currentCoroutineContext().ensureActive()
+                            val read = stream.read(buffer)
+                            if (read < 0) break
+                            sink.write(buffer, 0, read)
+                            written += read
+                        }
+                    }
+                    if (written == 0L) break
+                    parts += Attachment.Document(file.path, written, name, type.orEmpty())
+                }
+            }
+            if (parts.isEmpty()) {
+                Outcome.Failure(
+                    DomainError.FileUnavailable,
+                )
+            } else {
+                Outcome.Success(parts.toImmutableList())
+            }
+        } catch (_: IOException) {
+            Outcome.Failure(DomainError.FileUnavailable)
         }
     }
 
@@ -311,6 +382,15 @@ internal class AttachmentPreparer(
 
 /** The largest file TDLib sends: 4000 MB (td/telegram/files/FileLoaderUtils.cpp); Telegram may allow less. */
 internal const val MAX_FILE_SIZE: Long = 4000L shl 20
+
+/** The most one split part holds, below Telegram's 2 GB upload limit (the owner's «no limits» order). */
+internal const val SPLIT_PART_BYTES: Long = 1_900_000_000L
+
+/** The largest file the splitter reads at all; beyond it even parts would be unreasonable on a phone. */
+internal const val MAX_SPLIT_SOURCE: Long = 20_000_000_000L
+
+/** Split parts are numbered from 1, as in `part1of3`. */
+private const val FIRST_PART = 1
 
 /**
  * [displayName] as a file name in its own directory: path separators and control characters replaced, at most

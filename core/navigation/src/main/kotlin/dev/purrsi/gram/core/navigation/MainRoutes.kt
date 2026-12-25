@@ -94,6 +94,10 @@ data object ChannelFeedRoute
 @Serializable
 data object VoiceChangerRoute
 
+/** Joining the parts of one large file back into a single file on this device. */
+@Serializable
+data object MergeFilePartsRoute
+
 /** The chats hidden from the main list on this device, without a passcode (the owner's 2026-12-24 order). */
 @Serializable
 data object HiddenChatsRoute

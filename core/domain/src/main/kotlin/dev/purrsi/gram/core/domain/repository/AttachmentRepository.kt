@@ -12,6 +12,7 @@ import dev.purrsi.gram.core.domain.model.NewPoll
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
+import kotlinx.collections.immutable.ImmutableList
 
 /**
  * What the composer's attach menu sends (`REQUIREMENTS.md` FR-C5): photos, videos and files the user picked, a photo
@@ -37,6 +38,15 @@ interface AttachmentRepository {
         uri: String,
         kind: AttachmentKind,
     ): Outcome<Attachment>
+
+    /**
+     * The file at [uri] as documents of at most the part size the owner asked for (below Telegram's 2 GB upload
+     * limit), the «هیچ محدودیت نمی‌خوام» order: a small file as the one document [prepare] makes, a large one split
+     * while it is copied into `name.ext.partNofM` documents of at most that size each, sent one after another and
+     * merged back together by the «Merge file parts» page. Fails as [prepare] does, and with
+     * `DomainError.FileTooLarge` beyond the sanity cap.
+     */
+    suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>>
 
     /**
      * A new, empty file in the app's cache for the camera app to write a photo into, by its path. Hand it over as a

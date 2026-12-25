@@ -22,6 +22,7 @@ import dev.purrsi.gram.feature.chat.ui.composer.ComposerText
 import dev.purrsi.gram.feature.chat.ui.composer.followedBy
 import dev.purrsi.gram.feature.chat.ui.composer.restoredText
 import dev.purrsi.gram.feature.chat.ui.composer.savedEntities
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -461,7 +462,12 @@ internal class ChatAttachments(
         track(
             scope.launch {
                 // One at a time: preparing photos decodes large bitmaps.
-                keys.zip(uris).forEach { (key, uri) -> finish(key, repository.prepare(uri, kind)) }
+                if (kind == AttachmentKind.Document) {
+                    // A large file comes back split into parts, each its own document of the preview.
+                    keys.zip(uris).forEach { (key, uri) -> finishParts(key, repository.prepareLargeFile(uri)) }
+                } else {
+                    keys.zip(uris).forEach { (key, uri) -> finish(key, repository.prepare(uri, kind)) }
+                }
             },
         )
     }
@@ -506,6 +512,39 @@ internal class ChatAttachments(
             else -> {
                 val ready = PreviewItem.Ready(key, (result as Outcome.Success).value)
                 setPreview(draft.copy(items = draft.items.replacingAt(index, ready)))
+            }
+        }
+    }
+
+    /**
+     * Item [key] is prepared as one or more documents — a large file arrives split into its parts: the first
+     * attachment takes the preparing item's place, any further parts join the preview after it, each ready. A removed
+     * item, or a closed preview, deletes every copy instead.
+     */
+    private fun finishParts(
+        key: Long,
+        result: Outcome<ImmutableList<Attachment>>,
+    ) {
+        val draft = mutablePreview.value
+        val index = draft?.items?.indexOfFirst { it.key == key } ?: -1
+        when {
+            result is Outcome.Failure -> {
+                onEffect(ChatEffect.ShowError(result.error))
+                if (draft != null && index >= 0) remove(key)
+            }
+
+            draft == null || index < 0 -> {
+                repository.discard((result as Outcome.Success).value)
+            }
+
+            else -> {
+                val attachments = (result as Outcome.Success).value
+                val first = PreviewItem.Ready(key, attachments.first())
+                var items = draft.items.replacingAt(index, first)
+                attachments.drop(1).forEach { attachment ->
+                    items = items.add(PreviewItem.Ready(nextKey++, attachment))
+                }
+                setPreview(draft.copy(items = items))
             }
         }
     }
