@@ -76,8 +76,7 @@ internal data class StreakRow(
     val title: String,
 )
 
-private fun List<StreakRow>.toImmutableRows(): ImmutableList<StreakRow> =
-    kotlinx.collections.immutable.toImmutableList()
+private fun List<StreakRow>.toImmutableRows(): ImmutableList<StreakRow> = toImmutableList()
 
 /** The chat streaks page, with its view model. */
 @Composable

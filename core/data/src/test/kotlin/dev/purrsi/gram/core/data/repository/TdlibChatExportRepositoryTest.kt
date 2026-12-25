@@ -43,7 +43,7 @@ class TdlibChatExportRepositoryTest {
         TdResult.Success(TdApi.Messages(ids.size, Array(ids.size) { message(id = ids[it], date = ids[it].toInt()) }))
 
     @Test
-    fun `a chat of people may be exported, a secret chat and one with protected content not`() =
+    fun `a chat of people and one with protected content may be exported; a secret chat not`() =
         runTest {
             client.on(TdApi.GetMe::class, TdResult.Success(user(id = 1)))
             client.on(TdApi.GetUser::class, TdResult.Success(user(id = 42)))
