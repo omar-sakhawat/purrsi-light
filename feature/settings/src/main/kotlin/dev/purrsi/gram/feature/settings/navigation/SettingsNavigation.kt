@@ -68,12 +68,14 @@ import dev.purrsi.gram.core.navigation.SwipeActionsRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
 import dev.purrsi.gram.core.navigation.TwoStepVerificationFlowRoute
 import dev.purrsi.gram.core.navigation.TwoStepVerificationRoute
+import dev.purrsi.gram.core.navigation.VoiceChangerRoute
 import dev.purrsi.gram.core.ui.component.NoDialogWindowDim
 import dev.purrsi.gram.core.ui.component.SheetDialogProperties
 import dev.purrsi.gram.feature.settings.ui.ChannelFeedScreenRoute
 import dev.purrsi.gram.feature.settings.ui.LocalSettingsBackButton
 import dev.purrsi.gram.feature.settings.ui.NotificationSettingsPage
 import dev.purrsi.gram.feature.settings.ui.SettingsPage
+import dev.purrsi.gram.feature.settings.ui.VoiceChangerScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.set.StickerSetSheetRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.stickerSetKind
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationFlow
@@ -150,6 +152,7 @@ private fun NavGraphBuilder.folderPages(
     settingsPage<ChannelFeedRoute> {
         ChannelFeedScreenRoute(onOpenChat = { chatId -> onOpen(ChatRoute(chatId)) }, onBack = onBack)
     }
+    settingsPage<VoiceChangerRoute> { VoiceChangerScreenRoute(onBack = onBack) }
 }
 
 /** Stickers, its Emoji page, the Trending and Archived pages above each, and making a sticker set. */

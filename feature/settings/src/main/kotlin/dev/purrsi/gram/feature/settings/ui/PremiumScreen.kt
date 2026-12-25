@@ -21,6 +21,7 @@ import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.QuickRepliesRoute
 import dev.purrsi.gram.core.navigation.StreaksRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
+import dev.purrsi.gram.core.navigation.VoiceChangerRoute
 import dev.purrsi.gram.core.ui.component.LocalKeptDeletedLauncher
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.network.DataOptionsEvent
@@ -197,6 +198,14 @@ private fun PremiumFreePagesGroup(onOpen: (route: Any) -> Unit) {
                 summary = stringResource(R.string.settings_premium_hidden_chats_summary),
                 shapes = shapes,
                 onClick = { onOpen(HiddenChatsRoute) },
+            )
+        }
+        item { shapes ->
+            PageItem(
+                title = stringResource(R.string.settings_premium_voice_changer),
+                summary = stringResource(R.string.settings_premium_voice_changer_summary),
+                shapes = shapes,
+                onClick = { onOpen(VoiceChangerRoute) },
             )
         }
         item { shapes ->

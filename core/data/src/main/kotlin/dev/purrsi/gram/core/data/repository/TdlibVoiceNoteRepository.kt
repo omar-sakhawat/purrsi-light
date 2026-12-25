@@ -9,15 +9,20 @@ import dev.purrsi.gram.core.data.attachment.UploadFiles
 import dev.purrsi.gram.core.data.di.AccountScoped
 import dev.purrsi.gram.core.data.mapper.toInputMessageReplyTo
 import dev.purrsi.gram.core.data.mapper.toInputMessageVoiceNote
+import dev.purrsi.gram.core.data.voice.MediaVoiceEffectProcessor
 import dev.purrsi.gram.core.data.voice.MediaVoiceNoteCutter
 import dev.purrsi.gram.core.data.voice.VoiceNoteCutter
+import dev.purrsi.gram.core.data.voice.VoiceNoteEffectProcessor
 import dev.purrsi.gram.core.domain.model.RecordedVoiceNote
 import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
+import dev.purrsi.gram.core.domain.model.VoiceEffect
+import dev.purrsi.gram.core.domain.repository.VoiceChangerRepository
 import dev.purrsi.gram.core.domain.repository.VoiceNoteRepository
 import dev.purrsi.gram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -39,6 +44,9 @@ class TdlibVoiceNoteRepository internal constructor(
     private val scope: CoroutineScope,
     // Null where options go as given; the app always has one.
     private val sendDefaults: SendDefaults? = null,
+    // Null where no voice changer is chosen; the app always has one.
+    private val voiceChanger: VoiceChangerRepository? = null,
+    private val effectProcessor: VoiceNoteEffectProcessor = MediaVoiceEffectProcessor,
 ) : VoiceNoteRepository {
     @Inject
     constructor(
@@ -47,7 +55,8 @@ class TdlibVoiceNoteRepository internal constructor(
         @Dispatcher(IO) io: CoroutineDispatcher,
         @ApplicationScope scope: CoroutineScope,
         sendDefaults: SendDefaults,
-    ) : this(client, files, MediaVoiceNoteCutter, io, scope, sendDefaults)
+        voiceChanger: VoiceChangerRepository,
+    ) : this(client, files, MediaVoiceNoteCutter, io, scope, sendDefaults, voiceChanger)
 
     override suspend fun newVoiceNoteFile(extension: String): Outcome<String> =
         withContext(io) {
@@ -92,11 +101,46 @@ class TdlibVoiceNoteRepository internal constructor(
         options: SendOptions,
         replyTo: ReplyTarget?,
     ): Outcome<Unit> {
-        val content = voiceNote.toInputMessageVoiceNote()
+        val changed = withContext(io) { applyChosenEffect(voiceNote) }
+        val content = changed.toInputMessageVoiceNote()
         val resolved = sendDefaults?.resolve(options) ?: options
         val result = client.sendMessage(chatId, content, resolved, replyTo?.toInputMessageReplyTo())
-        if (result is Outcome.Failure) discardVoiceNote(voiceNote.path)
+        if (result is Outcome.Failure) discardVoiceNote(changed.path)
         return result
+    }
+
+    /**
+     * [voiceNote] as the voice changer's chosen effect leaves it: a new, processed file of a new duration, the
+     * recording deleted — or [voiceNote] untouched, exactly as recorded, when no effect is chosen or the device
+     * cannot process it, so sending never fails because of the changer.
+     */
+    private suspend fun applyChosenEffect(voiceNote: RecordedVoiceNote): RecordedVoiceNote {
+        val effect = voiceChanger?.effect?.first() ?: VoiceEffect.Original
+        val target =
+            if (effect == VoiceEffect.Original) {
+                null
+            } else {
+                try {
+                    File(files.newUploadDirectory(), "$VOICE_NOTE.m4a")
+                } catch (_: IOException) {
+                    null
+                }
+            }
+        return when {
+            target == null -> {
+                voiceNote
+            }
+
+            !effectProcessor.apply(voiceNote.path, target.path, effect) -> {
+                effectProcessor.deleteQuietly(target.path)
+                voiceNote
+            }
+
+            else -> {
+                files.deleteUploads(listOf(voiceNote.path))
+                voiceNote.copy(path = target.path, duration = effect.adjustedDuration(voiceNote.duration))
+            }
+        }
     }
 
     private companion object {

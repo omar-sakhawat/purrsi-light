@@ -2130,4 +2130,14 @@
     <string name="channel_feed_refresh">Refresh the feed</string>
     <string name="channel_feed_loading">Gathering your channels\' newest posts…</string>
     <string name="channel_feed_empty">No channel posts to show. Channels you join will appear here.</string>
+    <!-- The voice changer: one effect for new voice messages, applied on this device (the owner's order). -->
+    <string name="settings_premium_voice_changer">Voice changer</string>
+    <string name="settings_premium_voice_changer_summary">Give new voice messages a chipmunk, deep or echo effect, on this device as they are sent.</string>
+    <string name="voice_changer_title">Voice changer</string>
+    <string name="voice_changer_back">Back</string>
+    <string name="voice_changer_note">The chosen effect is applied to every new voice message on this device, as it is sent. If the device cannot process the audio, the recording is sent exactly as it was.</string>
+    <string name="voice_effect_original">Original — no change</string>
+    <string name="voice_effect_chipmunk">Chipmunk — faster and higher</string>
+    <string name="voice_effect_deep">Deep — slower and deeper</string>
+    <string name="voice_effect_echo">Echo — as in a large room</string>
 </resources>

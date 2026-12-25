@@ -33,6 +33,7 @@ import dev.purrsi.gram.core.datastore.DataStoreSettingsBackupRepository
 import dev.purrsi.gram.core.datastore.DataStoreTranscriptionSettingsRepository
 import dev.purrsi.gram.core.datastore.DataStoreUnifiedPushRepository
 import dev.purrsi.gram.core.datastore.DataStoreViewerHintsRepository
+import dev.purrsi.gram.core.datastore.DataStoreVoiceChangerRepository
 import dev.purrsi.gram.core.datastore.DataStoreWallpaperSeedRepository
 import dev.purrsi.gram.core.datastore.SettingsDataStore
 import dev.purrsi.gram.core.domain.repository.AccountNotificationsRepository
@@ -53,6 +54,7 @@ import dev.purrsi.gram.core.domain.repository.SettingsBackupRepository
 import dev.purrsi.gram.core.domain.repository.TranscriptionSettingsRepository
 import dev.purrsi.gram.core.domain.repository.UnifiedPushRepository
 import dev.purrsi.gram.core.domain.repository.ViewerHintsRepository
+import dev.purrsi.gram.core.domain.repository.VoiceChangerRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperSeedRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -125,6 +127,9 @@ interface DataStoreModule {
 
     @Binds
     fun messageEffectsRepository(repository: DataStoreMessageEffectsRepository): MessageEffectsRepository
+
+    @Binds
+    fun voiceChangerRepository(repository: DataStoreVoiceChangerRepository): VoiceChangerRepository
 
     @Binds
     fun contactSyncSettingsRepository(

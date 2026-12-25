@@ -1811,4 +1811,14 @@
     <string name="channel_feed_refresh">تازه‌سازی فید</string>
     <string name="channel_feed_loading">در حال گردآوری تازه‌ترین پست‌های کانال‌هایتان…</string>
     <string name="channel_feed_empty">پستی برای نمایش نیست. کانال‌هایی که عضو شوید اینجا می‌آیند.</string>
+    <!-- تغییر صدا: یک افکت برای پیام‌های صوتی تازه، روی همین دستگاه (دستور مالک). -->
+    <string name="settings_premium_voice_changer">تغییر صدا</string>
+    <string name="settings_premium_voice_changer_summary">به پیام‌های صوتی تازه افکت صداپیشه، بم یا پژواک بدهید، روی همین دستگاه هنگام ارسال.</string>
+    <string name="voice_changer_title">تغییر صدا</string>
+    <string name="voice_changer_back">بازگشت</string>
+    <string name="voice_changer_note">افکت انتخابی روی هر پیام صوتی تازه، هنگام ارسال و روی همین دستگاه اعمال می‌شود. اگر دستگاه نتواند صدا را پردازش کند، ضبط دقیقاً همان‌طور که هست فرستاده می‌شود.</string>
+    <string name="voice_effect_original">اصلی — بدون تغییر</string>
+    <string name="voice_effect_chipmunk">صداپیشه — تندتر و زیرتر</string>
+    <string name="voice_effect_deep">بم — کندتر و عمیق‌تر</string>
+    <string name="voice_effect_echo">پژواک — مانند اتاق بزرگ</string>
 </resources>

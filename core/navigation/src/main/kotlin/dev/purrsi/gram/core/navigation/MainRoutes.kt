@@ -90,6 +90,10 @@ data object MessageEffectsRoute
 @Serializable
 data object ChannelFeedRoute
 
+/** The voice changer's settings page (the owner's «تغییر صدا» order). */
+@Serializable
+data object VoiceChangerRoute
+
 /** The chats hidden from the main list on this device, without a passcode (the owner's 2026-12-24 order). */
 @Serializable
 data object HiddenChatsRoute
