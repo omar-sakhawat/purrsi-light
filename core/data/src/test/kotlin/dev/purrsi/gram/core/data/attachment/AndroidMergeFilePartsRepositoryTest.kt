@@ -19,7 +19,7 @@ class AndroidMergeFilePartsRepositoryTest {
 
     private val content = FakeContentSource()
 
-    private fun repository(scheduler: TestScheduler) =
+    private fun repository(scheduler: TestCoroutineScheduler) =
         AndroidMergeFilePartsRepository(content, root, UnconfinedTestDispatcher(scheduler))
 
     private fun add(

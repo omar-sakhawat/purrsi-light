@@ -543,12 +543,12 @@ internal class ChatAttachments(
                 val firstAttachment = attachments.firstOrNull()
                 if (firstAttachment == null) {
                     onEffect(ChatEffect.ShowError(DomainError.FileUnavailable))
-                    if (draft != null && index >= 0) remove(key)
+                    remove(key)
                 } else {
                     val first = PreviewItem.Ready(key, firstAttachment)
                     var items = draft.items.replacingAt(index, first)
                     attachments.drop(1).forEach { attachment ->
-                        items = items.add(PreviewItem.Ready(nextKey++, attachment))
+                        items = items.adding(PreviewItem.Ready(nextKey++, attachment))
                     }
                     setPreview(draft.copy(items = items))
                 }
