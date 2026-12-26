@@ -155,7 +155,13 @@ class FileStreaksRepositoryTest {
                 "V\t1\nS\t7\t${DAY.minusDays(1).toEpochDay()},${DAY.toEpochDay()}\n",
             )
             val repository = repository()
-            assertEquals(2, repository.streaks.first().single().days)
+            assertEquals(
+                2,
+                repository.streaks
+                    .first()
+                    .single()
+                    .days,
+            )
             assertTrue(file.delete())
             assertTrue(file.mkdir())
             File(file, "cannot-delete").writeText("x")
@@ -163,7 +169,13 @@ class FileStreaksRepositoryTest {
             val result = repository.clear()
 
             assertInstanceOf(Outcome.Failure::class.java, result)
-            assertEquals(2, repository.streaks.first().single().days)
+            assertEquals(
+                2,
+                repository.streaks
+                    .first()
+                    .single()
+                    .days,
+            )
         }
 
     @Test
@@ -190,7 +202,13 @@ class FileStreaksRepositoryTest {
             emit(chatId = 7, daysFromToday = 0)
             runCurrent()
 
-            assertEquals(2, repository.streaks.first().single().days)
+            assertEquals(
+                2,
+                repository.streaks
+                    .first()
+                    .single()
+                    .days,
+            )
             assertFalse(file.exists())
         }
 
@@ -206,7 +224,9 @@ class FileStreaksRepositoryTest {
         )
     }
 
-    private class TestClock(initial: Instant) : WallClock {
+    private class TestClock(
+        initial: Instant,
+    ) : WallClock {
         private var current = initial
         override val minutes = MutableStateFlow(initial)
 
