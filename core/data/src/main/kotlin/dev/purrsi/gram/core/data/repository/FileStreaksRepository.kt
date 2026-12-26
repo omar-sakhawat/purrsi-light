@@ -262,22 +262,35 @@ private fun writeStreaks(
                     .append('\n')
             }
         }
-    val parent = file.parentFile ?: throw IOException("Streak file has no parent directory")
-    if (!parent.isDirectory && !parent.mkdirs()) {
-        throw IOException("Streak directory could not be created")
-    }
+    val parent = streakParent(file)
+    ensureStreakDirectory(parent)
     val temp = File(parent, file.name + ".tmp")
     try {
         temp.writeText(text)
-        if (!temp.renameTo(file)) {
-            if (file.exists() && !file.delete()) {
-                throw IOException("Old streak file could not be replaced")
-            }
-            if (!temp.renameTo(file)) {
-                throw IOException("New streak file could not be moved into place")
-            }
-        }
+        moveStreakFile(temp, file)
     } finally {
         temp.delete()
+    }
+}
+
+private fun streakParent(file: File): File =
+    file.parentFile ?: throw IOException("Streak file has no parent directory")
+
+private fun ensureStreakDirectory(directory: File) {
+    if (!directory.isDirectory && !directory.mkdirs()) {
+        throw IOException("Streak directory could not be created")
+    }
+}
+
+private fun moveStreakFile(
+    temp: File,
+    file: File,
+) {
+    if (temp.renameTo(file)) return
+    if (file.exists() && !file.delete()) {
+        throw IOException("Old streak file could not be replaced")
+    }
+    if (!temp.renameTo(file)) {
+        throw IOException("New streak file could not be moved into place")
     }
 }
