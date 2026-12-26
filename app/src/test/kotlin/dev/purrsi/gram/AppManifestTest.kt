@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.pm.PackageManager
 import android.content.res.XmlResourceParser
 import android.graphics.drawable.AdaptiveIconDrawable
+import dev.purrsi.gram.core.domain.model.AppIcon
 import dev.purrsi.gram.core.notifications.NotificationIntents
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -256,10 +257,63 @@ class AppManifestTest {
 
         assertEquals(R.mipmap.ic_launcher, context.applicationInfo.icon)
         assertEquals("@mipmap/ic_launcher_round", application.androidAttribute("roundIcon"))
-        for (icon in listOf(R.mipmap.ic_launcher, R.mipmap.ic_launcher_round)) {
+        val icons =
+            listOf(
+                R.mipmap.ic_launcher,
+                R.mipmap.ic_launcher_round,
+                R.mipmap.ic_launcher_gold,
+                R.mipmap.ic_launcher_gold_round,
+                R.mipmap.ic_launcher_green,
+                R.mipmap.ic_launcher_green_round,
+                R.mipmap.ic_launcher_purple,
+                R.mipmap.ic_launcher_purple_round,
+                R.mipmap.ic_launcher_night,
+                R.mipmap.ic_launcher_night_round,
+            )
+        for (icon in icons) {
             val drawable = context.getDrawable(icon) as AdaptiveIconDrawable
             assertNotNull(drawable.foreground)
             assertNotNull(drawable.monochrome)
+        }
+    }
+
+    @Test
+    fun `launcher aliases expose five icons and only the default starts enabled`() {
+        val manifest = mergedManifest()
+        val mainActivity =
+            manifest
+                .elements("activity")
+                .single { it.androidAttribute("name") == "dev.purrsi.gram.MainActivity" }
+        val aliases =
+            manifest
+                .elements("activity-alias")
+                .filter { it.androidAttribute("name").startsWith(LAUNCHER_ALIAS_PREFIX) }
+                .associateBy { it.androidAttribute("name").removePrefix(LAUNCHER_ALIAS_PREFIX) }
+
+        assertFalse(
+            mainActivity
+                .elements("action")
+                .any { it.androidAttribute("name") == "android.intent.action.MAIN" },
+        )
+        assertEquals(AppIcon.entries.map { it.name }.toSet(), aliases.keys)
+        assertEquals(
+            AppIcon.entries.associate { it.name to (it == AppIcon.Default).toString() },
+            aliases.mapValues { it.value.androidAttribute("enabled") },
+        )
+        aliases.forEach { (name, alias) ->
+            assertEquals("true", alias.androidAttribute("exported"))
+            assertEquals("@string/app_name", alias.androidAttribute("label"))
+            assertEquals("dev.purrsi.gram.MainActivity", alias.androidAttribute("targetActivity"))
+            assertEquals("@mipmap/ic_launcher${name.resourceSuffix()}", alias.androidAttribute("icon"))
+            assertEquals("@mipmap/ic_launcher${name.resourceSuffix()}_round", alias.androidAttribute("roundIcon"))
+            assertEquals(
+                setOf("android.intent.action.MAIN"),
+                alias.elements("action").map { it.androidAttribute("name") }.toSet(),
+            )
+            assertEquals(
+                setOf("android.intent.category.LAUNCHER"),
+                alias.elements("category").map { it.androidAttribute("name") }.toSet(),
+            )
         }
     }
 
@@ -396,8 +450,12 @@ class AppManifestTest {
         /** What the test libraries (androidx.test's activity scenarios) add to the unit tests' manifest only. */
         val TEST_ONLY_PERMISSIONS = setOf("android.permission.REORDER_TASKS")
         const val GET_META_DATA = PackageManager.GET_META_DATA
+        const val LAUNCHER_ALIAS_PREFIX = "dev.purrsi.gram.launcher.Launcher"
     }
 }
+
+/** The resource suffix used by the launcher alias named by this icon choice. */
+private fun String.resourceSuffix(): String = if (this == "Default") "" else "_${lowercase()}"
 
 /** The share targets of a shortcuts resource: each one's target class and its categories. */
 private fun XmlResourceParser.shareTargets(): List<Pair<String, Set<String>>> {
