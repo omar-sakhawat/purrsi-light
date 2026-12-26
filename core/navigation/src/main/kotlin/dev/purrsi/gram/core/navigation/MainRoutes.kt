@@ -268,6 +268,10 @@ data object LockedChatsRoute
 @Serializable
 data object RemindersRoute
 
+/** Chat streaks counted only from messages this phone observed, from Settings home's local-tools card. */
+@Serializable
+data object StreaksRoute
+
 /**
  * Backup & restore (`docs/adr/0039-local-backup-and-restore.md`), from Settings home's "On this phone" group, or from
  * the chat list's restore card, which names the backup to [restore] (its document URI).

@@ -81,7 +81,8 @@ internal fun page(
  * and Security, Notifications, Data and Storage, Chat Folders, Devices, Power Saving and Language, each on Telegram's
  * own icon hue (`IconBackgroundColors`: blue, orange, green, red, blue deep, blue alt, cyan, orange deep, purple) — and
  * a second card for the rest of this app's pages: how chats behave, stickers, the tools that keep what they hold on the
- * device (Reminders, Bookmarks, Focus, Keyword alerts, Backup; owner decision 2026-11-15, board 29g), and About.
+ * device (Reminders, chat streaks, Bookmarks, Focus, Keyword alerts, Backup; owner decision 2026-11-15, board 29g),
+ * and About.
  */
 internal val HomeGroups: List<HomeGroup> =
     listOf(
@@ -180,6 +181,13 @@ internal val HomeGroups: List<HomeGroup> =
                         R.string.settings_reminders_summary,
                         UiR.drawable.ic_alarm_filled,
                         SolidIconHue.Orange,
+                    ),
+                    page(
+                        SettingsPage.Streaks,
+                        R.string.settings_streaks,
+                        R.string.settings_streaks_summary,
+                        UiR.drawable.ic_bar_chart,
+                        SolidIconHue.Red,
                     ),
                     HomeEntry(
                         HomeDestination.Bookmarks,

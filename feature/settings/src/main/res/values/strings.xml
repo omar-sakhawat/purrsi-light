@@ -1712,6 +1712,25 @@
     <!-- Message reminders, kept on this phone (the owner's board 29). -->
     <string name="settings_reminders">Reminders</string>
     <string name="settings_reminders_summary">Messages to come back to</string>
+    <!-- Consecutive chat activity observed only by this device. -->
+    <string name="settings_streaks">Chat streaks</string>
+    <string name="settings_streaks_summary">Consecutive days you chatted on this device</string>
+    <string name="settings_streaks_loading">Loading chat streaks</string>
+    <string name="settings_streaks_active">Active streaks</string>
+    <string name="settings_streaks_active_today">Active today</string>
+    <string name="settings_streaks_active_yesterday">Last active yesterday</string>
+    <plurals name="settings_streaks_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="settings_streaks_empty_title">No active streaks</string>
+    <string name="settings_streaks_empty_body">Chat on consecutive days and streaks of two days or more appear here.</string>
+    <string name="settings_streaks_privacy_footer">Calculated from messages this phone sees. Streaks stay on this device; locked and secret chats are not shown.</string>
+    <string name="settings_streaks_clear">Clear chat streaks</string>
+    <string name="settings_streaks_clear_title">Clear chat streaks?</string>
+    <string name="settings_streaks_clear_text">This deletes this account’s streak history from this device. It cannot be undone.</string>
+    <string name="settings_streaks_clear_confirm">Clear</string>
+    <string name="settings_streaks_cleared">Chat streaks cleared</string>
     <plurals name="settings_reminders_upcoming">
         <item quantity="one">%1$s upcoming</item>
         <item quantity="other">%1$s upcoming</item>
