@@ -116,6 +116,7 @@ class ChatAttachmentsTest : ChatViewModelHarness() {
                         AttachOption.File,
                         AttachOption.Location,
                         AttachOption.Contact,
+                        AttachOption.QuickReply,
                     ),
                     privateChat().options,
                 )

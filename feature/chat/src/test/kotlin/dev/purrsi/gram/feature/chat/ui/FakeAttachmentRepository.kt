@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.chat.ui
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.domain.model.Animation
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
@@ -96,12 +97,7 @@ class FakeAttachmentRepository : AttachmentRepository {
     val preparedLargeFiles = mutableListOf<String>()
 
     var onPrepareLargeFile: suspend (String) -> Outcome<List<Attachment>> = { uri ->
-        onPrepare(
-            uri,
-            AttachmentKind.Document,
-        ).map {
-            listOf(it)
-        }
+        prepare(uri, AttachmentKind.Document).map { listOf(it) }
     }
 
     override suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> {

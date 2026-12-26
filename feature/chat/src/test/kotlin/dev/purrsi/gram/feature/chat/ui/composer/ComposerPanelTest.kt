@@ -5,15 +5,17 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import dev.purrsi.gram.feature.chat.R
 import dev.purrsi.gram.feature.chat.ui.COMPACT
 import dev.purrsi.gram.feature.chat.ui.ComponentActivityRegistration
 import dev.purrsi.gram.feature.chat.ui.attach.AttachOption
+import dev.purrsi.gram.feature.chat.ui.panel.EMOJI_GRID_TEST_TAG
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelEvent
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelUiState
 import dev.purrsi.gram.feature.chat.ui.preview.PanelPreviewData
@@ -98,14 +100,15 @@ class ComposerPanelTest {
         val text = setComposer()
         openPanel()
 
+        composeRule.onNodeWithTag(EMOJI_GRID_TEST_TAG).performScrollToIndex(FIRST_SMILEY_INDEX + 1)
         composeRule.onNodeWithText("😃").performClick()
         val typed = text.content.text
         composeRule.onNodeWithContentDescription(string(R.string.panel_backspace)).performClick()
 
         assertEquals("😃", typed)
         assertTrue(
-            panelEvents.any { it == EmojiPanelEvent.EmojiPicked("😃") },
             "the pick reaches the panel: $panelEvents",
+            panelEvents.any { it == EmojiPanelEvent.EmojiPicked("😃") },
         )
         assertEquals("", text.content.text)
         // The emoji alone in the field reaches the panel for its sticker suggestions, the cursor after it.
@@ -129,10 +132,10 @@ class ComposerPanelTest {
         openPanel()
 
         composeRule.onNodeWithContentDescription(string(R.string.panel_tab_stickers)).assertDoesNotExist()
-        // The «Premium emoji, free» row (the owner's 2026-12-23 decision) shows for everyone, so the grid starts
-        // lower and «😀» is scrolled to.
+        // The «Premium emoji, free» row shows above the lazy grid, so explicitly reach its first smiley.
         composeRule.onNodeWithText(string(R.string.premium_emoji_row_title)).assertExists()
-        composeRule.onNodeWithText("😀").performScrollTo().assertExists()
+        composeRule.onNodeWithTag(EMOJI_GRID_TEST_TAG).performScrollToIndex(FIRST_SMILEY_INDEX)
+        composeRule.onNodeWithText("😀").assertExists()
     }
 
     @Test
@@ -183,6 +186,9 @@ class ComposerPanelTest {
     ): String = RuntimeEnvironment.getApplication().getString(id, *args)
 
     private companion object {
+        // Recent header and five recent emoji, then the smileys header.
+        const val FIRST_SMILEY_INDEX = 7
+
         // More than ComposerPanelEffects waits for a keyboard.
         const val KEYBOARD_WAIT_MILLIS = 1_000L
     }

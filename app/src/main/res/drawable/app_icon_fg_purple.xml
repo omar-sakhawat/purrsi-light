@@ -8,7 +8,7 @@
         android:viewportWidth="24"
         android:viewportHeight="24">
         <path
-            android:fillColor="#FFC9A0FF"
+            android:fillColor="@color/app_icon_purple_plane"
             android:pathData="M2.01,21L23,12L2.01,3L2,10L17,12L2,14Z" />
     </vector>
 </inset>

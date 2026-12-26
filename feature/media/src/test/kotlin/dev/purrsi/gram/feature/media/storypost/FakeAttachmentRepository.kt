@@ -14,6 +14,7 @@ import dev.purrsi.gram.core.domain.model.ReplyTarget
 import dev.purrsi.gram.core.domain.model.SendOptions
 import dev.purrsi.gram.core.domain.model.Sticker
 import dev.purrsi.gram.core.domain.repository.AttachmentRepository
+import kotlinx.collections.immutable.ImmutableList
 
 /**
  * The picking screen's repository: it prepares every URI as a photo at the URI's own path ([onPrepare]), makes camera
@@ -34,6 +35,8 @@ internal class FakeAttachmentRepository : AttachmentRepository {
         prepared += uri to kind
         return onPrepare(uri)
     }
+
+    override suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> = notHere()
 
     override suspend fun newCameraFile(): Outcome<String> = cameraFile
 

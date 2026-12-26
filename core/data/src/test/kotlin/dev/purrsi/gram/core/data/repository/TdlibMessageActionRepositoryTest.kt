@@ -96,7 +96,7 @@ class TdlibMessageActionRepositoryTest {
             }
 
         @Test
-        fun `protected content does not impose save or forward limits`() =
+        fun `protected content keeps TDLib's save and forward limits`() =
             runTest {
                 val properties =
                     TdApi.MessageProperties().apply {
@@ -108,8 +108,8 @@ class TdlibMessageActionRepositoryTest {
 
                 val result = repository.properties(CHAT, MESSAGE) as Outcome.Success
 
-                assertEquals(true, result.value.canBeSaved)
-                assertEquals(true, result.value.canBeForwarded)
+                assertEquals(false, result.value.canBeSaved)
+                assertEquals(false, result.value.canBeForwarded)
             }
 
         @Test

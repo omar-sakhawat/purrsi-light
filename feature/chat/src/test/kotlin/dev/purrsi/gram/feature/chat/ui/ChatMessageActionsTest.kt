@@ -195,7 +195,7 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
             }
 
         @Test
-        fun `nothing allowed still copies, forwards and bookmarks, the owner's 2026-12-24 order`() =
+        fun `protected content offers no copying forwarding or local bookmark`() =
             runViewModelTest {
                 allowing(
                     replied = false,
@@ -213,10 +213,7 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
                 assertEquals(
                     listOf(
                         MessageAction.RemindMe,
-                        MessageAction.Copy,
                         MessageAction.Listen,
-                        MessageAction.Forward,
-                        MessageAction.Bookmark,
                         MessageAction.Select,
                     ),
                     viewModel.sheet?.actions,
@@ -235,14 +232,14 @@ class ChatMessageActionsTest : ChatViewModelHarness() {
             }
 
         @Test
-        fun `a message whose chat protects its content is still bookmarked, the owner's 2026-12-24 order`() =
+        fun `a message whose chat protects its content cannot be bookmarked locally`() =
             runViewModelTest {
                 allowing(saved = false)
                 val viewModel = privateChat()
 
                 send(viewModel, ChatEvent.ShowMessageActions(2))
 
-                assertEquals(true, MessageAction.Bookmark in viewModel.sheet!!.actions)
+                assertEquals(false, MessageAction.Bookmark in viewModel.sheet!!.actions)
             }
 
         @Test
