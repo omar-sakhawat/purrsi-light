@@ -82,7 +82,9 @@ class PackageAppIconRepositoryTest {
 
             val failure = assertInstanceOf(Outcome.Failure::class.java, result)
             val error = assertInstanceOf(DomainError.Unknown::class.java, failure.error)
-            assertTrue(error.message.startsWith("Launcher icon not changed:"))
+            assertTrue(
+                error.message.startsWith("Launcher icon not changed:"),
+            )
             assertEquals(AppIcon.Default, repository.current.first())
         }
 
