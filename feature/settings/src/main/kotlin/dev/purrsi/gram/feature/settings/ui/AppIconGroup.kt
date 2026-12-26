@@ -15,6 +15,12 @@ import dev.purrsi.gram.core.ui.theme.PurrsiAppIconPalette
 import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 
+/** The current launcher icon and how the Appearance page changes it. */
+internal class AppIconSelection(
+    val current: AppIcon = AppIcon.Default,
+    val onChoose: (AppIcon) -> Unit = {},
+)
+
 /**
  * «App icon» on the Appearance page (the owner's 2026-12-24 order): the five launcher icons, each a row with its
  * colors, the one in use marked, and a tap really switching the launcher's icon.

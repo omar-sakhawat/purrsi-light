@@ -26,8 +26,10 @@ internal class FakeContentSource : ContentSource {
 
     override fun describe(uri: String): ContentInfo = files[uri]?.first ?: ContentInfo(null, null, null)
 
-    override fun open(uri: String): InputStream? =
-        openOverride?.invoke(uri) ?: files[uri]?.second?.let(::ByteArrayInputStream)
+    override fun open(uri: String): InputStream? {
+        val override = openOverride
+        return if (override != null) override(uri) else files[uri]?.second?.let(::ByteArrayInputStream)
+    }
 
     override fun phoneContact(uri: String): PhoneContact? = contacts[uri]
 }

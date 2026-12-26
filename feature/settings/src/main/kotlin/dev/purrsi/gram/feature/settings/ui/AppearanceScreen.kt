@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.purrsi.gram.core.domain.model.AppIcon
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.ColorSource
 import dev.purrsi.gram.core.domain.model.Contrast
@@ -82,8 +81,7 @@ internal fun AppearanceRoute(
         snackbarHostState = snackbarHostState,
         systemContrast = systemContrastOrNull(),
         wallpaperSchemes = rememberWallpaperSchemes(),
-        appIcon = appIcon,
-        onAppIconSelected = appIconViewModel::choose,
+        appIcon = AppIconSelection(appIcon, appIconViewModel::choose),
     )
 }
 
@@ -105,8 +103,7 @@ internal fun AppearanceScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     systemContrast: Contrast? = null,
     wallpaperSchemes: WallpaperSchemes? = null,
-    appIcon: AppIcon = AppIcon.Default,
-    onAppIconSelected: (AppIcon) -> Unit = {},
+    appIcon: AppIconSelection = AppIconSelection(),
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_appearance),
@@ -132,7 +129,6 @@ internal fun AppearanceScreen(
                     wallpaperSchemes,
                     systemContrast,
                     appIcon,
-                    onAppIconSelected,
                 )
             }
         }
