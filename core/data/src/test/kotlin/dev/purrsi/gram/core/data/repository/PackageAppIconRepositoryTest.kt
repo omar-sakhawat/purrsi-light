@@ -88,7 +88,9 @@ class PackageAppIconRepositoryTest {
             assertEquals(AppIcon.Default, repository.current.first())
         }
 
-    private class FakeAliases(initial: AppIcon) {
+    private class FakeAliases(
+        initial: AppIcon,
+    ) {
         val enabled = mutableSetOf(initial)
         val writes = mutableListOf<Pair<AppIcon, Boolean>>()
 
