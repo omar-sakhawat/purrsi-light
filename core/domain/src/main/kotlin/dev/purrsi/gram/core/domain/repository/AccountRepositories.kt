@@ -234,6 +234,9 @@ interface AccountRepositories {
 
     fun bookmarkRepository(): BookmarkRepository
 
+    /** The chat streaks counted locally for this account. */
+    fun streaksRepository(): StreaksRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository
