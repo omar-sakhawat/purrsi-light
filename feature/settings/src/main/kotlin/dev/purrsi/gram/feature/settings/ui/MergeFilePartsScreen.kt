@@ -134,9 +134,7 @@ internal fun MergeFilePartsScreen(
                             )
                         }
                     when (result) {
-                        ExternalFileResult.Started -> {
-                            Unit
-                        }
+                        ExternalFileResult.Started -> {}
 
                         ExternalFileResult.NoApp -> {
                             scope.launch {

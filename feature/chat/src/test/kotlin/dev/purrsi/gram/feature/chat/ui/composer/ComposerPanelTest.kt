@@ -104,8 +104,8 @@ class ComposerPanelTest {
 
         assertEquals("😃", typed)
         assertTrue(
-            panelEvents.any { it == EmojiPanelEvent.EmojiPicked("😃") },
             "the pick reaches the panel: $panelEvents",
+            panelEvents.any { it == EmojiPanelEvent.EmojiPicked("😃") },
         )
         assertEquals("", text.content.text)
         // The emoji alone in the field reaches the panel for its sticker suggestions, the cursor after it.

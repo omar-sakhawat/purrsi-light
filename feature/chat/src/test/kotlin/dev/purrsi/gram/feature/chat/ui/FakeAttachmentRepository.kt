@@ -2,6 +2,7 @@ package dev.purrsi.gram.feature.chat.ui
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import dev.purrsi.gram.core.common.result.map
 import dev.purrsi.gram.core.domain.model.Animation
 import dev.purrsi.gram.core.domain.model.Attachment
 import dev.purrsi.gram.core.domain.model.AttachmentKind
