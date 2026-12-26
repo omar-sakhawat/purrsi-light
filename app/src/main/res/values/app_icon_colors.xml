@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The alternate launcher icons: a background and a plane color each. -->
+<resources>
+    <color name="app_icon_gold_background">#FF1B2A4A</color>
+    <color name="app_icon_gold_plane">#FFFFC24D</color>
+    <color name="app_icon_green_background">#FF123527</color>
+    <color name="app_icon_green_plane">#FF7BE495</color>
+    <color name="app_icon_purple_background">#FF2B1B4A</color>
+    <color name="app_icon_purple_plane">#FFC9A0FF</color>
+    <color name="app_icon_night_background">#FF000000</color>
+    <color name="app_icon_night_plane">#FFFFFFFF</color>
+</resources>
