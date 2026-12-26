@@ -123,12 +123,10 @@ internal fun AppearanceScreen(
 
             is AppearanceUiState.Content -> {
                 AppearanceContent(
-                    state,
-                    onEvent,
-                    pages,
-                    wallpaperSchemes,
-                    systemContrast,
-                    appIcon,
+                    state = state,
+                    onEvent = onEvent,
+                    pages = pages,
+                    environment = AppearanceContentEnvironment(wallpaperSchemes, systemContrast, appIcon),
                 )
             }
         }
