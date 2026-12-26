@@ -9,6 +9,11 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added
+
+- Settings → Chat Settings → App icon switches the Android launcher between Purrsi, Gold, Green, Purple and Night.
+  The choice belongs to the device, survives app restarts and changes no Telegram account or server setting.
+
 ### Changed
 
 - The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now

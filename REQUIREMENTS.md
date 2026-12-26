@@ -426,6 +426,9 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
   the first time for each bot on each account saying whose site it is, what Telegram gives it and where its privacy
   policy is. Payments, clipboard reads, biometry, device storage, sensors and shortcuts are refused, and nothing is
   sent for the user without a tap in Purrsi's own dialog.
+- FR-X31 Should: **Alternate launcher icons.** Settings → Chat Settings → "App icon" offers Purrsi, Gold, Green,
+  Purple and Night as radio rows with color swatches. The selected Android launcher alias is device-wide, persists
+  without an account setting, changes without closing the app and reports a platform refusal in a snackbar.
 
 ## 6. Non-functional requirements
 
