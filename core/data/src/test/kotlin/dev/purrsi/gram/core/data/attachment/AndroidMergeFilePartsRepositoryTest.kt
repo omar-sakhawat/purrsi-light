@@ -2,6 +2,7 @@ package dev.purrsi.gram.core.data.attachment
 
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -19,6 +20,7 @@ class AndroidMergeFilePartsRepositoryTest {
 
     private val content = FakeContentSource()
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun repository(scheduler: TestCoroutineScheduler) =
         AndroidMergeFilePartsRepository(content, root, UnconfinedTestDispatcher(scheduler))
 

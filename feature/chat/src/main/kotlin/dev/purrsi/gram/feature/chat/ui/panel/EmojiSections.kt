@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -70,7 +71,7 @@ internal fun EmojiSections(
         LazyVerticalGrid(
             columns = GridCells.Adaptive(MaterialTheme.sizes.panelEmoji),
             state = gridState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag(EMOJI_GRID_TEST_TAG),
             contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.small),
         ) {
             recent.forEach { emojiSection(it, emojiStyle, emojiLayouts, onPick) }
@@ -125,6 +126,9 @@ private fun EmojiSectionRow(
         if (pack != null) PackIcon(pack) else PanelIcon(emojiSection(index).category.icon)
     }
 }
+
+/** Test tag of the emoji grid, used to reach lazy items that start outside the viewport. */
+internal const val EMOJI_GRID_TEST_TAG = "emoji_grid"
 
 @PurrsiPreviews
 @Composable

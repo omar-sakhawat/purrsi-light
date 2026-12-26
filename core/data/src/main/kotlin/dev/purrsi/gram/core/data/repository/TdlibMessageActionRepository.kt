@@ -52,21 +52,18 @@ class TdlibMessageActionRepository
             messageId: Long,
         ): Outcome<MessageProperties> =
             client.request(TdApi.GetMessageProperties(chatId, messageId)).map { properties ->
-                // The owner's 2026-12-24 order: no save, copy or forward limits (protected content included). TDLib's
-                // canBeSaved is false where a chat protects content (and in secret chats); what TDLib allows stays
-                // allowed, and what it refused only for protection is allowed now. Secret chats keep their own real
-                // limits: Telegram itself never forwards out of them, so those buttons stay honest.
+                // Telegram's protected-content and secret-chat restrictions are authoritative.
                 MessageProperties(
                     canBeReplied = properties.canBeReplied,
                     canBeEdited = properties.canBeEdited,
                     canBePinned = properties.canBePinned,
                     canBeDeletedOnlyForSelf = properties.canBeDeletedOnlyForSelf,
                     canBeDeletedForAllUsers = properties.canBeDeletedForAllUsers,
-                    canBeSaved = true,
-                    canBeRepliedInAnotherChat = properties.canBeRepliedInAnotherChat || !properties.canBeSaved,
+                    canBeSaved = properties.canBeSaved,
+                    canBeRepliedInAnotherChat = properties.canBeRepliedInAnotherChat,
                     canGetLink = properties.canGetLink,
                     canEditMedia = properties.canEditMedia,
-                    canBeForwarded = properties.canBeForwarded || !properties.canBeSaved,
+                    canBeForwarded = properties.canBeForwarded,
                     canBeCopied = properties.canBeCopied,
                     canBeCopiedToSecretChat = properties.canBeCopiedToSecretChat,
                     canBeReported = properties.canReportChat,

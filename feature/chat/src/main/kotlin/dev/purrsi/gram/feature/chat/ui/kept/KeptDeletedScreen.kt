@@ -94,8 +94,8 @@ internal fun KeptDeletedScreen(
     onClearAll: () -> Unit,
     onOpenMedia: (KeptMedia) -> Unit,
     onBack: () -> Unit,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val isEmpty = deleted.isEmpty() && keptMedia.isEmpty()
     Scaffold(

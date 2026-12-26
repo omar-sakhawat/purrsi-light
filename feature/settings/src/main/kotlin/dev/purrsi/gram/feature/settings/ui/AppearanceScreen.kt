@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.purrsi.gram.core.domain.model.AppIcon
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.ColorSource
 import dev.purrsi.gram.core.domain.model.Contrast
@@ -43,8 +44,10 @@ internal fun AppearanceRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AppearanceViewModel = hiltViewModel(),
+    appIconViewModel: AppIconViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val appIcon by appIconViewModel.current.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
     val showErrorDetails = isDebuggable()
@@ -79,6 +82,8 @@ internal fun AppearanceRoute(
         snackbarHostState = snackbarHostState,
         systemContrast = systemContrastOrNull(),
         wallpaperSchemes = rememberWallpaperSchemes(),
+        appIcon = appIcon,
+        onAppIconSelected = appIconViewModel::choose,
     )
 }
 
@@ -100,6 +105,8 @@ internal fun AppearanceScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     systemContrast: Contrast? = null,
     wallpaperSchemes: WallpaperSchemes? = null,
+    appIcon: AppIcon = AppIcon.Default,
+    onAppIconSelected: (AppIcon) -> Unit = {},
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_appearance),
@@ -118,7 +125,15 @@ internal fun AppearanceScreen(
             }
 
             is AppearanceUiState.Content -> {
-                AppearanceContent(state, onEvent, pages, wallpaperSchemes, systemContrast)
+                AppearanceContent(
+                    state,
+                    onEvent,
+                    pages,
+                    wallpaperSchemes,
+                    systemContrast,
+                    appIcon,
+                    onAppIconSelected,
+                )
             }
         }
     }

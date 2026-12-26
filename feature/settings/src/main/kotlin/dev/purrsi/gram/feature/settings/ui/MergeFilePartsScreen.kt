@@ -49,6 +49,9 @@ internal fun MergeFilePartsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val openFileLabel = stringResource(R.string.merge_parts_open)
+    val noAppMessage = stringResource(R.string.merge_parts_no_app)
+    val unavailableMessage = stringResource(R.string.merge_parts_unavailable)
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
             onEvent(MergeFilePartsEvent.PartsPicked(uris.map { it.toString() }))
@@ -130,7 +133,7 @@ internal fun MergeFilePartsScreen(
                             viewTdlibFile(
                                 mergedPath,
                                 mimeTypeOfFile(mergedPath),
-                                context.getString(R.string.merge_parts_open),
+                                openFileLabel,
                             )
                         }
                     when (result) {
@@ -139,7 +142,7 @@ internal fun MergeFilePartsScreen(
                         ExternalFileResult.NoApp -> {
                             scope.launch {
                                 snackbarHostState.showSnackbar(
-                                    context.getString(R.string.merge_parts_no_app),
+                                    noAppMessage,
                                 )
                             }
                         }
@@ -147,7 +150,7 @@ internal fun MergeFilePartsScreen(
                         ExternalFileResult.Unavailable -> {
                             scope.launch {
                                 snackbarHostState.showSnackbar(
-                                    context.getString(R.string.merge_parts_unavailable),
+                                    unavailableMessage,
                                 )
                             }
                         }

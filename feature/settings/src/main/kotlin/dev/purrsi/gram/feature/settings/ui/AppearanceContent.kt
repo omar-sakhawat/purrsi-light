@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import dev.purrsi.gram.core.domain.model.AppIcon
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.Contrast
 import dev.purrsi.gram.core.domain.model.GroupBubbles
@@ -52,6 +53,8 @@ internal fun AppearanceContent(
     pages: AppearancePages,
     wallpaperSchemes: WallpaperSchemes?,
     systemContrast: Contrast?,
+    appIcon: AppIcon,
+    onAppIconSelected: (AppIcon) -> Unit,
 ) {
     val settings = state.settings
     SettingsGroup {
@@ -113,7 +116,7 @@ internal fun AppearanceContent(
         }
         item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
     }
-    AppIconGroup()
+    AppIconGroup(appIcon, onAppIconSelected)
 }
 
 /** "Reset" at the end of the page's top bar: a tonal button, with Undo in its snackbar. */

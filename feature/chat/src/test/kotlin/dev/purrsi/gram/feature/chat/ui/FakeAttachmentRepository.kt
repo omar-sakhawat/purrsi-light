@@ -97,12 +97,7 @@ class FakeAttachmentRepository : AttachmentRepository {
     val preparedLargeFiles = mutableListOf<String>()
 
     var onPrepareLargeFile: suspend (String) -> Outcome<List<Attachment>> = { uri ->
-        onPrepare(
-            uri,
-            AttachmentKind.Document,
-        ).map {
-            listOf(it)
-        }
+        prepare(uri, AttachmentKind.Document).map { listOf(it) }
     }
 
     override suspend fun prepareLargeFile(uri: String): Outcome<ImmutableList<Attachment>> {
