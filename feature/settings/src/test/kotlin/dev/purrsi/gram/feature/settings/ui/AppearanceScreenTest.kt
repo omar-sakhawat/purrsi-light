@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import dev.purrsi.gram.core.domain.model.AccountWallpapers
+import dev.purrsi.gram.core.domain.model.AppIcon
 import dev.purrsi.gram.core.domain.model.AppearanceSettings
 import dev.purrsi.gram.core.domain.model.BubbleCorners
 import dev.purrsi.gram.core.domain.model.ChatAppearance
@@ -70,6 +71,7 @@ class AppearanceScreenTest {
     private val events = mutableListOf<AppearanceEvent>()
     private var themeOpened = 0
     private var wallpaperOpened = 0
+    private val chosenAppIcons = mutableListOf<AppIcon>()
     private val performedHaptics = mutableListOf<HapticFeedbackType>()
     private val haptics =
         object : HapticFeedback {
@@ -90,6 +92,7 @@ class AppearanceScreenTest {
         wallpapers: AccountWallpapers = AccountWallpapers(),
         wallpaperSchemes: WallpaperSchemes? = wallpaper,
         systemContrast: Contrast? = null,
+        appIcon: AppIcon = AppIcon.Default,
     ) {
         composeRule.setContent {
             PurrsiTheme(dynamicColor = false) {
@@ -105,6 +108,7 @@ class AppearanceScreenTest {
                             ),
                         wallpaperSchemes = wallpaperSchemes,
                         systemContrast = systemContrast,
+                        appIcon = AppIconSelection(appIcon) { chosenAppIcons += it },
                     )
                 }
             }
@@ -127,6 +131,16 @@ class AppearanceScreenTest {
     private fun chip(
         @StringRes name: Int,
     ) = composeRule.onNodeWithContentDescription(string(name))
+
+    @Test
+    fun `app icon choices select the current icon and report another choice`() {
+        setScreen(appIcon = AppIcon.Purple)
+
+        node(R.string.settings_app_icon_purple).performScrollTo().assertIsSelected()
+        node(R.string.settings_app_icon_gold).performScrollTo().performClick()
+
+        assertEquals(listOf(AppIcon.Gold), chosenAppIcons)
+    }
 
     /** The row of a switch: the node with the switch's role and [title]. */
     private fun switchRow(

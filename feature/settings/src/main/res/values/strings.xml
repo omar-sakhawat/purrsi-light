@@ -63,6 +63,12 @@
     <!-- Settings → Appearance (Chat Settings, Telegram 12.4's one page, phase 5): its "Chats" group, and the row that
          opens the account's wallpaper page, its summary what conversations show. -->
     <string name="settings_section_chats">Chats</string>
+    <string name="settings_app_icon_section">App icon</string>
+    <string name="settings_app_icon_default">Purrsi</string>
+    <string name="settings_app_icon_gold">Gold</string>
+    <string name="settings_app_icon_green">Green</string>
+    <string name="settings_app_icon_purple">Purple</string>
+    <string name="settings_app_icon_night">Night</string>
     <string name="settings_chat_wallpaper_row">Chat wallpaper</string>
     <string name="settings_chat_section_messages">Messages</string>
     <!-- Experimental UI only (docs/DESIGN_SYSTEM.md §13.6): how the bubbles of a group's people are colored. -->

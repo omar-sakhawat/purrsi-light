@@ -50,10 +50,10 @@ internal fun AppearanceContent(
     state: AppearanceUiState.Content,
     onEvent: (AppearanceEvent) -> Unit,
     pages: AppearancePages,
-    wallpaperSchemes: WallpaperSchemes?,
-    systemContrast: Contrast?,
+    environment: AppearanceContentEnvironment,
 ) {
     val settings = state.settings
+    val wallpaperSchemes = environment.wallpaperSchemes
     SettingsGroup {
         item { shapes -> SettingsSegment(shapes) { ChatPreview(Modifier.clip(shapes.shape)) } }
         item { shapes ->
@@ -76,8 +76,8 @@ internal fun AppearanceContent(
         }
         item { shapes ->
             ContrastItem(
-                contrast = systemContrast ?: settings.contrast,
-                followsSystem = systemContrast != null,
+                contrast = environment.systemContrast ?: settings.contrast,
+                followsSystem = environment.systemContrast != null,
                 fallbackTheme =
                     ColorThemeOption.Palette(settings.palette).takeIf {
                         wallpaperSchemes != null && settings.dynamicColor && settings.contrast != Contrast.Standard
@@ -113,6 +113,7 @@ internal fun AppearanceContent(
         }
         item { shapes -> ShoutsItem(settings.chat.shouts, shapes) { onEvent(AppearanceEvent.SetShouts(it)) } }
     }
+    AppIconGroup(environment.appIcon.current, environment.appIcon.onChoose)
 }
 
 /** "Reset" at the end of the page's top bar: a tonal button, with Undo in its snackbar. */
