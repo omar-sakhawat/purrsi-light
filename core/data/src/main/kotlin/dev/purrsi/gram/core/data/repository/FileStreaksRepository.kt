@@ -179,8 +179,7 @@ private fun streaksOf(
             compareByDescending<ChatStreak> { it.days }
                 .thenByDescending { it.lastDay }
                 .thenBy { it.chatId },
-        )
-        .toImmutableList()
+        ).toImmutableList()
 
 /** Chat [chatId]'s run of consecutive days ending [today] or yesterday; null where it ended earlier. */
 private fun streakOf(
