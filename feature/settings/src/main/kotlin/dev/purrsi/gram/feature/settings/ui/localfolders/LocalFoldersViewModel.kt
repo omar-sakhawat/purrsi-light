@@ -187,7 +187,12 @@ internal class LocalFoldersViewModel
         private fun content() = uiState.value as? LocalFoldersUiState.Content
 
         private fun startRename(id: Long) {
-            val title = content()?.folders?.firstOrNull { it.folder.id == id }?.folder?.title ?: return
+            val title =
+                content()
+                    ?.folders
+                    ?.firstOrNull { it.folder.id == id }
+                    ?.folder
+                    ?.title ?: return
             openDialog(DIALOG_RENAME, id, title)
         }
 
@@ -197,13 +202,18 @@ internal class LocalFoldersViewModel
             viewModelScope.launch {
                 val result =
                     when (dialogKind.value) {
-                        DIALOG_ADD -> folders.create(title)
+                        DIALOG_ADD -> {
+                            folders.create(title)
+                        }
+
                         DIALOG_RENAME -> {
                             val id = dialogFolderId.value ?: return@launch
                             folders.rename(id, title)
                         }
 
-                        else -> return@launch
+                        else -> {
+                            return@launch
+                        }
                     }
                 finish(result)
             }
@@ -218,7 +228,9 @@ internal class LocalFoldersViewModel
                         closeDialog()
                     }
 
-                    is Outcome.Failure -> effectChannel.send(LocalFoldersEffect.ShowError(result.error))
+                    is Outcome.Failure -> {
+                        effectChannel.send(LocalFoldersEffect.ShowError(result.error))
+                    }
                 }
             }
         }
