@@ -388,6 +388,15 @@ class SettingsHomeTest {
     }
 
     @Test
+    fun `chat streaks are on this phone`() {
+        show()
+
+        composeRule.onNodeWithText(string(R.string.settings_streaks)).performScrollTo().performClick()
+
+        assertEquals(listOf(SettingsPage.Streaks), opened)
+    }
+
+    @Test
     fun `keyword alerts are on the home`() {
         show()
 
@@ -528,6 +537,7 @@ class SettingsHomeTest {
                     SettingsPage.Chats,
                     SettingsPage.Stickers,
                     SettingsPage.Reminders,
+                    SettingsPage.Streaks,
                     SettingsPage.Focus,
                     SettingsPage.KeywordAlerts,
                     SettingsPage.Backup,

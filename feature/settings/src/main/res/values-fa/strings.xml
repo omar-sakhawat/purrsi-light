@@ -686,6 +686,24 @@
     <string name="settings_bookmarks_summary">پیام‌هایی که با برچسب و یادداشت ذخیره کرده‌اید</string>
     <string name="settings_reminders">یادآورها</string>
     <string name="settings_reminders_summary">پیام‌هایی برای بازگشت دوباره</string>
+    <string name="settings_streaks">تداوم گفتگوها</string>
+    <string name="settings_streaks_summary">روزهای پیاپی که در این دستگاه گفتگو کرده‌اید</string>
+    <string name="settings_streaks_loading">بارگیری تداوم گفتگوها</string>
+    <string name="settings_streaks_active">تداوم‌های فعال</string>
+    <string name="settings_streaks_active_today">امروز فعال</string>
+    <string name="settings_streaks_active_yesterday">آخرین فعالیت دیروز</string>
+    <plurals name="settings_streaks_days">
+        <item quantity="one">%1$d روز</item>
+        <item quantity="other">%1$d روز</item>
+    </plurals>
+    <string name="settings_streaks_empty_title">تداوم فعالی نیست</string>
+    <string name="settings_streaks_empty_body">در روزهای پیاپی گفتگو کنید تا تداوم‌های دو روزه یا بیشتر اینجا نمایان شوند.</string>
+    <string name="settings_streaks_privacy_footer">از پیام‌هایی محاسبه می‌شود که این گوشی می‌بیند. تداوم‌ها روی همین دستگاه می‌مانند؛ گفتگوهای قفل‌شده و محرمانه نشان داده نمی‌شوند.</string>
+    <string name="settings_streaks_clear">پاک‌کردن تداوم گفتگوها</string>
+    <string name="settings_streaks_clear_title">تداوم گفتگوها پاک شود؟</string>
+    <string name="settings_streaks_clear_text">این کار تاریخچهٔ تداوم این حساب را از این دستگاه حذف می‌کند و برگشت‌پذیر نیست.</string>
+    <string name="settings_streaks_clear_confirm">پاک‌کردن</string>
+    <string name="settings_streaks_cleared">تداوم گفتگوها پاک شد</string>
     <plurals name="settings_reminders_upcoming">
         <item quantity="one">%1$s پیش‌رو</item>
         <item quantity="other">%1$s پیش‌رو</item>
