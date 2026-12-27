@@ -40,9 +40,11 @@ import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.feature.settings.R
+import dev.purrsi.gram.feature.settings.ui.SettingsBody
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsListItem
 import dev.purrsi.gram.feature.settings.ui.SettingsLoading
+import dev.purrsi.gram.feature.settings.ui.SettingsPageFrame
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import kotlinx.coroutines.launch
@@ -86,16 +88,32 @@ internal fun LocalFoldersScreen(
     val content = state as? LocalFoldersUiState.Content
     val selected = content?.selected
     val leave = { if (selected != null) onEvent(LocalFoldersEvent.Open(null)) else onBack() }
-    SettingsPageScaffold(
-        title = stringResource(R.string.local_folders_title),
-        onBack = leave,
-        modifier = modifier,
-        snackbarHostState = snackbarHostState,
-    ) {
-        when {
-            content == null -> SettingsLoading(stringResource(R.string.local_folders_loading))
-            selected == null -> FolderList(content, onEvent)
-            else -> FolderDetails(selected, onEvent)
+    if (content == null || content.folders.isEmpty()) {
+        SettingsPageFrame(
+            title = stringResource(R.string.local_folders_title),
+            onBack = leave,
+            modifier = modifier,
+            snackbarHostState = snackbarHostState,
+        ) { innerPadding ->
+            SettingsBody(innerPadding) { contentPadding ->
+                if (content == null) {
+                    SettingsLoading(
+                        description = stringResource(R.string.local_folders_loading),
+                        modifier = Modifier.padding(contentPadding),
+                    )
+                } else {
+                    LocalFoldersEmpty(onEvent, Modifier.padding(contentPadding))
+                }
+            }
+        }
+    } else {
+        SettingsPageScaffold(
+            title = stringResource(R.string.local_folders_title),
+            onBack = leave,
+            modifier = modifier,
+            snackbarHostState = snackbarHostState,
+        ) {
+            if (selected == null) FolderList(content, onEvent) else FolderDetails(selected, onEvent)
         }
     }
     content?.dialog?.let { LocalFolderDialog(it, content, onEvent) }
@@ -106,22 +124,6 @@ private fun FolderList(
     state: LocalFoldersUiState.Content,
     onEvent: (LocalFoldersEvent) -> Unit,
 ) {
-    if (state.folders.isEmpty()) {
-        EmptyState(
-            scene = Illustrations.s21,
-            title = stringResource(R.string.local_folders_empty_title),
-            body = stringResource(R.string.local_folders_empty_body),
-            action = {
-                Button(
-                    onClick = { onEvent(LocalFoldersEvent.StartAdd) },
-                    shapes = ButtonDefaults.shapes(),
-                ) {
-                    Text(stringResource(R.string.local_folders_new))
-                }
-            },
-        )
-        return
-    }
     SettingsGroup(footer = stringResource(R.string.local_folders_footer)) {
         item(key = ADD_FOLDER) { shapes ->
             SettingsRow(
@@ -151,6 +153,27 @@ private fun FolderList(
             }
         }
     }
+}
+
+@Composable
+private fun LocalFoldersEmpty(
+    onEvent: (LocalFoldersEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    EmptyState(
+        scene = Illustrations.s21,
+        title = stringResource(R.string.local_folders_empty_title),
+        body = stringResource(R.string.local_folders_empty_body),
+        modifier = modifier,
+        action = {
+            Button(
+                onClick = { onEvent(LocalFoldersEvent.StartAdd) },
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(stringResource(R.string.local_folders_new))
+            }
+        },
+    )
 }
 
 @Composable
@@ -191,11 +214,15 @@ private fun FolderDetails(
         }
     }
     if (selected.visibleChats.isEmpty()) {
-        EmptyState(
-            scene = Illustrations.s22,
-            title = stringResource(R.string.local_folders_no_chats_title),
-            body = stringResource(R.string.local_folders_no_chats_body),
-        )
+        SettingsGroup {
+            item(key = NO_VISIBLE_CHATS) { shapes ->
+                SettingsRow(
+                    title = stringResource(R.string.local_folders_no_chats_title),
+                    shapes = shapes,
+                    supportingContent = { Text(stringResource(R.string.local_folders_no_chats_body)) },
+                )
+            }
+        }
     } else {
         SettingsGroup(title = stringResource(R.string.local_folders_chats)) {
             selected.visibleChats.forEach { chat ->
@@ -235,28 +262,36 @@ private fun LocalFolderDialog(
     onEvent: (LocalFoldersEvent) -> Unit,
 ) {
     when (dialog) {
-        is LocalFoldersDialog.Add -> NameDialog(
-            title = stringResource(R.string.local_folders_new),
-            text = dialog.title,
-            onEvent = onEvent,
-        )
+        is LocalFoldersDialog.Add -> {
+            NameDialog(
+                title = stringResource(R.string.local_folders_new),
+                text = dialog.title,
+                onEvent = onEvent,
+            )
+        }
 
-        is LocalFoldersDialog.Rename -> NameDialog(
-            title = stringResource(R.string.local_folders_rename),
-            text = dialog.title,
-            onEvent = onEvent,
-        )
+        is LocalFoldersDialog.Rename -> {
+            NameDialog(
+                title = stringResource(R.string.local_folders_rename),
+                text = dialog.title,
+                onEvent = onEvent,
+            )
+        }
 
-        is LocalFoldersDialog.Delete -> ConfirmationDialog(
-            icon = UiR.drawable.ic_delete,
-            title = stringResource(R.string.local_folders_delete_title),
-            text = stringResource(R.string.local_folders_delete_question),
-            confirm = stringResource(R.string.local_folders_delete_yes),
-            onConfirm = { onEvent(LocalFoldersEvent.ConfirmDelete) },
-            onDismiss = { onEvent(LocalFoldersEvent.CloseDialog) },
-        )
+        is LocalFoldersDialog.Delete -> {
+            ConfirmationDialog(
+                icon = UiR.drawable.ic_delete,
+                title = stringResource(R.string.local_folders_delete_title),
+                text = stringResource(R.string.local_folders_delete_question),
+                confirm = stringResource(R.string.local_folders_delete_yes),
+                onConfirm = { onEvent(LocalFoldersEvent.ConfirmDelete) },
+                onDismiss = { onEvent(LocalFoldersEvent.CloseDialog) },
+            )
+        }
 
-        is LocalFoldersDialog.PickChats -> ChatPicker(dialog.id, state, onEvent)
+        is LocalFoldersDialog.PickChats -> {
+            ChatPicker(dialog.id, state, onEvent)
+        }
     }
 }
 
@@ -296,7 +331,12 @@ private fun ChatPicker(
     state: LocalFoldersUiState.Content,
     onEvent: (LocalFoldersEvent) -> Unit,
 ) {
-    val picked = state.folders.firstOrNull { it.folder.id == folderId }?.folder?.chatIds.orEmpty()
+    val picked =
+        state.folders
+            .firstOrNull { it.folder.id == folderId }
+            ?.folder
+            ?.chatIds
+            .orEmpty()
     AlertDialog(
         onDismissRequest = { onEvent(LocalFoldersEvent.CloseDialog) },
         title = { Text(stringResource(R.string.local_folders_add_chats)) },
@@ -338,3 +378,4 @@ private const val FOLDER_TITLE = "folder-title"
 private const val ADD_CHATS = "add-chats"
 private const val RENAME_FOLDER = "rename-folder"
 private const val DELETE_FOLDER = "delete-folder"
+private const val NO_VISIBLE_CHATS = "no-visible-chats"

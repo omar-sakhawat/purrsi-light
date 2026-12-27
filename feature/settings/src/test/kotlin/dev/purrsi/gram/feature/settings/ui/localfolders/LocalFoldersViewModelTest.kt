@@ -54,7 +54,7 @@ class LocalFoldersViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun TestScope.viewModel(
+    private suspend fun TestScope.viewModel(
         handle: SavedStateHandle = SavedStateHandle(),
         chatLocks: FakeChatLockRepository = locks,
     ): LocalFoldersViewModel {
@@ -92,8 +92,19 @@ class LocalFoldersViewModelTest {
             val state = viewModel.content()
 
             assertEquals(listOf(VISIBLE), state.availableChats.map { it.id })
-            assertEquals(listOf(VISIBLE), state.folders.single().visibleChats.map { it.id })
-            assertEquals(1, state.folders.single().visibleChats.size)
+            assertEquals(
+                listOf(VISIBLE),
+                state.folders
+                    .single()
+                    .visibleChats
+                    .map { it.id },
+            )
+            assertEquals(
+                1,
+                state.folders
+                    .single()
+                    .visibleChats.size,
+            )
             assertTrue(state.toString().contains("availableChatCount=1"))
             assertTrue("Locked secret title" !in state.toString())
             assertTrue("Secret title" !in state.toString())
@@ -108,7 +119,15 @@ class LocalFoldersViewModelTest {
             runCurrent()
 
             assertEquals(listOf(VISIBLE, HIDDEN), viewModel.content().availableChats.map { it.id })
-            assertEquals(listOf(VISIBLE, HIDDEN), viewModel.content().folders.single().visibleChats.map { it.id })
+            assertEquals(
+                listOf(VISIBLE, HIDDEN),
+                viewModel
+                    .content()
+                    .folders
+                    .single()
+                    .visibleChats
+                    .map { it.id },
+            )
         }
 
     @Test
@@ -150,7 +169,12 @@ class LocalFoldersViewModelTest {
 
             send(viewModel, LocalFoldersEvent.ToggleChat(folderId = 1, chatId = HIDDEN))
 
-            assertEquals(persistentListOf(VISIBLE, HIDDEN, SECRET), folders.saved.value.single().chatIds)
+            assertEquals(
+                persistentListOf(VISIBLE, HIDDEN, SECRET),
+                folders.saved.value
+                    .single()
+                    .chatIds,
+            )
         }
 
     private class FakeLocalFolderRepository : LocalFolderRepository {
@@ -184,7 +208,16 @@ class LocalFoldersViewModelTest {
         override suspend fun removeChat(
             id: Long,
             chatId: Long,
-        ): Outcome<Unit> = change(id) { it.copy(chatIds = it.chatIds.filterNot { savedId -> savedId == chatId }.toImmutableList()) }
+        ): Outcome<Unit> =
+            change(id) {
+                it.copy(
+                    chatIds =
+                        it.chatIds
+                            .filterNot { savedId ->
+                                savedId == chatId
+                            }.toImmutableList(),
+                )
+            }
 
         private fun change(
             id: Long,
