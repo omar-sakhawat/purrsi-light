@@ -149,25 +149,24 @@ private fun readQuickReplies(file: File?): QuickReplyStore {
     val version = lines.firstOrNull { it.isNotBlank() }?.split('\t')
     if (!hasSupportedReplyVersion(version)) return QuickReplyStore()
     val ids = mutableSetOf<Long>()
-    val replies =
-        lines.mapNotNull { line ->
-            val fields = line.split('\t')
-            val id = fields.getOrNull(FIELD_ID)?.toLongOrNull()
-            val text = fields.getOrNull(FIELD_TEXT)?.let(::unescape)
-            if (
-                fields.size >= REPLY_FIELDS &&
-                fields[0] == KIND_REPLY &&
-                id != null &&
-                id > 0 &&
-                text?.isNotBlank() == true &&
-                ids.add(id)
-            ) {
-                QuickReply(id = id, text = text)
-            } else {
-                null
-            }
-        }
-    return QuickReplyStore(replies)
+    return QuickReplyStore(lines.mapNotNull { line -> parseReply(line, ids) })
+}
+
+private fun parseReply(
+    line: String,
+    ids: MutableSet<Long>,
+): QuickReply? {
+    val fields = line.split('\t')
+    val id = fields.getOrNull(FIELD_ID)?.toLongOrNull()
+    val text = fields.getOrNull(FIELD_TEXT)?.let(::unescape)
+    return when {
+        fields.size < REPLY_FIELDS -> null
+        fields[0] != KIND_REPLY -> null
+        id == null || id <= 0 -> null
+        text.isNullOrBlank() -> null
+        !ids.add(id) -> null
+        else -> QuickReply(id = id, text = text)
+    }
 }
 
 private fun hasSupportedReplyVersion(fields: List<String>?): Boolean =
