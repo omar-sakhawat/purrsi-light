@@ -7,6 +7,7 @@ import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
 import dev.purrsi.gram.core.navigation.QuickReactionRoute
+import dev.purrsi.gram.core.navigation.QuickRepliesRoute
 import dev.purrsi.gram.core.navigation.RaiseToListenRoute
 import dev.purrsi.gram.core.navigation.SettingsChatsRoute
 import dev.purrsi.gram.core.navigation.SnippetsRoute
@@ -21,6 +22,7 @@ import dev.purrsi.gram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRo
 import dev.purrsi.gram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.cleanup.CleanupRoute as CleanupScreenRoute
 import dev.purrsi.gram.feature.settings.ui.mutedwords.MutedWordsRoute as MutedWordsScreenRoute
+import dev.purrsi.gram.feature.settings.ui.quickreplies.QuickRepliesRoute as QuickRepliesScreenRoute
 import dev.purrsi.gram.feature.settings.ui.raisetolisten.RaiseToListenRoute as RaiseToListenScreenRoute
 import dev.purrsi.gram.feature.settings.ui.reactions.QuickReactionRoute as QuickReactionScreenRoute
 import dev.purrsi.gram.feature.settings.ui.shownfirst.ChatsShownFirstRoute as ChatsShownFirstScreenRoute
@@ -66,6 +68,7 @@ private fun NavGraphBuilder.chatPages(
                 ChatsPagePages(
                     onOpenQuickReaction = { onOpen(QuickReactionRoute) },
                     onOpenSnippets = { onOpen(SnippetsRoute) },
+                    onOpenQuickReplies = { onOpen(QuickRepliesRoute) },
                     onOpenTranscription = { onOpen(TranscriptionSettingsRoute) },
                     onOpenSwipeActions = { onOpen(SwipeActionsRoute) },
                     onOpenShownFirst = { onOpen(ChatsShownFirstRoute) },
@@ -82,6 +85,7 @@ private fun NavGraphBuilder.chatPages(
     settingsPage<ChatsShownFirstRoute> { ChatsShownFirstScreenRoute(onBack = onBack) }
     settingsPage<TranscriptionSettingsRoute> { TranscriptionSettingsScreenRoute(onBack = onBack) }
     settingsPage<SnippetsRoute> { SnippetsScreenRoute(onBack = onBack) }
+    settingsPage<QuickRepliesRoute> { QuickRepliesScreenRoute(onBack = onBack) }
     settingsPage<MutedWordsRoute> { MutedWordsScreenRoute(onBack = onBack) }
     settingsPage<CleanupRoute> { CleanupScreenRoute(onBack = onBack) }
 }

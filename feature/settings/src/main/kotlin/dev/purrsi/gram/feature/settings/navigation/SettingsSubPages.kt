@@ -46,6 +46,7 @@ internal val SettingsSubPage.route: Any
             SettingsSubPage.MutedWords -> MutedWordsRoute
             SettingsSubPage.Cleanup -> CleanupRoute
             SettingsSubPage.Snippets -> SnippetsRoute
+            SettingsSubPage.QuickReplies -> QuickRepliesRoute
             SettingsSubPage.Transcription -> TranscriptionSettingsRoute
             SettingsSubPage.RaiseToListen -> RaiseToListenRoute
             SettingsSubPage.TrendingStickers -> StickerSetListRoute(archived = false, emoji = false)
