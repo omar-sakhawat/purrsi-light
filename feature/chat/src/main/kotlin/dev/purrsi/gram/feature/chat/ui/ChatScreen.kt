@@ -281,15 +281,7 @@ internal fun ChatScreen(
     }
     ChatSheets(state, onEvent, reportComment, actionsInSheet = lifted == null)
     recordMode.rationale?.let { VideoNotePermissionSheet(it, onEvent) }
-    AttachSheets(
-        state = state,
-        inputs = attach,
-        menuOpen = attachMenuOpen,
-        onCloseMenu = { attachMenuOpen = false },
-        onEvent = onEvent,
-        onSent = scrollToSent,
-        onQuickReplies = onQuickReplies,
-    )
+    AttachSheets(state, attach, attachMenuOpen, { attachMenuOpen = false }, onEvent, scrollToSent, onQuickReplies)
 }
 
 /**
