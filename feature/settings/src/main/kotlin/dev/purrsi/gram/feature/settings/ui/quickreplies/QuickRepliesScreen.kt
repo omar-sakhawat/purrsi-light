@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.settings.ui.quickreplies
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -29,9 +30,11 @@ import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.core.ui.text.userContent
 import dev.purrsi.gram.feature.settings.R
+import dev.purrsi.gram.feature.settings.ui.SettingsBody
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
 import dev.purrsi.gram.feature.settings.ui.SettingsListItem
 import dev.purrsi.gram.feature.settings.ui.SettingsLoading
+import dev.purrsi.gram.feature.settings.ui.SettingsPageFrame
 import dev.purrsi.gram.feature.settings.ui.SettingsPageScaffold
 import dev.purrsi.gram.feature.settings.ui.SettingsRow
 import kotlinx.coroutines.launch
@@ -72,18 +75,36 @@ internal fun QuickRepliesScreen(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    SettingsPageScaffold(
-        title = stringResource(R.string.quick_replies_title),
-        onBack = onBack,
-        modifier = modifier,
-        snackbarHostState = snackbarHostState,
-    ) {
-        when (state) {
-            QuickRepliesUiState.Loading -> SettingsLoading(stringResource(R.string.quick_replies_loading))
-            is QuickRepliesUiState.Content -> QuickRepliesContent(state, onEvent)
+    val content = state as? QuickRepliesUiState.Content
+    if (content == null || content.replies.isEmpty()) {
+        SettingsPageFrame(
+            title = stringResource(R.string.quick_replies_title),
+            onBack = onBack,
+            modifier = modifier,
+            snackbarHostState = snackbarHostState,
+        ) { innerPadding ->
+            SettingsBody(innerPadding) { contentPadding ->
+                if (content == null) {
+                    SettingsLoading(
+                        description = stringResource(R.string.quick_replies_loading),
+                        modifier = Modifier.padding(contentPadding),
+                    )
+                } else {
+                    QuickRepliesEmpty(onEvent, Modifier.padding(contentPadding))
+                }
+            }
+        }
+    } else {
+        SettingsPageScaffold(
+            title = stringResource(R.string.quick_replies_title),
+            onBack = onBack,
+            modifier = modifier,
+            snackbarHostState = snackbarHostState,
+        ) {
+            QuickRepliesContent(content, onEvent)
         }
     }
-    val content = state as? QuickRepliesUiState.Content ?: return
+    content ?: return
     content.draft?.let { draft -> AddReplyDialog(draft, onEvent) }
     if (content.deleting != null) DeleteReplyDialog(onEvent)
 }
@@ -93,22 +114,6 @@ private fun QuickRepliesContent(
     state: QuickRepliesUiState.Content,
     onEvent: (QuickRepliesEvent) -> Unit,
 ) {
-    if (state.replies.isEmpty()) {
-        EmptyState(
-            scene = Illustrations.s21,
-            title = stringResource(R.string.quick_replies_empty_title),
-            body = stringResource(R.string.quick_replies_empty_body),
-            action = {
-                Button(
-                    onClick = { onEvent(QuickRepliesEvent.StartAdd) },
-                    shapes = ButtonDefaults.shapes(),
-                ) {
-                    Text(stringResource(R.string.quick_replies_add))
-                }
-            },
-        )
-        return
-    }
     SettingsGroup(footer = stringResource(R.string.quick_replies_footer)) {
         item(key = ADD_REPLY) { shapes ->
             SettingsRow(
@@ -124,6 +129,27 @@ private fun QuickRepliesContent(
             }
         }
     }
+}
+
+@Composable
+private fun QuickRepliesEmpty(
+    onEvent: (QuickRepliesEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    EmptyState(
+        scene = Illustrations.s21,
+        title = stringResource(R.string.quick_replies_empty_title),
+        body = stringResource(R.string.quick_replies_empty_body),
+        modifier = modifier,
+        action = {
+            Button(
+                onClick = { onEvent(QuickRepliesEvent.StartAdd) },
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(stringResource(R.string.quick_replies_add))
+            }
+        },
+    )
 }
 
 @Composable

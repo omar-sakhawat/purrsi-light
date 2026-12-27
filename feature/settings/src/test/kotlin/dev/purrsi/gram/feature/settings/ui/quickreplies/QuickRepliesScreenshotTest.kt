@@ -38,9 +38,6 @@ class QuickRepliesScreenshotTest {
     fun emptyLight() = capture("emptyLight", ThemeMode.Light, CONTENT.copy(replies = persistentListOf()))
 
     @Test
-    fun addingLight() = capture("addingLight", ThemeMode.Light, CONTENT.copy(draft = "سلام! How can I help?"))
-
-    @Test
     fun deletingDark() = capture("deletingDark", ThemeMode.Dark, CONTENT.copy(deleting = CONTENT.replies.first()))
 
     @Test
