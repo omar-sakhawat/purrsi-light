@@ -212,10 +212,14 @@ private fun addFolder(
 ): List<LocalFolder> {
     val id = fields[FIELD_ID].toLongOrNull()
     val title = unescape(fields[FIELD_TITLE_OR_CHAT])
-    if (id == null || id <= 0) return folders
-    if (title.isBlank()) return folders
-    if (folders.any { it.id == id }) return folders
-    return folders + LocalFolder(id = id, title = title)
+    val folder =
+        when {
+            id == null || id <= 0 -> null
+            title.isBlank() -> null
+            folders.any { it.id == id } -> null
+            else -> LocalFolder(id = id, title = title)
+        }
+    return folder?.let(folders::plus) ?: folders
 }
 
 private fun addChat(
