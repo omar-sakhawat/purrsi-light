@@ -143,9 +143,10 @@ import dev.purrsi.gram.core.ui.R as UiR
  * ends up open; the composer's text lives in the view model too. [onBack] leaves it; null shows no back button. The
  * view model's [ChatEffect]s show snackbars, open a downloaded document in another app or a location in a maps app, or
  * open a photo, video or GIF in the media viewer through [onOpenMedia], which the app navigates with (features do not
- * know each other). The attach menu's options open the system's pickers and the camera app ([AttachLaunchers]); a
- * snackbar says when no app opens; the "Location" sheet has its own view model ([ShareLocationViewModel], keyed by
- * the chat like this one), which finds the location the conversation then sends; so does the emoji and sticker panel
+ * know each other). The attach menu's options open the system's pickers and the camera app ([AttachLaunchers]); its
+ * device-local quick-reply picker only inserts exact text into the draft and never sends it. A snackbar says when no
+ * app opens; the "Location" sheet has its own view model ([ShareLocationViewModel], keyed by the chat like this one),
+ * which finds the location the conversation then sends; so does the emoji and sticker panel
  * ([EmojiPanelViewModel]), whose stickers the conversation sends. The forward sheet
  * ([ForwardBottomSheet]) shows over the screen while the view model has one; the snackbar after forwarding to one other
  * chat opens it through [onOpenChat]. So does the send-as picker ([SendAsBottomSheet]), a secret chat's timer and
