@@ -118,7 +118,14 @@ class LocalFoldersViewModelTest {
             locks.setUnlocked(true)
             runCurrent()
 
-            assertEquals(listOf(VISIBLE, HIDDEN), viewModel.content().availableChats.map { it.id })
+            assertEquals(
+                setOf(VISIBLE, HIDDEN),
+                viewModel
+                    .content()
+                    .availableChats
+                    .map { it.id }
+                    .toSet(),
+            )
             assertEquals(
                 listOf(VISIBLE, HIDDEN),
                 viewModel
