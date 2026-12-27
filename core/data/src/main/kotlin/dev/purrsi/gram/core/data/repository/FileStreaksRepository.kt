@@ -273,8 +273,7 @@ private fun writeStreaks(
     }
 }
 
-private fun streakParent(file: File): File =
-    file.parentFile ?: throw IOException("Streak file has no parent directory")
+private fun streakParent(file: File): File = file.parentFile ?: throw IOException("Streak file has no parent directory")
 
 private fun ensureStreakDirectory(directory: File) {
     if (!directory.isDirectory && !directory.mkdirs()) {
