@@ -212,11 +212,10 @@ private fun addFolder(
 ): List<LocalFolder> {
     val id = fields[FIELD_ID].toLongOrNull()
     val title = unescape(fields[FIELD_TITLE_OR_CHAT])
-    return if (id == null || id <= 0 || title.isBlank() || folders.any { it.id == id }) {
-        folders
-    } else {
-        folders + LocalFolder(id = id, title = title)
-    }
+    if (id == null || id <= 0) return folders
+    if (title.isBlank()) return folders
+    if (folders.any { it.id == id }) return folders
+    return folders + LocalFolder(id = id, title = title)
 }
 
 private fun addChat(
