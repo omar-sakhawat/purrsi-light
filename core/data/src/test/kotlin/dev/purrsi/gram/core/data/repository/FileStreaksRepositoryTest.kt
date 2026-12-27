@@ -6,6 +6,7 @@ import dev.purrsi.gram.core.common.time.WallClock
 import dev.purrsi.gram.core.domain.model.ChatStreak
 import dev.purrsi.gram.core.testing.FakeTdlibClient
 import dev.purrsi.gram.core.testing.TdApiFixtures
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -26,6 +27,7 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 
 /** Local chat streaks: updates, persistence, expiry, corruption, failures, demo mode and logout cleanup. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class FileStreaksRepositoryTest {
     @TempDir
     lateinit var directory: File
