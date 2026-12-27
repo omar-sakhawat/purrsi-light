@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="attach_quick_reply">پاسخ سریع</string>
+    <string name="quick_replies_sheet_title">پاسخ‌های سریع</string>
+    <string name="quick_replies_sheet_explanation">یک پاسخ را انتخاب کنید تا به پیش‌نویس‌تان افزوده شود. هیچ چیزی خودکار فرستاده نمی‌شود.</string>
+    <string name="quick_replies_sheet_empty">هنوز پاسخ سریعی ندارید. آن‌ها را در تنظیمات اضافه کنید.</string>
+</resources>

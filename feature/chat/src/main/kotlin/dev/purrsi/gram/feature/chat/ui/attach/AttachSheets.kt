@@ -25,6 +25,7 @@ internal fun AttachSheets(
     onCloseMenu: () -> Unit,
     onEvent: (ChatEvent) -> Unit,
     onSent: (SendOptions) -> Unit = {},
+    onQuickReplies: () -> Unit = {},
 ) {
     val options = (state.composer as? ComposerUiState.Available)?.attachOptions.orEmpty()
     if (menuOpen && options.isNotEmpty()) {
@@ -32,7 +33,7 @@ internal fun AttachSheets(
             options = options.filter { inputs.hasCamera || it != AttachOption.Camera }.toImmutableList(),
             onPick = { option ->
                 onCloseMenu()
-                inputs.onPick(option)
+                if (option == AttachOption.QuickReply) onQuickReplies() else inputs.onPick(option)
             },
             onDismiss = onCloseMenu,
         )

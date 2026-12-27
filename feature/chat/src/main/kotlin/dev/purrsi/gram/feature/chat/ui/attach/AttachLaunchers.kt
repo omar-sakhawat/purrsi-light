@@ -82,7 +82,12 @@ internal class AttachLaunchers(
                 launching { contact.launch(Unit) }
             }
 
-            AttachOption.Camera, AttachOption.Location, AttachOption.Poll, AttachOption.Checklist -> {
+            AttachOption.Camera,
+            AttachOption.Location,
+            AttachOption.Poll,
+            AttachOption.Checklist,
+            AttachOption.QuickReply,
+            -> {
                 false
             }
         }

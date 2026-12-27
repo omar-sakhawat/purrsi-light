@@ -200,6 +200,7 @@ internal fun ChatScreen(
     composerText: ComposerText = remember { ComposerText() },
     composerFocus: ComposerFocusState = rememberComposerFocusState(),
     attach: AttachInputs = remember { AttachInputs() },
+    onQuickReplies: () -> Unit = {},
     recording: VoiceRecordingUiState? = null,
     reportComment: TextFieldState = remember { TextFieldState() },
     emojiPanel: EmojiPanelUiState = EmojiPanelUiState(),
@@ -280,7 +281,15 @@ internal fun ChatScreen(
     }
     ChatSheets(state, onEvent, reportComment, actionsInSheet = lifted == null)
     recordMode.rationale?.let { VideoNotePermissionSheet(it, onEvent) }
-    AttachSheets(state, attach, attachMenuOpen, onCloseMenu = { attachMenuOpen = false }, onEvent, scrollToSent)
+    AttachSheets(
+        state = state,
+        inputs = attach,
+        menuOpen = attachMenuOpen,
+        onCloseMenu = { attachMenuOpen = false },
+        onEvent = onEvent,
+        onSent = scrollToSent,
+        onQuickReplies = onQuickReplies,
+    )
 }
 
 /**

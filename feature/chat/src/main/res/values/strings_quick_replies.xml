@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="attach_quick_reply">Quick reply</string>
+    <string name="quick_replies_sheet_title">Quick replies</string>
+    <string name="quick_replies_sheet_explanation">Choose a reply to insert it into your draft. Nothing is sent automatically.</string>
+    <string name="quick_replies_sheet_empty">No quick replies yet. Add them in Settings.</string>
+</resources>
