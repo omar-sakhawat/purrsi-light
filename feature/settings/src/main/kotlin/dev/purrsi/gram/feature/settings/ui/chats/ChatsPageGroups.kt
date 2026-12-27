@@ -196,6 +196,14 @@ internal fun ChatListBehaviorGroup(
             PageRow(R.string.shown_first_title, R.string.shown_first_summary, shapes, pages.onOpenShownFirst)
         }
         item { shapes ->
+            PageRow(
+                R.string.local_folders_title,
+                R.string.local_folders_summary,
+                shapes,
+                pages.onOpenLocalFolders,
+            )
+        }
+        item { shapes ->
             SwitchItem(
                 title = stringResource(R.string.settings_drafts_button),
                 summary = stringResource(R.string.settings_drafts_button_summary),

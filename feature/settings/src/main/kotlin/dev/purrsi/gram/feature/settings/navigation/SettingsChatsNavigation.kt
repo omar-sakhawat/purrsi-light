@@ -5,6 +5,7 @@ import dev.purrsi.gram.core.navigation.AppearanceRoute
 import dev.purrsi.gram.core.navigation.ChatsShownFirstRoute
 import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
+import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
 import dev.purrsi.gram.core.navigation.QuickReactionRoute
 import dev.purrsi.gram.core.navigation.RaiseToListenRoute
@@ -20,6 +21,7 @@ import dev.purrsi.gram.feature.settings.ui.AppearanceRoute as AppearanceScreenRo
 import dev.purrsi.gram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
 import dev.purrsi.gram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.cleanup.CleanupRoute as CleanupScreenRoute
+import dev.purrsi.gram.feature.settings.ui.localfolders.LocalFoldersRoute as LocalFoldersScreenRoute
 import dev.purrsi.gram.feature.settings.ui.mutedwords.MutedWordsRoute as MutedWordsScreenRoute
 import dev.purrsi.gram.feature.settings.ui.raisetolisten.RaiseToListenRoute as RaiseToListenScreenRoute
 import dev.purrsi.gram.feature.settings.ui.reactions.QuickReactionRoute as QuickReactionScreenRoute
@@ -69,6 +71,7 @@ private fun NavGraphBuilder.chatPages(
                     onOpenTranscription = { onOpen(TranscriptionSettingsRoute) },
                     onOpenSwipeActions = { onOpen(SwipeActionsRoute) },
                     onOpenShownFirst = { onOpen(ChatsShownFirstRoute) },
+                    onOpenLocalFolders = { onOpen(LocalFoldersRoute) },
                     onOpenRaiseToListen = { onOpen(RaiseToListenRoute) },
                     onOpenMutedWords = { onOpen(MutedWordsRoute) },
                     onOpenCleanup = { onOpen(CleanupRoute) },
@@ -82,6 +85,7 @@ private fun NavGraphBuilder.chatPages(
     settingsPage<ChatsShownFirstRoute> { ChatsShownFirstScreenRoute(onBack = onBack) }
     settingsPage<TranscriptionSettingsRoute> { TranscriptionSettingsScreenRoute(onBack = onBack) }
     settingsPage<SnippetsRoute> { SnippetsScreenRoute(onBack = onBack) }
+    settingsPage<LocalFoldersRoute> { LocalFoldersScreenRoute(onBack = onBack) }
     settingsPage<MutedWordsRoute> { MutedWordsScreenRoute(onBack = onBack) }
     settingsPage<CleanupRoute> { CleanupScreenRoute(onBack = onBack) }
 }
