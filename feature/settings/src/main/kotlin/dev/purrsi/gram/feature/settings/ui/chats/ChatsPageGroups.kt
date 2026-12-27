@@ -42,12 +42,7 @@ internal fun MessagesGroup(
             PageRow(R.string.settings_snippets, R.string.settings_snippets_summary, shapes, pages.onOpenSnippets)
         }
         item { shapes ->
-            PageRow(
-                R.string.quick_replies_title,
-                R.string.quick_replies_summary,
-                shapes,
-                pages.onOpenQuickReplies,
-            )
+            PageRow(R.string.quick_replies_title, R.string.quick_replies_summary, shapes, pages.onOpenQuickReplies)
         }
         item { shapes -> HardwareEnterItem(sendKeys, shapes, onEvent) }
         item { shapes ->
