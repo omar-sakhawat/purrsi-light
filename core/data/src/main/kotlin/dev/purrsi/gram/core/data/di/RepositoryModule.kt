@@ -21,6 +21,7 @@ import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
+import dev.purrsi.gram.core.data.repository.FileQuickReplyRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
 import dev.purrsi.gram.core.data.repository.FileTranscriptRepository
@@ -227,6 +228,7 @@ import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.domain.repository.PushRepository
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
+import dev.purrsi.gram.core.domain.repository.QuickReplyRepository
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
 import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.domain.repository.SavedGifRepository
@@ -237,8 +239,6 @@ import dev.purrsi.gram.core.domain.repository.SearchRepository
 import dev.purrsi.gram.core.domain.repository.SecretChatRepository
 import dev.purrsi.gram.core.domain.repository.SendAsRepository
 import dev.purrsi.gram.core.domain.repository.SessionRepository
-import dev.purrsi.gram.core.domain.repository.ShareRepository
-import dev.purrsi.gram.core.domain.repository.SharedMediaRepository
 import dev.purrsi.gram.core.domain.repository.SharedStorageRepository
 import dev.purrsi.gram.core.domain.repository.SnippetRepository
 import dev.purrsi.gram.core.domain.repository.SponsoredMessageRepository
@@ -263,6 +263,7 @@ import dev.purrsi.gram.core.domain.repository.VideoNoteRepository
 import dev.purrsi.gram.core.domain.repository.VoiceNoteRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
 import dev.purrsi.gram.core.domain.repository.WelcomeMessageRepository
+import dev.purrsi.gram.core.repository.SharedMediaRepository
 
 /**
  * Binds each account's repositories to their interfaces, in [AccountComponent] (`docs/adr/0031-multiple-accounts.md`).
@@ -594,6 +595,9 @@ interface RepositoryModule {
 
     @Binds
     fun transcriptRepository(repository: FileTranscriptRepository): TranscriptRepository
+
+    @Binds
+    fun quickReplyRepository(repository: FileQuickReplyRepository): QuickReplyRepository
 
     @Binds
     fun reminderRepository(repository: FileReminderRepository): ReminderRepository

@@ -93,6 +93,7 @@ import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.domain.repository.PushRepository
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
+import dev.purrsi.gram.core.domain.repository.QuickReplyRepository
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
 import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.domain.repository.SavedGifRepository
@@ -506,6 +507,9 @@ object ActiveAccountModule {
 
     @Provides
     fun bookmarkRepository(accounts: Accounts): BookmarkRepository = accounts.active.bookmarkRepository()
+
+    @Provides
+    fun quickReplyRepository(accounts: Accounts): QuickReplyRepository = accounts.active.quickReplyRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()

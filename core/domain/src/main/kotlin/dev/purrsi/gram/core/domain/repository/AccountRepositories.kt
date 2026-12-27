@@ -234,6 +234,9 @@ interface AccountRepositories {
 
     fun bookmarkRepository(): BookmarkRepository
 
+    /** This account's quick replies that exist only on this device. */
+    fun quickReplyRepository(): QuickReplyRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository
