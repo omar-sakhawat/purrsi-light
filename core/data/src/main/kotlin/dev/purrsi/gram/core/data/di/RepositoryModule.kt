@@ -263,7 +263,6 @@ import dev.purrsi.gram.core.domain.repository.VideoNoteRepository
 import dev.purrsi.gram.core.domain.repository.VoiceNoteRepository
 import dev.purrsi.gram.core.domain.repository.WallpaperRepository
 import dev.purrsi.gram.core.domain.repository.WelcomeMessageRepository
-import dev.purrsi.gram.core.repository.SharedMediaRepository
 
 /**
  * Binds each account's repositories to their interfaces, in [AccountComponent] (`docs/adr/0031-multiple-accounts.md`).
