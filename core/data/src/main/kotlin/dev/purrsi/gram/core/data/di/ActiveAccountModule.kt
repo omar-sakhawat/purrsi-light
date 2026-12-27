@@ -115,6 +115,7 @@ import dev.purrsi.gram.core.domain.repository.StorageRepository
 import dev.purrsi.gram.core.domain.repository.StoryAlbumRepository
 import dev.purrsi.gram.core.domain.repository.StoryPostRepository
 import dev.purrsi.gram.core.domain.repository.StoryRepository
+import dev.purrsi.gram.core.domain.repository.StreaksRepository
 import dev.purrsi.gram.core.domain.repository.SuggestedPostRepository
 import dev.purrsi.gram.core.domain.repository.TranscriptRepository
 import dev.purrsi.gram.core.domain.repository.TransferRepository
@@ -506,6 +507,10 @@ object ActiveAccountModule {
 
     @Provides
     fun bookmarkRepository(accounts: Accounts): BookmarkRepository = accounts.active.bookmarkRepository()
+
+    /** The active account's chat streaks counted only on this device. */
+    @Provides
+    fun streaksRepository(accounts: Accounts): StreaksRepository = accounts.active.streaksRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()
