@@ -239,6 +239,8 @@ import dev.purrsi.gram.core.domain.repository.SearchRepository
 import dev.purrsi.gram.core.domain.repository.SecretChatRepository
 import dev.purrsi.gram.core.domain.repository.SendAsRepository
 import dev.purrsi.gram.core.domain.repository.SessionRepository
+import dev.purrsi.gram.core.domain.repository.ShareRepository
+import dev.purrsi.gram.core.domain.repository.SharedMediaRepository
 import dev.purrsi.gram.core.domain.repository.SharedStorageRepository
 import dev.purrsi.gram.core.domain.repository.SnippetRepository
 import dev.purrsi.gram.core.domain.repository.SponsoredMessageRepository
