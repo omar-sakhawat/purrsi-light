@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.QuickReply
 import dev.purrsi.gram.core.ui.component.PurrsiBottomSheet
@@ -91,7 +90,7 @@ internal fun QuickReplySheetContent(
                 )
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().heightIn(max = MAX_LIST_HEIGHT),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = MaterialTheme.sizes.contentMaxWidth),
                     contentPadding = PaddingValues(bottom = MaterialTheme.spacing.large),
                     verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
                 ) {
@@ -120,5 +119,3 @@ private fun QuickReplyRow(
         )
     }
 }
-
-private val MAX_LIST_HEIGHT = 480.dp
