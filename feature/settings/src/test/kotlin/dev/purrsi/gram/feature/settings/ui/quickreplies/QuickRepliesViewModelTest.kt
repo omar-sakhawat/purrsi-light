@@ -73,7 +73,12 @@ class QuickRepliesViewModelTest {
                 QuickRepliesEvent.SaveDraft,
             )
 
-            assertEquals(text, repository.saved.value.last().text)
+            assertEquals(
+                text,
+                repository.saved.value
+                    .last()
+                    .text,
+            )
             assertNull(viewModel.content().draft)
         }
 

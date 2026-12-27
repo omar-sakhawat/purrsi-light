@@ -18,7 +18,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Quick replies in required theme, contrast, direction, width and font-scale variants, plus dialogs and empty state. */
+/**
+ * Quick replies in required theme, contrast, direction, width and font-scale variants, plus dialogs and empty state.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = COMPACT)
 class QuickRepliesScreenshotTest {
