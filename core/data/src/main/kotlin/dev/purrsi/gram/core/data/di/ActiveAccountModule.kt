@@ -68,6 +68,7 @@ import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
 import dev.purrsi.gram.core.domain.repository.LocalChatNamesRepository
+import dev.purrsi.gram.core.domain.repository.LocalFolderRepository
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
 import dev.purrsi.gram.core.domain.repository.MentionRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
@@ -506,6 +507,9 @@ object ActiveAccountModule {
 
     @Provides
     fun bookmarkRepository(accounts: Accounts): BookmarkRepository = accounts.active.bookmarkRepository()
+
+    @Provides
+    fun localFolderRepository(accounts: Accounts): LocalFolderRepository = accounts.active.localFolderRepository()
 
     @Provides
     fun snippetRepository(accounts: Accounts): SnippetRepository = accounts.active.snippetRepository()
