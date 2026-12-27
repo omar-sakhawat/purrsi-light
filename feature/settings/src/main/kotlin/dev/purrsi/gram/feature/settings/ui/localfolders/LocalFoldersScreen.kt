@@ -16,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -29,7 +30,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.purrsi.gram.core.domain.model.Chat
@@ -39,6 +39,8 @@ import dev.purrsi.gram.core.ui.illustration.Illustrations
 import dev.purrsi.gram.core.ui.text.errorMessage
 import dev.purrsi.gram.core.ui.text.isDebuggable
 import dev.purrsi.gram.core.ui.text.userContent
+import dev.purrsi.gram.core.ui.theme.sizes
+import dev.purrsi.gram.core.ui.theme.spacing
 import dev.purrsi.gram.feature.settings.R
 import dev.purrsi.gram.feature.settings.ui.SettingsBody
 import dev.purrsi.gram.feature.settings.ui.SettingsGroup
@@ -344,15 +346,15 @@ private fun ChatPicker(
             if (state.availableChats.isEmpty()) {
                 Text(stringResource(R.string.local_folders_no_available_chats))
             } else {
-                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = MaterialTheme.sizes.contentMaxWidth)) {
                     items(state.availableChats, key = { it.id }) { chat ->
                         Row(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
                                     .clickable { onEvent(LocalFoldersEvent.ToggleChat(folderId, chat.id)) }
-                                    .padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    .padding(vertical = MaterialTheme.spacing.small),
+                            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(

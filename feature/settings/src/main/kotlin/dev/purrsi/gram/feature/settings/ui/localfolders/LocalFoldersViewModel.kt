@@ -240,8 +240,8 @@ internal class LocalFoldersViewModel
             chatId: Long,
         ) {
             val state = content() ?: return
-            if (state.availableChats.none { it.id == chatId }) return
-            val folder = state.folders.firstOrNull { it.folder.id == folderId }?.folder ?: return
+            val folder = state.folders.firstOrNull { it.folder.id == folderId }?.folder
+            if (folder == null || state.availableChats.none { it.id == chatId }) return
             viewModelScope.launch {
                 val result =
                     if (chatId in folder.chatIds) {
