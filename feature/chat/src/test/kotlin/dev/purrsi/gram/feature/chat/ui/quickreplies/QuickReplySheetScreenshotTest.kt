@@ -9,6 +9,7 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.purrsi.gram.core.domain.model.QuickReply
 import dev.purrsi.gram.feature.chat.ui.COMPACT
 import dev.purrsi.gram.feature.chat.ui.ComponentActivityRegistration
+import dev.purrsi.gram.feature.chat.ui.MEDIUM
 import dev.purrsi.gram.feature.chat.ui.ScreenshotTheme
 import dev.purrsi.gram.feature.chat.ui.ScreenshotVariant
 import dev.purrsi.gram.feature.chat.ui.goldenPath
@@ -40,6 +41,10 @@ class QuickReplySheetScreenshotTest {
 
     @Test
     fun rtl() = capture("rtl", ScreenshotVariant.Rtl)
+
+    @Test
+    @Config(qualifiers = MEDIUM)
+    fun medium() = capture("medium", ScreenshotVariant.Light)
 
     @Test
     @Config(qualifiers = "w411dp-h1400dp-xxhdpi", fontScale = FONT_SCALE_200)

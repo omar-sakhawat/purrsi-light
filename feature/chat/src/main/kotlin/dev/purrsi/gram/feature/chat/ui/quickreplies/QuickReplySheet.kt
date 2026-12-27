@@ -1,6 +1,7 @@
 package dev.purrsi.gram.feature.chat.ui.quickreplies
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,40 +61,42 @@ internal fun QuickReplySheetContent(
     onInsert: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .widthIn(max = MaterialTheme.sizes.contentMaxWidth)
-                .padding(horizontal = MaterialTheme.spacing.large),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.quick_replies_sheet_title),
-            modifier = Modifier.fillMaxWidth().semantics { heading() },
-            style = MaterialTheme.typography.titleLargeEmphasized,
-        )
-        Text(
-            text = stringResource(R.string.quick_replies_sheet_explanation),
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (replies.isEmpty()) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            modifier =
+                Modifier
+                    .widthIn(max = MaterialTheme.sizes.contentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = MaterialTheme.spacing.large),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(
-                text = stringResource(R.string.quick_replies_sheet_empty),
-                modifier = Modifier.fillMaxWidth().padding(vertical = MaterialTheme.spacing.extraLarge),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyLarge,
+                text = stringResource(R.string.quick_replies_sheet_title),
+                modifier = Modifier.fillMaxWidth().semantics { heading() },
+                style = MaterialTheme.typography.titleLargeEmphasized,
             )
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().heightIn(max = MAX_LIST_HEIGHT),
-                contentPadding = PaddingValues(bottom = MaterialTheme.spacing.large),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-            ) {
-                items(replies, key = { it.id }) { reply -> QuickReplyRow(reply, onInsert) }
+            Text(
+                text = stringResource(R.string.quick_replies_sheet_explanation),
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (replies.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.quick_replies_sheet_empty),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = MaterialTheme.spacing.extraLarge),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = MAX_LIST_HEIGHT),
+                    contentPadding = PaddingValues(bottom = MaterialTheme.spacing.large),
+                    verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+                ) {
+                    items(replies, key = { it.id }) { reply -> QuickReplyRow(reply, onInsert) }
+                }
             }
         }
     }

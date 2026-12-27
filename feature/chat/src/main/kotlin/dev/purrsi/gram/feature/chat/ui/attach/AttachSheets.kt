@@ -15,7 +15,8 @@ import kotlinx.collections.immutable.toImmutableList
  * The attach menu's sheets over the conversation: the menu ([AttachMenuSheet]) while [menuOpen] and the chat takes
  * attachments, closing through [onCloseMenu]; the preview of picked items ([AttachPreviewSheet]) and the poll form
  * ([PollFormSheet]) while [state] has them; the "Location" sheet ([ShareLocationSheet]) while [inputs] has it open and
- * the chat takes attachments. [onSent] gets the options of what they send.
+ * the chat takes attachments. [onQuickReplies] opens the device-local picker; it is not a send action. [onSent] gets
+ * the options of what attachments send.
  */
 @Composable
 internal fun AttachSheets(
