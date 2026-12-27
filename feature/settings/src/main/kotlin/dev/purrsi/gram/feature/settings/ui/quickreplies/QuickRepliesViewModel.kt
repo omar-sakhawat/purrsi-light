@@ -63,7 +63,7 @@ internal sealed interface QuickRepliesEffect {
 internal class QuickRepliesViewModel
     @Inject
     constructor(
-        savedStateHandle: SavedStateHandle,
+        private val savedStateHandle: SavedStateHandle,
         private val repository: QuickReplyRepository,
     ) : ViewModel() {
         private val adding = savedStateHandle.getStateFlow(KEY_ADDING, false)
@@ -88,12 +88,29 @@ internal class QuickRepliesViewModel
                     savedStateHandle[KEY_ADDING] = true
                 }
 
-                is QuickRepliesEvent.EditDraft -> savedStateHandle[KEY_DRAFT] = event.text
-                QuickRepliesEvent.SaveDraft -> save(draft.value)
-                QuickRepliesEvent.CancelDraft -> savedStateHandle[KEY_ADDING] = false
-                is QuickRepliesEvent.AskDelete -> savedStateHandle[KEY_DELETING] = event.id
-                QuickRepliesEvent.ConfirmDelete -> deletingId.value?.let(::delete)
-                QuickRepliesEvent.CancelDelete -> savedStateHandle[KEY_DELETING] = null
+                is QuickRepliesEvent.EditDraft -> {
+                    savedStateHandle[KEY_DRAFT] = event.text
+                }
+
+                QuickRepliesEvent.SaveDraft -> {
+                    save(draft.value)
+                }
+
+                QuickRepliesEvent.CancelDraft -> {
+                    savedStateHandle[KEY_ADDING] = false
+                }
+
+                is QuickRepliesEvent.AskDelete -> {
+                    savedStateHandle[KEY_DELETING] = event.id
+                }
+
+                QuickRepliesEvent.ConfirmDelete -> {
+                    deletingId.value?.let(::delete)
+                }
+
+                QuickRepliesEvent.CancelDelete -> {
+                    savedStateHandle[KEY_DELETING] = null
+                }
             }
         }
 

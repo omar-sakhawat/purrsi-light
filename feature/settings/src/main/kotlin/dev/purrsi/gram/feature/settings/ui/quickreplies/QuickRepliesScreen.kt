@@ -179,10 +179,7 @@ private fun AddReplyDialog(
 }
 
 @Composable
-private fun DeleteReplyDialog(
-    reply: QuickReply,
-    onEvent: (QuickRepliesEvent) -> Unit,
-) {
+private fun DeleteReplyDialog(onEvent: (QuickRepliesEvent) -> Unit) {
     ConfirmationDialog(
         icon = UiR.drawable.ic_delete,
         title = stringResource(R.string.quick_replies_delete_title),
