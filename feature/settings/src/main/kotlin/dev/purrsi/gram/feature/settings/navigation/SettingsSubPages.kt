@@ -10,6 +10,7 @@ import dev.purrsi.gram.core.navigation.CleanupRoute
 import dev.purrsi.gram.core.navigation.ColorThemeRoute
 import dev.purrsi.gram.core.navigation.ConnectedWebsitesRoute
 import dev.purrsi.gram.core.navigation.DeleteAccountRoute
+import dev.purrsi.gram.core.navigation.LocalFoldersRoute
 import dev.purrsi.gram.core.navigation.LockedChatsRoute
 import dev.purrsi.gram.core.navigation.LoginEmailRoute
 import dev.purrsi.gram.core.navigation.MutedWordsRoute
@@ -46,6 +47,7 @@ internal val SettingsSubPage.route: Any
             SettingsSubPage.MutedWords -> MutedWordsRoute
             SettingsSubPage.Cleanup -> CleanupRoute
             SettingsSubPage.Snippets -> SnippetsRoute
+            SettingsSubPage.LocalFolders -> LocalFoldersRoute
             SettingsSubPage.Transcription -> TranscriptionSettingsRoute
             SettingsSubPage.RaiseToListen -> RaiseToListenRoute
             SettingsSubPage.TrendingStickers -> StickerSetListRoute(archived = false, emoji = false)

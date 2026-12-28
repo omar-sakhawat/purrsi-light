@@ -390,6 +390,10 @@ data object CleanupRoute
 @Serializable
 data object SnippetsRoute
 
+/** Chat folders that exist only for this account on this device, pushed above [SettingsChatsRoute]. */
+@Serializable
+data object LocalFoldersRoute
+
 /** What swiping a chat row does toward each side, pushed above [SettingsChatsRoute]. */
 @Serializable
 data object SwipeActionsRoute
