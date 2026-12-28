@@ -82,6 +82,7 @@ private fun subPageTitle(subPage: SettingsSubPage): Int =
         SettingsSubPage.MutedWords -> R.string.settings_muted_words
         SettingsSubPage.Cleanup -> R.string.settings_cleanup
         SettingsSubPage.Snippets -> R.string.settings_snippets
+        SettingsSubPage.QuickReplies -> R.string.quick_replies_title
         SettingsSubPage.Transcription -> R.string.settings_transcription
         SettingsSubPage.RaiseToListen -> R.string.settings_raise_to_listen
         SettingsSubPage.TrendingStickers -> R.string.settings_stickers_trending

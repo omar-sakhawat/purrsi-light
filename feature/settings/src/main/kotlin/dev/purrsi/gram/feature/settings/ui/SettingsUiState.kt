@@ -116,6 +116,7 @@ enum class SettingsSubPage(
     MutedWords(SettingsPage.Chats),
     Cleanup(SettingsPage.Chats),
     Snippets(SettingsPage.Chats),
+    QuickReplies(SettingsPage.Chats),
     Transcription(SettingsPage.Chats),
     RaiseToListen(SettingsPage.Chats),
     TrendingStickers(SettingsPage.Stickers),
