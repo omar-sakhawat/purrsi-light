@@ -33,8 +33,10 @@ import dev.purrsi.gram.core.data.repository.DefaultDevicePushRepository
 import dev.purrsi.gram.core.data.repository.DefaultPowerSavingPolicy
 import dev.purrsi.gram.core.data.repository.DocumentDownloadsFolderRepository
 import dev.purrsi.gram.core.data.repository.InMemoryShownChatListRepository
+import dev.purrsi.gram.core.data.repository.PackageAppIconRepository
 import dev.purrsi.gram.core.data.transcription.AndroidVoiceTranscriber
 import dev.purrsi.gram.core.domain.repository.AccountGraphs
+import dev.purrsi.gram.core.domain.repository.AppIconRepository
 import dev.purrsi.gram.core.domain.repository.AppLockRepository
 import dev.purrsi.gram.core.domain.repository.AutoDownloadPolicy
 import dev.purrsi.gram.core.domain.repository.AutomaticBackupRepository
@@ -152,4 +154,8 @@ interface DeviceModule {
     /** The Chats tab's shown list is the app's, whichever account shows. */
     @Binds
     fun shownChatListRepository(repository: InMemoryShownChatListRepository): ShownChatListRepository
+
+    /** The launcher icon is one device-wide choice, independent of the active Telegram account. */
+    @Binds
+    fun appIconRepository(repository: PackageAppIconRepository): AppIconRepository
 }
