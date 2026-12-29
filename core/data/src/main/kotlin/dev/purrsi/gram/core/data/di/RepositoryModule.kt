@@ -20,6 +20,7 @@ import dev.purrsi.gram.core.data.repository.FileBirthdayReminderRepository
 import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
+import dev.purrsi.gram.core.data.repository.FileLocalFolderRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
 import dev.purrsi.gram.core.data.repository.FileQuickReplyRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
@@ -203,6 +204,7 @@ import dev.purrsi.gram.core.domain.repository.InviteLinkRepository
 import dev.purrsi.gram.core.domain.repository.JoinRequestRepository
 import dev.purrsi.gram.core.domain.repository.KeywordHitRepository
 import dev.purrsi.gram.core.domain.repository.LinkRepository
+import dev.purrsi.gram.core.domain.repository.LocalFolderRepository
 import dev.purrsi.gram.core.domain.repository.LoginEmailRepository
 import dev.purrsi.gram.core.domain.repository.MentionRepository
 import dev.purrsi.gram.core.domain.repository.MessageActionRepository
@@ -622,6 +624,9 @@ interface RepositoryModule {
 
     @Binds
     fun streaksRepository(repository: FileStreaksRepository): StreaksRepository
+
+    @Binds
+    fun localFolderRepository(repository: FileLocalFolderRepository): LocalFolderRepository
 
     @Binds
     fun snippetRepository(repository: FileSnippetRepository): SnippetRepository

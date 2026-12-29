@@ -240,6 +240,9 @@ interface AccountRepositories {
     /** This account's quick replies that exist only on this device. */
     fun quickReplyRepository(): QuickReplyRepository
 
+    /** This account's folders that exist only on this device. */
+    fun localFolderRepository(): LocalFolderRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository
