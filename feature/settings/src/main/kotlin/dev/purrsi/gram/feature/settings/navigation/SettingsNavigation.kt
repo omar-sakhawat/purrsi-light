@@ -56,6 +56,7 @@ import dev.purrsi.gram.core.navigation.SnippetsRoute
 import dev.purrsi.gram.core.navigation.StickerSetListRoute
 import dev.purrsi.gram.core.navigation.StickerSetRoute
 import dev.purrsi.gram.core.navigation.StickersRoute
+import dev.purrsi.gram.core.navigation.StreaksRoute
 import dev.purrsi.gram.core.navigation.SwipeActionsRoute
 import dev.purrsi.gram.core.navigation.TranscriptionSettingsRoute
 import dev.purrsi.gram.core.navigation.TwoStepVerificationFlowRoute
@@ -92,6 +93,7 @@ import dev.purrsi.gram.feature.settings.ui.reminders.RemindersRoute as Reminders
 import dev.purrsi.gram.feature.settings.ui.stickers.StickerSetListRoute as StickerSetListScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.StickersRoute as StickersScreenRoute
 import dev.purrsi.gram.feature.settings.ui.stickers.create.NewStickerSetRoute as NewStickerSetScreenRoute
+import dev.purrsi.gram.feature.settings.ui.streaks.StreaksRoute as StreaksScreenRoute
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationFlowRoute as TwoStepVerificationFlowScreenRoute
 import dev.purrsi.gram.feature.settings.ui.twostep.TwoStepVerificationRoute as TwoStepVerificationScreenRoute
 
@@ -240,7 +242,7 @@ fun NavGraphBuilder.settingsPages(
     focusPages(onOpen, onBack)
     settingsPage<KeywordAlertsRoute> { KeywordAlertsScreenRoute(onBack = onBack) }
     settingsPage<LanguageRoute> { LanguageScreenRoute(onBack = onBack) }
-    settingsPage<RemindersRoute> { RemindersScreenRoute(onBack = onBack) }
+    localPages(onBack)
     settingsPage<BackupRoute> { BackupScreenRoute(onBack, restore = it.toRoute<BackupRoute>().restore) }
     settingsPage<AboutRoute> { AboutScreenRoute(onOpenLicenses = { onOpen(OpenSourceLicensesRoute) }, onBack = onBack) }
     settingsPage<OpenSourceLicensesRoute> {
@@ -256,6 +258,12 @@ fun NavGraphBuilder.settingsPages(
     }
     settingsPage<SetPasscodeRoute> { SetPasscodeScreenRoute(onSaved = onBack, onBack = onBack) }
     twoStepVerificationPages(onOpen, onBack, onTwoStepVerificationDone)
+}
+
+/** Device-local lists reached directly from Settings home. */
+private fun NavGraphBuilder.localPages(onBack: () -> Unit) {
+    settingsPage<RemindersRoute> { RemindersScreenRoute(onBack = onBack) }
+    settingsPage<StreaksRoute> { StreaksScreenRoute(onBack = onBack) }
 }
 
 /**
@@ -365,6 +373,7 @@ internal val SettingsPage.route: Any
             SettingsPage.Focus -> FocusRoute
             SettingsPage.KeywordAlerts -> KeywordAlertsRoute
             SettingsPage.Reminders -> RemindersRoute
+            SettingsPage.Streaks -> StreaksRoute
             SettingsPage.Backup -> BackupRoute()
         }
 
