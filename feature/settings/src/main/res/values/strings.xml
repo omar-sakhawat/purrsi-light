@@ -2069,4 +2069,27 @@
     <string name="quick_replies_delete_question">It will be removed from this account on this device.</string>
     <string name="quick_replies_delete_yes">Delete</string>
     <string name="quick_replies_footer">These replies stay with this account on this device. They are separate from Telegram Business quick replies.</string>
+    <string name="local_folders_title">Local folders</string>
+    <string name="local_folders_summary">Your own chat groups on this device</string>
+    <string name="local_folders_loading">Loading local folders</string>
+    <string name="local_folders_empty_title">No local folders</string>
+    <string name="local_folders_empty_body">Group visible chats without changing or syncing Telegram’s chat folders.</string>
+    <string name="local_folders_new">New local folder</string>
+    <string name="local_folders_footer">These folders stay with this account on this device. Secret and hidden locked chats are never shown.</string>
+    <plurals name="local_folders_visible_chat_count"><item quantity="one">%d visible chat</item><item quantity="other">%d visible chats</item></plurals>
+    <string name="local_folders_add_chats">Add or remove chats</string>
+    <string name="local_folders_rename">Rename folder</string>
+    <string name="local_folders_delete">Delete folder</string>
+    <string name="local_folders_delete_title">Delete this local folder?</string>
+    <string name="local_folders_delete_question">Its chats and messages will not be deleted.</string>
+    <string name="local_folders_delete_yes">Delete</string>
+    <string name="local_folders_chats">Visible chats</string>
+    <string name="local_folders_no_chats_title">No visible chats</string>
+    <string name="local_folders_no_chats_body">Add a chat, or unlock a hidden chat before managing it here.</string>
+    <string name="local_folders_remove_chat">Remove chat from folder</string>
+    <string name="local_folders_name_hint">Folder name</string>
+    <string name="local_folders_save">Save</string>
+    <string name="local_folders_cancel">Cancel</string>
+    <string name="local_folders_no_available_chats">There are no visible chats to add.</string>
+    <string name="local_folders_done">Done</string>
 </resources>

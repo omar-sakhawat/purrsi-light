@@ -120,6 +120,7 @@ enum class SettingsSubPage(
     Cleanup(SettingsPage.Chats),
     Snippets(SettingsPage.Chats),
     QuickReplies(SettingsPage.Chats),
+    LocalFolders(SettingsPage.Chats),
     Transcription(SettingsPage.Chats),
     RaiseToListen(SettingsPage.Chats),
     TrendingStickers(SettingsPage.Stickers),

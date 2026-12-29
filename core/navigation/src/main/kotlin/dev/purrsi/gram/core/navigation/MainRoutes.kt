@@ -397,6 +397,9 @@ data object SnippetsRoute
 /** Device-local texts inserted into a composer only when the user picks one, pushed above [SettingsChatsRoute]. */
 @Serializable
 data object QuickRepliesRoute
+/** Chat folders that exist only for this account on this device, pushed above [SettingsChatsRoute]. */
+@Serializable
+data object LocalFoldersRoute
 
 /** What swiping a chat row does toward each side, pushed above [SettingsChatsRoute]. */
 @Serializable

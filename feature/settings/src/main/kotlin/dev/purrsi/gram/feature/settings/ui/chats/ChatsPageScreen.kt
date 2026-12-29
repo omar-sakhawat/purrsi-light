@@ -97,6 +97,7 @@ internal class ChatsPagePages(
     val onOpenTranscription: () -> Unit = {},
     val onOpenSwipeActions: () -> Unit = {},
     val onOpenShownFirst: () -> Unit = {},
+    val onOpenLocalFolders: () -> Unit = {},
     val onOpenRaiseToListen: () -> Unit = {},
     val onOpenMutedWords: () -> Unit = {},
     val onOpenCleanup: () -> Unit = {},

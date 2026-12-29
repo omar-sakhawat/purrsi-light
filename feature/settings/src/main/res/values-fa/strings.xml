@@ -1749,4 +1749,27 @@
     <string name="quick_replies_delete_question">از این حساب در این دستگاه پاک می‌شود.</string>
     <string name="quick_replies_delete_yes">حذف</string>
     <string name="quick_replies_footer">این پاسخ‌ها فقط برای این حساب در این دستگاه می‌مانند و از پاسخ‌های سریع تجاری تلگرام جدا هستند.</string>
+    <string name="local_folders_title">پوشه‌های محلی</string>
+    <string name="local_folders_summary">گروه‌بندی دلخواه گفتگوها در این دستگاه</string>
+    <string name="local_folders_loading">در حال بارگیری پوشه‌های محلی</string>
+    <string name="local_folders_empty_title">پوشهٔ محلی ندارید</string>
+    <string name="local_folders_empty_body">گفتگوهای نمایان را بدون تغییر یا همگام‌سازی پوشه‌های تلگرام گروه‌بندی کنید.</string>
+    <string name="local_folders_new">پوشهٔ محلی جدید</string>
+    <string name="local_folders_footer">این پوشه‌ها فقط برای این حساب در این دستگاه می‌مانند. گفتگوهای محرمانه و قفل‌شدهٔ پنهان هرگز نشان داده نمی‌شوند.</string>
+    <plurals name="local_folders_visible_chat_count"><item quantity="one">%d گفتگوی نمایان</item><item quantity="other">%d گفتگوی نمایان</item></plurals>
+    <string name="local_folders_add_chats">افزودن یا برداشتن گفتگوها</string>
+    <string name="local_folders_rename">تغییر نام پوشه</string>
+    <string name="local_folders_delete">حذف پوشه</string>
+    <string name="local_folders_delete_title">این پوشهٔ محلی حذف شود؟</string>
+    <string name="local_folders_delete_question">گفتگوها و پیام‌های آن حذف نمی‌شوند.</string>
+    <string name="local_folders_delete_yes">حذف</string>
+    <string name="local_folders_chats">گفتگوهای نمایان</string>
+    <string name="local_folders_no_chats_title">گفتگوی نمایانی نیست</string>
+    <string name="local_folders_no_chats_body">یک گفتگو بیفزایید، یا پیش از مدیریتش در اینجا قفل گفتگوی پنهان را باز کنید.</string>
+    <string name="local_folders_remove_chat">برداشتن گفتگو از پوشه</string>
+    <string name="local_folders_name_hint">نام پوشه</string>
+    <string name="local_folders_save">ذخیره</string>
+    <string name="local_folders_cancel">لغو</string>
+    <string name="local_folders_no_available_chats">گفتگوی نمایانی برای افزودن نیست.</string>
+    <string name="local_folders_done">تمام</string>
 </resources>
