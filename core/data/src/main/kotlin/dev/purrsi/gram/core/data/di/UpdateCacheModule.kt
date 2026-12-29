@@ -11,6 +11,7 @@ import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
+import dev.purrsi.gram.core.data.repository.FileQuickReplyRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
 import dev.purrsi.gram.core.data.repository.FileStreaksRepository
@@ -155,6 +156,11 @@ interface UpdateCacheModule {
     @Binds
     @IntoSet
     fun streaksCache(repository: FileStreaksRepository): TdlibUpdateCache
+
+    /** Deletes the account's app-local quick replies when the TDLib session ends. */
+    @Binds
+    @IntoSet
+    fun quickReplyCache(repository: FileQuickReplyRepository): TdlibUpdateCache
 
     /** Not a cache of TDLib's state: it deletes the account's snippets when it logs out. */
     @Binds

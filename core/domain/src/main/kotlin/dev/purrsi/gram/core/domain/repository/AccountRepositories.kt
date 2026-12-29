@@ -237,6 +237,9 @@ interface AccountRepositories {
     /** The chat streaks counted locally for this account. */
     fun streaksRepository(): StreaksRepository
 
+    /** This account's quick replies that exist only on this device. */
+    fun quickReplyRepository(): QuickReplyRepository
+
     fun snippetRepository(): SnippetRepository
 
     fun keywordHitRepository(): KeywordHitRepository

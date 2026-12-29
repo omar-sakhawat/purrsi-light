@@ -21,6 +21,7 @@ import dev.purrsi.gram.core.data.repository.FileBookmarkRepository
 import dev.purrsi.gram.core.data.repository.FileChatNoteRepository
 import dev.purrsi.gram.core.data.repository.FileChatOpeningsRepository
 import dev.purrsi.gram.core.data.repository.FileMiniAppConsentRepository
+import dev.purrsi.gram.core.data.repository.FileQuickReplyRepository
 import dev.purrsi.gram.core.data.repository.FileReminderRepository
 import dev.purrsi.gram.core.data.repository.FileSnippetRepository
 import dev.purrsi.gram.core.data.repository.FileStreaksRepository
@@ -228,6 +229,7 @@ import dev.purrsi.gram.core.domain.repository.ProfileRepository
 import dev.purrsi.gram.core.domain.repository.ProxyRepository
 import dev.purrsi.gram.core.domain.repository.PushRepository
 import dev.purrsi.gram.core.domain.repository.QuickReactionRepository
+import dev.purrsi.gram.core.domain.repository.QuickReplyRepository
 import dev.purrsi.gram.core.domain.repository.ReactionNotificationRepository
 import dev.purrsi.gram.core.domain.repository.ReminderRepository
 import dev.purrsi.gram.core.domain.repository.SavedGifRepository
@@ -596,6 +598,9 @@ interface RepositoryModule {
 
     @Binds
     fun transcriptRepository(repository: FileTranscriptRepository): TranscriptRepository
+
+    @Binds
+    fun quickReplyRepository(repository: FileQuickReplyRepository): QuickReplyRepository
 
     @Binds
     fun reminderRepository(repository: FileReminderRepository): ReminderRepository
