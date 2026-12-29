@@ -43,8 +43,10 @@ internal fun AppearanceRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AppearanceViewModel = hiltViewModel(),
+    appIconViewModel: AppIconViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val appIcon by appIconViewModel.current.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val resources = LocalResources.current
     val showErrorDetails = isDebuggable()
@@ -70,6 +72,11 @@ internal fun AppearanceRoute(
             }
         }
     }
+    LaunchedEffect(appIconViewModel) {
+        appIconViewModel.errors.collect { error ->
+            launch { snackbarHostState.showSnackbar(errorMessage(resources, error, showErrorDetails)) }
+        }
+    }
     AppearanceScreen(
         state = state,
         onEvent = viewModel::onEvent,
@@ -79,6 +86,7 @@ internal fun AppearanceRoute(
         snackbarHostState = snackbarHostState,
         systemContrast = systemContrastOrNull(),
         wallpaperSchemes = rememberWallpaperSchemes(),
+        appIcon = AppIconSelection(appIcon, appIconViewModel::choose),
     )
 }
 
@@ -100,6 +108,7 @@ internal fun AppearanceScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     systemContrast: Contrast? = null,
     wallpaperSchemes: WallpaperSchemes? = null,
+    appIcon: AppIconSelection = AppIconSelection(),
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_appearance),
@@ -118,7 +127,13 @@ internal fun AppearanceScreen(
             }
 
             is AppearanceUiState.Content -> {
-                AppearanceContent(state, onEvent, pages, wallpaperSchemes, systemContrast)
+                AppearanceContent(
+                    state = state,
+                    onEvent = onEvent,
+                    pages = pages,
+                    environment =
+                        AppearanceContentEnvironment(wallpaperSchemes, systemContrast, appIcon),
+                )
             }
         }
     }

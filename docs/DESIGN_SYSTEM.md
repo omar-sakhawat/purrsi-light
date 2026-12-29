@@ -985,6 +985,7 @@ content types, semantics and haptics stay those of §1–§12 unless a line belo
 | UI element | Purrsi's look |
 |---|---|
 | Settings home | No "Experimental UI" row or labs card (owner, 2026-11-08). The setting an earlier version kept (`appearance.experimental_ui`) is no longer read |
+| App icon | Chat Settings ends with an "App icon" group: Purrsi, Gold, Green, Purple and Night as radio rows, the current launcher alias selected, each with a compact two-color circular swatch at the end. A tap changes the device's launcher icon without closing the app; a platform refusal is a snackbar. The setting is device-wide, not an account or backup setting |
 
 ### 13.2 Shared parts (`core:ui`)
 
