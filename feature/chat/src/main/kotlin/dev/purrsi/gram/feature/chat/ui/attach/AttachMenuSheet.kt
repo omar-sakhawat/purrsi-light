@@ -173,6 +173,7 @@ internal val AttachOption.label: Int
             AttachOption.Contact -> R.string.attach_contact
             AttachOption.Poll -> R.string.attach_poll
             AttachOption.Checklist -> R.string.attach_checklist
+            AttachOption.QuickReply -> R.string.attach_quick_reply
         }
 
 private val AttachOption.icon: Int
@@ -185,6 +186,7 @@ private val AttachOption.icon: Int
             AttachOption.Contact -> UiR.drawable.ic_person_filled
             AttachOption.Poll -> UiR.drawable.ic_poll_filled
             AttachOption.Checklist -> UiR.drawable.ic_checklist
+            AttachOption.QuickReply -> UiR.drawable.ic_chat_filled
         }
 
 @PurrsiPreviews

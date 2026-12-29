@@ -99,6 +99,8 @@ import dev.purrsi.gram.feature.chat.ui.nowplaying.NowPlayingViewModel
 import dev.purrsi.gram.feature.chat.ui.nowplaying.rememberNowPlayingSlot
 import dev.purrsi.gram.feature.chat.ui.panel.EmojiPanelViewModel
 import dev.purrsi.gram.feature.chat.ui.pinned.LocalPinnedMessagesLauncher
+import dev.purrsi.gram.feature.chat.ui.quickreplies.QuickReplySheetHost
+import dev.purrsi.gram.feature.chat.ui.quickreplies.QuickReplyViewModel
 import dev.purrsi.gram.feature.chat.ui.reminders.LocalReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderChips
 import dev.purrsi.gram.feature.chat.ui.reminders.ReminderSheetHost
@@ -141,9 +143,10 @@ import dev.purrsi.gram.core.ui.R as UiR
  * ends up open; the composer's text lives in the view model too. [onBack] leaves it; null shows no back button. The
  * view model's [ChatEffect]s show snackbars, open a downloaded document in another app or a location in a maps app, or
  * open a photo, video or GIF in the media viewer through [onOpenMedia], which the app navigates with (features do not
- * know each other). The attach menu's options open the system's pickers and the camera app ([AttachLaunchers]); a
- * snackbar says when no app opens; the "Location" sheet has its own view model ([ShareLocationViewModel], keyed by
- * the chat like this one), which finds the location the conversation then sends; so does the emoji and sticker panel
+ * know each other). The attach menu's options open the system's pickers and the camera app ([AttachLaunchers]); its
+ * device-local quick-reply picker only inserts exact text into the draft and never sends it. A snackbar says when no
+ * app opens; the "Location" sheet has its own view model ([ShareLocationViewModel], keyed by the chat like this one),
+ * which finds the location the conversation then sends; so does the emoji and sticker panel
  * ([EmojiPanelViewModel]), whose stickers the conversation sends. The forward sheet
  * ([ForwardBottomSheet]) shows over the screen while the view model has one; the snackbar after forwarding to one other
  * chat opens it through [onOpenChat]. So does the send-as picker ([SendAsBottomSheet]), a secret chat's timer and
@@ -232,6 +235,7 @@ internal fun ConversationRoute(
     val listenViewModel: ListenViewModel =
         hiltViewModel<ListenViewModel, ListenViewModel.Factory>(key = "listen-$chatId") { it.create(chatId) }
     val emojiPackViewModel: EmojiPackViewModel = hiltViewModel(key = "emoji-pack-$chatId")
+    val quickReplyViewModel: QuickReplyViewModel = hiltViewModel(key = "quick-replies-$chatId")
     val menuViewModel = menuViewModel(chatId, topic)
     OpenChatTrace.endStep(OpenChatTrace.VIEW_MODELS)
     val conversation by viewModel.uiState.collectAsStateWithLifecycle()
@@ -351,6 +355,7 @@ internal fun ConversationRoute(
     // Their view model is made by the first birthday card to show, not here: most conversations have none.
     val birthdays = rememberBirthdaySuggestions(chatId, snackbarHostState)
     BookmarkSheetOnDemand(bookmarks, chatId, snackbarHostState)
+    QuickReplySheetHost(quickReplyViewModel, onInsert = viewModel.composerText::insert)
     ReminderSheetHost(reminderViewModel, snackbarHostState)
     // Listen to posts: its player bar, a channel's "Listen to unread posts", its snackbars; it stops with the screen.
     ListenEffects(listenViewModel, snackbarHostState)
@@ -436,6 +441,7 @@ internal fun ConversationRoute(
                             composerText = viewModel.composerText,
                             composerFocus = composerFocus,
                             attach = attach,
+                            onQuickReplies = quickReplyViewModel::open,
                             recording = viewModel.voiceRecording.collectAsStateWithLifecycle().value,
                             reportComment = viewModel.reportComment,
                             emojiPanel = panelViewModel.uiState.collectAsStateWithLifecycle().value,

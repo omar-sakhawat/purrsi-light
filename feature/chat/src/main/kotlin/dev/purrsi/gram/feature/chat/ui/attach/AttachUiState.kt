@@ -35,6 +35,9 @@ enum class AttachOption {
 
     /** A checklist, created in a form; Telegram Premium subscribers only (td_api.tl `premiumFeatureChecklists`). */
     Checklist,
+
+    /** One of this account's device-local replies, inserted into the composer without sending. */
+    QuickReply,
 }
 
 /**
