@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The paper plane of the green launcher icon, inset into the adaptive icon's safe zone. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="22%">
+    <vector
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+        <path
+            android:fillColor="@color/app_icon_green_plane"
+            android:pathData="M2.01,21L23,12L2.01,3L2,10L17,12L2,14Z" />
+    </vector>
+</inset>
