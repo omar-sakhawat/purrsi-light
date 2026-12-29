@@ -23,6 +23,7 @@ import dev.purrsi.gram.core.navigation.PrivacySettingRoute
 import dev.purrsi.gram.core.navigation.ProfileColorRoute
 import dev.purrsi.gram.core.navigation.ProxiesRoute
 import dev.purrsi.gram.core.navigation.QuickReactionRoute
+import dev.purrsi.gram.core.navigation.QuickRepliesRoute
 import dev.purrsi.gram.core.navigation.RaiseToListenRoute
 import dev.purrsi.gram.core.navigation.ReactionNotificationsRoute
 import dev.purrsi.gram.core.navigation.SnippetsRoute
@@ -46,6 +47,7 @@ internal val SettingsSubPage.route: Any
             SettingsSubPage.MutedWords -> MutedWordsRoute
             SettingsSubPage.Cleanup -> CleanupRoute
             SettingsSubPage.Snippets -> SnippetsRoute
+            SettingsSubPage.QuickReplies -> QuickRepliesRoute
             SettingsSubPage.Transcription -> TranscriptionSettingsRoute
             SettingsSubPage.RaiseToListen -> RaiseToListenRoute
             SettingsSubPage.TrendingStickers -> StickerSetListRoute(archived = false, emoji = false)

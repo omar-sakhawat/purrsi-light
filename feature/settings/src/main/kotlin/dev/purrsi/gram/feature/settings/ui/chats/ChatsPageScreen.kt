@@ -93,6 +93,7 @@ internal fun ChatsPageScreen(
 internal class ChatsPagePages(
     val onOpenQuickReaction: () -> Unit = {},
     val onOpenSnippets: () -> Unit = {},
+    val onOpenQuickReplies: () -> Unit = {},
     val onOpenTranscription: () -> Unit = {},
     val onOpenSwipeActions: () -> Unit = {},
     val onOpenShownFirst: () -> Unit = {},

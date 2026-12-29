@@ -2055,4 +2055,18 @@
     <string name="settings_home_more">More options</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
+    <string name="quick_replies_title">Quick replies</string>
+    <string name="quick_replies_summary">Text you can insert into any message draft</string>
+    <string name="quick_replies_loading">Loading quick replies</string>
+    <string name="quick_replies_empty_title">No quick replies</string>
+    <string name="quick_replies_empty_body">Save text here, then insert it into a message draft when you choose. Nothing is sent automatically.</string>
+    <string name="quick_replies_add">New quick reply</string>
+    <string name="quick_replies_text_hint">Reply text</string>
+    <string name="quick_replies_save">Save</string>
+    <string name="quick_replies_cancel">Cancel</string>
+    <string name="quick_replies_delete_one">Delete quick reply</string>
+    <string name="quick_replies_delete_title">Delete this quick reply?</string>
+    <string name="quick_replies_delete_question">It will be removed from this account on this device.</string>
+    <string name="quick_replies_delete_yes">Delete</string>
+    <string name="quick_replies_footer">These replies stay with this account on this device. They are separate from Telegram Business quick replies.</string>
 </resources>

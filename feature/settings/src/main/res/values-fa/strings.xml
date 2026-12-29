@@ -1735,4 +1735,18 @@
     <string name="settings_home_more">گزینه‌های بیشتر</string>
     <string name="settings_home_account">حساب کاربری</string>
     <string name="settings_home_account_summary">شماره، نام کاربری، بیوگرافی</string>
+    <string name="quick_replies_title">پاسخ‌های سریع</string>
+    <string name="quick_replies_summary">متنی که می‌توانید در پیش‌نویس هر پیام بگذارید</string>
+    <string name="quick_replies_loading">در حال بارگیری پاسخ‌های سریع</string>
+    <string name="quick_replies_empty_title">پاسخ سریعی نیست</string>
+    <string name="quick_replies_empty_body">متن را اینجا ذخیره کنید و هر وقت خواستید آن را در پیش‌نویس پیام بگذارید. هیچ پیامی خودکار فرستاده نمی‌شود.</string>
+    <string name="quick_replies_add">پاسخ سریع جدید</string>
+    <string name="quick_replies_text_hint">متن پاسخ</string>
+    <string name="quick_replies_save">ذخیره</string>
+    <string name="quick_replies_cancel">لغو</string>
+    <string name="quick_replies_delete_one">حذف پاسخ سریع</string>
+    <string name="quick_replies_delete_title">این پاسخ سریع حذف شود؟</string>
+    <string name="quick_replies_delete_question">از این حساب در این دستگاه پاک می‌شود.</string>
+    <string name="quick_replies_delete_yes">حذف</string>
+    <string name="quick_replies_footer">این پاسخ‌ها فقط برای این حساب در این دستگاه می‌مانند و از پاسخ‌های سریع تجاری تلگرام جدا هستند.</string>
 </resources>
