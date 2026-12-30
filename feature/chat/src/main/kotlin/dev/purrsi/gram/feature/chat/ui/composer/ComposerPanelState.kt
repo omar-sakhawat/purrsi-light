@@ -15,13 +15,12 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarDefaults
@@ -172,8 +171,8 @@ internal fun rememberComposerPanelState(): ComposerPanelState =
     rememberSaveable(saver = ComposerPanelState.Saver) { ComposerPanelState() }
 
 /**
- * The button beside the start of the text field, in its own tonal circle as Telegram's bar has it: a smiley (Material
- * Symbols "sentiment_satisfied", owner decision 2026-12-04) that opens the panel, hiding the keyboard; while the
+ * The plain icon button at the start of the text field, as Telegram's bar has it: a smiley (Material Symbols
+ * "sentiment_satisfied", owner decision 2026-12-04) that opens the panel, hiding the keyboard; while the
  * panel shows, a keyboard that brings the keyboard back and gives the field the focus ([focusRequester]).
  */
 @Composable
@@ -182,7 +181,7 @@ internal fun PanelButton(
     focusRequester: FocusRequester,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
-    FilledTonalIconButton(
+    IconButton(
         onClick = {
             if (panel.shows(PanelContent.Emoji)) {
                 panel.showKeyboard()
@@ -194,8 +193,6 @@ internal fun PanelButton(
             }
         },
         shapes = IconButtonDefaults.shapes(),
-        // Level with the field's bottom edge, as the leading icon inside it was: the field's row keeps extraSmall.
-        modifier = Modifier.padding(bottom = MaterialTheme.spacing.extraSmall),
     ) {
         if (panel.shows(PanelContent.Emoji)) {
             Icon(painterResource(UiR.drawable.ic_keyboard), stringResource(R.string.panel_keyboard))

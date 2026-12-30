@@ -9,6 +9,9 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed
+- Moved the composer emoji/panel button inside the message pill as a plain icon and added LTR/RTL layout coverage.
+
 ## [4.0.0] - 2026-12-29
 
 ### Fixed
