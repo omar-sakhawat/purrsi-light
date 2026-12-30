@@ -106,7 +106,7 @@ tdlibAarSha256 = "3e970c026c8776c8f0dd19d78c5a32b649439a25b62d645baf54a74f3c81f7
 turbine = "1.2.1"
 # QR codes on the device: the encoder for the codes Purrsi shows (core:ui) and the decoder of the QR code scanner
 # (feature:scanner). Pure Java, no Android or network code; R8 keeps only what is used.
-zxing = "3.5.4"
+zxing = "3.6.0"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivity" }
