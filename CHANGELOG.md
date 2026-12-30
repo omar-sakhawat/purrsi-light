@@ -11,6 +11,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+- **InstaView is removed:** the photo-sharing shell, its setting, and its CI shard are gone; the messenger UI remains.
 - The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now
   prefetch through Compose's own `LazyLayoutCacheWindow` (the custom `AheadPrefetchStrategy` is gone with its
   deprecated API), and `AvatarLazyInitials` measures through the locale-aware `TextMeasurer`.
