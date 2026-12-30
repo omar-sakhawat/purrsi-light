@@ -97,6 +97,7 @@ internal fun InstaSearchTab(
 
 /** The typed query of the search pill. */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun SearchField(
     query: String,
     onQueryChange: (String) -> Unit,

@@ -211,6 +211,7 @@ private fun FollowsTab(
 
 /** The page's real filter box: a rounded pill whose text narrows the rows by name or handle. */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun FollowsSearch(
     query: String,
     onQuery: (String) -> Unit,

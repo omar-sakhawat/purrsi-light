@@ -197,6 +197,7 @@ internal fun InstaEditProfileScreen(
 
 /** One labeled field of the edit-profile page: the gray label at the start (right), the editable text beside it. */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun EditField(
     label: String,
     value: String,

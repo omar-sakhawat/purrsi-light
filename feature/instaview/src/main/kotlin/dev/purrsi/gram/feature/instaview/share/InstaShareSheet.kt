@@ -103,6 +103,7 @@ internal fun InstaShareSheet(
 
 /** The sheet's search box; it really filters the chat list. */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun ShareSearchField(
     query: String,
     onQuery: (String) -> Unit,

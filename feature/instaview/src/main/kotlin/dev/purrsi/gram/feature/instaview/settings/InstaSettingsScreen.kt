@@ -238,6 +238,7 @@ internal fun SettingsRow(
 
 /** The settings page's real filter box: a rounded pill that narrows the rows as the user types. */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun SettingsSearch(
     query: String,
     onQuery: (String) -> Unit,

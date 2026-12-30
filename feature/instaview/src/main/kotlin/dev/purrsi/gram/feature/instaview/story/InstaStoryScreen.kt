@@ -245,6 +245,7 @@ private fun StoryHeader(
  * the heart is a real story reaction and the send really sends the reply.
  */
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit external-state synchronization.
 private fun StoryReplyRow(
     reply: String,
     hearted: Boolean,

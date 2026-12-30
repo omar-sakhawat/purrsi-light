@@ -363,6 +363,7 @@ private fun CommentRow(
 /** The composer bar: the account's face, the pill of the text and the send button that really sends. */
 @Suppress("LongParameterList") // The row's callbacks are the UI contract of this page.
 @Composable
+@Suppress("DEPRECATION") // TODO: migrate to TextFieldState with explicit draft synchronization.
 private fun CommentBar(
     selfName: String,
     selfPhoto: dev.purrsi.gram.core.domain.model.ProfilePhoto?,
