@@ -41,6 +41,7 @@ import dev.purrsi.gram.core.navigation.OpenSourceLibraryRoute
 import dev.purrsi.gram.core.navigation.OpenSourceLicensesRoute
 import dev.purrsi.gram.core.navigation.PasscodeLockRoute
 import dev.purrsi.gram.core.navigation.PowerSavingRoute
+import dev.purrsi.gram.core.navigation.PremiumRoute
 import dev.purrsi.gram.core.navigation.PrivacySecurityRoute
 import dev.purrsi.gram.core.navigation.PrivacySettingRoute
 import dev.purrsi.gram.core.navigation.ProxiesRoute
@@ -351,6 +352,7 @@ internal val SettingsPage.route: Any
         when (this) {
             SettingsPage.EditProfile -> EditProfileRoute()
             SettingsPage.Appearance -> AppearanceRoute
+            SettingsPage.Premium -> PremiumRoute
             SettingsPage.Chats -> SettingsChatsRoute
             SettingsPage.ChatFolders -> ChatFoldersRoute
             SettingsPage.Stickers -> StickersRoute()

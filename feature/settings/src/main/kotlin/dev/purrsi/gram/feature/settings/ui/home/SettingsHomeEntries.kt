@@ -161,6 +161,13 @@ internal val HomeGroups: List<HomeGroup> =
             entries =
                 listOf(
                     page(
+                        SettingsPage.Premium,
+                        R.string.settings_premium,
+                        R.string.settings_premium_summary,
+                        UiR.drawable.ic_auto_awesome,
+                        SolidIconHue.Purple,
+                    ),
+                    page(
                         SettingsPage.Chats,
                         R.string.settings_chats,
                         R.string.settings_chats_summary,

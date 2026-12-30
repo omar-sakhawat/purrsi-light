@@ -474,6 +474,8 @@ internal class StoryViewerViewModelTest : StoryViewerViewModelHarness() {
                     minithumbnail = null,
                     thumbnail = null,
                     file = FileRef(fileOf(11), 1),
+                    // The case under test: a video that does not stream waits for the whole file.
+                    supportsStreaming = false,
                 )
             stories.setStory(photoStory(11, ADA).copy(content = video))
             val viewModel = viewModel()

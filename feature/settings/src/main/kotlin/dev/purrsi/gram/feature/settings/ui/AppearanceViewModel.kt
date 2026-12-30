@@ -135,12 +135,13 @@ class AppearanceViewModel
         wallpaperRepository: WallpaperRepository,
     ) : ViewModel() {
         val uiState: StateFlow<AppearanceUiState> =
-            combine<AppearanceSettings, ChatListSettings, AccountWallpapers, AppearanceUiState>(
+            combine(
                 appearanceRepository.appearance,
                 chatListSettingsRepository.settings,
                 wallpaperRepository.defaults,
-            ) { settings, chatList, wallpapers -> AppearanceUiState.Content(settings, chatList, wallpapers) }
-                .stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceUiState.Loading)
+            ) { settings, chatList, wallpapers ->
+                AppearanceUiState.Content(settings, chatList, wallpapers)
+            }.stateIn(viewModelScope, SharingStarted.Eagerly, AppearanceUiState.Loading)
 
         private val effectChannel = Channel<AppearanceEffect>(Channel.BUFFERED)
         val effects: Flow<AppearanceEffect> = effectChannel.receiveAsFlow()

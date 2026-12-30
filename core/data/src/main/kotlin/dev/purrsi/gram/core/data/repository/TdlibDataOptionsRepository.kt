@@ -31,7 +31,19 @@ class TdlibDataOptionsRepository
         override suspend fun deleteCloudDrafts(): Outcome<Unit> =
             client.request(TdApi.ClearAllDraftMessages(true)).map {}
 
+        override val showsSensitiveContent: Flow<Boolean> = client.booleanOption(SENSITIVE_CONTENT, scope)
+
+        override suspend fun setShowsSensitiveContent(shows: Boolean): Outcome<Unit> =
+            client.setBooleanOption(SENSITIVE_CONTENT, shows)
+
+        override val ignoresPlatformRestrictions: Flow<Boolean> = client.booleanOption(PLATFORM_RESTRICTIONS, scope)
+
+        override suspend fun setIgnoresPlatformRestrictions(ignores: Boolean): Outcome<Unit> =
+            client.setBooleanOption(PLATFORM_RESTRICTIONS, ignores)
+
         private companion object {
             const val PREFER_IPV6 = "prefer_ipv6"
+            const val SENSITIVE_CONTENT = "ignore_sensitive_content_restrictions"
+            const val PLATFORM_RESTRICTIONS = "ignore_platform_restrictions"
         }
     }

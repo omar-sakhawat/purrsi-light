@@ -124,12 +124,7 @@ internal fun ChatListRoute(
                 ),
             modifier = modifier,
             openChatId = openChatId,
-            header = {
-                Column {
-                    NotificationPromptHost()
-                    RestorePromptHost(onOpenBackup = { headerActions?.openBackup?.invoke(it) })
-                }
-            },
+            header = { ChatListPrompts(headerActions) },
             stories = stories.takeIf { hasStories },
             onEditFolder = onEditFolder,
             summary = { summary.value },
@@ -398,5 +393,14 @@ private fun StoryUploadHost(
                 onClose()
             }
         }
+    }
+}
+
+/** The prompts above the chats: notifications' permission ([NotificationPromptHost]) and the backup restore. */
+@Composable
+private fun ChatListPrompts(headerActions: ChatListHeaderActions?) {
+    Column {
+        NotificationPromptHost()
+        RestorePromptHost(onOpenBackup = { headerActions?.openBackup?.invoke(it) })
     }
 }

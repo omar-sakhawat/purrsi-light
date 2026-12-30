@@ -525,6 +525,7 @@ class SettingsHomeTest {
                     SettingsPage.Language,
                 ),
                 listOf(
+                    SettingsPage.Premium,
                     SettingsPage.Chats,
                     SettingsPage.Stickers,
                     SettingsPage.Reminders,

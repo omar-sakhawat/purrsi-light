@@ -32,7 +32,8 @@ data class ChatSwipes(
     val start: SwipeAction = SwipeAction.Read,
     val end: SwipeAction = SwipeAction.Archive,
     val changesFolder: Boolean = false,
-    val editFoldersButton: Boolean = true,
+    // Mirrors [ChatListSettings.showEditFoldersButton]: off at first (look parity A3–A5, 2026-12-21).
+    val editFoldersButton: Boolean = false,
     val chatTypeIcons: Boolean = true,
     val folderCounters: Boolean = true,
     val draftsButton: Boolean = true,

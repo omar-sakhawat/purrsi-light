@@ -268,6 +268,7 @@ internal val MessageAction.label: Int
             MessageAction.Forward -> R.string.message_action_forward
             MessageAction.Bookmark -> R.string.message_action_bookmark
             MessageAction.Edit -> R.string.message_action_edit
+            MessageAction.EditHistory -> R.string.message_action_edit_history
             MessageAction.Pin -> R.string.message_action_pin
             MessageAction.PinForSelf -> R.string.message_action_pin_for_self
             MessageAction.Unpin -> R.string.message_action_unpin
@@ -303,6 +304,7 @@ internal val MessageAction.icon: Int
             MessageAction.Forward -> UiR.drawable.ic_forward
             MessageAction.Bookmark -> R.drawable.ic_bookmark
             MessageAction.Edit -> UiR.drawable.ic_edit
+            MessageAction.EditHistory -> UiR.drawable.ic_history
             MessageAction.Pin, MessageAction.PinForSelf -> UiR.drawable.ic_push_pin
             MessageAction.Unpin -> UiR.drawable.ic_keep_off
             MessageAction.RetractVote -> UiR.drawable.ic_undo
@@ -342,6 +344,7 @@ internal fun MessageAction.eventFor(sheet: MessageActionsSheet): ChatEvent =
         MessageAction.Forward -> ChatEvent.Forward(sheet.messageId)
         MessageAction.Bookmark -> BookmarkEvent.Open(sheet.messageId)
         MessageAction.Edit -> ChatEvent.Edit(sheet.messageId)
+        MessageAction.EditHistory -> EditHistoryEvent.Open(sheet.messageId)
         MessageAction.Pin -> ChatEvent.Pin(sheet.messageId)
         MessageAction.PinForSelf -> ChatEvent.Pin(sheet.messageId, onlyForSelf = true)
         MessageAction.Unpin -> ChatEvent.Unpin(sheet.messageId)

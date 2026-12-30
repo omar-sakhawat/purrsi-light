@@ -6,7 +6,6 @@ import dev.purrsi.gram.feature.chat.ui.dates.DateTimeSheet
 import dev.purrsi.gram.feature.chat.ui.translation.TranslationRepositories
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -46,7 +45,6 @@ class ChatMessageFeaturesTest : ChatViewModelHarness() {
                 ),
             users = users,
             chats = chats,
-            chat = emptyFlow(),
             describeDate = { DateTimeSheet(unixTime = it, text = "At $it", zoneName = "UTC") },
         )
 

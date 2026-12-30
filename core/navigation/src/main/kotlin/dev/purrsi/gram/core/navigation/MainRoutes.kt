@@ -120,6 +120,13 @@ data class ChatFolderInviteRoute(
 data object AppearanceRoute
 
 /**
+ * «Purrsi Premium»: the Premium features Purrsi unlocks for free (owner decision 2026-12-23), `:feature:settings`,
+ * pushed above the Settings tab.
+ */
+@Serializable
+data object PremiumRoute
+
+/**
  * How chats behave (`REQUIREMENTS.md` FR-S2): sending, voice messages and the chat list's gestures and order,
  * `:feature:settings`, pushed above the Settings tab.
  */
@@ -993,6 +1000,14 @@ data object BookmarksRoute
 /** The bookmarks' tag editor (the owner's board 34c), pushed above the Bookmarks page. */
 @Serializable
 data object BookmarkTagsRoute
+
+/**
+ * The messages others deleted that this phone kept a copy of, and nothing else (the owner's 2026-12-23
+ * free-Premium decision), `:feature:chat`: pushed above Settings › Purrsi Premium, with the shared axis on X, the
+ * newest deletion first.
+ */
+@Serializable
+data object KeptDeletedRoute
 
 /**
  * Bot [botUserId]'s Mini App opened in chat [chatId] (`docs/adr/0044-mini-apps.md`), `:feature:miniapp`: full window

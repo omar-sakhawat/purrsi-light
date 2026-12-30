@@ -218,19 +218,25 @@ internal class DemoData(
     /** The chats with their positions and unread counts, before what the user did ([DemoEvent]s) is replayed. */
     val chats: List<TdApi.Chat> =
         listOf(
-            chat(ADA_CHAT, TdApi.ChatTypePrivate(ADA), name(ADA), unread = 2),
-            chat(BEN_CHAT, TdApi.ChatTypePrivate(BEN), name(BEN), unread = 0, folders = listOf(WORK_FOLDER)),
+            chat(ADA_CHAT, TdApi.ChatTypePrivate(ADA), name(ADA), unread = 29),
+            chat(BEN_CHAT, TdApi.ChatTypePrivate(BEN), name(BEN), unread = 5, folders = listOf(WORK_FOLDER)),
             chat(
                 GROUP_CHAT,
                 TdApi.ChatTypeBasicGroup(GROUP),
                 text(R.string.demo_group_title),
-                unread = 3,
+                unread = 17,
                 folders = listOf(WORK_FOLDER),
             ),
-            chat(CHANNEL_CHAT, TdApi.ChatTypeSupergroup(CHANNEL, true), text(R.string.demo_channel_title), unread = 1),
+            // The reference look's rows carry big unread counts, and the loudest of them are muted (their bell shows
+            // in the row): the demo reads as a lived-in account, as the owner's screenshot has it (A10).
+            chat(CHANNEL_CHAT, TdApi.ChatTypeSupergroup(CHANNEL, true), text(R.string.demo_channel_title), unread = 964)
+                .apply { notificationSettings = DemoNotifications.chatSettings(muteFor = Int.MAX_VALUE) },
             // The book club meets in a voice chat that goes on, with sample people in it.
-            chat(FORUM_CHAT, TdApi.ChatTypeSupergroup(FORUM, false), text(R.string.demo_forum_title), unread = 1)
-                .apply { videoChat = TdApi.VideoChat(SAMPLE_VOICE_CHAT, true, TdApi.MessageSenderUser(ME)) },
+            chat(FORUM_CHAT, TdApi.ChatTypeSupergroup(FORUM, false), text(R.string.demo_forum_title), unread = 28)
+                .apply {
+                    videoChat = TdApi.VideoChat(SAMPLE_VOICE_CHAT, true, TdApi.MessageSenderUser(ME))
+                    notificationSettings = DemoNotifications.chatSettings(muteFor = Int.MAX_VALUE)
+                },
             chat(
                 DISCUSSION_CHAT,
                 TdApi.ChatTypeSupergroup(DISCUSSION, false),

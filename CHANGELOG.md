@@ -11,9 +11,129 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+- **InstaView is removed:** the photo-sharing shell, its setting, and its CI shard are gone; the messenger UI remains.
 - The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now
   prefetch through Compose's own `LazyLayoutCacheWindow` (the custom `AheadPrefetchStrategy` is gone with its
   deprecated API), and `AvatarLazyInitials` measures through the locale-aware `TextMeasurer`.
+
+## [3.0.0] - 2026-12-23
+
+The messenger stands alone: the photo-sharing shell is gone, advertising is gone, and the Premium features this
+phone can give itself are free. (The owner's decisions, 2026-12-23.)
+
+### Added
+
+- **Deleted messages are kept, on this phone only** («ذخیرهٔ پیام‌های حذف‌شده»): a message someone deletes that this
+  device had loaded is set aside before it goes, with who sent it and what it said (the newest 500), behind its own
+  switch on the Premium page, with a page that lists them and really forgets them on «Clear all» — and everything is
+  wiped when the account logs out. No server is involved.
+- **Edit history** («تاریخچهٔ ویرایش»): the earlier versions of edited messages are kept the same way (up to 20 per
+  message), and a long press on an edited message now offers «Edit history» — a sheet with every kept version, when
+  each edit replaced it, what the message says now, and an honest line where this phone kept none.
+- **The Purrsi Premium page**: one place for every Premium feature unlocked free, with real switches; the honest
+  list of what only Telegram's servers can give (the star badge, animated avatars, profile colors) is written there
+  rather than faked.
+- **Smart sending for everyone, free**: typed markup and continuation messages need no Telegram Premium.
+- **Sensitive content everywhere, and no platform limits**: the two official Premium-style TDLib options are
+  switched on for every account, free.
+- **Whole-chat translation for everyone**: the translation bar no longer asks for Telegram Premium.
+
+### Changed
+
+- **The photo-sharing shell is removed from Purrsi entirely**: Purrsi is a Telegram client, full stop. The separate
+  Instagram-style app will come as its own application (the owner's split directive).
+- **Advertising is removed for good**: the sponsored-message repository reports none, in every chat.
+
+### Fixed
+
+- **The black-screen class**: feed and stories show visible empty states instead of nothing, and the shell's palette
+  is finally applied — together with the removal above, the all-black v2.2.0 cannot happen again.
+- The static checks are green again across every module, and a local prepush catches in seconds what CI caught in
+  minutes.
+
+## [2.2.0] - 2026-12-23
+
+### Added
+
+- **The suggested-for-you feed row** («پیشنهادشده برای شما») from the reference screenshots: a post of a channel the
+  account has not joined carries the label and a «دنبال‌کردن» pill that really joins the channel (the messenger's own
+  membership state), and settles into the plain header once followed.
+- Instant blurred previews (the tiny picture each file embeds) paint under every photo the moment a page opens — the
+  feed, post pages, profile grids and stories — while the sharp picture downloads.
+
+### Changed
+
+- **A fresh install opens InstaView**, the Instagram shell; the messenger shell stays one tap away behind the chats
+  header's toggle. (The owner: the app should look like the photo-sharing client from the root.)
+- **Photos load at the speed of the photo-sharing client**: every surface fetchs the rendition it displays (feed
+  1280px, profile grid 640px, stories 1080px) instead of downloading the full original before anything shows.
+- The profile page matches the owner's screenshots: one working «ویرایش/اشتراک‌گذاری» row under the dashboard (the
+  second, dead row is gone), the «افزودن برچسب‌ها» pill really opens the profile editor, the name is the page's
+  centered line, and the labels are the reference's own words («دنبال‌شوندگان»).
+
+### Fixed
+
+- The comments sort chip no longer wraps and clips past the screen edge on narrow screens.
+- The messenger-shell activity tests arrange the shell setting themselves; a test-installed setting keeps every app
+  suite on the messenger shell while fresh installs show InstaView.
+
+## [2.1.0] - 2026-12-23
+
+### Added
+
+- **Videos play as they arrive — never download-first** (the owner's ask, like the photo-sharing client and the video
+  site): story videos stream through TDLib's growing partial file, the InstaView story page plays its video over its own
+  thumbnail with the bar timed to the real length, and ordinary videos start from the first second via progressive
+  playback (`docs/adr/0028-streaming-media.md`).
+- **Eight Instagram-like screens** with every button real: post detail with comments, likes, followers/following with
+  working follow/unfollow, edit profile with photo picker and username checks, settings with account switching,
+  activity, saved posts and a share sheet whose link chip asks the messenger for a real link.
+- The story viewer carries its own posters, mutes, reactions and replies; the screens record 26 screenshot goldens in
+  light and dark.
+
+### Fixed
+
+- **detekt is green to zero** across the new screens: the long pages split into small composables, the callback rows
+  carry their contract explicitly, and the lint gate's nine (modifier order, int state, real ellipsis glyphs) are in.
+- The share sheet's link row no longer shows an error state in tests — the fixture answers with a shaped message link.
+
+## [2.0.1] - 2026-12-21
+
+### Fixed
+
+- **The InstaView screens wear real icons** (the owner's bug round): the action row, the bottom bar, the reels rail, the
+  profile tabs and the inbox header draw outline icons on the canvas — no emoji glyph can mangle them — and the bottom
+  bar shows its icons again while the labels stay their spoken names.
+- The reels follow pill runs horizontal and outlined like the reference, the profile's avatar ring takes the story
+  gradient, message previews keep their space ("You: Photo"), and Persian phrases render right-to-left inside the
+  mirrored screens.
+- The unused "likes" label is gone (the release lint is green again), the profile identity is within the style gates,
+  and the screenshot suite now covers every InstaView screen — ten goldens (shell, feed, DM, reels, profile and search
+  in light, dark and RTL) recorded and reviewed against the owner's screenshots.
+
+## [2.0.0] - 2026-12-21
+
+### Added
+
+- **The InstaView shell** (`docs/INSTAVIEW.md`): a toggle in the chat list's header and in Settings dresses the whole
+  app as the photo-sharing client — colored story tray (right to left, "Your story" rightmost), post grid and feed with
+  double-tap like and the heart animation, gradient story rings, reels and profile grid — with a light/dark choice in
+  Settings. The Purrsi engine runs underneath: every screen stays live, DM rows open real chats, and videos stream
+  while loading instead of downloading first (`PlaySource.Stream`).
+- The app icon is the paper plane, themed to the palette (light, dark and monochrome).
+
+### Changed
+
+- **The full-look parity round** (owner decisions 2026-12-20/21): the bottom navigation runs left to right with the
+  unread-chats badge, the story strip and navigation bar hide on scroll down and return on scroll up, surfaces rest on
+  the flat #1B1B1B dark page, folder chips wear no frames, the search lens sits at the field's right, the navigation
+  icons use the struck-through style, the archive row, muted bells, message thumbnails and the camera button take the
+  reference shapes, and row badges show the unread numbers with muted gray for silenced chats.
+
+### Fixed
+
+- The header toggle names itself for the accessibility audit, and the screenshot tests compose the chat list on a plain
+  activity (no Hilt in the button), with the golden screenshots re-recorded on a fully green run.
 
 ## [1.9.0] - 2026-12-20
 
@@ -33,7 +153,6 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 ## [1.8.1] - 2026-12-20
 
 ### Changed
-
 - The chats and contacts headers follow Telegram 12.4's one-row look (owner decision 2026-12-19): the title sits
   beside the actions with no tall empty header, the folder tabs carry names and round badges alone (the "Folder tabs"
   style setting is gone), the new-chat button is a dark translucent circle with a light plus, the nav's Contacts tab

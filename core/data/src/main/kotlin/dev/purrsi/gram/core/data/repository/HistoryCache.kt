@@ -42,6 +42,10 @@ internal const val MAX_WINDOW_MESSAGES = 300
 internal data class HistoryCache(
     val windows: PersistentMap<HistoryKey, HistoryWindow> = persistentMapOf(),
     val clock: Long = 0,
+    /** Messages a permanent deletion just erased from the windows, waiting to be kept ([withoutKept]). */
+    val removedForKeep: PersistentList<Message> = persistentListOf(),
+    /** Messages whose content an update just replaced, as they were, waiting for the edit-history decision. */
+    val editedForKeep: PersistentList<Message> = persistentListOf(),
 ) {
     fun reduce(update: TdApi.Update): HistoryCache {
         val keys =
@@ -54,8 +58,9 @@ internal data class HistoryCache(
         // The windows are looked for before the update is mapped: most updates are of chats no one has open.
         val change = if (keys.isEmpty()) null else update.toHistoryChange()
         if (change == null) return this
+        val captured = this.capturing(update, keys)
         return keys
-            .fold(this) { cache, key ->
+            .fold(captured) { cache, key ->
                 val within = change.within(key)
                 if (within == null) cache else cache.changing(key) { window -> window.applying(within) }
             }

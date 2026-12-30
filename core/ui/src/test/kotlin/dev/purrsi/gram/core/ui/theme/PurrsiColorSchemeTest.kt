@@ -36,7 +36,15 @@ class PurrsiColorSchemeTest {
     @EnumSource(Contrast::class)
     fun `uses the brand scheme for the contrast level without dynamic color`(contrast: Contrast) {
         assertSame(brandColorScheme(dark = false, contrast), select(dark = false, contrast = contrast))
-        assertSame(brandColorScheme(dark = true, contrast), select(dark = true, contrast = contrast))
+        // The dark standard look flattens the brand's surfaces (look parity A3–A5); the other levels keep the
+        // brand's steps as they are.
+        val expectedDark =
+            if (contrast == Contrast.Standard) {
+                brandColorScheme(dark = true, contrast).withFlatSurfaces()
+            } else {
+                brandColorScheme(dark = true, contrast)
+            }
+        assertSame(expectedDark, select(dark = true, contrast = contrast))
     }
 
     @ParameterizedTest

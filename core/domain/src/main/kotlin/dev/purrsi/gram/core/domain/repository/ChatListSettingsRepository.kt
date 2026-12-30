@@ -69,7 +69,9 @@ data class ChatListSettings(
     val startSwipe: SwipeAction = SwipeAction.Read,
     val endSwipe: SwipeAction = SwipeAction.Archive,
     val swipeChangesFolder: Boolean = false,
-    val showEditFoldersButton: Boolean = true,
+    // Off at first (look parity A3–A5, 2026-12-21): the folder strip shows its folders alone, as the reference
+    // look has it; the tabs' menus keep the entry, and Appearance → Chat list brings the button back.
+    val showEditFoldersButton: Boolean = false,
     val showChatTypeIcons: Boolean = true,
     val catchUpIncludesMuted: Boolean = false,
     val showFolderTabCounters: Boolean = true,

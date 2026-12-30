@@ -2030,4 +2030,26 @@
     <string name="settings_home_more">More options</string>
     <string name="settings_home_account">Account</string>
     <string name="settings_home_account_summary">Number, Username, Bio</string>
+    <string name="settings_premium_sensitive">Show sensitive content</string>
+    <string name="settings_premium_sensitive_summary">Premium feature, unlocked free: show sensitive media on every device</string>
+    <string name="settings_premium_platform">Ignore platform restrictions</string>
+    <string name="settings_premium_platform_summary">Premium feature, unlocked free: lift the limits this system sets</string>
+    <string name="settings_premium">Purrsi Premium</string>
+    <string name="settings_premium_summary">Every Premium feature, free and unlimited</string>
+    <string name="settings_premium_intro">Everything Telegram Premium sells, Purrsi unlocks for free — your own account, no subscription. The switches below are real account options; what needs Telegram\'s own servers cannot be unlocked by any app.</string>
+    <string name="settings_premium_transcription">Voice to text on this phone</string>
+    <string name="settings_premium_transcription_summary">Transcribe voice messages free, right on the device</string>
+    <string name="settings_premium_passcode">Passcode lock</string>
+    <string name="settings_premium_passcode_summary">Lock the app with a code or your fingerprint</string>
+    <string name="settings_premium_privacy">Privacy</string>
+    <string name="settings_premium_privacy_summary">Typing status, last seen and your phone number</string>
+    <string name="settings_premium_appearance">Appearance</string>
+    <string name="settings_premium_appearance_summary">Theme, colors and wallpapers, all free</string>
+
+    <string name="settings_premium_keep_deleted">Keep deleted messages</string>
+    <string name="settings_premium_keep_deleted_summary">A copy of what others delete stays on this phone</string>
+    <string name="settings_premium_keep_edits">Keep edit history</string>
+    <string name="settings_premium_keep_edits_summary">Earlier versions of edited messages stay on this phone</string>
+    <string name="settings_premium_kept_deleted">Deleted messages</string>
+    <string name="settings_premium_kept_deleted_summary">The copies this phone kept</string>
 </resources>

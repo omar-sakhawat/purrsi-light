@@ -615,6 +615,7 @@ internal fun ActionContext.actionsOf(
         if (properties.canGetLink) add(if (inThread) MessageAction.CopyThreadLink else MessageAction.CopyLink)
         if (properties.canBeForwarded) add(MessageAction.Forward)
         if (properties.canBeEdited && canWrite && message.editTarget != null) add(MessageAction.Edit)
+        if (message.editDate != 0L) add(MessageAction.EditHistory)
         addAll(pollActions(message, properties))
         if (message.stickerSetId != 0L) add(MessageAction.StickerSet)
         if (properties.canBePinned) addAll(pinActions(message))

@@ -89,6 +89,8 @@ sealed interface StoryContent {
         val minithumbnail: Minithumbnail?,
         val thumbnail: Thumbnail?,
         val file: FileRef,
+        /** Whether the video plays while its bytes arrive (story videos always do). */
+        val supportsStreaming: Boolean = true,
     ) : StoryContent
 
     /** A live story: the poster streams in a group call, which the viewer offers to watch on the voice chat screen. */

@@ -54,14 +54,15 @@ internal fun ChatMeta(
         horizontalAlignment = Alignment.End,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            OutgoingStatusSlot(item.outgoingStatus, spaced = showTime, highlighted)
+            OutgoingStatusSlot(item.outgoingStatus, spaced = showTime, highlighted, muted = item.isMuted)
             if (showTime) {
                 // The time of an unread chat that is not muted: `primary`, emphasized (§13.3).
                 val hot = item.isUnread && !item.isMuted
                 val typography = MaterialTheme.typography
                 val colors = MaterialTheme.colorScheme
                 Text(
-                    text = item.time,
+                    // Isolated so an RTL row lays the clock out as the reference's "2:04 PM" (LTR digits first).
+                    text = "\u2066" + item.time + "\u2069",
                     color =
                         when {
                             !hot -> colors.onSurfaceVariant
@@ -101,6 +102,7 @@ private fun OutgoingStatusSlot(
     status: OutgoingStatus?,
     spaced: Boolean,
     highlighted: Boolean,
+    muted: Boolean = false,
 ) {
     val icon: @Composable (OutgoingStatus?) -> Unit = { shown ->
         if (shown != null) {
@@ -128,6 +130,17 @@ private fun OutgoingStatusSlot(
         },
         content = icon,
     )
+    // A muted chat's small bell where an outgoing state's icon goes (look parity A6–A8): the row is muted where it
+    // keeps no ticks to show.
+    if (status == null && muted) {
+        Box(if (spaced) Modifier.padding(end = MaterialTheme.spacing.extraSmall) else Modifier) {
+            InlineIcon(
+                UiR.drawable.ic_notifications_off,
+                MaterialTheme.colorScheme.onSurfaceVariant,
+                MaterialTheme.sizes.inlineIconSmall,
+            )
+        }
+    }
 }
 
 /**

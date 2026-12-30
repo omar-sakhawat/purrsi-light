@@ -1,6 +1,5 @@
 package dev.purrsi.gram.feature.chat.ui
 
-import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.repository.ChatRepository
 import dev.purrsi.gram.core.domain.repository.ChecklistRepository
 import dev.purrsi.gram.core.domain.repository.GiveawayRepository
@@ -19,7 +18,6 @@ import dev.purrsi.gram.feature.chat.ui.transcription.TranscriptionRepositories
 import dev.purrsi.gram.feature.chat.ui.translation.ChatSummaries
 import dev.purrsi.gram.feature.chat.ui.translation.ChatTranslation
 import dev.purrsi.gram.feature.chat.ui.translation.TranslationRepositories
-import kotlinx.coroutines.flow.Flow
 
 /**
  * The parts of a conversation that act on what single messages hold: translations and summaries, transcripts of voice
@@ -31,7 +29,6 @@ internal class ChatMessageFeatures(
     repositories: MessageFeatureRepositories,
     users: UserRepository,
     chats: ChatRepository,
-    chat: Flow<Chat>,
     describeDate: (unixTime: Long) -> DateTimeSheet,
 ) {
     /** The copies the overlay stages of the conversation's state keep from one state to the next. */
@@ -41,7 +38,6 @@ internal class ChatMessageFeatures(
         ChatTranslation(
             chatId = parts.chatId,
             repositories = repositories.translation,
-            chat = chat,
             history = parts.history,
             messageOf = parts.messageOf,
             savedState = parts.savedState,

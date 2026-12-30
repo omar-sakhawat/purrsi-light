@@ -1711,4 +1711,26 @@
     <string name="settings_home_more">گزینه‌های بیشتر</string>
     <string name="settings_home_account">حساب کاربری</string>
     <string name="settings_home_account_summary">شماره، نام کاربری، بیوگرافی</string>
+    <string name="settings_premium_sensitive">نمایش محتوای حساس</string>
+    <string name="settings_premium_sensitive_summary">قابلیت پرمیوم، رایگان باز شده: نمایش رسانهٔ حساس روی همهٔ دستگاه‌ها</string>
+    <string name="settings_premium_platform">نادیده‌گرفتن محدودیت‌های پلتفرم</string>
+    <string name="settings_premium_platform_summary">قابلیت پرمیوم، رایگان باز شده: برداشتن محدودیت‌های این سیستم‌عامل</string>
+    <string name="settings_premium">Purrsi Premium</string>
+    <string name="settings_premium_summary">همهٔ قابلیت‌های پرمیوم، رایگان و بدون محدودیت</string>
+    <string name="settings_premium_intro">هرچه تلگرام پرمیوم می‌فروشد، پرسی رایگان باز می‌کند — با حساب خودتان، بدون اشتراک. کلیدهای زیر گزینه‌های واقعی حساب‌اند؛ آنچه به سرور خود تلگرام نیاز دارد را هیچ اپی نمی‌تواند باز کند.</string>
+    <string name="settings_premium_transcription">متن ویس، روی خود گوشی</string>
+    <string name="settings_premium_transcription_summary">تبدیل پیام صوتی به متن، رایگان روی همین دستگاه</string>
+    <string name="settings_premium_passcode">قفل رمز</string>
+    <string name="settings_premium_passcode_summary">قفل برنامه با رمز یا اثرانگشت</string>
+    <string name="settings_premium_privacy">حریم خصوصی</string>
+    <string name="settings_premium_privacy_summary">وضعیت تایپ، آخرین بازدید و شماره تلفن</string>
+    <string name="settings_premium_appearance">ظاهر و چت‌ها</string>
+    <string name="settings_premium_appearance_summary">پوسته، رنگ‌ها و پس‌زمینه، همه رایگان</string>
+
+    <string name="settings_premium_keep_deleted">نگه‌داشتن پیام‌های حذف‌شده</string>
+    <string name="settings_premium_keep_deleted_summary">نسخه‌ای از پیام‌هایی که دیگران حذف می‌کنند می‌ماند، فقط روی همین گوشی</string>
+    <string name="settings_premium_keep_edits">تاریخچهٔ ویرایش</string>
+    <string name="settings_premium_keep_edits_summary">نسخه‌های قبلی پیام‌های ویرایش‌شده می‌ماند، فقط روی همین گوشی</string>
+    <string name="settings_premium_kept_deleted">پیام‌های حذف‌شده</string>
+    <string name="settings_premium_kept_deleted_summary">نسخه‌هایی که این گوشی نگه داشته</string>
 </resources>

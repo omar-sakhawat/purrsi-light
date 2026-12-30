@@ -226,6 +226,7 @@ internal fun PrivacySecurityScreen(
                     privacyScreen = privacyScreen,
                     onPrivacyScreenChange = onPrivacyScreenChange,
                 )
+                PremiumOptionsGroup(drafts, onDraftsEvent)
                 PrivacyAccountGroup(state, onOpen, drafts, onDraftsEvent)
             }
         }

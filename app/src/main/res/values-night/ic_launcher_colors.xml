@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher icon's background in dark theme (A9, owner decision 2026-12-21): the plane of the classic
+         mark on the app's own flat dark, beside monochrome for Android 13+'s themed icons. -->
+    <color name="ic_launcher_background">#FF1B1B1B</color>
+    <!-- The shortcuts draw outside the app's theme, so their pair stays one look (values/ic_launcher_colors.xml). -->
+    <color name="shortcut_background">#FF2A2A2A</color>
+    <color name="shortcut_foreground">#FFBFD4FF</color>
+</resources>

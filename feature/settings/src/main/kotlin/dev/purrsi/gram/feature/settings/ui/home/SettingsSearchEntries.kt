@@ -43,6 +43,7 @@ internal val SettingEntries: List<HomeEntry> by lazy {
         setting(SettingsPage.Notifications, R.string.settings_unified_push),
         setting(SettingsPage.Appearance, R.string.settings_color_theme_chat_wallpaper),
         setting(SettingsPage.Appearance, R.string.settings_shouts),
+        setting(SettingsPage.Premium, R.string.settings_premium),
         setting(SettingsPage.Stickers, R.string.settings_stickers_open_packs),
     )
 }

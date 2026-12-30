@@ -107,16 +107,16 @@ class DataStoreChatListSettingsRepositoryTest {
         }
 
     @Test
-    fun `the folder tabs end in Edit folders until it is turned off, and turning it off is kept`() =
+    fun `the folder tabs end without Edit folders until it is turned on, and turning it on is kept`() =
         runTest {
             val store = dataStore()
             val repository = DataStoreChatListSettingsRepository(store)
-            assertTrue(repository.settings.first().showEditFoldersButton)
+            assertFalse(repository.settings.first().showEditFoldersButton)
 
-            assertEquals(Outcome.Success(Unit), repository.setShowEditFoldersButton(false))
+            assertEquals(Outcome.Success(Unit), repository.setShowEditFoldersButton(true))
 
-            assertEquals(ChatListSettings(showEditFoldersButton = false), repository.settings.first())
-            assertFalse(DataStoreChatListSettingsRepository(store).settings.first().showEditFoldersButton)
+            assertEquals(ChatListSettings(showEditFoldersButton = true), repository.settings.first())
+            assertTrue(DataStoreChatListSettingsRepository(store).settings.first().showEditFoldersButton)
         }
 
     @Test

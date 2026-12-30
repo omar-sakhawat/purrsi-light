@@ -41,7 +41,9 @@ class ThemeCrossfadeTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private val light = brandColorScheme(dark = false, contrast = Contrast.Standard)
-    private val dark = brandColorScheme(dark = true, contrast = Contrast.Standard)
+
+    // The dark scheme shows with its flat surfaces (look parity A3–A5): the fade lands on what [PurrsiTheme] shows.
+    private val dark = brandColorScheme(dark = true, contrast = Contrast.Standard).withFlatSurfaces()
 
     private var themeMode by mutableStateOf(ThemeMode.Light)
     private var surface = Color.Unspecified
@@ -77,11 +79,13 @@ class ThemeCrossfadeTest {
 
         change(ThemeMode.Dark)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_PART_MILLIS)
+        composeRule.waitForIdle()
 
         assertNotEquals(light.surface, surface)
         assertNotEquals(dark.surface, surface)
 
         composeRule.mainClock.advanceTimeBy(CROSSFADE_END_MILLIS)
+        composeRule.waitForIdle()
 
         assertEquals(dark.surface, surface)
     }
@@ -94,8 +98,10 @@ class ThemeCrossfadeTest {
 
         change(ThemeMode.Light)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_PART_MILLIS)
+        composeRule.waitForIdle()
         assertNotEquals(light.surface, surface)
         composeRule.mainClock.advanceTimeBy(CROSSFADE_END_MILLIS)
+        composeRule.waitForIdle()
 
         assertEquals(light.surface, surface)
     }

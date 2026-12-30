@@ -3,7 +3,6 @@ package dev.purrsi.gram.feature.chat.ui.translation
 import androidx.lifecycle.SavedStateHandle
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.common.result.Outcome
-import dev.purrsi.gram.core.domain.model.Chat
 import dev.purrsi.gram.core.domain.model.ChatHistory
 import dev.purrsi.gram.core.domain.model.FormattedText
 import dev.purrsi.gram.core.domain.model.LanguageDetection
@@ -69,9 +68,11 @@ import java.util.concurrent.ConcurrentHashMap
  *   language in the meta; "Show original" ([TranslationEvent.ShowOriginal]) shows its text again. A failure is a
  *   snackbar ([TranslationEffect.Failed]: the time a flood wait asks for, no network, Telegram Premium required, or
  *   that it failed) and the bubble shows its text.
- * - **The translate bar**, where Telegram suggests translating the chat (`Chat.isTranslatable`, Telegram Premium only),
- *   the device can detect languages, the user did not close it here ([TranslationRepositories.hiddenBars]), and most
- *   of the chat's recent incoming messages are in one language the user does not read. A tap
+ * - **The translate bar**, in every chat — the owner's 2026-12-23 free-Premium decision dropped Telegram's own
+ *   suggestion (`Chat.isTranslatable`, Telegram Premium only), because the per-message translations it makes are
+ *   free for every account — where the device can detect languages, the user did not close it here
+ *   ([TranslationRepositories.hiddenBars]), and most of the chat's recent incoming messages are in one language
+ *   the user does not read. A tap
  *   ([TranslationEvent.ToggleChat]) translates the messages on screen as they show ([setVisible]): what the list
  *   reports is batched for [BATCH_MILLIS], only the messages the device found in a language the user does not read are
  *   asked for, at most [MAX_REQUESTS] at once, and a message that leaves the screen before its answer stops being
@@ -91,7 +92,6 @@ import java.util.concurrent.ConcurrentHashMap
 internal class ChatTranslation(
     private val chatId: Long,
     repositories: TranslationRepositories,
-    chat: Flow<Chat>,
     history: Flow<ChatHistory>,
     private val messageOf: (messageId: Long) -> Message?,
     private val savedState: SavedStateHandle,
@@ -150,14 +150,19 @@ internal class ChatTranslation(
         }.onStart { emit(persistentMapOf()) }
             .distinctUntilChanged()
 
-    /** The translate bar; null where it does not show. */
+    /**
+     * The translate bar; null where it does not show. The owner's 2026-12-23 free-Premium decision: the bar no
+     * longer waits for Telegram's own suggestion (`Chat.isTranslatable`, which Telegram Premium accounts only
+     * report), because every translation it makes is a per-message `translateMessageText`, free for every
+     * account. It still shows only where it helps: the device can tell languages, the user did not close it
+     * here, and the chat's recent incoming messages are in a language the user does not read.
+     */
     val bar: Flow<TranslateBar?> =
         combine(
-            chat.map { it.isTranslatable }.distinctUntilChanged(),
             hiddenBars.isHidden(chatId),
             target,
-        ) { isTranslatable, isHidden, target ->
-            target.takeIf { isTranslatable && !isHidden && detector.canDetect }
+        ) { isHidden, target ->
+            target.takeIf { !isHidden && detector.canDetect }
         }.distinctUntilChanged()
             .flatMapLatest { target ->
                 if (target == null) {

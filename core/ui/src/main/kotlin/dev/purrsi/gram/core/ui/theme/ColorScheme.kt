@@ -91,7 +91,15 @@ internal fun purrsiColorScheme(
 ): ColorScheme {
     val useDynamic = dynamic != null && (dynamic.followsContrast || contrast == Contrast.Standard)
     val scheme = if (useDynamic) dynamic.scheme else themeColorScheme(palette, dark, contrast)
-    return if (dark && amoled) scheme.withAmoledSurfaces() else scheme
+    return when {
+        dark && amoled -> scheme.withAmoledSurfaces()
+
+        // The flat dark page of the reference look (docs/DESIGN_SYSTEM.md, look parity A3–A5), never where the
+        // contrast level wants its steps apart, AMOLED wants its black, or the user's own dynamic colors stand.
+        dark && contrast == Contrast.Standard && !useDynamic -> scheme.withFlatSurfaces()
+
+        else -> scheme
+    }
 }
 
 /**
@@ -127,6 +135,33 @@ internal fun ColorScheme.withAmoledSurfaces(): ColorScheme =
         surfaceContainerHigh = surfaceContainer,
         surfaceContainerHighest = surfaceContainerHigh,
     )
+
+/**
+ * The flat dark page (owner decision 2026-12-19, look parity A3–A5): the whole surface ladder is one `#1B1B1B`
+ * tone, as the reference screenshot has it — no elevation tints between the bar, the list's sheet and the rows.
+ * Content (`on*`) roles stay unchanged; AMOLED keeps its true black, higher contrast its steps. The flattened
+ * scheme is kept per [ColorScheme], so what is keyed on it (the cross-fade, [purrsiColors]) does not start over
+ * when the theme asks again.
+ */
+internal fun ColorScheme.withFlatSurfaces(): ColorScheme =
+    flatVariants.getOrPut(this) {
+        val flat = Color(0xFF1B1B1B)
+        copy(
+            background = flat,
+            surface = flat,
+            surfaceDim = flat,
+            surfaceContainerLowest = flat,
+            surfaceContainerLow = flat,
+            surfaceContainer = flat,
+            surfaceContainerHigh = flat,
+            // The one step kept off the floor: the search pill's and the picked chips' fill (#2A2A2A), as the
+            // reference look measures it.
+            surfaceContainerHighest = Color(0xFF2A2A2A),
+        )
+    }
+
+/** The flattened variants of [withFlatSurfaces], kept per scheme. */
+private val flatVariants = mutableMapOf<ColorScheme, ColorScheme>()
 
 /**
  * The system's contrast level, which the theme follows instead of the app's setting on Android 14+

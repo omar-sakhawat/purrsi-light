@@ -2,11 +2,13 @@ package dev.purrsi.gram.feature.profile.ui
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Resources
 import android.os.Build
+import android.os.PersistableBundle
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -310,10 +312,21 @@ private fun Resources.copied(what: CopiedText): String =
         },
     )
 
-/** Puts [text] on the clipboard as plain text, labelled for the system's clipboard preview. */
+/** Puts [text] on the clipboard as plain text and marks it sensitive for the system's clipboard preview. */
 internal fun Context.copyPlainText(text: String) {
     val clipboard = getSystemService(ClipboardManager::class.java) ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.profile_copy_label), text))
+    val clip = ClipData.newPlainText(getString(R.string.profile_copy_label), text)
+    val sensitiveKey =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ClipDescription.EXTRA_IS_SENSITIVE
+        } else {
+            "android.content.extra.IS_SENSITIVE"
+        }
+    clip.description.extras =
+        PersistableBundle().apply {
+            putBoolean(sensitiveKey, true)
+        }
+    clipboard.setPrimaryClip(clip)
 }
 
 /** Opens the dialer with [phoneNumber] (`ACTION_DIAL`, which needs no permission); false if no app dials. */

@@ -342,6 +342,7 @@ private fun RowInputs.preview(
                 sender = senderPrefix(message, name),
                 text = messagePreviewText(message, myUserId, name),
                 contentIcon = contentIcon(message.content),
+                thumbs = previewThumbs(message.content),
             )
         }
 
