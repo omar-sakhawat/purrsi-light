@@ -781,9 +781,10 @@ internal fun Context.copyPlainText(text: String) {
         } else {
             "android.content.extra.IS_SENSITIVE"
         }
-    clip.description.extras = PersistableBundle().apply {
-        putBoolean(sensitiveKey, true)
-    }
+    clip.description.extras =
+        PersistableBundle().apply {
+            putBoolean(sensitiveKey, true)
+        }
     clipboard.setPrimaryClip(clip)
 }
 
