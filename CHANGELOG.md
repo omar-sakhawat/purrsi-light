@@ -9,6 +9,12 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-29
+
+### Fixed
+
+- Chat and profile text copies are marked sensitive so Android can mask private content in the clipboard preview.
+
 ### Changed
 
 - **InstaView is removed:** the photo-sharing shell, its setting, and its CI shard are gone; the messenger UI remains.
@@ -2392,7 +2398,9 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v3.0.0...v4.0.0
+[3.0.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v2.2.0...v3.0.0
 [1.7.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.4.0...v1.5.0
