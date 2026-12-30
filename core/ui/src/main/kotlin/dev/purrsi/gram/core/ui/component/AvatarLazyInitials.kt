@@ -14,6 +14,7 @@ import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.platform.LocalLocaleList
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -93,7 +94,14 @@ private class LazyInitialsNode(
     ): TextLayoutResult {
         val density = currentValueOf(LocalDensity)
         layout?.let { if (bounds == layoutSize && direction == layoutDirection && density == layoutDensity) return it }
-        val measurer = TextMeasurer(currentValueOf(LocalFontFamilyResolver), density, direction, 0)
+        val measurer =
+            TextMeasurer(
+                currentValueOf(LocalFontFamilyResolver),
+                currentValueOf(LocalLocaleList),
+                density,
+                direction,
+                0,
+            )
         // As the Text it stands in for: one line, never wrapped, at most as large as the placeholder.
         return measurer
             .measure(

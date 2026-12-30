@@ -16,7 +16,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -337,7 +337,7 @@ private fun NewTaskField(
             modifier = Modifier.weight(1f),
             enabled = !isSending,
             placeholder = { Text(stringResource(R.string.checklist_new_task)) },
-            inputTransformation = InputTransformation.maxLength(NewChecklist.MAX_TASK_LENGTH),
+            inputTransformation = InputTransformation.maxLengthTrim(NewChecklist.MAX_TASK_LENGTH),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             onKeyboardAction = { submit() },
             lineLimits = TextFieldLineLimits.SingleLine,

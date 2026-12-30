@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -50,7 +51,8 @@ class ComposerPanelMotionTest {
     val componentActivity = ComponentActivityRegistration()
 
     @get:Rule(order = 1)
-    val composeRule = createAndroidComposeRule<ComponentActivity>(effectContext = durationScale)
+    val composeRule =
+        createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = durationScale))
 
     private lateinit var panel: ComposerPanelState
 

@@ -70,7 +70,7 @@ class AppUriHandlerTest {
     }
 
     @Test
-    fun `without the helpers, a dialog's link skips the app's handler, which is why they exist`() {
+    fun `a raw link in a dialog now reaches the app's handler too, the helpers staying as insurance`() {
         show {
             AlertDialog(
                 onDismissRequest = {},
@@ -81,7 +81,9 @@ class AppUriHandlerTest {
 
         tapTheLink()
 
-        assertEquals(emptyList<String>(), app.opened)
+        // Compose used to hand a dialog's window the platform's handler, so a raw link skipped the app's; the current
+        // runtime carries the parent's LocalUriHandler into dialogs. The helpers stay as insurance across versions.
+        assertEquals(listOf(URL), app.opened)
     }
 
     private fun show(content: @Composable () -> Unit) {

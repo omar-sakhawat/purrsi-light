@@ -154,6 +154,8 @@ internal fun AccountDetails(bar: ActionBarUi) {
 }
 
 @Composable
+// Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
+@Suppress("DEPRECATION")
 private fun accountLines(account: AccountInfo): List<String> {
     val locale = Locale.current.platformLocale
     return buildList {
@@ -182,6 +184,8 @@ private fun accountLines(account: AccountInfo): List<String> {
 
 /** The text of a join request's bar: who asked to join which group or channel, and when. */
 @Composable
+// Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
+@Suppress("DEPRECATION")
 internal fun joinRequestText(
     bar: ChatActionBar.JoinRequest,
     name: String?,

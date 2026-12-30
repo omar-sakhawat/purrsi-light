@@ -90,6 +90,8 @@ private fun VotersRow(
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
+// Snapshot-backed locale and state-based text fields land in the phase-B cleanup.
+@Suppress("DEPRECATION")
 private fun CountryChips(editor: PollEditor) {
     var picking by rememberSaveable { mutableStateOf(false) }
     val locale = Locale.current.platformLocale

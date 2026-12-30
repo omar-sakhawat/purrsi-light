@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import dev.purrsi.gram.core.ui.component.ComponentActivityRegistration
 import dev.purrsi.gram.core.ui.component.TestDurationScale
@@ -29,7 +30,8 @@ class SettlingOffsetTest {
     val activityRegistration = ComponentActivityRegistration()
 
     @get:Rule(order = 1)
-    val composeRule = createAndroidComposeRule<ComponentActivity>(effectContext = durationScale)
+    val composeRule =
+        createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = durationScale))
 
     private lateinit var scope: CoroutineScope
     private lateinit var motionScheme: MotionScheme

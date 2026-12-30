@@ -464,7 +464,9 @@ private fun FloatingReactions(
         reactions.forEach { reaction ->
             if (reaction.id !in risen) {
                 key(reaction.id) {
-                    FloatingEmoji(reaction, MaterialTheme.sizes.reactionTile, onRisen = { risen += reaction.id })
+                    // Remembered per id: a stable callback keeps a rising emoji skippable while another one rises.
+                    val onRisen = remember(reaction.id) { { risen += reaction.id } }
+                    FloatingEmoji(reaction, MaterialTheme.sizes.reactionTile, onRisen = onRisen)
                 }
             }
         }

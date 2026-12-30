@@ -11,6 +11,10 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
+- The build compiles against SDK 37.1 (`compileSdk` 37 with minor 1) and the Compose BOM is 2026.12.00. Lists now
+  prefetch through Compose's own `LazyLayoutCacheWindow` (the custom `AheadPrefetchStrategy` is gone with its
+  deprecated API), and `AvatarLazyInitials` measures through the locale-aware `TextMeasurer`.
+
 ## [3.0.0] - 2026-12-23
 
 The messenger stands alone: the photo-sharing shell is gone, advertising is gone, and the Premium features this
