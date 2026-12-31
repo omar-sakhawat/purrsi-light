@@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -68,7 +67,7 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 }
 
 /**
- * The header's search field (Telegram 12.4's full search bar): a full-width pill under the title while the bar is
+ * The header's search field (Telegram Android's full search bar): a full-width pill under the title while the bar is
  * expanded, opening global search ([ChatListHeaderActions.openSearch]) on a tap, gone once the bar collapses (where
  * the search button shows instead). [shown] comes from the bar's own titles, so it flips only when collapse starts or
  * ends.
@@ -99,14 +98,18 @@ internal fun HeaderSearchPill(
                         .testTag(CHAT_LIST_SEARCH_TEST_TAG)
                         .clickable { actions?.openSearch?.invoke() }
                         .padding(horizontal = MaterialTheme.spacing.medium),
-                // The reference look (look parity A3–A5): the magnifier at the end (the right), its hint beside it,
-                // both hugging that edge.
+                // The reference look: the magnifier at the start, with its hint beside it. Row's start direction
+                // keeps the same relationship in RTL instead of hard-coding a physical edge.
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Spacer(Modifier.weight(1f))
-                Text(label, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
                 Icon(painterResource(UiR.drawable.ic_search), contentDescription = null)
+                Text(
+                    label,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }
