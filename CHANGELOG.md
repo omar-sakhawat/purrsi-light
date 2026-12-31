@@ -9,7 +9,10 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-29
+
 ### Fixed
+
 - Moved the composer emoji/panel button inside the message pill as a plain icon and added LTR/RTL layout coverage.
 
 ## [4.0.0] - 2026-12-29
@@ -2401,7 +2404,8 @@ Purrsi's new look: a bolder Material 3 Expressive design for chats, contacts and
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/omar-sakhawat/purrsi-light/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v2.2.0...v3.0.0
 [1.7.0]: https://github.com/omar-sakhawat/purrsi-light/compare/v1.6.0...v1.7.0
