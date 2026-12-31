@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.calls.history
 
+import android.app.UiModeManager
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
@@ -155,6 +156,11 @@ class RecentCallsScreenshotTest {
         contrast: Contrast = Contrast.Standard,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
     ) {
+        if (contrast == Contrast.High) {
+            // Android 14+ takes the system's contrast instead of the theme parameter; set it before the theme reads it.
+            val uiModeManager = RuntimeEnvironment.getApplication().getSystemService(UiModeManager::class.java)
+            shadowOf(uiModeManager).setContrast(1f)
+        }
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             CompositionLocalProvider(
