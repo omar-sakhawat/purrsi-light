@@ -287,7 +287,7 @@ private fun PersonRow(
                     supportingContentColor = colors.selectedSupportingContentColor,
                 )
             } else {
-                colors.copy(containerColor = Color.Transparent)
+                ListItemDefaults.colors(containerColor = Color.Transparent)
             },
         modifier =
             Modifier

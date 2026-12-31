@@ -290,7 +290,7 @@ private fun CandidateRow(
                     supportingContentColor = colors.selectedSupportingContentColor,
                 )
             } else {
-                colors.copy(containerColor = Color.Transparent)
+                ListItemDefaults.colors(containerColor = Color.Transparent)
             },
         modifier =
             Modifier
