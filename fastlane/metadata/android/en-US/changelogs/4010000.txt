@@ -1,0 +1,1 @@
+Fixed: the composer emoji/panel button now sits inside the message pill as a plain icon, with LTR/RTL layout coverage. Navigation and panel/keyboard behavior are unchanged.
