@@ -130,10 +130,12 @@ class ComposerLayoutTest {
         setComposer()
         button(R.string.panel_open).assertTouchTarget()
         button(R.string.attach).assertTouchTarget()
+        assertEmojiInsidePill()
 
         composeRule.onNode(hasSetTextAction()).performTextInput("Hi")
 
         assertTrue(centreX(R.string.panel_open) < centreX(R.string.attach))
+        assertEmojiInsidePill()
         button(R.string.attach_camera).assertDoesNotExist()
     }
 
@@ -142,6 +144,19 @@ class ComposerLayoutTest {
         setComposer(direction = LayoutDirection.Rtl)
 
         assertTrue(centreX(R.string.panel_open) < centreX(R.string.attach))
+        assertEmojiInsidePill()
+    }
+
+    private fun assertEmojiInsidePill() {
+        val pill = composeRule.onNodeWithTag(COMPOSER_FIELD_TEST_TAG).fetchSemanticsNode().boundsInRoot
+        val emoji = button(R.string.panel_open).fetchSemanticsNode().boundsInRoot
+        assertTrue(
+            "emoji bounds $emoji are outside pill bounds $pill",
+            emoji.left >= pill.left - PIXEL_TOLERANCE &&
+                emoji.right <= pill.right + PIXEL_TOLERANCE &&
+                emoji.top >= pill.top - PIXEL_TOLERANCE &&
+                emoji.bottom <= pill.bottom + PIXEL_TOLERANCE,
+        )
     }
 
     private fun centreX(

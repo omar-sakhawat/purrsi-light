@@ -58,7 +58,7 @@ class ComposerScreenshotTest(
         capture("expanded", ThemeMode.Light)
     }
 
-    /** Right to left, the emoji button sits at the pill's right and attach at its left. */
+    /** RTL message content; composer chrome stays LTR: emoji at the pill's left, attach at its right. */
     @Test
     fun rtl() {
         assumeTrue(stateName == "empty")
