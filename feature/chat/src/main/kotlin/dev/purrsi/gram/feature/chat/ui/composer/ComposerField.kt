@@ -80,9 +80,9 @@ import kotlin.math.roundToInt
  * ([userContent]), [placeholder] ("Message") while empty, [leadingIcons] at its start (the conversation's emoji
  * button) and [trailingIcons] at its end (its attach and gallery buttons), each a 48 dp touch target 4 dp inside the
  * pill. Which Enter sends ([onSend]) follows [LocalSendKeys]: a hardware keyboard's (Shift+Enter and Ctrl+Enter
- * then start a new line;
- * else Ctrl+Enter sends and Enter starts one), and the on-screen keyboard's, whose action key then reads "Send" (else
- * it starts a new line). The selection menu, Ctrl+B/I/U/K and screen readers' actions format the selected text; "Link"
+ * then start a new line; else Ctrl+Enter sends and Enter starts one), and the on-screen keyboard's, whose action key
+ * then reads "Send" (else it starts a new line). The selection menu, Ctrl+B/I/U/K and screen readers' actions format
+ * the selected text; "Link"
  * asks for an address ([onLink]). [onKeyEvent] sees every key first and takes those it handles (the bot command
  * suggestions' arrows, Enter and Tab). [hint] shows after the text in the placeholder's color, an inline bot's
  * placeholder after "@gif " ([InlineHint]). Tab and Shift+Tab move the focus on ([tabKey]). Custom emoji in the text (a
