@@ -269,6 +269,7 @@ private fun CandidateRow(
 ) {
     val picked = candidate.isPicked
     val name = candidate.name.ifBlank { stringResource(R.string.call_someone) }
+    val colors = ListItemDefaults.colors()
     ListItem(
         leadingContent = {
             Avatar(
@@ -280,7 +281,17 @@ private fun CandidateRow(
                 onSelection = picked,
             )
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        colors =
+            if (picked) {
+                colors.copy(
+                    contentColor = colors.selectedContentColor,
+                    leadingContentColor = colors.selectedLeadingContentColor,
+                    trailingContentColor = colors.selectedTrailingContentColor,
+                    supportingContentColor = colors.selectedSupportingContentColor,
+                )
+            } else {
+                colors.copy(containerColor = Color.Transparent)
+            },
         modifier =
             Modifier
                 .fillMaxWidth()
