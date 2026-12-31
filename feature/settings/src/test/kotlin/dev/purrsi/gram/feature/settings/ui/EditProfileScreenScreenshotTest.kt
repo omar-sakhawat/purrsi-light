@@ -1,7 +1,10 @@
 package dev.purrsi.gram.feature.settings.ui
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
 import dev.purrsi.gram.core.common.result.DomainError
 import dev.purrsi.gram.core.domain.model.Birthdate
 import dev.purrsi.gram.core.domain.model.ThemeMode
@@ -121,11 +124,17 @@ class EditProfileScreenScreenshotTest {
             BirthdateDialog(birthdate = Birthdate(29, 2, null), onDismiss = {}, onPick = {}, onRemove = {})
         }
 
+    // A dialog is a window of its own, whose views take their direction from the configuration and the app's RTL
+    // support, not from the composition; the library's test app does not declare that support.
     @Test
-    fun birthdateDialogRtl() =
+    @Config(qualifiers = "+ldrtl")
+    fun birthdateDialogRtl() {
+        val info = ApplicationProvider.getApplicationContext<Context>().applicationInfo
+        info.flags = info.flags or ApplicationInfo.FLAG_SUPPORTS_RTL
         composeRule.captureScreen(javaClass, "birthdateDialogRtl", ScreenshotVariant.Rtl) {
             BirthdateDialog(birthdate = Birthdate(10, 12, 1990), onDismiss = {}, onPick = {}, onRemove = {})
         }
+    }
 
     private val available = SettingsPreviewData.editedProfile(UsernameStatus.Checked(UsernameCheck.Available))
     private val taken = SettingsPreviewData.editedProfile(UsernameStatus.Checked(UsernameCheck.Taken))
