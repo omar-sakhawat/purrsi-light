@@ -221,11 +221,7 @@ internal fun ChatListTopBar(
                     // The stories row under the title and above the search (Telegram 12.4 look, owner decision
                     // 2026-12-19): it leaves with the expanded header on a collapse.
                     if (titles.shows(expanded = true)) stories?.invoke(Modifier)
-                    HeaderSearchPill(
-                        actions,
-                        shown = titles.shows(expanded = true),
-                        layoutDirection = layoutDirection,
-                    )
+                    HeaderSearchPill(actions, shown = titles.shows(expanded = true), layoutDirection = layoutDirection)
                 }
             }
         }
