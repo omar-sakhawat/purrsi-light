@@ -281,6 +281,7 @@ private fun PersonRow(
         colors =
             if (picked) {
                 colors.copy(
+                    containerColor = Color.Transparent,
                     contentColor = colors.selectedContentColor,
                     leadingContentColor = colors.selectedLeadingContentColor,
                     trailingContentColor = colors.selectedTrailingContentColor,
