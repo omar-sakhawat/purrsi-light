@@ -1,8 +1,11 @@
 package dev.purrsi.gram.feature.chat.ui
 
+import android.content.Context
+import android.content.pm.ApplicationInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.purrsi.gram.feature.chat.ui.preview.ChatPreviewData
@@ -40,8 +43,15 @@ class ChatSearchScreenshotTest(
     @Test
     fun dark() = capture(ScreenshotVariant.Dark)
 
+    // Sheets and dialogs are windows of their own: their views take their direction from the configuration and the
+    // app's RTL support, not only from the composition. The library's test app does not declare that support.
     @Test
-    fun rtl() = capture(ScreenshotVariant.Rtl)
+    @Config(qualifiers = "+ldrtl")
+    fun rtl() {
+        val info = ApplicationProvider.getApplicationContext<Context>().applicationInfo
+        info.flags = info.flags or ApplicationInfo.FLAG_SUPPORTS_RTL
+        capture(ScreenshotVariant.Rtl)
+    }
 
     @Test
     @Config(qualifiers = EXPANDED)
