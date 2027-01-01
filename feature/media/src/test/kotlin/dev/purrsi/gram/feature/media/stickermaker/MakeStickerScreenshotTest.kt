@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.media.stickermaker
 
+import android.app.UiModeManager
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -14,6 +15,8 @@ import dev.purrsi.gram.feature.media.ui.COMPACT
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -116,6 +119,11 @@ class MakeStickerScreenshotTest {
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         content: @Composable () -> Unit,
     ) = captureRoboImage {
+        if (contrast == Contrast.High) {
+            // Android 14+ takes the system's contrast instead of the theme parameter; set it before the theme reads it.
+            val uiModeManager = RuntimeEnvironment.getApplication().getSystemService(UiModeManager::class.java)
+            shadowOf(uiModeManager).setContrast(1f)
+        }
         CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
             PurrsiTheme(
                 themeMode = themeMode,

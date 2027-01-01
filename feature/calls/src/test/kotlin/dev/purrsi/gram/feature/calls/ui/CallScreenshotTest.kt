@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.calls.ui
 
+import android.app.UiModeManager
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -10,6 +11,8 @@ import dev.purrsi.gram.core.ui.theme.PurrsiTheme
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -162,6 +165,11 @@ class CallScreenshotTest {
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         pictureInPicture: Boolean = false,
     ) = captureRoboImage {
+        if (contrast == Contrast.High) {
+            // Android 14+ takes the system's contrast instead of the theme parameter; set it before the theme reads it.
+            val uiModeManager = RuntimeEnvironment.getApplication().getSystemService(UiModeManager::class.java)
+            shadowOf(uiModeManager).setContrast(1f)
+        }
         CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
             PurrsiTheme(themeMode = themeMode, dynamicColor = false, amoled = amoled, contrast = contrast) {
                 CallScreen(state, {}, {}, {}, {}, pictureInPicture = pictureInPicture)

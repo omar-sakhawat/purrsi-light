@@ -1,5 +1,6 @@
 package dev.purrsi.gram.feature.calls.ui.invite
 
+import android.app.UiModeManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,6 +22,8 @@ import dev.purrsi.gram.feature.calls.ui.COMPACT
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -72,6 +75,11 @@ class InvitePeopleScreenshotTest {
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         query: String = "",
     ) = captureRoboImage {
+        if (contrast == Contrast.High) {
+            // Android 14+ takes the system's contrast instead of the theme parameter; set it before the theme reads it.
+            val uiModeManager = RuntimeEnvironment.getApplication().getSystemService(UiModeManager::class.java)
+            shadowOf(uiModeManager).setContrast(1f)
+        }
         CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
             PurrsiTheme(themeMode = themeMode, dynamicColor = false, amoled = amoled, contrast = contrast) {
                 SheetSurface { InvitePeopleContent(state, query) {} }
