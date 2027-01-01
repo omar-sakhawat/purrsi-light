@@ -51,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -155,6 +156,9 @@ internal fun ChatListTopBar(
 ) {
     val selectedCount = state.selectedCount
     val connection = state.connection
+    // Read the screen direction before the chrome's intentional LTR wrapper. The search field is the one
+    // Telegram-mirrored exception; the rest of this header keeps its established physical order.
+    val layoutDirection = LocalLayoutDirection.current
     val focus = LocalChatListFocus.current
     // Which title rows can show: flips only as collapse starts or ends, not per scrolled pixel.
     val titles = rememberTwoRowTitles(scrollBehavior)
@@ -217,7 +221,7 @@ internal fun ChatListTopBar(
                     // The stories row under the title and above the search (Telegram 12.4 look, owner decision
                     // 2026-12-19): it leaves with the expanded header on a collapse.
                     if (titles.shows(expanded = true)) stories?.invoke(Modifier)
-                    HeaderSearchPill(actions, shown = titles.shows(expanded = true))
+                    HeaderSearchPill(actions, shown = titles.shows(expanded = true), layoutDirection = layoutDirection)
                 }
             }
         }
