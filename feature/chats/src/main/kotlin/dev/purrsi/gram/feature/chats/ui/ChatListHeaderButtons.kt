@@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,16 +21,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.purrsi.gram.core.ui.component.windowMargin
 import dev.purrsi.gram.core.ui.theme.sizes
@@ -68,7 +70,7 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 }
 
 /**
- * The header's search field (Telegram 12.4's full search bar): a full-width pill under the title while the bar is
+ * The header's search field (Telegram Android's full search bar): a full-width pill under the title while the bar is
  * expanded, opening global search ([ChatListHeaderActions.openSearch]) on a tap, gone once the bar collapses (where
  * the search button shows instead). [shown] comes from the bar's own titles, so it flips only when collapse starts or
  * ends.
@@ -77,6 +79,7 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 internal fun HeaderSearchPill(
     actions: ChatListHeaderActions?,
     shown: Boolean,
+    layoutDirection: LayoutDirection,
 ) {
     val label = stringResource(R.string.chat_list_search)
     val motionScheme = MaterialTheme.motionScheme
@@ -91,22 +94,28 @@ internal fun HeaderSearchPill(
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = windowMargin()),
         ) {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(MaterialTheme.sizes.searchPill)
-                        .testTag(CHAT_LIST_SEARCH_TEST_TAG)
-                        .clickable { actions?.openSearch?.invoke() }
-                        .padding(horizontal = MaterialTheme.spacing.medium),
-                // The reference look (look parity A3–A5): the magnifier at the end (the right), its hint beside it,
-                // both hugging that edge.
-                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Spacer(Modifier.weight(1f))
-                Text(label, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
-                Icon(painterResource(UiR.drawable.ic_search), contentDescription = null)
+            // The surrounding chat-list chrome is deliberately LTR. This field receives the screen's actual
+            // direction from ChatListTopBar: English/LTR puts the magnifier left, Persian/RTL puts it right.
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(MaterialTheme.sizes.searchPill)
+                            .testTag(CHAT_LIST_SEARCH_TEST_TAG)
+                            .clickable { actions?.openSearch?.invoke() }
+                            .padding(horizontal = MaterialTheme.spacing.medium),
+                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(painterResource(UiR.drawable.ic_search), contentDescription = null)
+                    Text(
+                        label,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
     }
