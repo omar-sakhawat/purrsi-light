@@ -1,0 +1,1 @@
+Fixed high-contrast selection readability, RTL window captures, chat search direction, and the flat-dark sticker placeholder. Navigation structure and unrelated behavior are unchanged.
