@@ -196,10 +196,21 @@ private fun StickerStandIn(
     modifier: Modifier = Modifier,
 ) {
     if (emoji.isBlank()) {
+        val colors = MaterialTheme.colorScheme
+        // Flat dark collapses the normal placeholder onto the page. Use the one retained surface step only
+        // in that collision; light, dynamic-color, AMOLED and higher-contrast schemes keep their existing role.
+        val placeholderColor =
+            if (colors.surfaceContainerHigh == colors.background &&
+                colors.surfaceContainerHighest != colors.background
+            ) {
+                colors.surfaceContainerHighest
+            } else {
+                colors.surfaceContainerHigh
+            }
         Box(
             modifier
                 .size(displaySize)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge),
+                .background(placeholderColor, MaterialTheme.shapes.extraLarge),
         )
     } else {
         LargeEmoji(emoji, minOf(displaySize.width, displaySize.height), modifier)
